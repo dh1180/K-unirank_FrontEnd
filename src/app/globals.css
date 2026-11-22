@@ -5248,3 +5248,267 @@ input::placeholder {
     padding-bottom: 80px;
   }
 }
+
+/* ==========================================================================
+   5. DATA VISUALIZATION, INDICATOR ICONS & INTERACTION UPGRADES (v2)
+   ========================================================================== */
+
+/* Sleek low-profile secondary section tabs */
+.section-tabs {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #e6e8f2;
+  border-radius: 999px;
+  padding: 4px;
+  box-shadow: 0 2px 8px rgba(27, 33, 53, 0.03);
+  margin-bottom: 18px;
+}
+.section-tabs a {
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.section-tabs a.active {
+  background: var(--soft);
+  color: var(--brand);
+  box-shadow: inset 0 0 0 1px #dad7fa;
+}
+
+/* Grade Position Visual Bar (Compare & AI Results) */
+.compare-result-row .grade-pos-bar {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+}
+.grade-pos-bar {
+  margin: 8px 0 4px;
+  padding: 10px 12px 8px;
+  border-radius: 11px;
+  background: #f8f9fe;
+  border: 1px solid #eceef8;
+}
+.grade-pos-track {
+  position: relative;
+  height: 7px;
+  border-radius: 999px;
+  background: #e6e9f4;
+  margin: 4px 0 9px;
+}
+.grade-pos-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(87, 84, 217, 0.28), rgba(87, 84, 217, 0.52));
+}
+.grade-pos-tick {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(27, 33, 53, 0.18);
+}
+.grade-pos-tick.is-50 {
+  background: #818cf8;
+}
+.grade-pos-tick.is-70 {
+  background: #5754d9;
+}
+.grade-pos-pin {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  border: 2.5px solid #ffffff;
+  background: #5754d9;
+  box-shadow: 0 0 0 3px rgba(87, 84, 217, 0.2), 0 2px 6px rgba(27, 33, 53, 0.2);
+  z-index: 2;
+}
+.grade-pos-pin.tone-ahead,
+.grade-pos-pin.tone-safe,
+.grade-dot.tone-ahead,
+.grade-dot.tone-safe {
+  background: #10b981;
+}
+.grade-pos-pin.tone-ahead,
+.grade-pos-pin.tone-safe {
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22), 0 2px 6px rgba(16, 185, 129, 0.24);
+}
+.grade-pos-pin.tone-stretch,
+.grade-pos-pin.tone-behind,
+.grade-dot.tone-stretch,
+.grade-dot.tone-behind {
+  background: #f59e0b;
+}
+.grade-pos-pin.tone-stretch,
+.grade-pos-pin.tone-behind {
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22), 0 2px 6px rgba(245, 158, 11, 0.24);
+}
+.grade-pos-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: #646e82;
+  font-variant-numeric: tabular-nums;
+}
+.grade-pos-legend-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+  color: #464f66;
+}
+.grade-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #5754d9;
+  margin-left: 4px;
+}
+.grade-dot:first-child {
+  margin-left: 0;
+}
+.grade-dot.is-50 {
+  background: #818cf8;
+}
+.grade-dot.is-70 {
+  background: #5754d9;
+}
+
+/* Official Indicator Semantic Icon Badges (Rankings & University Detail) */
+.indicator-icon-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+.indicator-icon-badge.tone-emerald {
+  background: #ecfdf5;
+  color: #059669;
+}
+.indicator-icon-badge.tone-sky {
+  background: #eff6ff;
+  color: #2563eb;
+}
+.indicator-icon-badge.tone-violet {
+  background: #f3f0ff;
+  color: #6d28d9;
+}
+.indicator-icon-badge.tone-amber {
+  background: #fffbeb;
+  color: #d97706;
+}
+.indicator-icon-badge.tone-indigo {
+  background: #eef2ff;
+  color: #4f46e5;
+}
+.indicator-icon-badge.tone-teal {
+  background: #f0fdfa;
+  color: #0d9488;
+}
+.indicator-icon-badge.tone-rose {
+  background: #fff1f2;
+  color: #e11d48;
+}
+.indicator-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.indicator-title-wrap h3 {
+  margin: 0;
+}
+.indicator-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.indicator-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* University Detail Admission Range Spread Meter */
+.overview-range-meta {
+  min-width: 0;
+}
+.overview-range-meter {
+  position: relative;
+  height: 5px;
+  max-width: 220px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: #eceef7;
+  overflow: hidden;
+}
+.overview-range-meter > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7470ef, #5754d9);
+}
+
+/* VS Voting Tactile Pick Feedback & Desktop Keyboard Hint */
+.vote-panel .vote-card.is-picked .vs-choice {
+  border-color: var(--brand);
+  background: linear-gradient(180deg, #f6f5ff 0%, #eae8ff 100%);
+  box-shadow: 0 0 0 4px rgba(87, 84, 217, 0.18), 0 10px 24px rgba(87, 84, 217, 0.18);
+  transform: scale(0.985);
+}
+.vs-keyboard-hint {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #7c8599;
+}
+.vs-keyboard-hint kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid #dfe2ee;
+  background: #f8f9fc;
+  color: #4a5368;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 1px 0 #dfe2ee;
+}
+@media (max-width: 760px) {
+  .vs-keyboard-hint {
+    display: none;
+  }
+}
+
+/* AI Loading Skeleton Shimmer */
+.ai-loading-skeleton {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+.ai-loading-skeleton > div {
+  height: 112px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #f3f4fa 25%, #eceef8 50%, #f3f4fa 75%);
+  background-size: 200% 100%;
+  animation: ai-shimmer 1.3s ease-in-out infinite;
+}
+@keyframes ai-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-loading-skeleton > div { animation: none; }
+}

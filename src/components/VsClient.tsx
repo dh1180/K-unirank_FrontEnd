@@ -43,6 +43,7 @@ export default function VsPage() {
   const [error, setError] = useState("");
   const [voteCount, setVoteCount] = useState<number | null>(null);
   const [expanded, setExpanded] = useState<number | null>(null);
+  const [pickedId, setPickedId] = useState<number | null>(null);
 
   const nextPair = useCallback(async () => {
     setPending(true);
@@ -57,6 +58,7 @@ export default function VsPage() {
         throw new Error("대진 응답이 잘못되었습니다.");
       setMatch(body);
       setExpanded(null);
+      setPickedId(null);
       setVoteCount(body.voteCount);
     } catch (ex) {
       setMatch(null);
@@ -70,9 +72,10 @@ export default function VsPage() {
     void nextPair();
   }, [nextPair]);
 
-  async function vote(selected: number | null) {
+  const vote = useCallback(async (selected: number | null) => {
     if (!match || pending) return;
     setPending(true);
+    setPickedId(selected);
     setError("");
     try {
       const payload = vsVoteRequest(match, selected);
@@ -87,9 +90,30 @@ export default function VsPage() {
       await nextPair();
     } catch (ex) {
       setError(ex instanceof Error ? ex.message : "투표가 실패했습니다.");
+      setPickedId(null);
       setPending(false);
     }
-  }
+  }, [match, pending, nextPair]);
+
+  useEffect(() => {
+    if (!match || pending) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        void vote(match.pair[0].id);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        void vote(match.pair[1].id);
+      } else if (e.key === " " || e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        void vote(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [match, pending, vote]);
 
   return (
     <>
@@ -120,7 +144,7 @@ export default function VsPage() {
           <div className="vs-grid">
             <span className="vs-versus-badge" aria-hidden="true">VS</span>
             {match.pair.map((school) => (
-              <article className={`vote-card ${expanded === school.id ? "reference-open" : ""}`} key={school.id}>
+              <article className={`vote-card ${expanded === school.id ? "reference-open" : ""} ${pickedId === school.id ? "is-picked" : ""}`} key={school.id}>
               <button
                 type="button"
                 className="vs-choice"
@@ -163,6 +187,9 @@ export default function VsPage() {
             현재 순위 보기
           </Link>
         </div>
+        <p className="vs-keyboard-hint" aria-hidden="true">
+          <kbd>←</kbd> 왼쪽 선택 · <kbd>→</kbd> 오른쪽 선택 · <kbd>Space</kbd> 건너뛰기
+        </p>
       </section>
       <p className="help">
         사용자 선호도를 비교하는 투표입니다. 공식 대학 평가나 합격 가능성을 의미하지 않습니다.

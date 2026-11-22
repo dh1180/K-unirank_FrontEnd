@@ -9,6 +9,7 @@ import { Notice } from "@/components/Notice";
 import { Pagination } from "@/components/Pagination";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { Icon } from "@/components/Icon";
+import { GradePositionBar } from "@/components/GradePositionBar";
 
 export const metadata = pageMetadata("내신 등급으로 학과 찾기 · 입결 비교", "9등급제 내신을 수시 교과·종합의 공개 50%·70% 컷과 비교하세요. 합격을 보장하는 예측은 아닙니다.", "/admissions/compare/");
 type Search = {
@@ -289,6 +290,13 @@ export default async function GradeComparisonPage({
                         {row.positionLabel}
                       </span>
                     </div>
+                    <GradePositionBar
+                      myGrade={data.grade}
+                      cut50={row.cut50}
+                      cut70={row.cut70}
+                      fallbackCut={row.referenceCut}
+                      tone={row.positionTone}
+                    />
                     <details className="compare-row-details">
                       <summary>전형 상세·출처</summary>
                       <div>

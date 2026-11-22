@@ -22,6 +22,25 @@ function safeSource(url:string|null|undefined) {
   try { const parsed=new URL(url??""); return ["https:","http:"].includes(parsed.protocol)?parsed.href:null; }
   catch {return null;}
 }
+function AiGradeBar({myGrade,cut50,cut70,refCut}:{myGrade:number;cut50?:number|null;cut70?:number|null;refCut:number}) {
+  const cuts=[cut50,cut70,refCut].filter((v):v is number=>typeof v==="number"&&Number.isFinite(v));
+  const minVal=Math.min(myGrade,...cuts),maxVal=Math.max(myGrade,...cuts);
+  const pad=Math.max(0.45,(maxVal-minVal)*0.45);
+  const low=Math.max(1,Math.floor((minVal-pad)*10)/10),high=Math.min(9,Math.ceil((maxVal+pad)*10)/10);
+  const span=Math.max(0.5,high-low);
+  const pct=(v:number)=>Math.min(98,Math.max(2,((v-low)/span)*100));
+  const p50=cut50!=null?pct(cut50):null,p70=cut70!=null?pct(cut70):null;
+  const tone=myGrade<=refCut-0.15?"ahead":myGrade<=refCut+0.2?"near":"stretch";
+  return <div className="grade-pos-bar" aria-hidden="true">
+    <div className="grade-pos-track">
+      {p50!=null&&p70!=null&&<span className="grade-pos-band" style={{left:`${Math.min(p50,p70)}%`,width:`${Math.max(3,Math.abs(p70-p50))}%`}}/>}
+      {p50!=null&&<span className="grade-pos-tick is-50" style={{left:`${p50}%`}}/>}
+      {p70!=null&&<span className="grade-pos-tick is-70" style={{left:`${p70}%`}}/>}
+      <span className={`grade-pos-pin tone-${tone}`} style={{left:`${pct(myGrade)}%`}}/>
+    </div>
+    <div className="grade-pos-legend"><span>{low.toFixed(1)}등급</span><span className="grade-pos-legend-keys"><i className={`grade-dot tone-${tone}`}/>내 등급{p50!=null&&<><i className="grade-dot is-50"/>50%</>}{p70!=null&&<><i className="grade-dot is-70"/>70%</>}</span><span>{high.toFixed(1)}등급</span></div>
+  </div>;
+}
 export function AdmissionEvidenceResults({data,reply}:{data:GradeComparison;reply:AiReply}) {
   const grade=reply.filters.grade;
   return <>
@@ -37,7 +56,10 @@ export function AdmissionEvidenceResults({data,reply}:{data:GradeComparison;repl
           {row.cut50!=null && <p><span>50% 컷</span><b>{Number(row.cut50).toFixed(2)}<small>등급</small></b></p>}
           {row.cut70!=null && <p><span>70% 컷</span><b>{Number(row.cut70).toFixed(2)}<small>등급</small></b></p>}
         </div>
-        {grade!=null && <p className="ai-gap">내 등급 {Number(grade).toFixed(2)} · {row.referenceBasis}과 {Math.abs(grade-Number(row.referenceCut)).toFixed(2)}등급 차이</p>}
+        {grade!=null && <>
+          <p className="ai-gap">내 등급 {Number(grade).toFixed(2)} · {row.referenceBasis}과 {Math.abs(grade-Number(row.referenceCut)).toFixed(2)}등급 차이</p>
+          <AiGradeBar myGrade={Number(grade)} cut50={row.cut50} cut70={row.cut70} refCut={Number(row.referenceCut)} />
+        </>}
         {evidence && <>
           <p className="help">모집인원 {evidence.recruitmentCount!=null && evidence.recruitmentCount>0?`${evidence.recruitmentCount}명`:"미공개"} · 경쟁률 {evidence.competitionRate!=null && evidence.competitionRate>0?`${Number(evidence.competitionRate).toFixed(2)} : 1`:"미공개"}</p>
           <details className="ai-explanation"><summary>이 결과를 보여준 이유</summary><p>{evidence.explanation}</p></details>
@@ -88,6 +110,7 @@ export default function AiAdmissionsPage() {
         <button type="submit" className="button primary" disabled={pending||question.trim().length<2}>{pending?"근거를 확인하는 중…":"입결 찾아보기"}</button>
       </form>
       <p role="status" className="help">{pending?"검색 중입니다. 잠시 기다려 주세요.":""}</p>
+      {pending && <div className="ai-loading-skeleton" aria-hidden="true"><div /><div /></div>}
       {error && <p role="alert" className="notice">{error} <Link href={needsLogin?"/login/?next=%2Fai%2F":"/admissions/compare/"}>{needsLogin?"다시 로그인 →":"내 점수로 직접 찾기 →"}</Link></p>}
     </section>
     {response && <section className="panel results" aria-label="검색 결과">

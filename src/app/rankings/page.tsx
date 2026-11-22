@@ -3,6 +3,7 @@ import { ExploreTabs } from "@/components/ExploreTabs";
 import Link from "next/link";
 import { rankingCatalog } from "@/lib/rankings";
 import { Icon } from "@/components/Icon";
+import { IndicatorIcon } from "@/components/IndicatorIcon";
 import { Notice } from "@/components/Notice";
 export const metadata = pageMetadata("대학 순위 · 입결·선호도·공시 지표", "대학 입결, 사용자 선호도, 취업률·등록금 등 공시 지표를 비교하고 각 순위의 출처와 산정 기준을 확인하세요.", "/rankings/");
 export default async function RankingsHub() {
@@ -89,8 +90,11 @@ export default async function RankingsHub() {
               data-ga-param-ranking={metric.code}
               href={`/universities/indicators/${metric.slug}/${year ? `?year=${year}` : ""}`}
             >
-              <div>
-                <span className="badge purple">{metric.category}</span>
+              <div className="indicator-card-top">
+                <span className="indicator-card-meta">
+                  <IndicatorIcon slug={metric.slug} label={metric.label} size={17} />
+                  <span className="badge purple">{metric.category}</span>
+                </span>
                 <small>{metric.ascending ? "낮은 순" : "높은 순"}</small>
               </div>
               <h3>{metric.label}</h3>
