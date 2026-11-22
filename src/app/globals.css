@@ -5831,3 +5831,654 @@ input::placeholder {
     height: 40px;
   }
 }
+
+/* ==========================================================================
+   7. COMPLETE GROUND-UP TOSS-CLEAN ROYAL BLUE & PEARL WHITE DESIGN SYSTEM
+   Replaces legacy purple/bordered look across every page with ultra-crisp
+   borderless white surfaces (#FFFFFF) on cool pearl (#F2F4F6) + #3182F6 blue.
+   ========================================================================== */
+:root {
+  --ink: #191f28;
+  --muted: #4e5968;
+  --brand: #3182f6;
+  --brand-dark: #1b64da;
+  --soft: #e8f3ff;
+  --line: #e5e8eb;
+  --bg: #f2f4f6;
+  --card-shadow: 0 2px 12px rgba(25, 31, 40, 0.04);
+  --card-shadow-hover: 0 10px 28px rgba(25, 31, 40, 0.08);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(49, 130, 246, 0.45);
+  outline-offset: 3px;
+}
+
+/* Header & Brand Mark: sleek white frosted bar + Royal Blue squircle K */
+.site-header {
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(25, 31, 40, 0.06);
+  backdrop-filter: blur(20px);
+}
+.header-inner {
+  height: 64px;
+}
+.brand {
+  color: #191f28;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+}
+.brand-mark {
+  background: linear-gradient(145deg, #4b96ff 0%, #1b64da 100%);
+  border-radius: 11px;
+  box-shadow: 0 4px 12px rgba(49, 130, 246, 0.3);
+}
+.site-header nav a {
+  color: #4e5968;
+  font-weight: 650;
+  border-radius: 10px;
+  padding: 9px 14px;
+}
+.site-header nav a:hover {
+  background: #f2f4f6;
+  color: #191f28;
+}
+.site-header nav a.active {
+  background: #e8f3ff;
+  color: #1b64da;
+  font-weight: 750;
+}
+.header-account a {
+  background: #f2f4f6;
+  color: #333d4b;
+  border: 0;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.header-account a:hover,
+.header-account a.active {
+  background: #e8f3ff;
+  color: #1b64da;
+}
+.mobile-nav-toggle {
+  border: 0;
+  background: #f2f4f6;
+  color: #191f28;
+  border-radius: 11px;
+}
+.mobile-nav-toggle:hover,
+.mobile-nav-toggle.is-open {
+  background: #e8f3ff;
+  color: #1b64da;
+}
+.site-header nav.is-open {
+  border-bottom: 0;
+  box-shadow: 0 20px 44px rgba(25, 31, 40, 0.14);
+}
+.site-header nav.is-open a.active {
+  background: #e8f3ff;
+  color: #1b64da;
+}
+
+/* Borderless Pure White Cards on Cool Pearl Canvas */
+.panel,
+.discovery-hero,
+.explorer-panel,
+.comparison-builder,
+.directory-heading,
+.page-header,
+.hub-main-card,
+.indicator-card,
+.quick-bento-card,
+.coverage-bar,
+.compare-fit-summary,
+.vote-panel {
+  background: #ffffff;
+  border: 1px solid rgba(25, 31, 40, 0.05);
+  border-radius: 24px;
+  box-shadow: var(--card-shadow);
+}
+
+.eyebrow {
+  color: #3182f6;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+h1, h2, h3 {
+  color: #191f28;
+}
+
+/* Primary & Secondary Buttons (Toss Pill/Squircle Style) */
+.button {
+  border-radius: 13px;
+  border: 0;
+  background: #f2f4f6;
+  color: #333d4b;
+  font-weight: 700;
+}
+.button:hover {
+  background: #e5e8eb;
+  color: #191f28;
+}
+.button.primary {
+  background: #3182f6;
+  border: 0;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(49, 130, 246, 0.24);
+}
+.button.primary:hover {
+  background: #1b64da;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(27, 100, 218, 0.3);
+}
+.button.dark {
+  background: #191f28;
+  border: 0;
+  color: #ffffff;
+}
+.button.dark:hover {
+  background: #333d4b;
+}
+
+/* Modern Filled Inputs */
+input,
+select,
+textarea {
+  border: 1.5px solid transparent;
+  background: #f2f4f6;
+  border-radius: 13px;
+  color: #191f28;
+  transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  background: #ffffff;
+  border-color: #3182f6;
+  box-shadow: 0 0 0 4px rgba(49, 130, 246, 0.12);
+}
+
+/* Badges & Tabs & Filter Chips */
+.badge.purple {
+  background: #e8f3ff;
+  color: #1b64da;
+  border: 0;
+  border-radius: 8px;
+}
+.badge.neutral {
+  background: #f2f4f6;
+  color: #4e5968;
+  border: 0;
+  border-radius: 8px;
+}
+.section-tabs {
+  background: #ffffff;
+  border: 1px solid rgba(25, 31, 40, 0.06);
+  box-shadow: 0 2px 10px rgba(25, 31, 40, 0.04);
+}
+.section-tabs a {
+  color: #4e5968;
+}
+.section-tabs a.active {
+  background: #191f28;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(25, 31, 40, 0.16);
+}
+.chip {
+  background: #f2f4f6;
+  border: 0;
+  color: #4e5968;
+  border-radius: 999px;
+  font-weight: 650;
+}
+.chip:hover {
+  background: #e5e8eb;
+  color: #191f28;
+}
+.chip.active {
+  background: #191f28;
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(25, 31, 40, 0.15);
+}
+
+/* Home Hero & Quick Bento */
+.discovery-hero {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(49, 130, 246, 0.11), transparent 44%),
+    radial-gradient(circle at 8% 92%, rgba(0, 180, 120, 0.07), transparent 42%),
+    #ffffff;
+  border-radius: 28px;
+}
+.discovery-copy h1 em {
+  color: #3182f6;
+}
+.discovery-copy .status-dot,
+.coverage-bar .status-dot {
+  background: #00b478;
+}
+.hero-search {
+  background: #f2f4f6;
+  border: 1.5px solid transparent;
+  border-radius: 16px;
+  box-shadow: none;
+}
+.hero-search:focus-within {
+  background: #ffffff;
+  border-color: #3182f6;
+  box-shadow: 0 0 0 4px rgba(49, 130, 246, 0.12);
+}
+.hero-search button {
+  background: #3182f6;
+  border-radius: 12px;
+}
+.hero-search button:hover {
+  background: #1b64da;
+}
+.suggestions a {
+  background: #f2f4f6;
+  border: 0;
+  border-radius: 999px;
+  color: #4e5968;
+  font-weight: 650;
+}
+.suggestions a:hover {
+  background: #e8f3ff;
+  color: #1b64da;
+}
+.grade-card {
+  background: #f8fafc;
+  border: 1px solid #eef1f5;
+  border-radius: 22px;
+}
+.grade-icon {
+  background: #e8f3ff;
+  border: 0;
+  color: #3182f6;
+}
+.grade-presets a {
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  color: #333d4b;
+}
+.grade-presets a:hover {
+  background: #e8f3ff;
+  border-color: #b7d7ff;
+  color: #1b64da;
+}
+.quick-bento-card {
+  border-radius: 20px;
+}
+.quick-bento-card:hover {
+  border-color: rgba(49, 130, 246, 0.35);
+  box-shadow: var(--card-shadow-hover);
+}
+.quick-bento-card.tone-indigo .quick-bento-icon { background: #e8f3ff; }
+.quick-bento-card.tone-violet .quick-bento-icon { background: #f2edff; }
+.quick-bento-card.tone-emerald .quick-bento-icon { background: #e6f9f1; }
+.quick-bento-card.tone-sky .quick-bento-icon { background: #e8f3ff; }
+
+/* Admissions Table & Mobile Cards (Preserves 4~5 cards/screen density) */
+.admissions-table thead th {
+  background: #f8fafc;
+  color: #4e5968;
+}
+.admissions-table .phase-cell .badge.purple {
+  background: #e8f3ff;
+  color: #1b64da;
+  border: 0;
+}
+.admissions-table .phase-cell .badge.neutral {
+  background: #e6f9f1;
+  color: #059669;
+  border: 0;
+}
+.admissions-table tbody tr:hover {
+  background: #f8fbff;
+}
+.table-metric b {
+  color: #1b64da;
+}
+@media (max-width: 760px) {
+  .admissions-table tbody tr {
+    border: 1px solid rgba(25, 31, 40, 0.05);
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(25, 31, 40, 0.04);
+  }
+  .admissions-table .metrics-cell {
+    background: #f5f7fa;
+    border: 0;
+    border-radius: 12px;
+  }
+  .metrics-cell .table-metric + .table-metric {
+    border-left-color: #e5e8eb;
+  }
+  .table-metric b {
+    color: #1b64da;
+  }
+  .mobile-admission-details summary {
+    color: #3182f6;
+  }
+  .source-cell > .source-link {
+    background: #f2f4f6;
+    color: #4e5968;
+  }
+}
+
+/* Compare Page & Grade Position Bar */
+.compare-grade-presets a {
+  background: #f2f4f6;
+  border: 0;
+  color: #4e5968;
+}
+.compare-grade-presets a:hover,
+.compare-grade-presets a.active {
+  background: #3182f6;
+  color: #ffffff;
+}
+.fit-chip.tone-near b { color: #3182f6; }
+.compare-fit-bar .seg-ahead { background: #00b478; }
+.compare-fit-bar .seg-near { background: #3182f6; }
+.compare-fit-bar .seg-behind { background: #f59e0b; }
+.compare-result-row {
+  background: #ffffff;
+  border: 1px solid rgba(25, 31, 40, 0.05);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+}
+.compare-result-score {
+  background: #f5f7fa;
+  border: 0;
+  border-radius: 14px;
+}
+.compare-score-values strong:not(.my-grade) {
+  color: #1b64da;
+}
+.grade-pos-bar {
+  background: #f5f7fa;
+  border: 0;
+  border-radius: 12px;
+}
+.grade-pos-band {
+  background: linear-gradient(90deg, rgba(49, 130, 246, 0.28), rgba(49, 130, 246, 0.55));
+}
+.grade-pos-tick.is-50,
+.grade-dot.is-50 {
+  background: #60a5fa;
+}
+.grade-pos-tick.is-70,
+.grade-dot.is-70 {
+  background: #1b64da;
+}
+.grade-pos-pin {
+  background: #3182f6;
+  box-shadow: 0 0 0 3px rgba(49, 130, 246, 0.22), 0 2px 6px rgba(25, 31, 40, 0.18);
+}
+.grade-dot {
+  background: #3182f6;
+}
+
+/* University Detail & Campus Cards */
+.university-profile .university-detail-hero {
+  background:
+    radial-gradient(circle at 92% 14%, rgba(49, 130, 246, 0.11), transparent 44%),
+    radial-gradient(circle at 8% 90%, rgba(0, 180, 120, 0.07), transparent 44%),
+    #ffffff;
+  border: 1px solid rgba(25, 31, 40, 0.05);
+  border-radius: 26px;
+}
+.university-profile .admission-cta {
+  background: #3182f6;
+  box-shadow: 0 8px 20px rgba(49, 130, 246, 0.28);
+}
+.university-profile .admission-cta:hover {
+  background: #1b64da;
+  box-shadow: 0 10px 24px rgba(27, 100, 218, 0.34);
+}
+.location-count {
+  background: #e8f3ff;
+  color: #1b64da;
+  border: 0;
+  font-weight: 750;
+}
+.university-info-strip {
+  background: #f5f7fa;
+  border: 0;
+  border-radius: 16px;
+}
+.campus-location {
+  background: #ffffff;
+  border: 1px solid #eef1f5;
+  border-radius: 18px;
+}
+.campus-location.is-current {
+  background: #f7fbff;
+  border-color: #c9e0ff;
+}
+.campus-location.is-linked-school:hover {
+  border-color: #90c2ff;
+  box-shadow: var(--card-shadow-hover);
+}
+.campus-location-link:hover {
+  background: #f5f9ff;
+}
+.campus-current-label,
+.campus-page-label {
+  background: #e8f3ff;
+  color: #1b64da;
+}
+.campus-street-address > svg {
+  color: #3182f6;
+}
+.campus-official-source {
+  background: #e8f3ff;
+  border: 0;
+  color: #1b64da;
+}
+.campus-official-source:hover {
+  background: #d6e9ff;
+}
+.overview-range-meter > span {
+  background: linear-gradient(90deg, #60a5fa, #3182f6);
+}
+.official-indicator-card {
+  background: #ffffff;
+  border: 1px solid #eef1f5;
+  border-radius: 18px;
+}
+.official-indicator-card:hover {
+  border-color: #c9e0ff;
+}
+
+/* Rankings Hub */
+.hub-icon {
+  background: #e8f3ff;
+  color: #3182f6;
+}
+.voting-entry-banner {
+  background: linear-gradient(120deg, #e8f3ff 0%, #f5f9ff 100%);
+  border: 0;
+  border-radius: 22px;
+}
+.indicator-card {
+  border-radius: 20px;
+}
+.indicator-card:hover {
+  border-color: rgba(49, 130, 246, 0.35);
+}
+.indicator-card footer strong {
+  color: #3182f6;
+}
+
+/* VS Voting Arena */
+.vote-session-pill {
+  background: #e8f3ff;
+  border: 0;
+  color: #1b64da;
+}
+.vote-session-pill b {
+  color: #1b64da;
+}
+.vs-versus-badge {
+  background: linear-gradient(145deg, #4b96ff 0%, #1b64da 100%);
+  box-shadow: 0 8px 20px rgba(49, 130, 246, 0.34);
+}
+.vote-panel .vote-card .vs-choice {
+  background: #ffffff;
+  border: 1.5px solid #eef1f5;
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(25, 31, 40, 0.04);
+}
+.vote-panel .vote-card .vs-choice:hover:not(:disabled),
+.vote-panel .vote-card .vs-choice:focus-visible {
+  border-color: #3182f6;
+  background: #f7fbff;
+  box-shadow: 0 12px 28px rgba(49, 130, 246, 0.14);
+}
+.vote-panel .vote-card.is-picked .vs-choice {
+  border-color: #3182f6;
+  background: #e8f3ff;
+  box-shadow: 0 0 0 4px rgba(49, 130, 246, 0.2);
+}
+.vote-panel .vs-select {
+  background: #3182f6;
+  box-shadow: 0 6px 16px rgba(49, 130, 246, 0.26);
+}
+.vote-panel .vs-choice:hover:not(:disabled) .vs-select {
+  background: #1b64da;
+  box-shadow: 0 8px 20px rgba(27, 100, 218, 0.34);
+}
+.vote-reference-toggle {
+  background: #f2f4f6;
+  border: 0;
+  color: #4e5968;
+}
+.vote-reference-toggle:hover {
+  background: #e8f3ff;
+  color: #1b64da;
+}
+.vote-reference {
+  border-color: #c9e0ff;
+}
+.vote-reference-head strong {
+  color: #1b64da;
+}
+
+/* AI Admissions Cards */
+.ai-examples button {
+  background: #f2f4f6;
+  border: 0;
+  color: #333d4b;
+}
+.ai-examples button:hover:not(:disabled) {
+  background: #e8f3ff;
+  color: #1b64da;
+}
+.ai-filter-summary {
+  background: #e8f3ff;
+  border: 0;
+  color: #1b64da;
+}
+.ai-evidence > li {
+  border: 1px solid rgba(25, 31, 40, 0.05);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+}
+.ai-evidence > li:hover {
+  border-color: #c9e0ff;
+}
+.ai-cuts {
+  background: #f5f7fa;
+  border: 0;
+  border-radius: 14px;
+}
+.ai-cuts b {
+  color: #1b64da;
+}
+.ai-gap {
+  background: #e8f3ff;
+  border: 0;
+  color: #1b64da;
+}
+.ai-explanation {
+  background: #f8fafc;
+  border: 0;
+  border-radius: 12px;
+}
+.ai-explanation summary {
+  color: #1b64da;
+}
+.ai-explanation summary::after {
+  color: #3182f6;
+}
+.ai-result-links a:first-child {
+  background: #e8f3ff;
+  border: 0;
+  color: #1b64da;
+}
+.ai-result-links a:first-child:hover {
+  background: #d6e9ff;
+}
+.ai-result-links a:not(:first-child) {
+  background: #f2f4f6;
+  border: 0;
+  color: #4e5968;
+}
+.ai-result-links a:not(:first-child):hover {
+  background: #e5e8eb;
+  color: #191f28;
+}
+
+/* Admin & Account */
+.admin-banner {
+  background: linear-gradient(120deg, #e8f3ff 0%, #ffffff 100%);
+  border: 0;
+  border-radius: 24px;
+  box-shadow: var(--card-shadow);
+}
+.admin-tabs {
+  border: 0;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+}
+.admin-tabs a.active {
+  background: #e8f3ff;
+  color: #1b64da;
+}
+.vote-bar {
+  background: #3182f6;
+}
+.account-summary strong,
+.account-section-title h2 span,
+.account-section-title > a,
+.admin-quality dd,
+.admin-quality-links strong,
+.admin-quality-value strong,
+.admin-text-link,
+.login-features {
+  color: #3182f6;
+}
+.admin-links a {
+  background: #e8f3ff;
+  color: #1b64da;
+}
+
+/* Scroll-to-Top FAB & Clean White Footer */
+.scroll-top-fab {
+  color: #3182f6;
+  border: 1px solid rgba(25, 31, 40, 0.08);
+}
+.scroll-top-fab:hover {
+  background: #e8f3ff;
+  border-color: #b7d7ff;
+}
+.footer {
+  background: #ffffff;
+  border-top: 1px solid rgba(25, 31, 40, 0.06);
+}
