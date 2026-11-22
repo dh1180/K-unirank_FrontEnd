@@ -15,6 +15,9 @@ export function LocaleRuntime({ locale }: { locale: "ko" | NonKoLocale }) {
   useEffect(() => {
     if (locale === "ko") return;
 
+    const originals = new Map<Node, string>();
+    const originalTitle = document.title;
+
     const translateElementAttrs = (el: Element) => {
       if (SKIP_TAGS.has(el.tagName)) return;
       for (const attr of ATTRS) {
@@ -26,15 +29,20 @@ export function LocaleRuntime({ locale }: { locale: "ko" | NonKoLocale }) {
       }
     };
 
+    const translateTextNode = (node: Node) => {
+      const parentTag = node.parentElement?.tagName;
+      if (parentTag && SKIP_TAGS.has(parentTag)) return;
+      const raw = node.nodeValue;
+      if (raw && /[가-힣]/.test(raw)) {
+        if (!originals.has(node)) originals.set(node, raw);
+        const next = translateText(raw, locale);
+        if (next !== raw) node.nodeValue = next;
+      }
+    };
+
     const translateSubtree = (root: Node) => {
       if (root.nodeType === Node.TEXT_NODE) {
-        const parentTag = root.parentElement?.tagName;
-        if (parentTag && SKIP_TAGS.has(parentTag)) return;
-        const raw = root.nodeValue;
-        if (raw && /[가-힣]/.test(raw)) {
-          const next = translateText(raw, locale);
-          if (next !== raw) root.nodeValue = next;
-        }
+        translateTextNode(root);
         return;
       }
 
@@ -44,29 +52,19 @@ export function LocaleRuntime({ locale }: { locale: "ko" | NonKoLocale }) {
 
       translateElementAttrs(rootEl);
 
-      // Translate attributes on descendants
       const attrTargets = rootEl.querySelectorAll("[placeholder], [title], [aria-label]");
       for (const el of attrTargets) {
         translateElementAttrs(el);
       }
 
-      // Translate all visible text nodes
       const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
       let node = walker.nextNode();
       while (node) {
-        const parentTag = node.parentElement?.tagName;
-        if (!parentTag || !SKIP_TAGS.has(parentTag)) {
-          const raw = node.nodeValue;
-          if (raw && /[가-힣]/.test(raw)) {
-            const next = translateText(raw, locale);
-            if (next !== raw) node.nodeValue = next;
-          }
-        }
+        translateTextNode(node);
         node = walker.nextNode();
       }
     };
 
-    // Translate document.title too
     if (document.title && /[가-힣]/.test(document.title)) {
       document.title = translateText(document.title, locale);
     }
@@ -89,7 +87,13 @@ export function LocaleRuntime({ locale }: { locale: "ko" | NonKoLocale }) {
     });
 
     observer.observe(main, { childList: true, subtree: true, characterData: true });
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      for (const [node, orig] of originals.entries()) {
+        if (node.isConnected) node.nodeValue = orig;
+      }
+      document.title = originalTitle;
+    };
   }, [locale, pathname]);
 
   return null;

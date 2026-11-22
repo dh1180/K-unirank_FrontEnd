@@ -1,24 +1,23 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { LOCALE_META, SUPPORTED_LOCALES } from "@/lib/i18n.mjs";
 
 type Locale = "ko" | "en" | "ja" | "zh";
 
 export function LanguageSwitcher({ locale }: { locale: Locale }) {
   const pathname = usePathname();
-  const router = useRouter();
 
   function select(next: Locale) {
+    if (next === locale) return;
     document.cookie = `kunirank_lang=${next}; path=/; max-age=31536000; SameSite=Lax`;
     const isRootOrLangHome =
       pathname === "/" || /^\/(en|ja|zh)\/?$/.test(pathname);
     if (isRootOrLangHome) {
-      router.push(next === "ko" ? "/" : `/${next}/`);
-      router.refresh();
+      window.location.assign(next === "ko" ? "/" : `/${next}/`);
       return;
     }
-    router.refresh();
+    window.location.reload();
   }
 
   return (
