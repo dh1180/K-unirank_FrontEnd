@@ -4313,3 +4313,10 @@ input::placeholder {
 .kakao-login:focus-visible { outline: 3px solid #3157e5; outline-offset: 3px; }
 .login-divider { display: flex; align-items: center; gap: .8rem; margin: 1.25rem 0; color: #526078; font-size: .85rem; text-align: center; line-height: 1.5; }
 .login-divider::before, .login-divider::after { content: ""; height: 1px; flex: 1; min-width: 0; background: #dce2ec; }
+.data-ranking-university .ranking-held-label { color:#8a5b21; font-weight:650; white-space:normal; }
+.ranking-review { font-size:12px; line-height:1.7; text-align:left; overflow-wrap:anywhere; }
+.ranking-review summary { color:#665229; cursor:pointer; font-weight:650; }
+.ranking-review[open] { max-width:340px; }
+.data-ranking-row:has(.ranking-review[open]) .data-ranking-sample { grid-column:2/-1; }
+.ranking-review p { margin:8px 0; }
+.ranking-review ul { padding-left:16px; margin:8px 0; }

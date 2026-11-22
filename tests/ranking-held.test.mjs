@@ -1,0 +1,32 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import vm from "node:vm";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import ts from "typescript";
+import * as query from "../src/lib/query.mjs";
+import * as site from "../src/lib/site-policy.mjs";
+const require=createRequire(import.meta.url),React=require("react");
+const {renderToStaticMarkup}=require("react-dom/server");
+test("held universities retain values, explain evidence and never receive structured numeric ranks",async()=>{
+  const structured=[],exports={};
+  const row={universityId:1,name:"대학A",logoPath:null,region:"서울",value:91,sampleCount:3,sourceUrl:"",year:2026};
+  const data={metric:{label:"백분위 70% 컷",kind:"백분위",description:"공개값",ascending:false},selectedYear:2026,availableYears:[2026],regions:[],totalCount:2,page:0,size:40,hasNext:false,
+    items:[{...row,rank:1},{...row,universityId:2,name:"대학B",rank:null,rankAssessment:{held:true,selectiveCount:2,totalCount:3,reviewedCount:3,evidence:[{id:"sample",scope:"일반전형",reason:"우수 2영역 반영",sourceUrl:"https://www.adiga.kr/"}]}}]};
+  const code=ts.transpileModule(readFileSync(new URL("../src/components/DataRanking.tsx",import.meta.url),"utf8"),{fileName:"DataRanking.tsx",compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
+  vm.runInNewContext(code,{exports,require:name=>{
+    if(name==="next/link")return {__esModule:true,default:({children,...props})=>React.createElement("a",props,children)};
+    if(name==="@/lib/rankings")return {dataRanking:async()=>data};
+    if(name==="@/lib/query.mjs")return query;
+    if(name==="@/lib/site-policy.mjs")return site;
+    if(name==="@/components/StructuredData")return {StructuredData:({data})=>{structured.push(data);return null;}};
+    if(name.startsWith("@/components/"))return new Proxy({},{get:()=>({children})=>children||null});
+    return require(name);
+  }});
+  const html=renderToStaticMarkup(await exports.DataRanking({slug:"admissions",search:{phase:"JEONGSI"}}));
+  assert.match(html,/순위 산정 보류/);assert.match(html,/—/);assert.match(html,/보류 근거 보기/);assert.match(html,/3개 중/);assert.match(html,/91\.00/);
+  assert.match(html,/www.adiga.kr/);assert.doesNotMatch(html,/NaN|null위|undefined/);
+  assert.equal(structured[0].mainEntity.itemListElement.length,1);
+  assert.equal(structured[0].mainEntity.itemListElement[0].position,1);
+  assert.match(structured[0].mainEntity.itemListElement[0].item.name,/대학A/);
+});

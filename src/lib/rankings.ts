@@ -25,7 +25,7 @@ export type DataRankPage = {
   size: number;
   hasNext: boolean;
   items: Array<{
-    rank: number;
+    rank: number | null;
     universityId: number;
     name: string;
     logoPath: string | null;
@@ -34,6 +34,13 @@ export type DataRankPage = {
     sampleCount: number;
     sourceUrl: string;
     year: number;
+    rankAssessment?: {
+      held: boolean;
+      selectiveCount: number;
+      totalCount: number;
+      reviewedCount: number;
+      evidence: Array<{ id: string; university: string; year: number; phase: string; scope: string; reason: string; sourceUrl: string }>;
+    } | null;
   }>;
 };
 export type RankSearch = {
