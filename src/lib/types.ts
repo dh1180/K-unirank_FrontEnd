@@ -12,6 +12,15 @@ export type UniversityDetail = University & {
   universityType: string | null;
   establishmentType: string | null;
   units: Array<{ id: number; name: string; collegeName: string }>;
+  campuses?: Array<{
+    key: string;
+    universityId: number;
+    universityName: string;
+    label: string;
+    address: string;
+    region: string | null;
+    sourceUrl: string | null;
+  }>;
 };
 
 export type UniversityPage = {
