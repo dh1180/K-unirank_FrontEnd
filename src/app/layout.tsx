@@ -60,9 +60,13 @@ export async function generateMetadata(): Promise<Metadata> {
         : {}),
     },
     icons: {
-      icon: "/brand/k-unirank.png",
-      shortcut: "/brand/k-unirank.png",
-      apple: "/brand/k-unirank.png",
+      icon: [
+        { url: "/brand/k-unirank.svg", type: "image/svg+xml" },
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/brand/k-unirank.png", type: "image/png", sizes: "512x512" },
+      ],
+      shortcut: "/favicon.ico",
+      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
     },
     openGraph: pageMetadata("대학 입결 검색 · 수시·정시 입시결과", "전국 대학·학과별 공개 입시결과와 대학 정보를 검색하고 비교하세요.", path).openGraph,
     twitter: pageMetadata("대학 입결 검색 · 수시·정시 입시결과", "전국 대학·학과별 공개 입시결과와 대학 정보를 검색하고 비교하세요.", path).twitter,
