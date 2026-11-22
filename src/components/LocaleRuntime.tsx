@@ -9,14 +9,116 @@ type NonKoLocale = "en" | "ja" | "zh";
 const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "CODE", "PRE", "SVG", "TEXTAREA"]);
 const ATTRS = ["placeholder", "title", "aria-label"] as const;
 
+function loadClientCache(locale: NonKoLocale): Record<string, string> {
+  try {
+    const raw = sessionStorage.getItem(`kunirank_tr_${locale}`);
+    return raw ? (JSON.parse(raw) as Record<string, string>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveClientCache(locale: NonKoLocale, cache: Record<string, string>) {
+  try {
+    const keys = Object.keys(cache);
+    if (keys.length > 2000) {
+      const trimmed: Record<string, string> = {};
+      for (const k of keys.slice(-1500)) trimmed[k] = cache[k];
+      sessionStorage.setItem(`kunirank_tr_${locale}`, JSON.stringify(trimmed));
+      return;
+    }
+    sessionStorage.setItem(`kunirank_tr_${locale}`, JSON.stringify(cache));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
 export function LocaleRuntime({ locale }: { locale: "ko" | NonKoLocale }) {
   const pathname = usePathname();
 
   useEffect(() => {
     if (locale === "ko") return;
 
+    let cancelled = false;
     const originals = new Map<Node, string>();
     const originalTitle = document.title;
+    const clientCache = loadClientCache(locale);
+    const pendingNodes = new Map<string, Set<Node>>();
+    const inFlight = new Set<string>();
+    const attempted = new Set<string>();
+    let flushTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const applyTranslationToNode = (node: Node, translated: string) => {
+      if (!node.isConnected) return;
+      const current = node.nodeValue ?? "";
+      const leading = current.match(/^\s*/)?.[0] ?? "";
+      const trailing = current.match(/\s*$/)?.[0] ?? "";
+      const next = `${leading}${translated}${trailing}`;
+      if (node.nodeValue !== next) node.nodeValue = next;
+    };
+
+    const flushRemoteBatch = async () => {
+      if (cancelled || pendingNodes.size === 0) return;
+      const batchTexts: string[] = [];
+      for (const text of pendingNodes.keys()) {
+        if (!inFlight.has(text)) {
+          batchTexts.push(text);
+          inFlight.add(text);
+          if (batchTexts.length >= 40) break;
+        }
+      }
+      if (batchTexts.length === 0) return;
+
+      try {
+        const res = await fetch("/api/i18n/translate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ locale, texts: batchTexts }),
+        });
+        if (!res.ok || cancelled) return;
+        const data = (await res.json()) as { translations?: Record<string, string> };
+        const map = data.translations ?? {};
+        let updatedCache = false;
+        for (const orig of batchTexts) {
+          const translated = map[orig];
+          if (translated && translated !== orig) {
+            clientCache[orig] = translated;
+            updatedCache = true;
+            const nodes = pendingNodes.get(orig);
+            if (nodes) {
+              for (const n of nodes) applyTranslationToNode(n, translated);
+            }
+          }
+          pendingNodes.delete(orig);
+          inFlight.delete(orig);
+          attempted.add(orig);
+        }
+        if (updatedCache) saveClientCache(locale, clientCache);
+        if (pendingNodes.size > 0 && !cancelled) {
+          flushTimer = setTimeout(() => void flushRemoteBatch(), 40);
+        }
+      } catch {
+        for (const orig of batchTexts) inFlight.delete(orig);
+      }
+    };
+
+    const scheduleRemote = (text: string, node: Node) => {
+      const trimmed = text.trim();
+      if (!trimmed || trimmed.length > 240 || attempted.has(trimmed)) return;
+      const cached = clientCache[trimmed];
+      if (cached) {
+        applyTranslationToNode(node, cached);
+        return;
+      }
+      let set = pendingNodes.get(trimmed);
+      if (!set) {
+        set = new Set();
+        pendingNodes.set(trimmed, set);
+      }
+      set.add(node);
+      if (flushTimer) clearTimeout(flushTimer);
+      flushTimer = setTimeout(() => void flushRemoteBatch(), 60);
+    };
 
     const translateElementAttrs = (el: Element) => {
       if (SKIP_TAGS.has(el.tagName)) return;
@@ -33,10 +135,20 @@ export function LocaleRuntime({ locale }: { locale: "ko" | NonKoLocale }) {
       const parentTag = node.parentElement?.tagName;
       if (parentTag && SKIP_TAGS.has(parentTag)) return;
       const raw = node.nodeValue;
-      if (raw && /[가-힣]/.test(raw)) {
-        if (!originals.has(node)) originals.set(node, raw);
-        const next = translateText(raw, locale);
-        if (next !== raw) node.nodeValue = next;
+      if (!raw || !/[가-힣]/.test(raw)) return;
+
+      if (!originals.has(node)) originals.set(node, raw);
+
+      // Tier 1: instant local dictionary + 363 universities + patterns
+      const local = translateText(raw, locale);
+      if (local !== raw) {
+        node.nodeValue = local;
+      }
+
+      // Tier 2: if ANY Korean remains (DB majors, tracks, addresses, etc.), batch-translate via /api/i18n/translate
+      const after = node.nodeValue ?? "";
+      if (/[가-힣]/.test(after)) {
+        scheduleRemote(after, node);
       }
     };
 
@@ -88,6 +200,8 @@ export function LocaleRuntime({ locale }: { locale: "ko" | NonKoLocale }) {
 
     observer.observe(main, { childList: true, subtree: true, characterData: true });
     return () => {
+      cancelled = true;
+      if (flushTimer) clearTimeout(flushTimer);
       observer.disconnect();
       for (const [node, orig] of originals.entries()) {
         if (node.isConnected) node.nodeValue = orig;

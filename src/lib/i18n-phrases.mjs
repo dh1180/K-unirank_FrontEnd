@@ -756,6 +756,11 @@ export const FULL_UI_PHRASES = {
     ja: "ユーザー選好度を比較する投票です。公式大学評価や合格可能性を意味するものではありません。",
     zh: "本投票仅反映用户偏好度，不代表官方大学评价或录取概率。",
   },
+  "사용자 VS 투표 기반 선호도입니다. 공식 대학평가나 입결 순위와는 다릅니다.": {
+    en: "Built from community VS votes. Separate from official university ratings or admission cutoffs.",
+    ja: "ユーザーVS投票に基づく選好度です。公式大学評価や入試順位とは異なります。",
+    zh: "基于用户VS投票生成的偏好度，与官方大学评价或录取排名不同。",
+  },
   "사용자 VS 투표 기반 선호도입니다. 공식 대학평가나 입결 순위와는": {
     en: "Built from community VS votes. Separate from official rankings and cutoffs.",
     ja: "ユーザーVS投票に基づく選好度です。公式大学評価・入試順位とは",
@@ -1147,6 +1152,20 @@ function applyDynamicPatterns(text, locale) {
   // 2건 이상 -> 2+ records / 2件以上 / 2条以上
   out = out.replace(/([\d,]+)\s*건\s*이상/g, (_, n) =>
     locale === "en" ? `${n}+ records` : locale === "ja" ? `${n}件以上` : `${n}条以上`
+  );
+
+  // 10번의 선택이 모였어요 -> 10 votes collected / 10票が集まりました / 已收集10次选择
+  out = out.replace(/([\d,]+)\s*번의\s*선택이\s*모였어요/g, (_, n) =>
+    locale === "en" ? `${n} votes` : locale === "ja" ? `${n}票が集まりました` : `已收集 ${n} 次选择`
+  );
+
+  // 10전 · 9승 · 1패 -> 10 matches · 9W · 1L / 10戦・9勝・1敗 / 10场 · 9胜 · 1负
+  out = out.replace(/([\d,]+)\s*전\s*·\s*([\d,]+)\s*승\s*·\s*([\d,]+)\s*패/g, (_, m, w, l) =>
+    locale === "en"
+      ? `${m} matches · ${w}W · ${l}L`
+      : locale === "ja"
+        ? `${m}戦・${w}勝・${l}敗`
+        : `${m}场 · ${w}胜 · ${l}负`
   );
 
   // N회 -> N times / N回 / N次
