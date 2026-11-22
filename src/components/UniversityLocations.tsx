@@ -7,6 +7,7 @@ export function UniversityLocations({ university }: { university: UniversityDeta
     key: "campus-primary", universityId: university.id, universityName: university.name,
     label: "등록 소재지", address: university.address, region: university.region, sourceUrl: null,
   }] : [];
+  const firstCurrentIndex = locations.findIndex((location) => location.universityId === university.id);
   return (
     <section className="panel university-locations" id="university-locations" aria-labelledby="university-locations-title">
       <div className="locations-heading">
@@ -18,12 +19,15 @@ export function UniversityLocations({ university }: { university: UniversityDeta
         <div><dt>대학 유형</dt><dd>{university.universityType || "정보 준비 중"}</dd></div>
         <div><dt>대표 지역</dt><dd>{university.region || "정보 준비 중"}</dd></div>
       </dl>
-      {locations.length ? <div className="campus-location-grid">
-        {locations.map(location => {
-          const current = location.universityId === university.id;
-          return <article className={`campus-location ${current ? "is-current" : ""}`} key={location.key} id={location.key}>
+      {locations.length ? <div className={`campus-location-grid ${locations.length === 1 ? "is-single" : locations.length === 2 ? "is-pair" : "is-multi"}`}>
+        {locations.map((location, index) => {
+          const sameUniversity = location.universityId === university.id;
+          const isPrimaryCurrent = sameUniversity && index === firstCurrentIndex;
+          const badgeText = isPrimaryCurrent ? "현재 대학" : sameUniversity ? "소속 캠퍼스" : "대학 정보";
+          const badgeClass = isPrimaryCurrent ? "campus-current-label" : sameUniversity ? "campus-sibling-label" : "campus-page-label";
+          return <article className={`campus-location ${isPrimaryCurrent ? "is-current" : sameUniversity ? "is-same-school" : "is-linked-school"}`} key={location.key} id={location.key}>
             <Link className="campus-location-link" href={`/universities/${location.universityId}/#${location.key}`} aria-label={`${location.universityName} ${location.label} 대학 정보 보기`}>
-              <span className="campus-location-heading"><strong>{location.label}</strong><span className={current ? "campus-current-label" : "campus-page-label"}>{current ? "현재 대학" : "대학 정보"}{!current && <Icon name="arrow" size={15}/>}</span></span>
+              <span className="campus-location-heading"><strong>{location.label}</strong><span className={badgeClass}>{badgeText}{!sameUniversity && <Icon name="arrow" size={15}/>}</span></span>
               <span className="campus-university-name">{location.universityName}</span>
               <span className="campus-street-address"><Icon name="pin" size={17}/><span>{location.address}</span></span>
             </Link>
