@@ -196,7 +196,7 @@ export async function DataRanking({
                     className="data-ranking-row"
                     key={`${row.universityId}-${row.rank}`}
                   >
-                    <b className={`rank-number ${row.rank != null && row.rank <= 3 ? "top" : ""}`} aria-label={row.rank == null ? "순위 산정 보류" : `${row.rank}위`}>
+                    <b className={`rank-number ${row.rank != null && row.rank <= 3 ? `top rank-${row.rank}` : ""}`} aria-label={row.rank == null ? "순위 산정 보류" : `${row.rank}위`}>
                       {row.rank ?? "—"}
                     </b>
                     <Link

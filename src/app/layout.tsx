@@ -12,6 +12,7 @@ import {
 } from "@/lib/site-policy.mjs";
 import "./globals.css";
 import { Navigation } from "@/components/Navigation";
+import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 
 const pretendard = localFont({
   src: "../../public/fonts/PretendardVariable.woff2",
@@ -108,6 +109,7 @@ export default async function RootLayout({
           </div>
         </header>
         <main className="shell main-content">{children}</main>
+        <ScrollToTopButton />
         <footer className="footer">
           <div className="shell footer-inner">
             <div>

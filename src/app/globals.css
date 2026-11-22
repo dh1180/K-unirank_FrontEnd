@@ -5512,3 +5512,322 @@ input::placeholder {
 @media (prefers-reduced-motion: reduce) {
   .ai-loading-skeleton > div { animation: none; }
 }
+
+/* ==========================================================================
+   6. FLAGSHIP v3 BRIGHT REDESIGN & NEW FEATURE UI
+   ========================================================================== */
+
+/* Elevated bright hero & KPI strip */
+.discovery-hero {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.11), transparent 42%),
+    radial-gradient(circle at 12% 92%, rgba(56, 189, 248, 0.09), transparent 42%),
+    #ffffff;
+  border: 1px solid #e2e6f2;
+  border-radius: 26px;
+}
+.hero-search {
+  border-radius: 14px;
+  border: 1.5px solid #dfe3f0;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(27, 33, 53, 0.05);
+}
+.hero-search:focus-within {
+  border-color: #7c77ea;
+  box-shadow: 0 0 0 4px rgba(87, 84, 217, 0.1), 0 8px 24px rgba(27, 33, 53, 0.06);
+}
+.grade-card {
+  background: linear-gradient(180deg, #fafaff 0%, #f4f5fc 100%);
+  border: 1px solid #e3e5f2;
+  border-radius: 20px;
+}
+.grade-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.grade-presets a {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e2e4f2;
+  color: #4b5469;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.grade-presets a:hover {
+  background: var(--soft);
+  border-color: #c9c5f7;
+  color: var(--brand);
+}
+.coverage-bar {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 22px;
+  margin: 16px 0 18px;
+  box-shadow: var(--card-shadow);
+}
+
+/* Home 4-Card Quick Feature Bento Strip */
+.quick-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 28px;
+}
+.quick-bento-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e4e6f2;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.quick-bento-card:hover {
+  transform: translateY(-2px);
+  border-color: #c4c0f6;
+  box-shadow: var(--card-shadow-hover);
+}
+.quick-bento-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.quick-bento-card.tone-indigo .quick-bento-icon { background: #eef0ff; }
+.quick-bento-card.tone-violet .quick-bento-icon { background: #f3efff; }
+.quick-bento-card.tone-emerald .quick-bento-icon { background: #ecfdf5; }
+.quick-bento-card.tone-sky .quick-bento-icon { background: #eff6ff; }
+.quick-bento-card strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.quick-bento-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+@media (max-width: 960px) {
+  .quick-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .quick-bento-grid {
+    gap: 9px;
+    margin-bottom: 22px;
+  }
+  .quick-bento-card {
+    flex-direction: column;
+    gap: 8px;
+    padding: 13px;
+    border-radius: 14px;
+  }
+  .quick-bento-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+  .quick-bento-card strong {
+    font-size: 13px;
+  }
+  .quick-bento-card p {
+    font-size: 11px;
+  }
+}
+
+/* Compare Page: Fix mobile score box clipping + Presets + Fit Distribution Strip */
+.compare-grade-presets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #eff1f7;
+}
+.compare-grade-presets > span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-right: 4px;
+}
+.compare-grade-presets a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f6f7fc;
+  border: 1px solid #e4e6f2;
+  color: #464f66;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.compare-grade-presets a:hover,
+.compare-grade-presets a.active {
+  background: var(--soft);
+  border-color: #c7c3f8;
+  color: var(--brand);
+}
+
+.compare-fit-summary {
+  margin: 14px 0 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+}
+.compare-fit-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 10px;
+}
+.fit-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: #464f66;
+}
+.fit-chip b {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.fit-chip.tone-ahead b { color: #059669; }
+.fit-chip.tone-near b { color: var(--brand); }
+.fit-chip.tone-behind b { color: #d97706; }
+.compare-fit-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #eceef6;
+  gap: 2px;
+}
+.compare-fit-bar .seg-ahead { background: #10b981; }
+.compare-fit-bar .seg-near { background: #6366f1; }
+.compare-fit-bar .seg-behind { background: #f59e0b; }
+
+/* Fix right-edge clipping of "2.78등급 2.78등급" inside compare cards on mobile */
+.compare-result-score {
+  min-width: 0;
+  max-width: 100%;
+}
+.compare-score-values {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+.compare-score-values > div + div {
+  border-left: 1px solid #e6e8f4;
+  padding-left: 12px;
+}
+@media (max-width: 640px) {
+  .compare-result-row {
+    gap: 10px 10px;
+    padding: 14px 13px;
+  }
+  .compare-result-score {
+    padding: 9px 10px;
+    border-radius: 12px;
+  }
+  .compare-score-values {
+    gap: 8px;
+  }
+  .compare-score-values > div + div {
+    padding-left: 8px;
+  }
+  .compare-score-values span {
+    font-size: 10px;
+  }
+  .compare-score-values strong {
+    font-size: 14.5px;
+    letter-spacing: -0.02em;
+  }
+  .compare-score-values small {
+    font-size: 10px;
+    margin-left: 1px;
+  }
+  .compare-position {
+    font-size: 10.5px;
+    padding: 3px 8px;
+  }
+}
+
+/* Rankings: Gold / Silver / Bronze Medal Badges for Top 3 */
+.rank-number.top {
+  border-radius: 10px;
+  font-weight: 850;
+}
+.rank-number.rank-1 {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  color: #92400e;
+  border: 1px solid #fcd34d;
+  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.16);
+}
+.rank-number.rank-2 {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+.rank-number.rank-3 {
+  background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%);
+  color: #9a3412;
+  border: 1px solid #fdba74;
+}
+
+/* University Detail Hero: subtle pastel iris-sky wash */
+.university-profile .university-detail-hero {
+  background:
+    radial-gradient(circle at 92% 14%, rgba(99, 102, 241, 0.1), transparent 44%),
+    radial-gradient(circle at 8% 90%, rgba(56, 189, 248, 0.08), transparent 44%),
+    #ffffff;
+  border: 1px solid #e3e6f2;
+  box-shadow: var(--card-shadow);
+}
+
+/* Floating Scroll-To-Top Button */
+.scroll-top-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 35;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid #dfe2f0;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--brand);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 22px rgba(27, 33, 53, 0.12);
+  backdrop-filter: blur(10px);
+}
+.scroll-top-fab:hover {
+  background: var(--soft);
+  border-color: #c5c1f6;
+  transform: translateY(-2px);
+}
+@media (max-width: 760px) {
+  .scroll-top-fab {
+    right: 14px;
+    bottom: 68px;
+    width: 40px;
+    height: 40px;
+  }
+}
