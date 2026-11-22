@@ -29,7 +29,7 @@ export function MyPageClient({profile,universities,units}:{profile:Member;univer
     }catch(e){setError(e instanceof Error?e.message:"연결하지 못했습니다.");}finally{setPending("");}
   }
   return <div className="account-page">
-    <section className="account-hero panel"><div><p className="eyebrow">MY SPACE</p><h1>{profile.username}님의 마이페이지</h1><p>모아둔 관심 대학과 학과에서 다음 탐색을 시작하세요.</p></div>
+    <section className="account-hero panel"><div><p className="eyebrow">MY SPACE</p><h1>{profile.nickname || profile.username}님의 마이페이지</h1><p>모아둔 관심 대학과 학과에서 다음 탐색을 시작하세요.</p>{profile.email && <p className="help">{profile.email}</p>}</div>
       <div className="actions">{profile.admin&&<Link className="button" href="/admin/">관리자 페이지 →</Link>}<button className="button" disabled={!!pending} onClick={()=>void logout()}>로그아웃</button></div>
     </section>
     <div className="actions"><Link className="button" href="/mypage/history/">내 투표 기록 →</Link><Link className="button" href="/mypage/compare/">관심 대학 비교 →</Link></div>

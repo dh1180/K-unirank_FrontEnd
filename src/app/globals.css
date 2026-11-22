@@ -4304,3 +4304,10 @@ input::placeholder {
 .ai-indicators{list-style:none;padding:0;display:grid;gap:10px}.ai-indicators li{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:10px 0;border-bottom:1px solid var(--line)}.ai-indicators small{grid-column:1/-1;color:var(--muted)}
 .ai-document-excerpt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;padding:16px;margin:16px 0;border-left:3px solid #c9c3f1;background:#faf9fe;color:#41485d;font-size:14px}
 @media(max-width:600px){.ai-conversation-context{align-items:flex-start;font-size:13px}.ai-school{padding:14px}.ai-document-excerpt{padding:12px}}
+
+.social-login { margin: 1.5rem 0; }
+.kakao-login { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 48px; padding: .8rem 1rem; border-radius: 10px; background: #fee500; color: #191919; font-weight: 600; text-decoration: none; }
+.kakao-login:hover { background: #f5dc00; }
+.kakao-login:focus-visible { outline: 3px solid #3157e5; outline-offset: 3px; }
+.login-divider { display: flex; align-items: center; gap: .8rem; margin: 1.25rem 0; color: #526078; font-size: .85rem; }
+.login-divider::before, .login-divider::after { content: ""; height: 1px; flex: 1; background: #dce2ec; }
