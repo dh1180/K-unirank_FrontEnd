@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo.mjs";
 import { DisplayAd } from "@/components/DisplayAd";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -21,16 +22,8 @@ export async function generateMetadata({
   const { id } = await params;
   if (!/^[1-9]\d*$/.test(id)) return { title: "학과별 입시결과" };
   const row = (await unitAdmissions(Number(id), 0, undefined, "all"))?.items[0];
-  return {
-    title: row
-      ? `${row.universityName} ${row.recruitmentUnitName} 입결`
-      : "학과별 입시결과",
-    description: row
-      ? `${row.universityName} ${row.recruitmentUnitName}의 전형별 모집인원, 경쟁률, 공개 입결과 원문 출처를 확인하세요.`
-      : undefined,
-    alternates: { canonical: `/admissions/unit/${id}/` },
-    ...(!row ? { robots: { index: false, follow: true } } : {}),
-  };
+  if (!row) return { title: "학과별 입시결과", robots: { index: false, follow: true } };
+  return pageMetadata(`${row.universityName} ${row.recruitmentUnitName} 입결`, `${row.universityName} ${row.recruitmentUnitName}의 전형별 공개 입결, 50%·70% 컷, 모집인원과 경쟁률을 원문 출처와 함께 확인하세요. 지표는 공개된 경우에 표시합니다.`, `/admissions/unit/${id}/`);
 }
 export default async function AdmissionUnitPage({
   params,

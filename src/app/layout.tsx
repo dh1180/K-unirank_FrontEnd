@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo.mjs";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import localFont from "next/font/local";
@@ -45,23 +46,8 @@ export async function generateMetadata(): Promise<Metadata> {
       shortcut: "/brand/k-unirank.png",
       apple: "/brand/k-unirank.png",
     },
-    openGraph: {
-      type: "website",
-      locale: "ko_KR",
-      siteName: "K-unirank",
-      title: "대학 입결·순위·선호도 비교 | K-unirank",
-      description:
-        "대학·학과별 입결과 수시·정시 결과, 사용자 VS 기반 대학 선호도 랭킹을 비교해보세요.",
-      url: policy.canonical,
-      images: [{ url: SOCIAL_IMAGE, alt: "K-unirank" }],
-    },
-    twitter: {
-      card: "summary",
-      title: "대학 입결·순위·선호도 비교 | K-unirank",
-      description:
-        "대학·학과 입결과 대학 선호도 랭킹을 한곳에서 검색하고 비교해보세요.",
-      images: [SOCIAL_IMAGE],
-    },
+    openGraph: pageMetadata("대학 입결 검색 · 수시·정시 입시결과", "전국 대학·학과별 공개 입시결과와 대학 정보를 검색하고 비교하세요.", path).openGraph,
+    twitter: pageMetadata("대학 입결 검색 · 수시·정시 입시결과", "전국 대학·학과별 공개 입시결과와 대학 정보를 검색하고 비교하세요.", path).twitter,
     other: { "google-adsense-account": AD_CLIENT },
     robots: {
       index: policy.index,
