@@ -4317,5 +4317,6 @@ input::placeholder {
 .ranking-review { font-size:12px; line-height:1.7; text-align:left; overflow-wrap:anywhere; }
 .ranking-review summary { color:#665229; cursor:pointer; font-weight:650; }
 .ranking-review[open] { max-width:340px; }
+.data-ranking-row:has(.ranking-review[open]) .data-ranking-sample { grid-column:2/-1; }
 .ranking-review p { margin:8px 0; }
 .ranking-review ul { padding-left:16px; margin:8px 0; }
