@@ -23,8 +23,8 @@
   box-sizing: border-box;
 }
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 105px;
+  scroll-behavior: auto;
+  scroll-padding-top: 84px;
 }
 body {
   margin: 0;
@@ -6565,4 +6565,12 @@ textarea:focus {
 .admin-top-school-stat small {
   font-size: 11px;
   color: #6b7684;
+}
+
+/* Consistent sticky-header clearance for intentional anchor jumps (pagination / hero search) */
+#results,
+#comparison-results,
+#explore,
+#admission-search {
+  scroll-margin-top: 84px;
 }

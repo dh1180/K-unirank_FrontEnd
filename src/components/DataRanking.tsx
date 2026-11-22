@@ -159,6 +159,7 @@ export async function DataRanking({
           </form>
           <div className="region-chips">
             <Link
+              scroll={false}
               className={`chip ${!region ? "active" : ""}`}
               href={`${path}?${toQuery({ ...params, region: "" })}`}
             >
@@ -167,6 +168,7 @@ export async function DataRanking({
             {data.regions.map((r) => (
               <Link
                 key={r}
+                scroll={false}
                 className={`chip ${r === region ? "active" : ""}`}
                 href={`${path}?${toQuery({ ...params, region: r })}`}
               >

@@ -54,8 +54,9 @@ export default async function HomePage({
           {options.map(([value, text]) => (
             <Link
               key={value}
+              scroll={false}
               className={`chip ${filters[key] === value ? "active" : ""}`}
-              href={`/?${toQuery({ ...filters, [key]: value })}#explore`}
+              href={`/?${toQuery({ ...filters, [key]: value })}`}
               aria-current={filters[key] === value ? "true" : undefined}
             >
               {text}
@@ -320,7 +321,7 @@ export default async function HomePage({
             params={filters}
             publicOnly={metrics !== "all"}
           />
-          <Link href="/#explore">조건 초기화 ↻</Link>
+          <Link scroll={false} href="/">조건 초기화 ↻</Link>
         </div>
         <div className="result-toolbar" id="results">
           <p>
@@ -329,7 +330,7 @@ export default async function HomePage({
               {metrics === "all" ? "전체 입시결과" : "입결 지표 공개"}
             </span>
           </p>
-          <Link href="/#explore">조건 초기화 ↻</Link>
+          <Link scroll={false} href="/">조건 초기화 ↻</Link>
         </div>
         {data ? (
           data.items.length ? (

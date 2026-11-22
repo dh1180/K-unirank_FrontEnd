@@ -91,6 +91,7 @@ export default async function UniversitiesPage({
         {regions.map(([value, label]) => (
           <Link
             key={value}
+            scroll={false}
             className={`chip ${value === region ? "active" : ""}`}
             href={`/universities/?${toQuery({ q, region: value })}`}
             aria-current={value === region ? "true" : undefined}

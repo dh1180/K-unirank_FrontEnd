@@ -18,7 +18,7 @@ export function AdminDashboard({data,services,listing,tab,q,state,kind}:{data:Ad
   function pageHref(page:number) {return `/admin/?${new URLSearchParams({tab,q,state,kind,page:String(page)})}`;}
   return <div className="admin-dashboard">
     <section className="admin-banner"><div><p className="eyebrow">K-UNIRANK · ADMIN</p><h1>사이트 운영 현황</h1><p>{data.operator}님, 오늘의 서비스 흐름을 확인하세요.</p><small>{time(data.generatedAt)} KST 기준 · 최신 입결 {data.latestAdmissionYear ?? '—'}학년도</small></div><div className="admin-banner-actions"><Link className="button" href="/swagger-ui/index.html">API 문서 ↗</Link><Link className="button primary" href={`/admin/?tab=${tab}`}>새로고침 ↻</Link></div></section>
-    <nav className="admin-tabs" aria-label="관리자 메뉴">{tabs.map(([id,label])=><Link key={id} href={`/admin/?tab=${id}`} aria-current={tab===id?"page":undefined} className={tab===id?"active":""}>{label}</Link>)}</nav>
+    <nav className="admin-tabs" aria-label="관리자 메뉴">{tabs.map(([id,label])=><Link key={id} scroll={false} href={`/admin/?tab=${id}`} aria-current={tab===id?"page":undefined} className={tab===id?"active":""}>{label}</Link>)}</nav>
     {(tab==='overview'||tab==='ai')&&<>
       <div className="admin-kpis">{(tab==='overview'?overviewStats:[{label:'오늘 AI 요청',value:ai.requests},{label:'이용 회원',value:ai.users},{label:'성공 응답',value:ai.successes},{label:'실패·입력 보완 응답',value:Number(ai.requests)-Number(ai.successes)}]).map(s=><article key={s.label} className="panel"><span>{s.label}</span><strong>{n(s.value)}</strong></article>)}</div>
       {tab==='overview'?<>

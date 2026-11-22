@@ -32,8 +32,9 @@ export function UniversityAdmissionFilters({
           {options.map(([value, text]) => (
             <Link
               key={value}
+              scroll={false}
               className={`chip ${filters[key] === value ? "active" : ""}`}
-              href={`${href}?${toQuery({ ...filters, [key]: value })}#admission-search`}
+              href={`${href}?${toQuery({ ...filters, [key]: value })}`}
               aria-current={filters[key] === value ? "true" : undefined}
             >
               {text}
@@ -117,7 +118,7 @@ export function UniversityAdmissionFilters({
           params={{ q, phase, track, year }}
           publicOnly={metrics !== "all"}
         />
-        <Link className="reset-link" href={`${href}#admission-search`}>
+        <Link className="reset-link" scroll={false} href={href}>
           조건 초기화 ↻
         </Link>
       </div>
