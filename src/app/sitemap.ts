@@ -15,10 +15,38 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "daily" | "weekly";
     priority: number;
   }> = await response.json();
-  return urls.map((item) => ({
+  const baseEntries: MetadataRoute.Sitemap = urls.map((item) => ({
     url: SITE_ORIGIN + item.path,
     lastModified: item.lastModified ? sitemapDate(item.lastModified) : undefined,
     changeFrequency: item.changeFrequency,
     priority: item.priority,
+    ...(item.path === "/"
+      ? {
+          alternates: {
+            languages: {
+              ko: `${SITE_ORIGIN}/`,
+              en: `${SITE_ORIGIN}/en/`,
+              ja: `${SITE_ORIGIN}/ja/`,
+              "zh-Hans": `${SITE_ORIGIN}/zh/`,
+            },
+          },
+        }
+      : {}),
   }));
+  const intlEntries: MetadataRoute.Sitemap = (["en", "ja", "zh"] as const).map(
+    (lang) => ({
+      url: `${SITE_ORIGIN}/${lang}/`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: {
+        languages: {
+          ko: `${SITE_ORIGIN}/`,
+          en: `${SITE_ORIGIN}/en/`,
+          ja: `${SITE_ORIGIN}/ja/`,
+          "zh-Hans": `${SITE_ORIGIN}/zh/`,
+        },
+      },
+    }),
+  );
+  return [...baseEntries, ...intlEntries];
 }

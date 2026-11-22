@@ -14,6 +14,9 @@ import "./globals.css";
 import { Navigation } from "@/components/Navigation";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { AsyncNavigationEnhancer } from "@/components/AsyncNavigationEnhancer";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { LocaleRuntime } from "@/components/LocaleRuntime";
+import { LOCALE_META, NAV_COPY, normalizeLocale } from "@/lib/i18n.mjs";
 
 const pretendard = localFont({
   src: "../../public/fonts/PretendardVariable.woff2",
@@ -42,7 +45,20 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description:
       "전국 대학과 학과별 입시결과를 검색하고 내 점수와 비교해 보세요.",
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      ...(path === "/"
+        ? {
+            languages: {
+              ko: "/",
+              en: "/en/",
+              ja: "/ja/",
+              "zh-Hans": "/zh/",
+              "x-default": "/",
+            },
+          }
+        : {}),
+    },
     icons: {
       icon: "/brand/k-unirank.png",
       shortcut: "/brand/k-unirank.png",
@@ -69,6 +85,9 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const requestHeaders = await headers();
+  const locale = (normalizeLocale(requestHeaders.get("x-site-locale")) ?? "ko") as "ko" | "en" | "ja" | "zh";
+  const localeMeta = LOCALE_META[locale];
+  const copy = NAV_COPY[locale];
   const production = pagePolicy(
     requestHeaders.get("host"),
     "/",
@@ -77,13 +96,15 @@ export default async function RootLayout({
   ).production;
   return (
     <html
-      lang="ko"
+      lang={localeMeta.htmlLang}
       className={pretendard.variable}
       data-site-production={production ? "true" : "false"}
+      data-site-locale={locale}
     >
       <body>
         <SiteServices />
         <AsyncNavigationEnhancer />
+        <LocaleRuntime locale={locale} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -101,12 +122,13 @@ export default async function RootLayout({
         />
         <header className="site-header">
           <div className="shell header-inner">
-            <Link className="brand" href="/" aria-label="K-unirank 홈">
+            <Link className="brand" href={locale === "ko" ? "/" : `/${locale}/`} aria-label="K-unirank">
               <span className="brand-mark">K</span>K-unirank
             </Link>
             <Navigation
               ai={process.env.AI_FRONTEND_ENABLED === "true"}
               member={process.env.MEMBER_FRONTEND_ENABLED === "true"}
+              locale={locale}
             />
           </div>
         </header>
@@ -115,29 +137,32 @@ export default async function RootLayout({
         <footer className="footer">
           <div className="shell footer-inner">
             <div>
-              <Link className="brand" href="/">
+              <Link className="brand" href={locale === "ko" ? "/" : `/${locale}/`}>
                 <span className="brand-mark small">K</span>K-unirank
               </Link>
-              <p>더 나은 대학 선택을 위한 데이터 가이드</p>
+              <p>{copy.footerTagline}</p>
+              <div className="footer-lang-wrap">
+                <LanguageSwitcher locale={locale} />
+              </div>
             </div>
             <div>
               <div className="footer-links">
-                {process.env.MEMBER_FRONTEND_ENABLED==="true"&&<Link href="/mypage/">마이페이지</Link>}
-                <Link href="/">입결 찾기</Link>
-                <Link href="/universities/">대학 정보</Link>
-                <Link href="/rankings/">대학 순위</Link>
-                <Link href="/vs/">대학 투표</Link>
+                {process.env.MEMBER_FRONTEND_ENABLED==="true"&&<Link href="/mypage/">{copy.mypage}</Link>}
+                <Link href="/">{copy.admissions}</Link>
+                <Link href="/universities/">{copy.universities}</Link>
+                <Link href="/rankings/">{copy.rankings}</Link>
+                <Link href="/vs/">{copy.vs}</Link>
               </div>
               <p>
-                입시 데이터는 원문 출처와 함께 제공합니다.
+                {copy.footerDisclaimer1}
                 <br />
-                사용자 선호도 순위는 공식 대학평가가 아닙니다.
+                {copy.footerDisclaimer2}
               </p>
             </div>
           </div>
           <div className="shell footer-bottom">
             <span>© K-unirank</span>
-            <span className="preview-label">대학 입시결과 · 선호도 데이터 플랫폼</span>
+            <span className="preview-label">{copy.footerBottom}</span>
           </div>
         </footer>
       </body>

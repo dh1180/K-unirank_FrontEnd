@@ -2,8 +2,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {useEffect,useState} from "react";
-export function Navigation({ ai, member }: { ai: boolean; member: boolean }) {
+import { NAV_COPY } from "@/lib/i18n.mjs";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+
+export function Navigation({ ai, member, locale = "ko" }: { ai: boolean; member: boolean; locale?: "ko" | "en" | "ja" | "zh" }) {
   const pathname = usePathname();
+  const copy = NAV_COPY[locale] ?? NAV_COPY.ko;
   const [profile,setProfile]=useState<{username:string;admin:boolean}|null>(null);
   const [menuOpen,setMenuOpen]=useState(false);
   useEffect(()=>{
@@ -45,12 +49,12 @@ export function Navigation({ ai, member }: { ai: boolean; member: boolean }) {
     return pathname.startsWith(href);
   }
   const links = [
-    { href: "/", label: "입결 찾기" },
-    { href: "/admissions/compare/", label: "내 점수" },
-    { href: "/universities/", label: "대학" },
-    { href: "/rankings/", label: "대학 순위" },
-    ...(ai ? [{ href: "/ai/", label: "AI 입결" }] : []),
-    { href: "/vs/", label: "대학 투표" },
+    { href: "/", label: copy.admissions },
+    { href: "/admissions/compare/", label: copy.compare },
+    { href: "/universities/", label: copy.universities },
+    { href: "/rankings/", label: copy.rankings },
+    ...(ai ? [{ href: "/ai/", label: copy.ai }] : []),
+    { href: "/vs/", label: copy.vs },
   ];
   return (
     <>
@@ -77,12 +81,15 @@ export function Navigation({ ai, member }: { ai: boolean; member: boolean }) {
             {link.label}
           </Link>
         ))}
+        <div className="mobile-nav-lang">
+          <LanguageSwitcher locale={locale} />
+        </div>
       </nav>
       <div className="header-actions">
         {member && (
           <div className="header-account" aria-label="내 계정">
-            <Link className={pathname.startsWith("/mypage")?"active":""} href="/mypage/">마이페이지</Link>
-            {profile?.admin?<Link href="/admin/">관리자</Link>:!profile&&<Link href="/login/">로그인</Link>}
+            <Link className={pathname.startsWith("/mypage")?"active":""} href="/mypage/">{copy.mypage}</Link>
+            {profile?.admin?<Link href="/admin/">{copy.admin}</Link>:!profile&&<Link href="/login/">{copy.login}</Link>}
           </div>
         )}
         <button
@@ -90,7 +97,7 @@ export function Navigation({ ai, member }: { ai: boolean; member: boolean }) {
           className={`mobile-nav-toggle ${menuOpen ? "is-open" : ""}`}
           aria-expanded={menuOpen}
           aria-controls="primary-navigation"
-          aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"}
+          aria-label={menuOpen ? copy.menuClose : copy.menuOpen}
           onClick={() => setMenuOpen((prev) => !prev)}
         >
           {menuOpen ? (
