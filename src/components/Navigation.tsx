@@ -12,8 +12,16 @@ export function Navigation({ ai, member }: { ai: boolean; member: boolean }) {
   useEffect(()=>{
     if(!menuOpen)return;
     const onKeyDown=(e:KeyboardEvent)=>{if(e.key==="Escape")setMenuOpen(false);};
+    const onPointerDown=(e:PointerEvent)=>{
+      const target=e.target as HTMLElement|null;
+      if(target && !target.closest(".site-header"))setMenuOpen(false);
+    };
     window.addEventListener("keydown",onKeyDown);
-    return()=>window.removeEventListener("keydown",onKeyDown);
+    document.addEventListener("pointerdown",onPointerDown);
+    return()=>{
+      window.removeEventListener("keydown",onKeyDown);
+      document.removeEventListener("pointerdown",onPointerDown);
+    };
   },[menuOpen]);
   useEffect(()=>{
     if(!member)return;
