@@ -193,12 +193,12 @@ export const LANDING_COPY = {
         body: "Korean universities publish the 50th and 70th percentile scores of enrolled students (lower GPA grade 1.0–9.0 is stronger; higher CSAT percentile 0–100 is stronger).",
       },
       {
-        title: "Susi (수시) vs Jeongsi (정시)",
+        title: "Susi (Early) vs Jeongsi (Regular)",
         body: "Susi is early admission mainly based on high school GPA & holistic review; Jeongsi is regular admission based on the Korean CSAT (Suneung).",
       },
       {
         title: "International Applicants Note",
-        body: "Published cutoffs reflect domestic admission tracks. International student tracks (외국인 특별전형) use separate criteria — always verify with each university's international office.",
+        body: "Published cutoffs reflect domestic admission tracks. International student tracks use separate criteria — always verify with each university's international office.",
       },
     ],
     quickTitle: "Explore K-unirank Tools",
@@ -232,12 +232,12 @@ export const LANDING_COPY = {
         body: "最終登録者の上位50%・70%地点の公式成績です。内申等級(1.0〜9.0)は数字が小さいほど上位、修能百分位(0〜100)は高いほど上位です。",
       },
       {
-        title: "随時(수시)と定時(정시)",
+        title: "随時(Susi)と定時(Jeongsi)",
         body: "随時は高校内申や総合評価中心の入試、定時は韓国の大学修学能力試験(修能)中心の一般入試を指します。",
       },
       {
         title: "外国人特別選考について",
-        body: "掲載数値は韓国内の一般入試基準です。外国人留学生選考(외국인 특별전형)は基準が異なるため、各大学の国際処要項も必ずご確認ください。",
+        body: "掲載数値は韓国内の一般入試基準です。外国人留学生選考は基準が異なるため、各大学の国際処要項も必ずご確認ください。",
       },
     ],
     quickTitle: "主要メニュー",
@@ -271,12 +271,12 @@ export const LANDING_COPY = {
         body: "指该专业最终注册学生中排在第50%和第70%位置的成绩。内申等级(1.0~9.0)越小越高；修能百分位(0~100)越高越强。",
       },
       {
-        title: "随时(수시) 与 定时(정시)",
+        title: "随时(Susi) 与 定时(Jeongsi)",
         body: "随时(Susi)主要看高中内申与综合材料；定时(Jeongsi)主要看韩国高考(修能)成绩。",
       },
       {
         title: "留学生申请提示",
-        body: "本站公开数据以韩国本土招生批次为主，仅供参考院校层次与热度；外国人特别招生(외국인 특별전형)请以各大学国际处简章为准。",
+        body: "本站公开数据以韩国本土招生批次为主，仅供参考院校层次与热度；外国人特别招生请以各大学国际处简章为准。",
       },
     ],
     quickTitle: "核心功能入口",
