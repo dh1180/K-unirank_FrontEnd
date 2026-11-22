@@ -90,13 +90,14 @@ export async function LocalizedLanding({
     options: [string, string][],
   ) {
     return (
-      <div className="filter-group">
+      <div className="filter-chip-row">
         <span>{label}</span>
-        <div className="chips">
+        <div>
           {options.map(([value, text]) => (
             <Link
               key={value || "all"}
               scroll={false}
+              className={`chip ${filters[key] === value ? "active" : ""}`}
               href={queryHref(basePath, { ...filters, [key]: value, page: "" })}
               aria-current={filters[key] === value ? "true" : undefined}
             >
