@@ -105,9 +105,11 @@ export default function VsPage() {
       </section>
       <section className="panel vote-panel" aria-busy={pending}>
         {voteCount !== null && (
-          <p className="muted">
-            이 세션의 투표 참여 {voteCount.toLocaleString("ko-KR")}회
-          </p>
+          <div className="vote-session-bar">
+            <span className="vote-session-pill">
+              이 세션의 투표 참여 <b>{voteCount.toLocaleString("ko-KR")}</b>회
+            </span>
+          </div>
         )}
         {error && (
           <p role="alert" className="notice">
@@ -116,6 +118,7 @@ export default function VsPage() {
         )}
         {match && (
           <div className="vs-grid">
+            <span className="vs-versus-badge" aria-hidden="true">VS</span>
             {match.pair.map((school) => (
               <article className={`vote-card ${expanded === school.id ? "reference-open" : ""}`} key={school.id}>
               <button
