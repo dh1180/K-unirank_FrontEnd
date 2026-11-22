@@ -66,7 +66,7 @@ export default function LoginClient({ kakao }: { kakao: boolean }) {
           <a className="kakao-login" href={`/oauth2/authorization/kakao/?next=${encodeURIComponent(next)}`}>
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.78 1.77 5.23 4.45 6.67l-1.13 4.14a.3.3 0 0 0 .45.33l4.87-3.23c.45.06.9.09 1.36.09 5.52 0 10-3.58 10-8s-4.48-8-10-8Z"/></svg>
             카카오 로그인
-          </a><p className="help">처음 이용하면 카카오 계정으로 가입됩니다.</p>
+          </a>
           <div className="login-divider">또는 기존 아이디로 로그인</div>
         </div>}
         <form className="member-form" onSubmit={submit}>
