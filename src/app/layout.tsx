@@ -101,6 +101,20 @@ export default async function RootLayout({
       data-site-production={production ? "true" : "false"}
       data-site-locale={locale}
     >
+      {locale === "ja" || locale === "zh" ? (
+        <head>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+          <link
+            rel="stylesheet"
+            href={
+              locale === "ja"
+                ? "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap"
+                : "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&display=swap"
+            }
+          />
+        </head>
+      ) : null}
       <body>
         <SiteServices />
         <AsyncNavigationEnhancer />

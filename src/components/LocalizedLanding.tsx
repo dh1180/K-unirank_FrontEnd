@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { listUniversities, searchAdmissions } from "@/lib/api";
 import { LANDING_COPY, LOCALE_META } from "@/lib/i18n.mjs";
+import { translateUniversityName } from "@/lib/i18n-universities.mjs";
+import { translateText } from "@/lib/i18n-phrases.mjs";
 import { SITE_ORIGIN, SOCIAL_IMAGE } from "@/lib/site-policy.mjs";
 import { Icon } from "@/components/Icon";
 import { UniversityLogo } from "@/components/UniversityLogo";
@@ -147,8 +149,8 @@ export async function LocalizedLanding({ lang }: { lang: IntlLocale }) {
               href={`/universities/${u.id}/`}
             >
               <UniversityLogo id={u.id} name={u.name} logoPath={u.logoPath} />
-              <strong>{u.name}</strong>
-              <small>{u.region}</small>
+              <strong>{translateUniversityName(u.name, lang)}</strong>
+              <small>{translateText(u.region ?? "", lang)}</small>
             </Link>
           ))}
         </div>
