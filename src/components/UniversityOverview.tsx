@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { UniversityOverview as Overview } from "@/lib/types";
 import { metricLabel } from "@/components/AdmissionsTable";
 import { toQuery } from "@/lib/query.mjs";
+import { IndicatorIcon } from "@/components/IndicatorIcon";
 
 function indicatorValue(value: number, kind: string) {
   if (kind === "money")
@@ -80,10 +81,17 @@ export function UniversityOverview({
                   <span>등급·백분위별로 구분</span>
                 </div>
                 <ul className="overview-cut-ranges">
-                  {admissions.ranges.map((range) => (
+                  {admissions.ranges.map((range) => {
+                    const isPercentile = range.unit.includes("백분위");
+                    const scaleMin = isPercentile ? 0 : 1;
+                    const scaleMax = isPercentile ? 100 : 9;
+                    const toPct = (v: number) => Math.min(100, Math.max(0, ((v - scaleMin) / (scaleMax - scaleMin)) * 100));
+                    const leftPct = Math.min(toPct(range.min), toPct(range.max));
+                    const widthPct = Math.max(4, Math.abs(toPct(range.max) - toPct(range.min)));
+                    return (
                     <li key={`${range.phase}-${range.category}-${range.code}`}>
-                      <div>
-                        <span className="badge neutral">
+                      <div className="overview-range-meta">
+                        <span className={`badge ${range.phase === "SUSI" ? "purple" : "neutral"}`}>
                           {range.phase === "SUSI"
                             ? "수시"
                             : range.phase === "JEONGSI"
@@ -95,6 +103,9 @@ export function UniversityOverview({
                           {metricLabel(range.code)} · 공개 결과{" "}
                           {range.sampleCount}건
                         </p>
+                        <div className="overview-range-meter" aria-hidden="true">
+                          <span style={{ left: `${leftPct}%`, width: `${widthPct}%` }} />
+                        </div>
                       </div>
                       <strong>
                         {range.min.toFixed(2)}
@@ -120,7 +131,8 @@ export function UniversityOverview({
                         전형별 입결 →
                       </Link>
                     </li>
-                  ))}
+                    );
+                  })}
                 </ul>
                 <p className="overview-footnote">
                   학과·전형별 공개값의 최솟값과 최댓값입니다. 대학 전체의
@@ -162,7 +174,10 @@ export function UniversityOverview({
               return (
                 <article className="official-indicator-card" key={item.slug}>
                   <div className="indicator-card-label">
-                    <h3>{item.label}</h3>
+                    <span className="indicator-title-wrap">
+                      <IndicatorIcon slug={item.slug} label={item.label} size={16} />
+                      <h3>{item.label}</h3>
+                    </span>
                     <span>{item.year}년</span>
                   </div>
                   <p className="indicator-card-value">
