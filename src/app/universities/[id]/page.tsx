@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo.mjs";
 import { DisplayAd } from "@/components/DisplayAd";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -21,12 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const id = parseId((await params).id);
   const data = await getUniversity(id);
   if (!data)
-    return { title: "대학 상세 | K-unirank", robots: { index: false } };
-  return {
-    title: `${data.name} | 대학 정보`,
-    description: `${data.name}의 공식 공시 지표와 공개 입결 요약을 확인하세요.`,
-    alternates: { canonical: `/universities/${id}/` },
-  };
+    return { title: "대학 상세", robots: { index: false } };
+  return pageMetadata(`${data.name} · 대학 정보`, `${data.name}의 기본 정보, 공식 홈페이지와 공개 입결 요약을 확인하세요. 대학알리미 공시 지표와 대학별 입시결과를 함께 볼 수 있습니다.`, `/universities/${id}/`);
 }
 
 export default async function UniversityDetailPage({ params }: Props) {

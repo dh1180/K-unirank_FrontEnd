@@ -1,9 +1,10 @@
+import { pageMetadata } from "@/lib/seo.mjs";
 import { ExploreTabs } from "@/components/ExploreTabs";
 import Link from "next/link";
 import { rankingCatalog } from "@/lib/rankings";
 import { Icon } from "@/components/Icon";
 import { Notice } from "@/components/Notice";
-export const metadata = { title: "대학 순위 · 입결·선호도·공시 지표" };
+export const metadata = pageMetadata("대학 순위 · 입결·선호도·공시 지표", "대학 입결 순위, 사용자 투표 기반 선호도, 취업률·등록금 등 대학알리미 공시 지표를 기준별로 비교하세요. 각 순위의 출처와 산정 기준을 안내합니다.", "/rankings/");
 export default async function RankingsHub() {
   const cards = await rankingCatalog();
   return (

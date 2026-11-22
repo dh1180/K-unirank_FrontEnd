@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo.mjs";
 import { DataRanking } from "@/components/DataRanking";
 import type { RankSearch } from "@/lib/rankings";
 import { notFound } from "next/navigation";
@@ -16,7 +17,7 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
   if(!Object.hasOwn(labels,slug)) notFound();
   const label=labels[slug];
   if(!label) notFound();
-  return {title:`${label} 대학 순위`,description:`대학알리미 공식 ${label} 지표를 연도·지역·대학별로 비교하세요.`,alternates:{canonical:`/universities/indicators/${slug}/`}};
+  return pageMetadata(`${label} 대학 순위`, `대학알리미 공식 ${label} 지표를 연도·지역·대학별로 비교하세요.`, `/universities/indicators/${slug}/`);
 }
 export default async function Page({
   params,

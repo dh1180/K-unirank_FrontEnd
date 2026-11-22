@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo.mjs";
 import { regionOptions } from "@/lib/regions.mjs";
 import { DisplayAd } from "@/components/DisplayAd";
 import { StructuredData } from "@/components/StructuredData";
@@ -11,7 +12,7 @@ import { Pagination } from "@/components/Pagination";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { Icon } from "@/components/Icon";
 
-export const metadata: Metadata = { title: "전국 대학 찾기" };
+export const metadata = pageMetadata("전국 대학 찾기 · 지역별 대학 정보", "전국 대학을 이름과 지역으로 찾아보세요. 대학별 기본 정보, 공식 홈페이지, 공개 입시결과와 대학알리미 공시 지표를 확인할 수 있습니다.", "/universities/");
 type Search = { q?: string; region?: string; page?: string };
 export default async function UniversitiesPage({
   searchParams,
