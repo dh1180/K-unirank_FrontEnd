@@ -179,6 +179,16 @@ export default async function HomePage({
               내 점수로 학과 찾기 <Icon name="arrow" size={18} />
             </button>
           </form>
+          <div className="grade-presets" aria-label="빠른 등급 선택">
+            {["2.0", "2.5", "3.0", "3.5", "4.0"].map((g) => (
+              <Link
+                key={g}
+                href={`/admissions/compare/?grade=${g}&track=student#comparison-results`}
+              >
+                {g}등급
+              </Link>
+            ))}
+          </div>
           <small>9등급제 내신 기준 · 과거 입결과의 단순 비교</small>
         </aside>
       </section>
@@ -197,6 +207,36 @@ export default async function HomePage({
         </span>
         <small>어디가 · 전문대학포털 · 대학 입학처</small>
       </div>
+      <section className="quick-bento-grid" aria-label="주요 기능 바로가기">
+        <Link href="/admissions/compare/" className="quick-bento-card tone-indigo">
+          <span className="quick-bento-icon" aria-hidden="true">🎯</span>
+          <div>
+            <strong>내 점수로 학과 찾기</strong>
+            <p>내신 등급과 50%·70% 컷을 시각화로 바로 비교</p>
+          </div>
+        </Link>
+        <Link href="/ai/" className="quick-bento-card tone-violet">
+          <span className="quick-bento-icon" aria-hidden="true">✨</span>
+          <div>
+            <strong>AI 입결 질문</strong>
+            <p>대학군·학과·모집요강까지 자연어로 빠르게 탐색</p>
+          </div>
+        </Link>
+        <Link href="/rankings/" className="quick-bento-card tone-emerald">
+          <span className="quick-bento-icon" aria-hidden="true">📊</span>
+          <div>
+            <strong>대학 입결·공시 순위</strong>
+            <p>입결·선호도·취업률·등록금 7종 지표 비교</p>
+          </div>
+        </Link>
+        <Link href="/vs/" className="quick-bento-card tone-sky">
+          <span className="quick-bento-icon" aria-hidden="true">⚡</span>
+          <div>
+            <strong>대학 VS 투표</strong>
+            <p>두 대학 중 선호 선택하고 나만의 TOP10 만들기</p>
+          </div>
+        </Link>
+      </section>
       <DisplayAd />
       <section
         className="explorer"

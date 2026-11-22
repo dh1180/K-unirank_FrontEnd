@@ -143,6 +143,18 @@ export default async function GradeComparisonPage({
             학과 찾아보기
           </button>
         </div>
+        <div className="compare-grade-presets" aria-label="빠른 등급 탐색">
+          <span>빠른 선택</span>
+          {["1.5", "2.0", "2.5", "3.0", "3.5", "4.0", "5.0"].map((g) => (
+            <Link
+              key={g}
+              className={grade === g || grade === `${g}0` ? "active" : ""}
+              href={`/admissions/compare/?grade=${g}&track=${track}#comparison-results`}
+            >
+              {g}등급
+            </Link>
+          ))}
+        </div>
         <details className="compare-extra">
           <summary>
             검색 조건 더 설정하기{" "}
@@ -241,6 +253,26 @@ export default async function GradeComparisonPage({
             <p className="comparison-disclaimer">
               합격 가능성 예측이 아닌 과거 공개 입결과의 단순 비교입니다.
             </p>
+            {data.items.length > 0 && (() => {
+              const ahead = data.items.filter((i) => i.positionTone === "ahead").length;
+              const near = data.items.filter((i) => i.positionTone === "near").length;
+              const behind = data.items.length - ahead - near;
+              const total = data.items.length;
+              return (
+                <div className="compare-fit-summary" aria-label="현재 페이지 분포 요약">
+                  <div className="compare-fit-counts">
+                    <span className="fit-chip tone-ahead">컷보다 앞섬 <b>{ahead}</b>건</span>
+                    <span className="fit-chip tone-near">컷과 비슷 <b>{near}</b>건</span>
+                    <span className="fit-chip tone-behind">컷보다 뒤 <b>{behind}</b>건</span>
+                  </div>
+                  <div className="compare-fit-bar" aria-hidden="true">
+                    {ahead > 0 && <span className="seg-ahead" style={{ width: `${(ahead / total) * 100}%` }} />}
+                    {near > 0 && <span className="seg-near" style={{ width: `${(near / total) * 100}%` }} />}
+                    {behind > 0 && <span className="seg-behind" style={{ width: `${(behind / total) * 100}%` }} />}
+                  </div>
+                </div>
+              );
+            })()}
             {!data.items.length ? (
               <Notice>
                 조건에 맞는 학과가 없어요. 비교 범위를 넓혀 보세요.
