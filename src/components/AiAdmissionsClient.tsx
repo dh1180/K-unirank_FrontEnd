@@ -98,7 +98,7 @@ export default function AiAdmissionsPage() {
     <section className="page-header"><h1>AI 입결 검색</h1><p>대학·학과의 공개 입결을 찾고, 내신과 비교하거나 공식 모집요강을 확인해 보세요.</p></section>
     <section className="panel">
       <div className="ai-examples" aria-label="질문 예시">{[
-        "항공대 컴공 교과 입결 알려줘","건동홍 2.3등급으로 갈만한 학과 찾아줘","항공대 가천대 컴공 교과 비교해줘","항공대 2027 수능최저 알려줘"
+        "중앙대 컴퓨터공학과 교과 입결 알려줘","건동홍 2.3등급으로 갈만한 학과 찾아줘","경희대 중앙대 경영 교과 비교해줘","지거국 3.0등급 간호학과 찾아줘"
       ].map(example=><button type="button" key={example} disabled={pending} onClick={()=>{reset();setQuestion(example);}}>{example}</button>)}</div>
       {response && <div className="ai-conversation-context"><p>이전 조건을 이어서 검색합니다. 대학·학과·학년도 등을 바꾸거나 새 질문을 시작할 수 있어요.</p><button type="button" className="button" disabled={pending} onClick={reset}>새 질문</button></div>}
       {history.length>0 && <ol className="ai-question-history" aria-label="이번 대화의 질문">{history.map((text,i)=><li key={i}>{text}</li>)}</ol>}
@@ -106,7 +106,7 @@ export default function AiAdmissionsPage() {
       <form className="ai-form" onSubmit={submit}>
         <label htmlFor="ai-question">{response?"이어서 질문하기":"입결 질문"}</label>
         <textarea id="ai-question" required minLength={2} maxLength={500} value={question} onChange={event=>setQuestion(event.target.value)}
-          placeholder={response?"예: 학종으로 바꿔줘 / 서울만 보여줘 / 2027 수능최저는?":"예: 항공대 컴공 입결 알려줘 / 내신 3.2 수도권 컴공 교과 찾아줘"}/>
+          placeholder={response?"예: 학종으로 바꿔줘 / 서울만 보여줘 / 2027 수능최저는?":"예: 중앙대 컴공 입결 알려줘 / 내신 3.2 수도권 간호 교과 찾아줘"}/>
         <button type="submit" className="button primary" disabled={pending||question.trim().length<2}>{pending?"근거를 확인하는 중…":"입결 찾아보기"}</button>
       </form>
       <p role="status" className="help">{pending?"검색 중입니다. 잠시 기다려 주세요.":""}</p>
