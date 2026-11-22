@@ -60,4 +60,8 @@ test("translateText covers full UI phrases, majors, and dynamic numeric units wi
   assert.equal(translateText("2 페이지", "ja"), "2ページ");
   assert.equal(translateText("3.82등급", "en"), "Grade 3.82");
   assert.equal(translateText("가천대학교 컴퓨터공학과", "zh"), "嘉泉大学 计算机工程系");
+  assert.equal(translateText("학년도", "ja"), "年度");
+  assert.equal(translateText("궁금한 대학부터,", "ja"), "気になる大学から、");
+  assert.equal(translateText("특수교육과", "ja"), "特殊教育科");
+  assert.equal(translateText("스포츠재활복지학과", "ja"), "スポーツリハビリ福祉学科");
 });
