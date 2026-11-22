@@ -6482,3 +6482,87 @@ textarea:focus {
   background: #ffffff;
   border-top: 1px solid rgba(25, 31, 40, 0.06);
 }
+
+/* Admin Console Renewal: Social badges & 7-Day Trending TOP 5 */
+.admin-user-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.admin-social-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fee500;
+  color: #191919;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.admin-top-schools {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.admin-top-schools li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #f8fafc;
+}
+.admin-top-schools .rank-number {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  border-radius: 9px;
+  background: #e5e8eb;
+  color: #4e5968;
+}
+.admin-top-school-info {
+  min-width: 0;
+}
+.admin-top-school-info strong {
+  display: block;
+  font-size: 14px;
+  color: #191f28;
+  margin-bottom: 6px;
+}
+.admin-top-school-info a:hover strong {
+  color: #3182f6;
+}
+.admin-winrate-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: #e5e8eb;
+  overflow: hidden;
+}
+.admin-winrate-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #60a5fa, #3182f6);
+}
+.admin-top-school-stat {
+  text-align: right;
+  white-space: nowrap;
+}
+.admin-top-school-stat b {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: #1b64da;
+  font-variant-numeric: tabular-nums;
+}
+.admin-top-school-stat small {
+  font-size: 11px;
+  color: #6b7684;
+}
