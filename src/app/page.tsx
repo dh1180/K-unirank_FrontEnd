@@ -277,6 +277,7 @@ export default async function HomePage({
           <form
             data-ga-submit="home_admission_search"
             data-ga-search-field="q"
+            data-async-scroll="false"
             className="explorer-search"
             action="/#explore"
           >

@@ -69,6 +69,7 @@ export default async function UniversitiesPage({
         action="/universities/"
         data-ga-submit="university_search"
         data-ga-search-field="q"
+        data-async-scroll="false"
         className="directory-search"
         method="get"
       >

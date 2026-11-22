@@ -116,7 +116,7 @@ export async function DataRanking({
         </Notice>
       ) : (
         <>
-          <form className="ranking-controls" method="get" action={path}>
+          <form className="ranking-controls" data-async-scroll="false" method="get" action={path}>
             {admissions && (
               <>
                 <label>

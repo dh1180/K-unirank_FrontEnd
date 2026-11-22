@@ -13,6 +13,7 @@ import {
 import "./globals.css";
 import { Navigation } from "@/components/Navigation";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
+import { AsyncNavigationEnhancer } from "@/components/AsyncNavigationEnhancer";
 
 const pretendard = localFont({
   src: "../../public/fonts/PretendardVariable.woff2",
@@ -82,6 +83,7 @@ export default async function RootLayout({
     >
       <body>
         <SiteServices />
+        <AsyncNavigationEnhancer />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

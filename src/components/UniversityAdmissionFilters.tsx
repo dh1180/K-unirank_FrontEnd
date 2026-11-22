@@ -54,6 +54,7 @@ export function UniversityAdmissionFilters({
         <form
           data-ga-submit="admission_detail_search"
           data-ga-search-field="q"
+          data-async-scroll="false"
           className="explorer-search"
           action={`${href}#admission-search`}
           method="get"
@@ -87,6 +88,7 @@ export function UniversityAdmissionFilters({
             ["practical", "실기"],
           ])}
           <form
+            data-async-scroll="false"
             className="filter-chip-row admission-year-filter"
             action={`${href}#admission-search`}
             method="get"
