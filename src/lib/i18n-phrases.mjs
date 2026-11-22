@@ -1,0 +1,894 @@
+import { replaceUniversityNamesInText } from "./i18n-universities.mjs";
+
+/**
+ * Comprehensive UI phrase dictionary for K-unirank (en / ja / zh).
+ * Covers all static UI labels, headings, descriptions, buttons, filters, notices, and errors.
+ */
+export const FULL_UI_PHRASES = {
+  // Navigation & Global
+  "입결 찾기": { en: "Admissions", ja: "入試結果", zh: "录取分数" },
+  "내 점수": { en: "My Score", ja: "成績比較", zh: "成绩对比" },
+  "대학": { en: "Universities", ja: "大学一覧", zh: "大学列表" },
+  "대학 순위": { en: "Rankings", ja: "大学順位", zh: "大学排名" },
+  "AI 입결": { en: "AI Search", ja: "AI検索", zh: "AI查询" },
+  "대학 투표": { en: "VS Vote", ja: "大学投票", zh: "大学投票" },
+  "마이페이지": { en: "My Page", ja: "マイページ", zh: "我的主页" },
+  "관리자": { en: "Admin", ja: "管理者", zh: "管理员" },
+  "로그인": { en: "Sign In", ja: "ログイン", zh: "登录" },
+  "로그아웃": { en: "Sign Out", ja: "ログアウト", zh: "退出登录" },
+  "회원가입": { en: "Sign Up", ja: "新規登録", zh: "注册" },
+  "검색": { en: "Search", ja: "検索", zh: "搜索" },
+  "조회": { en: "Apply", ja: "照会", zh: "查询" },
+  "적용": { en: "Apply", ja: "適用", zh: "应用" },
+  "이전": { en: "Prev", ja: "前へ", zh: "上一页" },
+  "다음": { en: "Next", ja: "次へ", zh: "下一页" },
+  "접기": { en: "Collapse", ja: "閉じる", zh: "收起" },
+  "보기": { en: "View", ja: "見る", zh: "查看" },
+  "상세 보기": { en: "View Details", ja: "詳細を見る", zh: "查看详情" },
+  "다시 시도": { en: "Retry", ja: "再試行", zh: "重试" },
+  "다시 확인하기": { en: "Check Again", ja: "再確認", zh: "重新检查" },
+  "새로고침 ↻": { en: "Refresh ↻", ja: "更新 ↻", zh: "刷新 ↻" },
+  "조건 초기화 ↻": { en: "Reset Filters ↻", ja: "条件をリセット ↻", zh: "重置筛选 ↻" },
+  "맨 위로 이동": { en: "Back to Top", ja: "トップへ戻る", zh: "返回顶部" },
+  "완료": { en: "Done", ja: "完了", zh: "完成" },
+  "불러오는 중...": { en: "Loading...", ja: "読み込み中...", zh: "加载中..." },
+  "광고": { en: "Ad", ja: "広告", zh: "广告" },
+
+  // Home & Explore Tabs
+  "내 점수로 학과 찾기": { en: "Find Majors by Score", ja: "成績で学科を探す", zh: "按成绩查专业" },
+  "내 점수 학과 찾기": { en: "Find Majors by Score", ja: "成績で学科検索", zh: "按成绩查专业" },
+  "내 점수로 학과 찾기 ↗": { en: "Find Majors by Score ↗", ja: "成績で学科を探す ↗", zh: "按成绩查专业 ↗" },
+  "내 점수로 직접 찾기 →": { en: "Search by My Score →", ja: "自分の成績で探す →", zh: "按我的成绩查询 →" },
+  "내신 등급과 50%·70% 컷을 시각화로 바로 비교": {
+    en: "Compare your GPA against official 50% and 70% cutoffs visually",
+    ja: "内申等級と50%・70%カットを視覚的に比較",
+    zh: "直观对比您的内申等级与官方50%·70%录取线",
+  },
+  "AI 입결 질문": { en: "AI Admissions Q&A", ja: "AI入試質問", zh: "AI录取问答" },
+  "AI 입결 검색": { en: "AI Admissions Search", ja: "AI入試検索", zh: "AI录取查询" },
+  "대학군·학과·모집요강까지 자연어로 빠르게 탐색": {
+    en: "Ask in natural language about universities, majors, and admission guidelines",
+    ja: "大学群・学科・募集要項まで自然言語で素早く検索",
+    zh: "用自然语言快速查询大学群、专业与招生简章",
+  },
+  "대학 입결·공시 순위": { en: "University Rankings", ja: "大学入試・公示順位", zh: "大学录取与公示排名" },
+  "입결·선호도·취업률·등록금 7종 지표 비교": {
+    en: "Compare 7 indicators: cutoffs, preference, employment, tuition & more",
+    ja: "入試順位・選好度・就職率・学費など7指標を比較",
+    zh: "对比录取线、偏好度、就业率、学费等7项指标",
+  },
+  "대학 VS 투표": { en: "University VS Vote", ja: "大学VS投票", zh: "大学VS投票" },
+  "두 대학 중 선호 선택하고 나만의 TOP10 만들기": {
+    en: "Pick between two universities and build your personal TOP 10",
+    ja: "2校を比較投票して自分だけのTOP10を作成",
+    zh: "两校对决投票，生成你的专属韩国大学TOP 10",
+  },
+  "궁금한 대학, 더 자세히": { en: "Explore Universities in Detail", ja: "気になる大学を詳しく見る", zh: "深入了解韩国大学" },
+  "전체 대학 보기 →": { en: "View All Universities →", ja: "全大学を見る →", zh: "查看全部大学 →" },
+  "주요 기능 바로가기": { en: "Quick Shortcuts", ja: "主要機能ショートカット", zh: "快捷功能" },
+  "주요 메뉴": { en: "Main Menu", ja: "主要メニュー", zh: "主要功能" },
+  "입결 탐색 메뉴": { en: "Admissions Navigation", ja: "入試検索メニュー", zh: "录取探索菜单" },
+  "어떤 대학이 궁금하세요?": { en: "Which university are you curious about?", ja: "どの大学が気になりますか？", zh: "您想了解哪所大学？" },
+  "전국 대학·학과별 공개 입시결과와 대학 정보를 검색하고 비교하세요.": {
+    en: "Search and compare official Korean university admissions results and profiles.",
+    ja: "韓国全国の大学・学科別公式入試結果と大学情報を検索・比較できます。",
+    zh: "查询并对比韩国全国各大学与专业的官方录取结果及院校信息。",
+  },
+  "대학·학과·전형 검색": { en: "Search university, major, or track", ja: "大学・学科・選考を検索", zh: "搜索大学、专业或招生类型" },
+  "대학, 학과, 전형 검색": { en: "Search university, major, or track", ja: "大学・学科・選考を検索", zh: "搜索大学、专业或招生类型" },
+  "대학명, 학과명, 전형명으로 검색": { en: "Search by university, major, or track", ja: "大学名・学科名・選考名で検索", zh: "按大学名、专业名或招生类型搜索" },
+  "대학명으로 검색": { en: "Search by university name", ja: "大学名で検索", zh: "按大学名称搜索" },
+  "학과, 모집단위, 전형 검색": { en: "Search major, department, or track", ja: "学科・募集単位・選考を検索", zh: "搜索专业、招生单位或类型" },
+  "학과·전형 검색": { en: "Search major or track", ja: "学科・選考を検索", zh: "搜索专业或招生类型" },
+  "대학·학과 입결 찾기": { en: "Find University & Major Cutoffs", ja: "大学・学科の入試結果を検索", zh: "查询大学与专业录取线" },
+  "대학 입결 찾기": { en: "Find University Cutoffs", ja: "大学入試結果を検索", zh: "查询大学录取线" },
+  "입결 찾아보기": { en: "Browse Cutoffs", ja: "入試結果を見る", zh: "浏览录取结果" },
+  "입결 찾아보기 →": { en: "Browse Cutoffs →", ja: "入試結果を見る →", zh: "浏览录取结果 →" },
+  "입결 찾기에서 검색 →": { en: "Search in Admissions →", ja: "入試結果で検索 →", zh: "在录取查询中搜索 →" },
+  "입결 찾기로 이동": { en: "Go to Admissions", ja: "入試結果へ移動", zh: "前往录取查询" },
+  "대학 입결 확인 →": { en: "Check Admissions →", ja: "入試結果を確認 →", zh: "查看录取结果 →" },
+  "입결 검색 결과": { en: "Admissions Search Results", ja: "入試検索結果", zh: "录取查询结果" },
+  "검색 결과": { en: "Search Results", ja: "検索結果", zh: "搜索结果" },
+  "검색 결과가 없어요": { en: "No results found", ja: "検索結果がありません", zh: "未找到相关结果" },
+  "조건에 맞는 입결이 없어요": { en: "No matching admission results", ja: "条件に合う入試結果がありません", zh: "没有符合条件的录取数据" },
+  "검색어를 줄이거나 필터를 변경해 보세요.": {
+    en: "Try a shorter keyword or adjust your filters.",
+    ja: "検索語を短くするか、フィルターを変更してみてください。",
+    zh: "请尝试缩短关键词或更改筛选条件。",
+  },
+  "대학 이름이나 지역을 다시 확인해 주세요.": {
+    en: "Please check the university name or region and try again.",
+    ja: "大学名または地域をもう一度確認してください。",
+    zh: "请重新确认大学名称或地区。",
+  },
+  "궁금한 대학과 학과를 검색하고, 조건을 좁혀보세요.": {
+    en: "Search universities and majors, then narrow down with filters.",
+    ja: "気になる大学や学科を検索し、条件で絞り込んでください。",
+    zh: "搜索感兴趣的大学与专业，并通过筛选条件缩小范围。",
+  },
+  "궁금한 대학의 정보와 학과별 입시결과를 한눈에.": {
+    en: "University profiles and department admission cutoffs at a glance.",
+    ja: "気になる大学の情報と学科別入試結果を一目で確認。",
+    zh: "一站式查看韩国大学详情与各专业录取结果。",
+  },
+  "대학 정보부터 학과별 입시결과까지 한 번에 확인하세요.": {
+    en: "Check university profiles and department-level admission results all at once.",
+    ja: "大学情報から学科別入試結果まで一度に確認できます。",
+    zh: "一次性查看大学概况与各专业历年录取数据。",
+  },
+  "대학·학과의 공개 입결을 찾고, 내신과 비교하거나 공식 모집요강을 확인해 보세요.": {
+    en: "Search official cutoffs, compare your GPA, and check official admission guidelines.",
+    ja: "公式入試結果を検索し、内申と比較したり公式募集要項を確認できます。",
+    zh: "查询官方录取线，对比个人成绩并查看官方招生简章。",
+  },
+  "공개 입결을 한곳에서 확인하세요.": {
+    en: "Check all official admission cutoffs in one place.",
+    ja: "公式入試結果をここでまとめて確認。",
+    zh: "一站查看所有官方公开录取结果。",
+  },
+  "나에게 맞는 학과까지.": {
+    en: "Find the right major for your score.",
+    ja: "自分に合う学科まで見つかる。",
+    zh: "精准匹配适合您的专业。",
+  },
+
+  // Rankings Hub & Subpages (Fixes Screenshot 2 completely!)
+  "입결, 사용자 선호도와 주요 공시 지표를 기준별로 비교해 보세요.": {
+    en: "Compare admission cutoffs, student preference, and official indicators by category.",
+    ja: "入試結果・ユーザー選好度・主要公示指標を基準別に比較できます。",
+    zh: "按录取分数、学生偏好度及官方公示指标全面对比韩国大学。",
+  },
+  "기준을 알면 선택이 보여요": {
+    en: "Clear criteria lead to better choices",
+    ja: "基準がわかれば選択が見える",
+    zh: "明晰标准，做出更好选择",
+  },
+  "주요 순위": { en: "Main Rankings", ja: "主要ランキング", zh: "核心排名" },
+  "입시": { en: "Admissions", ja: "入試", zh: "招生录取" },
+  "입결 순위": { en: "Admissions Ranking", ja: "入試結果順位", zh: "录取分数排名" },
+  "대학 입결 순위": { en: "University Admissions Ranking", ja: "大学入試結果順位", zh: "大学录取分数排名" },
+  "4년제·전문대 수시·정시 공개 입시결과를 비교합니다.": {
+    en: "Compare official Early (Susi) & Regular (Jeongsi) admission cutoffs across 4-year & junior colleges.",
+    ja: "4年制・専門大学の随時・定時公式入試結果を比較します。",
+    zh: "对比韩国四年制及专门大学的随时与定时官方录取结果。",
+  },
+  "선호도": { en: "Preference", ja: "選好度", zh: "偏好度" },
+  "대학 선호도 순위": { en: "University Preference Ranking", ja: "大学選好度順位", zh: "大学偏好度排名" },
+  "전체 선호도 순위": { en: "Full Preference Ranking", ja: "全体選好度順位", zh: "完整偏好度排名" },
+  "사용자 VS 선택으로 만들어지는 대학 선호도입니다.": {
+    en: "Community preference rankings built from head-to-head VS votes.",
+    ja: "ユーザーVS投票によって作られる大学選好度ランキングです。",
+    zh: "由用户两两VS投票生成的韩国大学人气偏好度排名。",
+  },
+  "내 선택으로 만드는 대학 선호도": {
+    en: "Shape the Preference Ranking with Your Vote",
+    ja: "あなたの選択で作る大学選好度",
+    zh: "用你的投票打造大学偏好榜",
+  },
+  "두 대학 중 더 선호하는 대학을 골라보세요.": {
+    en: "Pick the university you prefer in head-to-head matchups.",
+    ja: "2つの大学からより好みの大学を選んでみてください。",
+    zh: "在两所大学中选择你更青睐的一所。",
+  },
+  "대학 투표 참여 →": { en: "Join VS Vote →", ja: "大学投票に参加 →", zh: "参与大学投票 →" },
+  "공시 지표 순위": { en: "Official Indicator Rankings", ja: "公示指標ランキング", zh: "官方公示指标排名" },
+  "공시 지표": { en: "Official Indicators", ja: "公示指標", zh: "公示指标" },
+  "공식 공시 지표": { en: "Official University Indicators", ja: "公式公示指標", zh: "官方公示指标" },
+  "대학 공식 공시 지표": { en: "Official University Indicators", ja: "大学公式公示指標", zh: "大学官方公示指标" },
+  "대학알리미": { en: "Higher Education in Korea (Alimi)", ja: "大学アリミ", zh: "韩国大学信息公示网(Alimi)" },
+  "대학알리미 · 지표별 최신 공개 자료": {
+    en: "Alimi · Latest official data by indicator",
+    ja: "大学アリミ・指標別最新公式データ",
+    zh: "大学Alimi · 各指标最新官方数据",
+  },
+  "대학알리미의 동일 공시연도, 0보다 큰 공개값을 기준으로 정렬합니다.": {
+    en: "Sorted by positive official values within the same disclosure year from Alimi.",
+    ja: "大学アリミの同一公示年度における0より大きい公式値で並べ替えています。",
+    zh: "按韩国大学信息公示网同一公示年度大于0的官方数据排序。",
+  },
+  "취업률": { en: "Employment Rate", ja: "就職率", zh: "就业率" },
+  "취업": { en: "Employment", ja: "就職", zh: "就业" },
+  "평균 등록금": { en: "Average Tuition", ja: "平均学費", zh: "平均学费" },
+  "등록금": { en: "Tuition", ja: "学費", zh: "学费" },
+  "학생 1인당 장학금": { en: "Scholarship per Student", ja: "学生1人あたり奨学金", zh: "人均奖学金" },
+  "장학": { en: "Scholarship", ja: "奨学金", zh: "奖学金" },
+  "학생 1인당 교육비": { en: "Education Spend per Student", ja: "学生1人あたり教育費", zh: "生均教育经费" },
+  "교육비": { en: "Education Spend", ja: "教育費", zh: "教育经费" },
+  "기숙사 수용률": { en: "Dormitory Capacity Rate", ja: "寮収容率", zh: "宿舍容纳率" },
+  "기숙사": { en: "Dormitory", ja: "寮", zh: "宿舍" },
+  "전임교원 확보율": { en: "Full-time Faculty Rate", ja: "専任教員確保率", zh: "专任教师配备率" },
+  "확보율": { en: "Faculty Rate", ja: "確保率", zh: "配备率" },
+  "전임교원 1인당 학생 수": { en: "Students per Faculty", ja: "専任教員1人あたり学生数", zh: "生师比" },
+  "순위 보기 →": { en: "View Ranking →", ja: "順位を見る →", zh: "查看排名 →" },
+  "전체 순위 →": { en: "Full Ranking →", ja: "全体順位 →", zh: "查看完整排名 →" },
+  "다른 순위 둘러보기 →": { en: "Browse Other Rankings →", ja: "他の順位を見る →", zh: "浏览其他排名 →" },
+  "순위": { en: "Rank", ja: "順位", zh: "排名" },
+  "높은 순": { en: "Highest First", ja: "高い順", zh: "从高到低" },
+  "낮은 순": { en: "Lowest First", ja: "低い順", zh: "从低到高" },
+  "높을수록 상위": { en: "Higher is better", ja: "高いほど上位", zh: "越高越靠前" },
+  "낮을수록 상위": { en: "Lower is better", ja: "低いほど上位", zh: "越低越靠前" },
+  "대학명 가나다순": { en: "Alphabetical (A–Z)", ja: "大学名順", zh: "按大学名称排序" },
+  "이 순위의 기준": { en: "Ranking Criteria", ja: "この順位の基準", zh: "排名标准" },
+  "순위 산정 보류": { en: "Rank Held", ja: "順位算定保留", zh: "暂缓排名" },
+  "반영 기준 상이 · 순위 산정 보류": {
+    en: "Different grading basis · Rank held",
+    ja: "反映基準が異なるため順位保留",
+    zh: "计分标准不同 · 暂缓排名",
+  },
+  "보류 근거 보기": { en: "View Hold Basis", ja: "保留根拠を見る", zh: "查看暂缓依据" },
+  "검색·지역 필터를 적용해도 전체 순위가 유지됩니다.": {
+    en: "Overall rank numbers are preserved even when filtering by search or region.",
+    ja: "検索・地域フィルターを適用しても全体順位は維持されます。",
+    zh: "应用搜索或地区筛选时，仍保留全榜原始排名。",
+  },
+  "4년제와 전문대, 등급과 백분위는 각각 분리해서 비교합니다. 모집인원 가중평균은 모집인원이 있는 표본을 사용합니다.": {
+    en: "4-year and junior colleges, and grades vs. percentiles, are compared separately using quota-weighted averages.",
+    ja: "4年制と専門大学、等級と百分位はそれぞれ分けて比較します。募集人員加重平均は人員データのある標本を使用します。",
+    zh: "四年制与专门大学、等级与百分位分别独立对比；加权平均仅使用含招生名额的样本。",
+  },
+  "대학 단위 집계 · 전형·학과별 결과는 다를 수 있습니다.": {
+    en: "University-level aggregate · Individual major & track cutoffs vary.",
+    ja: "大学単位の集計・選考や学科別の結果は異なる場合があります。",
+    zh: "此为大学整体汇总数据，各专业及招生类型结果可能有所不同。",
+  },
+  "대학 단위 요약이며 학과·전형별 조건은 원문 입시결과를 확인해 주세요.": {
+    en: "University summary only. Check official records for major-specific requirements.",
+    ja: "大学単位の要約です。学科・選考別の条件は公式入試結果をご確認ください。",
+    zh: "仅为大学级汇总，具体专业与招生条件请查看官方原件。",
+  },
+  "함께 만드는 순위": { en: "Community Ranking", ja: "みんなで作る順位", zh: "共同打造的榜单" },
+  "Glicko-2 Rating 기준": { en: "Based on Glicko-2 Rating", ja: "Glicko-2レーティング基準", zh: "基于 Glicko-2 评分" },
+
+  // Admissions & Filters & Table Headers
+  "전체": { en: "All", ja: "すべて", zh: "全部" },
+  "전국": { en: "All Regions", ja: "全国", zh: "全国" },
+  "전체 대학": { en: "All Universities", ja: "全大学", zh: "全部大学" },
+  "전체 학과": { en: "All Majors", ja: "全学科", zh: "全部专业" },
+  "전체 학년도": { en: "All Years", ja: "全年度", zh: "全部学年" },
+  "전체 등급": { en: "All Grades", ja: "全等級", zh: "全部等级" },
+  "전형 전체": { en: "All Tracks", ja: "全選考", zh: "全部类型" },
+  "4년제": { en: "4-Year Univ.", ja: "4年制", zh: "四年制" },
+  "전문대": { en: "Junior College", ja: "専門大学", zh: "专门大学" },
+  "4년제 수시": { en: "4-Year Early (Susi)", ja: "4年制 随時", zh: "四年制 随时" },
+  "수시": { en: "Early (Susi)", ja: "随時", zh: "随时招生" },
+  "정시": { en: "Regular (Jeongsi)", ja: "定時", zh: "定时招生" },
+  "수시 교과": { en: "Early · GPA Track", ja: "随時 教科", zh: "随时·内申教科" },
+  "정시 수능": { en: "Regular · CSAT", ja: "定時 修能", zh: "定时·高考(修能)" },
+  "학생부교과": { en: "GPA Track", ja: "学生簿教科", zh: "学生簿教科" },
+  "학생부종합": { en: "Holistic Track", ja: "学生簿総合", zh: "学生簿综合" },
+  "종합": { en: "Holistic", ja: "総合", zh: "综合" },
+  "논술": { en: "Essay", ja: "論述", zh: "论述" },
+  "실기": { en: "Practical", ja: "実技", zh: "实技" },
+  "수능": { en: "CSAT", ja: "修能", zh: "高考(修能)" },
+  "대학명": { en: "University", ja: "大学名", zh: "大学名称" },
+  "모집 구분": { en: "Cycle", ja: "募集区分", zh: "招生批次" },
+  "모집단위 · 전형": { en: "Major · Track", ja: "募集単位・選考", zh: "专业 · 招生类型" },
+  "모집인원": { en: "Quota", ja: "募集人員", zh: "招生人数" },
+  "경쟁률": { en: "Competition", ja: "競争率", zh: "竞争率" },
+  "입결 지표 공개": { en: "Published Cutoffs", ja: "入試指標公開", zh: "已公开分数线" },
+  "입결 지표 공개 결과": { en: "Published Cutoff Results", ja: "入試指標公開結果", zh: "已公开分数线结果" },
+  "입결 지표 미공개": { en: "Cutoffs Unpublished", ja: "入試指標非公開", zh: "未公开分数线" },
+  "입결 지표 있는 결과만 보기": { en: "Show only results with cutoffs", ja: "入試指標ありの結果のみ表示", zh: "仅显示有分数线的结果" },
+  "특별전형 포함": { en: "Include special tracks", ja: "特別選考を含む", zh: "包含特别招生" },
+  "일반 지원 중심": { en: "General tracks focus", ja: "一般選考中心", zh: "以普通招生为主" },
+  "전형": { en: "Track", ja: "選考", zh: "招生类型" },
+  "전형 유형": { en: "Track Type", ja: "選考類型", zh: "招生类型" },
+  "전형 상세·출처": { en: "Track Details & Source", ja: "選考詳細・出典", zh: "招生详情与来源" },
+  "입결 학년도": { en: "Admission Year", ja: "入試年度", zh: "录取学年" },
+  "공시연도": { en: "Disclosure Year", ja: "公示年度", zh: "公示年份" },
+  "출처": { en: "Source", ja: "出典", zh: "来源" },
+  "대학 입학처": { en: "Admissions Office", ja: "大学入試処", zh: "大学招生办" },
+  "어디가": { en: "ADIGA", ja: "ADIGA", zh: "ADIGA" },
+  "대입정보포털 어디가": { en: "ADIGA Admissions Portal", ja: "大入情報ポータルADIGA", zh: "韩国高考信息门户ADIGA" },
+  "전문대학포털": { en: "Junior College Portal", ja: "専門大学ポータル", zh: "韩国专门大学门户" },
+  "어디가 · 전문대학포털 · 대학 입학처": {
+    en: "ADIGA · Junior College Portal · Admissions Offices",
+    ja: "ADIGA・専門大学ポータル・各大学入試処",
+    zh: "ADIGA · 专门大学门户 · 各大学招生办",
+  },
+  "공식 원문 ↗": { en: "Official Source ↗", ja: "公式原文 ↗", zh: "官方原文 ↗" },
+  "공시 원문 ↗": { en: "Official Disclosure ↗", ja: "公示原文 ↗", zh: "公示原文 ↗" },
+  "공식 근거 ↗": { en: "Official Evidence ↗", ja: "公式根拠 ↗", zh: "官方依据 ↗" },
+  "공식 위치 안내 ↗": { en: "Official Campus Map ↗", ja: "公式アクセス案内 ↗", zh: "官方位置指南 ↗" },
+  "이 페이지를 공식 PDF에서 보기 ↗": {
+    en: "View this page in official PDF ↗",
+    ja: "このページを公式PDFで見る ↗",
+    zh: "在官方PDF中查看此页 ↗",
+  },
+  "미공개": { en: "Not disclosed", ja: "非公開", zh: "未公开" },
+  "미확인": { en: "Unverified", ja: "未確認", zh: "未确认" },
+  "미연결": { en: "Not connected", ja: "未接続", zh: "未连接" },
+  "원문 미등록": { en: "No source URL", ja: "原文未登録", zh: "未登记原文" },
+  "자료 없음": { en: "No data", ja: "データなし", zh: "暂无数据" },
+  "정보 준비 중": { en: "Coming soon", ja: "情報準備中", zh: "信息准备中" },
+
+  // Cutoff Metric Labels
+  "50% 컷": { en: "50% Cut", ja: "50%カット", zh: "50%录取线" },
+  "70% 컷": { en: "70% Cut", ja: "70%カット", zh: "70%录取线" },
+  "50% ~ 70% 컷 구간": { en: "50% – 70% Cutoff Range", ja: "50%〜70%カット区間", zh: "50%～70%录取区间" },
+  "학생부 50% 컷": { en: "GPA 50% Cut", ja: "内申50%カット", zh: "内申50%线" },
+  "학생부 70% 컷": { en: "GPA 70% Cut", ja: "内申70%カット", zh: "内申70%线" },
+  "학생부 85% 컷": { en: "GPA 85% Cut", ja: "内申85%カット", zh: "内申85%线" },
+  "학생부 90% 컷": { en: "GPA 90% Cut", ja: "内申90%カット", zh: "内申90%线" },
+  "학생부 평균": { en: "GPA Avg", ja: "内申平均", zh: "内申平均" },
+  "학생부 최저": { en: "GPA Min", ja: "内申最低", zh: "内申最低" },
+  "학생부 합격자 평균": { en: "Admitted GPA Avg", ja: "内申合格者平均", zh: "录取者内申均分" },
+  "학생부 합격자 최저": { en: "Admitted GPA Min", ja: "内申合格者最低", zh: "录取者内申最低" },
+  "학생부등급 표준편차": { en: "GPA Std. Dev.", ja: "内申標準偏差", zh: "内申标准差" },
+  "수능 백분위 70% 컷": { en: "CSAT 70% Percentile", ja: "修能百分位70%カット", zh: "高考百分位70%线" },
+  "수능 평백": { en: "CSAT Avg Percentile", ja: "修能平均百分位", zh: "高考平均百分位" },
+  "수능 합격자 평균": { en: "Admitted CSAT Avg", ja: "修能合格者平均", zh: "高考录取均分" },
+  "수능 합격자 최저": { en: "Admitted CSAT Min", ja: "修能合格者最低", zh: "高考录取最低" },
+  "수능 환산점수 50% 컷": { en: "CSAT Converted 50% Cut", ja: "修能換算50%カット", zh: "高考换算分50%线" },
+  "수능 환산점수 70% 컷": { en: "CSAT Converted 70% Cut", ja: "修能換算70%カット", zh: "高考换算分70%线" },
+  "대학 환산점수 50% 컷": { en: "Univ. Converted 50% Cut", ja: "大学換算50%カット", zh: "校内换算分50%线" },
+  "대학 환산점수 70% 컷": { en: "Univ. Converted 70% Cut", ja: "大学換算70%カット", zh: "校内换算分70%线" },
+  "공식 평균 백분위 50% 컷": { en: "Official Avg Percentile 50%", ja: "公式平均百分位50%カット", zh: "官方平均百分位50%线" },
+  "공식 평균 백분위 70% 컷": { en: "Official Avg Percentile 70%", ja: "公式平均百分位70%カット", zh: "官方平均百分位70%线" },
+  "평균 수능등급 50% 컷": { en: "Avg CSAT Grade 50%", ja: "平均修能等級50%カット", zh: "平均高考等级50%线" },
+  "평균 수능등급 70% 컷": { en: "Avg CSAT Grade 70%", ja: "平均修能等級70%カット", zh: "平均高考等级70%线" },
+  "논술 70% 컷": { en: "Essay 70% Cut", ja: "論述70%カット", zh: "论述70%线" },
+  "논술 90% 컷": { en: "Essay 90% Cut", ja: "論述90%カット", zh: "论述90%线" },
+  "국어 백분위": { en: "Korean Percentile", ja: "国語百分位", zh: "韩语百分位" },
+  "수학 백분위": { en: "Math Percentile", ja: "数学百分位", zh: "数学百分位" },
+  "탐구 백분위": { en: "Inquiry Percentile", ja: "探究百分位", zh: "探究百分位" },
+  "탐구1 백분위": { en: "Inquiry 1 Percentile", ja: "探究1百分位", zh: "探究1百分位" },
+  "탐구2 백분위": { en: "Inquiry 2 Percentile", ja: "探究2百分位", zh: "探究2百分位" },
+  "영어등급": { en: "English Grade", ja: "英語等級", zh: "英语等级" },
+  "한국사등급": { en: "Korean History Grade", ja: "韓国史等級", zh: "韩国史等级" },
+  "등급": { en: "Grade", ja: "等級", zh: "等级" },
+  "백분위": { en: "Percentile", ja: "百分位", zh: "百分位" },
+  "표본": { en: "Samples", ja: "標本", zh: "样本" },
+
+  // Compare Page
+  "내 등급": { en: "My Grade", ja: "自分の等級", zh: "我的等级" },
+  "내 평균등급": { en: "My Avg Grade", ja: "自分の平均等級", zh: "我的平均等级" },
+  "내 등급 ±0.5": { en: "My Grade ±0.5", ja: "自分の等級 ±0.5", zh: "我的等级 ±0.5" },
+  "빠른 등급 선택": { en: "Quick Grade Presets", ja: "クイック等級選択", zh: "快速选择等级" },
+  "빠른 등급 탐색": { en: "Quick Grade Search", ja: "クイック等級検索", zh: "快速按等级查找" },
+  "빠른 선택": { en: "Quick Pick", ja: "クイック選択", zh: "快速选择" },
+  "컷보다 앞섬": { en: "Above Cutoff", ja: "カットより上位", zh: "高于录取线" },
+  "컷과 비슷": { en: "Near Cutoff", ja: "カット付近", zh: "接近录取线" },
+  "컷보다 뒤": { en: "Below Cutoff", ja: "カットより下位", zh: "低于录取线" },
+  "현재 페이지 분포 요약": { en: "Fit Summary on This Page", ja: "このページの分布要約", zh: "当前页匹配分布" },
+  "내신과 공개된 등급컷을 비교해요.": {
+    en: "Compare your GPA against published admission cutoffs.",
+    ja: "内申等級と公開された等級カットを比較します。",
+    zh: "将您的内申成绩与官方公开录取线进行对比。",
+  },
+  "공개된 입결과 내 등급을 나란히 비교해 보세요.": {
+    en: "Compare published cutoffs side-by-side with your grade.",
+    ja: "公式入試結果と自分の等級を並べて比較できます。",
+    zh: "将官方录取结果与您的等级并排对比。",
+  },
+  "9등급제 내신 기준 · 과거 입결과의 단순 비교": {
+    en: "Korean 9-grade GPA scale · Reference comparison with past cutoffs",
+    ja: "9等級制内申基準・過去入試結果との参考比較",
+    zh: "韩国9等级制内申标准 · 历年录取线参考对比",
+  },
+  "9등급제 내신을 수시 교과·종합의 공개 50%·70% 컷과 비교하세요. 합격을 보장하는 예측은 아닙니다.": {
+    en: "Compare your 9-grade GPA with official 50%/70% cutoffs. For reference only, not a guarantee of admission.",
+    ja: "9等級制内申を随時教科・総合の50%・70%カットと比較します。合格を保証する予測ではありません。",
+    zh: "将9等级制内申与随时教科·综合50%/70%线对比，仅供参考，不保证录取。",
+  },
+  "70% 컷을 우선 비교하고, 없으면 50% 컷을 사용합니다. 수시 9등급제 내신 기준의 참고 자료이며, 합격·지원 자격을 보장하지 않습니다.": {
+    en: "Prioritizes 70% cutoffs (falls back to 50%). Reference data based on 9-grade GPA; does not guarantee admission.",
+    ja: "70%カットを優先比較し、ない場合は50%カットを使用します。参考資料であり合格を保証しません。",
+    zh: "优先对比70%录取线，无则采用50%线。仅供参考，不构成录取或报考资格保证。",
+  },
+  "내신 등급은 1.0~9.0 사이로 입력해 주세요.": {
+    en: "Please enter a GPA grade between 1.0 and 9.0.",
+    ja: "内申等級は1.0〜9.0の間で入力してください。",
+    zh: "请输入1.0至9.0之间的内申等级。",
+  },
+  "· 등급 없이 조회": { en: "· Browse without grade", ja: "・等級なしで照会", zh: "· 不输入等级浏览" },
+
+  // Universities & Detail
+  "전국 대학 찾기": { en: "Korean Universities Directory", ja: "韓国大学一覧", zh: "韩国大学名录" },
+  "대학 찾기": { en: "Find Universities", ja: "大学を探す", zh: "查找大学" },
+  "대학 둘러보기": { en: "Browse Universities", ja: "大学を見る", zh: "浏览大学" },
+  "대학 목록 보기": { en: "View University List", ja: "大学一覧を見る", zh: "查看大学列表" },
+  "대학 더 찾아보기 →": { en: "Explore More Universities →", ja: "もっと大学を探す →", zh: "探索更多大学 →" },
+  "전국 대학을 이름과 지역으로 찾아보세요. 대학 정보, 공식 홈페이지, 입시결과와 공시 지표를 확인하세요.": {
+    en: "Browse all Korean universities by name and region with profiles, official sites, cutoffs, and indicators.",
+    ja: "韓国の大学を名前・地域別に検索。大学情報・公式サイト・入試結果・公示指標を確認できます。",
+    zh: "按名称和地区查找韩国高校，查看院校概况、官网、录取结果与公示指标。",
+  },
+  "대학 상세": { en: "University Profile", ja: "大学詳細", zh: "大学详情" },
+  "대학 정보": { en: "University Info", ja: "大学情報", zh: "大学信息" },
+  "대학 유형": { en: "Institution Type", ja: "大学類型", zh: "学校类型" },
+  "설립 구분": { en: "Governance", ja: "設立区分", zh: "办学性质" },
+  "대표 지역": { en: "Primary Region", ja: "代表地域", zh: "所在地区" },
+  "지역 필터": { en: "Region Filter", ja: "地域フィルター", zh: "地区筛选" },
+  "캠퍼스 · 주소": { en: "Campuses & Address", ja: "キャンパス・住所", zh: "校区与地址" },
+  "등록 소재지": { en: "Registered Address", ja: "登録所在地", zh: "注册地址" },
+  "소속 캠퍼스": { en: "Affiliated Campus", ja: "所属キャンパス", zh: "所属校区" },
+  "현재 대학": { en: "Current Campus", ja: "現在の大学", zh: "当前大学" },
+  "학과별 입시결과": { en: "Department Admission Results", ja: "学科別入試結果", zh: "各专业录取结果" },
+  "학과별 입시결과 보기 →": { en: "View Department Cutoffs →", ja: "学科別入試結果を見る →", zh: "查看各专业录取结果 →" },
+  "학과별 입결 바로가기": { en: "Jump to Department Cutoffs", ja: "学科別入試結果へ", zh: "直达专业录取线" },
+  "대학별 입시결과": { en: "University Admission Results", ja: "大学別入試結果", zh: "大学录取结果" },
+  "대학별 입결 검색": { en: "Search by University", ja: "大学別入試検索", zh: "按大学查询录取" },
+  "모집단위 입시결과": { en: "Major Admission Result", ja: "募集単位入試結果", zh: "专业招生录取结果" },
+  "전체 입시결과": { en: "All Admission Results", ja: "全入試結果", zh: "全部录取结果" },
+  "입시결과": { en: "Admissions", ja: "入試結果", zh: "录取结果" },
+  "입시결과 보기": { en: "View Admissions", ja: "入試結果を見る", zh: "查看录取结果" },
+  "공개 전형 결과": { en: "Published Track Results", ja: "公開選考結果", zh: "公开招生结果" },
+  "공개 입결 요약": { en: "Published Cutoffs Summary", ja: "公開入試結果要約", zh: "公开录取汇总" },
+  "공개 입결 비교": { en: "Compare Published Cutoffs", ja: "公開入試結果比較", zh: "公开录取对比" },
+  "공개 입결 지표": { en: "Published Cutoff Metrics", ja: "公開入試指標", zh: "公开录取指标" },
+  "전체 입결 지표 보기": { en: "View All Cutoff Metrics", ja: "全入試指標を見る", zh: "查看全部录取指标" },
+  "전형별 공개 입결 범위": { en: "Published Cutoff Range by Track", ja: "選考別公開入試範囲", zh: "各类型公开录取区间" },
+  "모집인원·경쟁률은 해당 전형의 공개값입니다.": {
+    en: "Quota and competition rate are official published figures for this track.",
+    ja: "募集人員・競争率は該当選考の公式発表値です。",
+    zh: "招生人数与竞争率为该招生类型的官方公开数据。",
+  },
+  "대학 목록에 따로 등록된 캠퍼스는 선택하면 해당 대학 정보로 이동합니다. 입시결과는 각 대학·캠퍼스 페이지에서 확인해 주세요.": {
+    en: "Selecting a separately listed campus opens its dedicated profile page.",
+    ja: "別登録されたキャンパスを選択すると該当ページへ移動します。入試結果は各ページでご確認ください。",
+    zh: "点击单独登记的校区将跳转至该校区主页，录取结果请在各校区页面查看。",
+  },
+  "대학별 최신 공개 학년도가 다릅니다. 각 학년도를 확인해 주세요.": {
+    en: "Latest disclosed admission year varies by university. Please check each year.",
+    ja: "大学ごとに最新公開年度が異なります。各年度をご確認ください。",
+    zh: "各大学最新公开的录取学年不同，请注意核对年份。",
+  },
+  "등록된 주소 정보가 없습니다.": { en: "No address on file.", ja: "登録された住所情報がありません。", zh: "暂无登记地址信息。" },
+  "공개된 공시 지표가 없습니다.": { en: "No disclosed indicators available.", ja: "公開された公示指標がありません。", zh: "暂无公开公示指标。" },
+  "공개된 입결 집계 자료가 없습니다.": { en: "No aggregated cutoff data available.", ja: "公開された入試集計データがありません。", zh: "暂无公开录取汇总数据。" },
+
+  // VS Voting
+  "당신의 선택, 대학 투표": { en: "Your Pick · University VS Vote", ja: "あなたの選択・大学VS投票", zh: "你的选择 · 大学VS投票" },
+  "여러분의 선택으로 만들어지는, 또 하나의 대학 이야기.": {
+    en: "Another perspective on Korean universities, shaped by your votes.",
+    ja: "みんなの選択で作る、もう一つの韓国大学ストーリー。",
+    zh: "由大家共同投票描绘的韩国大学人气榜。",
+  },
+  "선택하기": { en: "Choose", ja: "選択する", zh: "选择此校" },
+  "선호 선택": { en: "Pick Preferred", ja: "選好選択", zh: "偏好选择" },
+  "왼쪽 선택 ·": { en: "Pick Left ·", ja: "左を選択 ·", zh: "选左侧 ·" },
+  "오른쪽 선택 ·": { en: "Pick Right ·", ja: "右を選択 ·", zh: "选右侧 ·" },
+  "· 건너뛰기": { en: "· Skip", ja: "· スキップ", zh: "· 跳过" },
+  "둘 다 건너뜀": { en: "Skipped both", ja: "両方スキップ", zh: "两者均跳过" },
+  "나의 선호도 결과 만들기": { en: "Create My Preference Result", ja: "自分の選好度結果を作成", zh: "生成我的偏好度榜单" },
+  "나의 대학 선호도 결과": { en: "My University Preference Result", ja: "自分の大学選好度結果", zh: "我的大学偏好度结果" },
+  "나의 선호도 결과": { en: "My Preference Result", ja: "自分の選好度結果", zh: "我的偏好度结果" },
+  "개인 결과": { en: "Personal Result", ja: "個人結果", zh: "个人榜单" },
+  "다시 투표하기": { en: "Vote Again", ja: "もう一度投票する", zh: "再次投票" },
+  "결과 만드는 중...": { en: "Creating result...", ja: "結果を作成中...", zh: "正在生成结果..." },
+  "5번 이상 선택한 투표를 바탕으로 결과를 만듭니다.": {
+    en: "Vote at least 5 times to generate your personal TOP 10 result.",
+    ja: "5回以上投票すると、自分だけの結果を作成できます。",
+    zh: "完成至少5次投票即可生成您的专属TOP 10结果。",
+  },
+  "5번 이상 선택한 후 다시 시도해 주세요.": {
+    en: "Please vote at least 5 times and try again.",
+    ja: "5回以上投票してから再度お試しください。",
+    zh: "请至少完成5次投票后再试。",
+  },
+  "사용자 VS 투표로 집계한 대학 선호도와 투표 수를 비교하세요. 공식 대학평가·입결 순위와는 다릅니다.": {
+    en: "Compare community VS preference scores and vote counts. Distinct from official academic rankings.",
+    ja: "ユーザーVS投票による大学選好度と投票数を比較。公式評価・入試順位とは異なります。",
+    zh: "对比用户VS投票统计的大学偏好度与票数，与官方学术及录取排名不同。",
+  },
+  "사용자 개인의 선택을 정리한 결과이며 공식 대학평가나 입결 순위가 아닙니다. 이 페이지 주소로 결과를 공유할 수 있습니다.": {
+    en: "Summary of personal votes (not an official ranking). Share this page URL with friends.",
+    ja: "個人の選択をまとめた結果です（公式評価ではありません）。このURLで結果を共有できます。",
+    zh: "此为个人投票汇总结果（非官方排名），可复制本页链接分享。",
+  },
+
+  // AI Admissions
+  "AI 입결은 로그인 후 이용할 수 있습니다.": {
+    en: "Please sign in to use AI Admissions Search.",
+    ja: "AI入試検索はログイン後にご利用いただけます。",
+    zh: "请登录后使用 AI 录取查询功能。",
+  },
+  "로그인하고 AI 입결을 찾아보세요": {
+    en: "Sign in to explore admissions with AI",
+    ja: "ログインしてAI入試検索を使ってみましょう",
+    zh: "登录开启 AI 智能录取查询",
+  },
+  "질문 예시": { en: "Example Questions", ja: "質問の例", zh: "提问示例" },
+  "새 질문": { en: "New Question", ja: "新しい質問", zh: "新提问" },
+  "이어서 질문하기": { en: "Ask a Follow-up", ja: "続けて質問する", zh: "继续追问" },
+  "이번 대화의 질문": { en: "Conversation History", ja: "この会話の質問", zh: "本次对话记录" },
+  "이 결과를 보여준 이유": { en: "Why These Results", ja: "この結果を表示した理由", zh: "展示此结果的依据" },
+  "근거를 확인하는 중…": { en: "Checking official evidence...", ja: "公式根拠を確認中…", zh: "正在核对官方依据…" },
+  "공식 모집요강": { en: "Official Guidelines", ja: "公式募集要項", zh: "官方招生简章" },
+  "공식 모집요강 근거": { en: "Official Guidelines Evidence", ja: "公式募集要項の根拠", zh: "官方招生简章依据" },
+  "입결 근거 확인 →": { en: "Verify Evidence →", ja: "根拠を確認 →", zh: "核对依据 →" },
+  "같은 조건으로 전체 결과 보기 →": { en: "View All with Same Filters →", ja: "同じ条件で全結果を見る →", zh: "按相同条件查看全部 →" },
+  "로그인하고 이용하기 →": { en: "Sign In to Continue →", ja: "ログインして利用 →", zh: "登录使用 →" },
+  "로그인 없이 대학 둘러보기 →": { en: "Browse Without Signing In →", ja: "ログインせず大学を見る →", zh: "不登录浏览大学 →" },
+  "예: 중앙대 컴공 입결 알려줘 / 내신 3.2 수도권 간호 교과 찾아줘": {
+    en: "e.g. Chung-Ang Univ. CS cutoff / GPA 3.2 Nursing in Seoul metro",
+    ja: "例：中央大コンピュータ工学の入試結果 / 内申3.2 首都圏の看護学科",
+    zh: "例：查询中央大学计算机专业录取线 / 内申3.2首都圈护理专业",
+  },
+  "예: 학종으로 바꿔줘 / 서울만 보여줘 / 2027 수능최저는?": {
+    en: "e.g. Switch to Holistic track / Seoul only / 2027 CSAT minimum?",
+    ja: "例：総合選考に変更 / ソウルのみ表示 / 2027修能最低基準は？",
+    zh: "例：换成综合招生 / 只看首尔 / 2027高考最低要求？",
+  },
+  "중앙대 컴퓨터공학과 교과 입결 알려줘": {
+    en: "Chung-Ang Univ. Computer Science GPA cutoffs",
+    ja: "中央大学コンピュータ工学科の教科入試結果",
+    zh: "查询中央大学计算机工程专业教科录取线",
+  },
+  "건동홍 2.3등급으로 갈만한 학과 찾아줘": {
+    en: "Majors at Konkuk/Dongguk/Hongik for GPA 2.3",
+    ja: "建国・東国・弘益大で内申2.3等級の合格圏学科",
+    zh: "推荐内申2.3可报的建国/东国/弘益大专业",
+  },
+  "경희대 중앙대 경영 교과 비교해줘": {
+    en: "Compare Kyung Hee vs Chung-Ang Business GPA",
+    ja: "慶熙大と中央大の経営学科（教科）を比較",
+    zh: "对比庆熙大学与中央大学经营学教科录取线",
+  },
+  "지거국 3.0등급 간호학과 찾아줘": {
+    en: "Flagship National Univ. Nursing majors around GPA 3.0",
+    ja: "地方拠点国立大で内申3.0等級の看護学科を検索",
+    zh: "查找内申3.0左右的韩国地方国立大学护理专业",
+  },
+
+  // Member / Favorites / Login / Register / MyPage
+  "관심 대학": { en: "Saved Universities", ja: "お気に入り大学", zh: "收藏大学" },
+  "관심 학과": { en: "Saved Majors", ja: "お気に入り学科", zh: "收藏专业" },
+  "관심 대학 등록": { en: "Save University", ja: "お気に入り登録", zh: "收藏大学" },
+  "관심 학과 등록": { en: "Save Major", ja: "お気に入り学科登録", zh: "收藏专业" },
+  "관심 목록에 저장됨 ✓": { en: "Saved ✓", ja: "保存済み ✓", zh: "已收藏 ✓" },
+  "관심 해제": { en: "Remove", ja: "解除", zh: "取消收藏" },
+  "관심 대학 모아보기": { en: "Saved Universities", ja: "お気に入り大学一覧", zh: "收藏大学一览" },
+  "관심 대학 비교": { en: "Compare Saved Universities", ja: "お気に入り大学比較", zh: "对比收藏大学" },
+  "관심 대학 비교 →": { en: "Compare Saved →", ja: "お気に入り比較 →", zh: "对比收藏大学 →" },
+  "관심 학과·모집단위": { en: "Saved Majors", ja: "お気に入り学科", zh: "收藏专业" },
+  "내 투표 기록": { en: "My Vote History", ja: "投票履歴", zh: "我的投票记录" },
+  "내 투표 기록 →": { en: "My Vote History →", ja: "投票履歴 →", zh: "我的投票记录 →" },
+  "내 계정": { en: "My Account", ja: "マイアカウント", zh: "我的账号" },
+  "마이페이지로 돌아가기": { en: "Back to My Page", ja: "マイページへ戻る", zh: "返回我的主页" },
+  "마이페이지에서 보기": { en: "View in My Page", ja: "マイページで見る", zh: "在我的主页查看" },
+  "아직 저장한 대학이 없어요": { en: "No saved universities yet", ja: "保存した大学はまだありません", zh: "尚未收藏任何大学" },
+  "대학 상세 페이지에서 관심 대학으로 등록해 보세요.": {
+    en: "Save universities from any university profile page.",
+    ja: "大学詳細ページからお気に入り登録できます。",
+    zh: "可在大学详情页点击收藏您感兴趣的大学。",
+  },
+  "관심 있는 학과를 저장해 보세요": { en: "Save your favorite majors", ja: "気になる学科を保存しましょう", zh: "收藏您感兴趣的专业" },
+  "학과 입시결과에서 관심 학과를 등록할 수 있습니다.": {
+    en: "Save majors from any department admission page.",
+    ja: "学科入試結果ページからお気に入り学科を登録できます。",
+    zh: "可在专业录取详情页收藏专业。",
+  },
+  "아이디": { en: "Username", ja: "ID", zh: "用户名" },
+  "비밀번호": { en: "Password", ja: "パスワード", zh: "密码" },
+  "비밀번호 확인": { en: "Confirm Password", ja: "パスワード確認", zh: "确认密码" },
+  "이메일 (선택)": { en: "Email (Optional)", ja: "メールアドレス（任意）", zh: "邮箱（选填）" },
+  "새 계정 만들기 →": { en: "Create Account →", ja: "新規アカウント作成 →", zh: "创建新账号 →" },
+  "이미 계정이 있다면 로그인 →": { en: "Already have an account? Sign In →", ja: "アカウントをお持ちの方はログイン →", zh: "已有账号？立即登录 →" },
+  "가입하고 시작하기": { en: "Sign Up & Start", ja: "登録して始める", zh: "注册并开始" },
+  "또는 기존 아이디로 로그인": { en: "Or sign in with username", ja: "または既存IDでログイン", zh: "或使用已有账号登录" },
+  "카카오 계정 또는 기존 아이디로 로그인하세요.": {
+    en: "Sign in with Kakao or your K-unirank username.",
+    ja: "Kakaoアカウントまたは既存IDでログインしてください。",
+    zh: "请使用 Kakao 账号或已有用户名登录。",
+  },
+  "공용 컴퓨터에서는 이용 후 로그아웃해 주세요.": {
+    en: "Please sign out when using a shared computer.",
+    ja: "共有パソコンでは利用後にログアウトしてください。",
+    zh: "在公共电脑上使用后请记得退出登录。",
+  },
+
+  // Regions (Short & Full)
+  "서울특별시": { en: "Seoul", ja: "ソウル特別市", zh: "首尔特别市" },
+  "부산광역시": { en: "Busan", ja: "釜山広域市", zh: "釜山广域市" },
+  "대구광역시": { en: "Daegu", ja: "大邱広域市", zh: "大邱广域市" },
+  "인천광역시": { en: "Incheon", ja: "仁川広域市", zh: "仁川广域市" },
+  "광주광역시": { en: "Gwangju", ja: "光州広域市", zh: "光州广域市" },
+  "대전광역시": { en: "Daejeon", ja: "大田広域市", zh: "大田广域市" },
+  "울산광역시": { en: "Ulsan", ja: "蔚山広域市", zh: "蔚山广域市" },
+  "세종특별자치시": { en: "Sejong", ja: "世宗特別自治市", zh: "世宗特别自治市" },
+  "경기도": { en: "Gyeonggi", ja: "京畿道", zh: "京畿道" },
+  "강원특별자치도": { en: "Gangwon", ja: "江原特別自治道", zh: "江原特别自治道" },
+  "강원도": { en: "Gangwon", ja: "江原道", zh: "江原道" },
+  "충청북도": { en: "Chungbuk", ja: "忠清北道", zh: "忠清北道" },
+  "충청남도": { en: "Chungnam", ja: "忠清南道", zh: "忠清南道" },
+  "전북특별자치도": { en: "Jeonbuk", ja: "全北特別自治道", zh: "全北特别自治道" },
+  "전라북도": { en: "Jeonbuk", ja: "全羅北道", zh: "全罗北道" },
+  "전라남도": { en: "Jeonnam", ja: "全羅南道", zh: "全罗南道" },
+  "경상북도": { en: "Gyeongbuk", ja: "慶尚北道", zh: "庆尚北道" },
+  "경상남도": { en: "Gyeongnam", ja: "慶尚南道", zh: "庆尚南道" },
+  "제주특별자치도": { en: "Jeju", ja: "済州特別自治道", zh: "济州特别自治道" },
+  "서울": { en: "Seoul", ja: "ソウル", zh: "首尔" },
+  "경기": { en: "Gyeonggi", ja: "京畿", zh: "京畿" },
+  "인천": { en: "Incheon", ja: "仁川", zh: "仁川" },
+  "부산": { en: "Busan", ja: "釜山", zh: "釜山" },
+  "대구": { en: "Daegu", ja: "大邱", zh: "大邱" },
+  "대전": { en: "Daejeon", ja: "大田", zh: "大田" },
+  "광주": { en: "Gwangju", ja: "光州", zh: "光州" },
+  "울산": { en: "Ulsan", ja: "蔚山", zh: "蔚山" },
+  "세종": { en: "Sejong", ja: "世宗", zh: "世宗" },
+  "강원": { en: "Gangwon", ja: "江原", zh: "江原" },
+  "충북": { en: "Chungbuk", ja: "忠北", zh: "忠北" },
+  "충남": { en: "Chungnam", ja: "忠南", zh: "忠南" },
+  "전북": { en: "Jeonbuk", ja: "全北", zh: "全北" },
+  "전남": { en: "Jeonnam", ja: "全南", zh: "全南" },
+  "경북": { en: "Gyeongbuk", ja: "慶北", zh: "庆北" },
+  "경남": { en: "Gyeongnam", ja: "慶南", zh: "庆南" },
+  "제주": { en: "Jeju", ja: "済州", zh: "济州" },
+
+  // Common Major Keywords & Quick Chips
+  "컴퓨터": { en: "Computer", ja: "コンピュータ", zh: "计算机" },
+  "경영": { en: "Business", ja: "経営", zh: "经营" },
+  "간호": { en: "Nursing", ja: "看護", zh: "护理" },
+  "기계": { en: "Mechanical", ja: "機械", zh: "机械" },
+  "컴퓨터, 간호 등": { en: "Computer, Nursing, etc.", ja: "コンピュータ・看護など", zh: "计算机、护理等" },
+  "만원": { en: "10k KRW", ja: "万ウォン", zh: "万韩元" },
+  "원": { en: "KRW", ja: "ウォン", zh: "韩元" },
+  "명": { en: "seats", ja: "名", zh: "人" },
+  "건": { en: "items", ja: "件", zh: "条" },
+  "개": { en: "", ja: "件", zh: "个" },
+  "점": { en: "pts", ja: "点", zh: "分" },
+  "API 문서 ↗": { en: "API Docs ↗", ja: "APIドキュメント ↗", zh: "API文档 ↗" },
+
+  // Errors & 404
+  "페이지를 찾을 수 없습니다": { en: "Page Not Found", ja: "ページが見つかりません", zh: "未找到页面" },
+  "잠시 후 다시 시도해 주세요.": { en: "Please try again shortly.", ja: "しばらくしてから再度お試しください。", zh: "请稍后再试。" },
+  "입시결과를 불러오지 못했어요.": { en: "Failed to load admission results.", ja: "入試結果を読み込めませんでした。", zh: "无法加载录取结果。" },
+  "순위를 불러오지 못했습니다.": { en: "Failed to load rankings.", ja: "ランキングを読み込めませんでした。", zh: "无法加载排名。" },
+  "잠시 순위를 불러오지 못했어요.": { en: "Could not load rankings right now.", ja: "現在ランキングを読み込めません。", zh: "暂时无法加载排名。" },
+  "공시 지표 목록을 불러오지 못했어요.": { en: "Could not load indicators list.", ja: "公示指標一覧を読み込めませんでした。", zh: "无法加载公示指标列表。" },
+  "아직 표시할 순위가 없어요.": { en: "No rankings to display yet.", ja: "まだ表示できる順位がありません。", zh: "暂无可显示的排名。" },
+  "이 조건에 해당하는 자료가 없습니다.": { en: "No data matches these criteria.", ja: "この条件に該当するデータがありません。", zh: "没有符合此条件的数据。" },
+};
+
+// Common Korean department/major names for natural reading in admissions tables
+const MAJOR_TERMS = {
+  "컴퓨터공학과": { en: "Computer Engineering", ja: "コンピュータ工学科", zh: "计算机工程系" },
+  "컴퓨터공학부": { en: "School of Computer Engineering", ja: "コンピュータ工学部", zh: "计算机工学部" },
+  "컴퓨터학과": { en: "Computer Science", ja: "コンピュータ学科", zh: "计算机科学系" },
+  "소프트웨어학과": { en: "Software Engineering", ja: "ソフトウェア学科", zh: "软件工程系" },
+  "소프트웨어학부": { en: "School of Software", ja: "ソフトウェア学部", zh: "软件学部" },
+  "인공지능학과": { en: "Artificial Intelligence", ja: "人工知能学科", zh: "人工智能系" },
+  "AI융합학부": { en: "AI Convergence", ja: "AI融合学部", zh: "AI融合学部" },
+  "데이터사이언스학과": { en: "Data Science", ja: "データサイエンス学科", zh: "数据科学系" },
+  "전자공학과": { en: "Electronic Engineering", ja: "電子工学科", zh: "电子工程系" },
+  "전기전자공학부": { en: "Electrical & Electronic Engineering", ja: "電気電子工学部", zh: "电气电子工学部" },
+  "전기공학과": { en: "Electrical Engineering", ja: "電気工学科", zh: "电气工程系" },
+  "기계공학과": { en: "Mechanical Engineering", ja: "機械工学科", zh: "机械工程系" },
+  "기계공학부": { en: "School of Mechanical Engineering", ja: "機械工学部", zh: "机械工学部" },
+  "화학공학과": { en: "Chemical Engineering", ja: "化学工学科", zh: "化学工程系" },
+  "신소재공학과": { en: "Materials Science & Engineering", ja: "新素材工学科", zh: "新材料工程系" },
+  "산업공학과": { en: "Industrial Engineering", ja: "産業工学科", zh: "工业工程系" },
+  "건축학과": { en: "Architecture", ja: "建築学科", zh: "建筑学系" },
+  "건축공학과": { en: "Architectural Engineering", ja: "建築工学科", zh: "建筑工程系" },
+  "토목공학과": { en: "Civil Engineering", ja: "土木工学科", zh: "土木工程系" },
+  "항공우주공학과": { en: "Aerospace Engineering", ja: "航空宇宙工学科", zh: "航空航天工程系" },
+  "항공운항학과": { en: "Flight Operation", ja: "航空運航学科", zh: "航空飞行系" },
+  "반도체공학과": { en: "Semiconductor Engineering", ja: "半導体工学科", zh: "半导体工程系" },
+  "로봇공학과": { en: "Robotics Engineering", ja: "ロボット工学科", zh: "机器人工程系" },
+  "정보통신공학과": { en: "Information & Comm. Engineering", ja: "情報通信工学科", zh: "信息通信工程系" },
+  "생명공학과": { en: "Biotechnology", ja: "生命工学科", zh: "生命工程系" },
+  "생명과학과": { en: "Life Sciences", ja: "生命科学科", zh: "生命科学系" },
+  "환경공학과": { en: "Environmental Engineering", ja: "環境工学科", zh: "环境工程系" },
+  "경영학과": { en: "Business Administration", ja: "経営学科", zh: "经营学系" },
+  "경영학부": { en: "School of Business", ja: "経営学部", zh: "经营学部" },
+  "글로벌경영학과": { en: "Global Business", ja: "グローバル経営学科", zh: "全球经营学系" },
+  "경제학과": { en: "Economics", ja: "経済学科", zh: "经济学系" },
+  "경제학부": { en: "School of Economics", ja: "経済学部", zh: "经济学部" },
+  "국제통상학과": { en: "International Trade", ja: "国際通商学科", zh: "国际通商系" },
+  "무역학과": { en: "International Trade", ja: "貿易学科", zh: "国际贸易系" },
+  "회계학과": { en: "Accounting", ja: "会計学科", zh: "会计学系" },
+  "관광경영학과": { en: "Tourism Management", ja: "観光経営学科", zh: "观光经营系" },
+  "호텔경영학과": { en: "Hotel Management", ja: "ホテル経営学科", zh: "酒店管理系" },
+  "행정학과": { en: "Public Administration", ja: "行政学科", zh: "行政学系" },
+  "정치외교학과": { en: "Political Science & Diplomacy", ja: "政治外交学科", zh: "政治外交系" },
+  "법학과": { en: "Law", ja: "法学科", zh: "法学系" },
+  "사회학과": { en: "Sociology", ja: "社会学科", zh: "社会学系" },
+  "사회복지학과": { en: "Social Welfare", ja: "社会福祉学科", zh: "社会福利系" },
+  "심리학과": { en: "Psychology", ja: "心理学科", zh: "心理学系" },
+  "미디어커뮤니케이션학과": { en: "Media & Communication", ja: "メディアコミュニケーション学科", zh: "媒体传播系" },
+  "언론정보학과": { en: "Journalism & Mass Comm.", ja: "言論情報学科", zh: "新闻传播系" },
+  "광고홍보학과": { en: "Advertising & PR", ja: "広告広報学科", zh: "广告公关系" },
+  "국어국문학과": { en: "Korean Language & Literature", ja: "国語国文学科", zh: "韩国语文学系" },
+  "영어영문학과": { en: "English Language & Literature", ja: "英語英文学科", zh: "英语英文系" },
+  "일어일문학과": { en: "Japanese Language & Literature", ja: "日本語日本文学科", zh: "日语日文系" },
+  "중어중문학과": { en: "Chinese Language & Literature", ja: "中国語中国文学科", zh: "中文系" },
+  "사학과": { en: "History", ja: "史学科", zh: "历史学系" },
+  "철학과": { en: "Philosophy", ja: "哲学科", zh: "哲学系" },
+  "국제학부": { en: "International Studies", ja: "国際学部", zh: "国际学部" },
+  "자유전공학부": { en: "Liberal Studies", ja: "自由専攻学部", zh: "自由专业学部" },
+  "의예과": { en: "Pre-Medicine", ja: "医予科", zh: "医学预科" },
+  "의학과": { en: "Medicine", ja: "医学科", zh: "医学系" },
+  "치의예과": { en: "Pre-Dentistry", ja: "歯医予科", zh: "牙医预科" },
+  "한의예과": { en: "Pre-Korean Medicine", ja: "韓医予科", zh: "韩医预科" },
+  "수의예과": { en: "Pre-Veterinary Medicine", ja: "獣医予科", zh: "兽医预科" },
+  "약학과": { en: "Pharmacy", ja: "薬学科", zh: "药学系" },
+  "간호학과": { en: "Nursing", ja: "看護学科", zh: "护理学系" },
+  "물리치료학과": { en: "Physical Therapy", ja: "理学療法学科", zh: "物理治疗系" },
+  "작업치료학과": { en: "Occupational Therapy", ja: "作業療法学科", zh: "作业治疗系" },
+  "임상병리학과": { en: "Clinical Laboratory Science", ja: "臨床病理学科", zh: "临床病理系" },
+  "방사선학과": { en: "Radiological Science", ja: "放射線学科", zh: "放射线学系" },
+  "치위생학과": { en: "Dental Hygiene", ja: "歯科衛生学科", zh: "口腔卫生系" },
+  "응급구조학과": { en: "Emergency Medical Services", ja: "救急救助学科", zh: "急救医疗系" },
+  "식품영양학과": { en: "Food & Nutrition", ja: "食品栄養学科", zh: "食品营养系" },
+  "수학과": { en: "Mathematics", ja: "数学科", zh: "数学系" },
+  "통계학과": { en: "Statistics", ja: "統計学科", zh: "统计学系" },
+  "물리학과": { en: "Physics", ja: "物理学科", zh: "物理学系" },
+  "화학과": { en: "Chemistry", ja: "化学科", zh: "化学系" },
+  "교육학과": { en: "Education", ja: "教育学科", zh: "教育学系" },
+  "유아교육과": { en: "Early Childhood Education", ja: "幼児教育科", zh: "幼儿教育系" },
+  "초등교육과": { en: "Elementary Education", ja: "初等教育科", zh: "初等教育系" },
+  "체육교육과": { en: "Physical Education", ja: "体育教育科", zh: "体育教育系" },
+  "시각디자인학과": { en: "Visual Design", ja: "視覚デザイン学科", zh: "视觉传达设计系" },
+  "산업디자인학과": { en: "Industrial Design", ja: "産業デザイン学科", zh: "工业设计系" },
+  "디자인학과": { en: "Design", ja: "デザイン学科", zh: "设计学系" },
+  "연극영화학과": { en: "Theater & Film", ja: "演劇映画学科", zh: "戏剧电影系" },
+  "음악학과": { en: "Music", ja: "音楽学科", zh: "音乐学系" },
+  "실용음악학과": { en: "Applied Music", ja: "実用音楽学科", zh: "实用音乐系" },
+};
+
+const INLINE_TOKENS = [
+  ["학생부교과", { en: "GPA Track", ja: "学生簿教科", zh: "学生簿教科" }],
+  ["학생부종합", { en: "Holistic Track", ja: "学生簿総合", zh: "学生簿综合" }],
+  ["지역균형", { en: "Regional Balance", ja: "地域均衡", zh: "地区均衡" }],
+  ["일반전형", { en: "General Track", ja: "一般選考", zh: "普通招生" }],
+  ["교과전형", { en: "GPA Track", ja: "教科選考", zh: "教科招生" }],
+  ["종합전형", { en: "Holistic Track", ja: "総合選考", zh: "综合招生" }],
+  ["논술전형", { en: "Essay Track", ja: "論述選考", zh: "论述招生" }],
+  ["실기전형", { en: "Practical Track", ja: "実技選考", zh: "实技招生" }],
+  ["수시", { en: "Early", ja: "随時", zh: "随时" }],
+  ["정시", { en: "Regular", ja: "定時", zh: "定时" }],
+  ["교과", { en: "GPA", ja: "教科", zh: "教科" }],
+  ["종합", { en: "Holistic", ja: "総合", zh: "综合" }],
+  ["논술", { en: "Essay", ja: "論述", zh: "论述" }],
+  ["실기", { en: "Practical", ja: "実技", zh: "实技" }],
+  ["수능", { en: "CSAT", ja: "修能", zh: "高考" }],
+  ["서울특별시", { en: "Seoul", ja: "ソウル特別市", zh: "首尔特别市" }],
+  ["부산광역시", { en: "Busan", ja: "釜山広域市", zh: "釜山广域市" }],
+  ["대구광역시", { en: "Daegu", ja: "大邱広域市", zh: "大邱广域市" }],
+  ["인천광역시", { en: "Incheon", ja: "仁川広域市", zh: "仁川广域市" }],
+  ["광주광역시", { en: "Gwangju", ja: "光州広域市", zh: "光州广域市" }],
+  ["대전광역시", { en: "Daejeon", ja: "大田広域市", zh: "大田广域市" }],
+  ["울산광역시", { en: "Ulsan", ja: "蔚山広域市", zh: "蔚山广域市" }],
+  ["세종특별자치시", { en: "Sejong", ja: "世宗特別自治市", zh: "世宗特别自治市" }],
+  ["경기도", { en: "Gyeonggi", ja: "京畿道", zh: "京畿道" }],
+  ["강원특별자치도", { en: "Gangwon", ja: "江原特別自治道", zh: "江原特别自治道" }],
+  ["충청북도", { en: "Chungbuk", ja: "忠清北道", zh: "忠清北道" }],
+  ["충청남도", { en: "Chungnam", ja: "忠清南道", zh: "忠清南道" }],
+  ["전북특별자치도", { en: "Jeonbuk", ja: "全北特別自治道", zh: "全北特别自治道" }],
+  ["전라남도", { en: "Jeonnam", ja: "全羅南道", zh: "全罗南道" }],
+  ["경상북도", { en: "Gyeongbuk", ja: "慶尚北道", zh: "庆尚北道" }],
+  ["경상남도", { en: "Gyeongnam", ja: "慶尚南道", zh: "庆尚南道" }],
+  ["제주특별자치도", { en: "Jeju", ja: "済州特別自治道", zh: "济州特别自治道" }],
+  ["캠퍼스", { en: "Campus", ja: "キャンパス", zh: "校区" }],
+  ["국립", { en: "National", ja: "国立", zh: "国立" }],
+  ["사립", { en: "Private", ja: "私立", zh: "私立" }],
+  ["공립", { en: "Public", ja: "公立", zh: "公立" }],
+  ["공식 홈페이지", { en: "Official Website", ja: "公式サイト", zh: "官方网站" }],
+  ["대학 입학처", { en: "Admissions Office", ja: "大学入試処", zh: "大学招生办" }],
+  ["입시결과", { en: "Admissions", ja: "入試結果", zh: "录取结果" }],
+  ["입결", { en: "Cutoffs", ja: "入試結果", zh: "录取线" }],
+  ["모집요강", { en: "Guidelines", ja: "募集要項", zh: "招生简章" }],
+];
+
+function applyDynamicPatterns(text, locale) {
+  let out = text;
+
+  // 2026학년도 -> AY 2026 / 2026年度 / 2026学年
+  out = out.replace(/(\d{4})\s*학년도/g, (_, y) =>
+    locale === "en" ? `AY ${y}` : locale === "ja" ? `${y}年度` : `${y}学年`
+  );
+
+  // 2페이지 / 2 페이지 -> Page 2 / 2ページ / 第2页
+  out = out.replace(/(\d+)\s*페이지/g, (_, n) =>
+    locale === "en" ? `Page ${n}` : locale === "ja" ? `${n}ページ` : `第${n}页`
+  );
+
+  // 총 N건 / N건 -> N results / N件 / N条
+  out = out.replace(/총\s*([\d,]+)\s*건/g, (_, n) =>
+    locale === "en" ? `${n} results` : locale === "ja" ? `計${n}件` : `共${n}条`
+  );
+  out = out.replace(/([\d,]+)\s*건/g, (_, n) =>
+    locale === "en" ? `${n} results` : locale === "ja" ? `${n}件` : `${n}条`
+  );
+
+  // N개 대학 -> N universities / N校 / N所大学
+  out = out.replace(/([\d,]+)\s*개\s*대학/g, (_, n) =>
+    locale === "en" ? `${n} universities` : locale === "ja" ? `${n}校` : `${n}所大学`
+  );
+
+  // N개 -> N / N件 / N个
+  out = out.replace(/([\d,]+)\s*개/g, (_, n) =>
+    locale === "en" ? `${n}` : locale === "ja" ? `${n}件` : `${n}个`
+  );
+
+  // N명 -> N seats / N名 / N人
+  out = out.replace(/([\d,]+)\s*명/g, (_, n) =>
+    locale === "en" ? `${n}` : locale === "ja" ? `${n}名` : `${n}人`
+  );
+
+  // N위 -> #N / N位 / 第N名
+  out = out.replace(/([\d,]+)\s*위/g, (_, n) =>
+    locale === "en" ? `#${n}` : locale === "ja" ? `${n}位` : `第${n}名`
+  );
+
+  // N표 -> N votes / N票 / N票
+  out = out.replace(/([\d,]+)\s*표/g, (_, n) =>
+    locale === "en" ? `${n} votes` : locale === "ja" ? `${n}票` : `${n}票`
+  );
+
+  // 3.45등급 / 3.45 등급 -> Grade 3.45 / 3.45等級 / 3.45等级
+  out = out.replace(/(\d+(?:\.\d+)?)\s*등급/g, (_, n) =>
+    locale === "en" ? `Grade ${n}` : locale === "ja" ? `${n}等級` : `${n}等级`
+  );
+
+  // 상위 N% -> Top N% / 上位N% / 前N%
+  out = out.replace(/상위\s*(\d+(?:\.\d+)?)%/g, (_, n) =>
+    locale === "en" ? `Top ${n}%` : locale === "ja" ? `上位${n}%` : `前${n}%`
+  );
+
+  // N만원 -> N0k KRW / N万ウォン / N万韩元
+  out = out.replace(/([\d,.]+)\s*만원/g, (_, n) =>
+    locale === "en" ? `${n}0k KRW` : locale === "ja" ? `${n}万ウォン` : `${n}万韩元`
+  );
+
+  // N점 -> N pts / N点 / N分
+  out = out.replace(/([\d,.]+)\s*점/g, (_, n) =>
+    locale === "en" ? `${n} pts` : locale === "ja" ? `${n}点` : `${n}分`
+  );
+
+  return out;
+}
+
+/**
+ * Translates any Korean UI text, university name, major name, or dynamic count/grade string
+ * into the target locale ("en" | "ja" | "zh").
+ */
+export function translateText(raw, locale) {
+  if (!raw || locale === "ko") return raw;
+  if (!/[가-힣]/.test(raw)) return raw;
+
+  const trimmed = raw.trim();
+  if (!trimmed) return raw;
+
+  // 1. Exact phrase match
+  const exactPhrase = FULL_UI_PHRASES[trimmed]?.[locale];
+  if (exactPhrase !== undefined) {
+    return raw.replace(trimmed, exactPhrase);
+  }
+
+  // 2. Exact major match
+  const exactMajor = MAJOR_TERMS[trimmed]?.[locale];
+  if (exactMajor) {
+    return raw.replace(trimmed, exactMajor);
+  }
+
+  // 3. University name replacement (covers all 363 Korean universities + aliases)
+  let out = replaceUniversityNamesInText(raw, locale);
+
+  // 4. Dynamic numeric/unit patterns (2026학년도, 12명, 3.45등급, 2페이지, 1위, etc.)
+  out = applyDynamicPatterns(out, locale);
+
+  // 5. Common inline major names if Hangul still remains
+  if (/[가-힣]/.test(out)) {
+    for (const [ko, map] of Object.entries(MAJOR_TERMS)) {
+      if (out.includes(ko) && map[locale]) {
+        out = out.split(ko).join(map[locale]);
+        if (!/[가-힣]/.test(out)) break;
+      }
+    }
+  }
+
+  // 6. Common inline tokens (regions, tracks, labels)
+  if (/[가-힣]/.test(out)) {
+    for (const [ko, map] of INLINE_TOKENS) {
+      if (out.includes(ko) && map[locale]) {
+        out = out.split(ko).join(map[locale]);
+        if (!/[가-힣]/.test(out)) break;
+      }
+    }
+  }
+
+  return out;
+}
