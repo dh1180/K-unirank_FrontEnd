@@ -9,7 +9,7 @@ import { Icon } from "@/components/Icon";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 
-export const metadata = pageMetadata("대학 선호도 순위 · VS 투표 결과", "사용자 대학 VS 투표를 바탕으로 집계한 대학 선호도 순위를 확인하세요. 공식 대학평가나 입결 순위와 구분하여 투표 수와 선호도를 비교할 수 있습니다.", "/ranking/");
+export const metadata = pageMetadata("대학 선호도 순위 · VS 투표 결과", "사용자 VS 투표로 집계한 대학 선호도와 투표 수를 비교하세요. 공식 대학평가·입결 순위와는 다릅니다.", "/ranking/");
 export default async function RankingPage() {
   const data = await ranking("overall", 100);
   return (

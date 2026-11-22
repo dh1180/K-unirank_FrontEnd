@@ -329,4 +329,4 @@ export default async function HomePage({
   );
 }
 
-export const metadata = pageMetadata("대학 입결 검색 · 수시·정시 입시결과", "전국 대학·학과별 수시·정시 입결을 검색하세요. 공개된 50%·70% 컷, 모집인원, 경쟁률을 원문 출처와 함께 확인하고 내신 등급과 비교할 수 있습니다.", "/");
+export const metadata = pageMetadata("대학 입결 검색 · 수시·정시 입시결과", "전국 대학·학과별 수시·정시 입결을 검색하고 50%·70% 컷, 경쟁률과 원문 출처를 확인하세요.", "/");

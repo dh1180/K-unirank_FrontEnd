@@ -10,7 +10,7 @@ import { Pagination } from "@/components/Pagination";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { Icon } from "@/components/Icon";
 
-export const metadata = pageMetadata("내신 등급으로 학과 찾기 · 입결 비교", "9등급제 내신 등급을 공개된 수시 교과·종합 입시결과와 비교하세요. 대학·학과별 50%·70% 컷과 차이를 확인할 수 있으며 합격을 보장하는 예측은 아닙니다.", "/admissions/compare/");
+export const metadata = pageMetadata("내신 등급으로 학과 찾기 · 입결 비교", "9등급제 내신을 수시 교과·종합의 공개 50%·70% 컷과 비교하세요. 합격을 보장하는 예측은 아닙니다.", "/admissions/compare/");
 type Search = {
   grade?: string;
   year?: string;

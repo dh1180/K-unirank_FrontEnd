@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!/^[1-9]\d*$/.test(id)) return { title: "대학별 입시결과" };
   const university = await getUniversity(Number(id));
   if (!university) return { title: "대학별 입시결과", robots: { index: false, follow: true } };
-  return pageMetadata(`${university.name} 입결 · 수시·정시 입시결과`, `${university.name}의 학과·전형별 수시·정시 입결, 공개된 50%·70% 컷, 모집인원과 경쟁률을 원문 출처와 함께 확인하세요.`, `/admissions/university/${id}/`);
+  return pageMetadata(`${university.name} 입결 · 수시·정시 입시결과`, `${university.name}의 학과·전형별 수시·정시 입결과 공개 50%·70% 컷, 경쟁률·출처를 확인하세요.`, `/admissions/university/${id}/`);
 }
 type Props = {
   params: Promise<{ id: string }>;
