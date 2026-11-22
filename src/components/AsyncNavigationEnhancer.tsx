@@ -45,8 +45,16 @@ export function AsyncNavigationEnhancer() {
       const nextUrl = `${targetPath}${query ? `?${query}` : ""}${nextHash}`;
 
       startTransition(() => {
-        router.push(nextUrl, { scroll: !preservePosition });
+        router.push(nextUrl, { scroll: !preservePosition && !hash });
       });
+
+      if (!preservePosition && hash) {
+        requestAnimationFrame(() => {
+          document
+            .getElementById(hash)
+            ?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
     };
 
     document.addEventListener("submit", onSubmit);
