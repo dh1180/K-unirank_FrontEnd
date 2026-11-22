@@ -11,6 +11,7 @@ import { Icon } from "@/components/Icon";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 import {FavoriteButton} from "@/components/FavoriteButton";
+import { UniversityLocations } from "@/components/UniversityLocations";
 
 type Props = { params: Promise<{ id: string }> };
 function parseId(id: string) {
@@ -76,24 +77,10 @@ export default async function UniversityDetailPage({ params }: Props) {
             {data.universityType ?? "대학 유형 정보 없음"}
           </p>
         </div>
-        <Link className="button primary admission-cta" href={`/admissions/university/${id}/`}>
-          입시결과 보기 <Icon name="arrow" size={18} />
-        </Link>
-      </section>
-      {process.env.MEMBER_FRONTEND_ENABLED==="true"&&<FavoriteButton universityId={id}/>}
-      <section className="panel university-facts">
-        <h2>대학 정보</h2>
-        <dl className="metric-grid">
-          <div>
-            <dt>주소</dt>
-            <dd>{data.address ?? "미등록"}</dd>
-          </div>
-          <div>
-            <dt>설립 구분</dt>
-            <dd>{data.establishmentType ?? "미등록"}</dd>
-          </div>
-        </dl>
-        <div className="university-profile-actions">
+        <div className="profile-hero-actions">
+          <Link className="button primary admission-cta" data-ga-event="admission_open_from_university" data-ga-param-university={data.name} href={`/admissions/university/${id}/`}>
+            입시결과 보기 <Icon name="arrow" size={18} />
+          </Link>
           {data.homepageUrl?.startsWith("https://") ||
           data.homepageUrl?.startsWith("http://") ? (
             <a
@@ -107,16 +94,10 @@ export default async function UniversityDetailPage({ params }: Props) {
               대학 공식 홈페이지 ↗
             </a>
           ) : null}
-          <Link
-            className="button primary admission-cta"
-            data-ga-event="admission_open_from_university"
-            data-ga-param-university={data.name}
-            href={`/admissions/university/${id}/`}
-          >
-            이 대학 입시결과 보기 →
-          </Link>
+          {process.env.MEMBER_FRONTEND_ENABLED==="true"&&<FavoriteButton universityId={id}/>}
         </div>
       </section>
+      <UniversityLocations university={data}/>
       <DisplayAd />
       <UniversityOverview id={id} name={data.name} data={overview} />
     </div>
