@@ -4181,7 +4181,8 @@ input::placeholder {
 .account-empty {padding:35px 15px;text-align:center;background:#fafaff;border-radius:15px;}
 .account-empty h3 {font-size:18px;}
 .account-empty p {color:var(--muted);margin:12px 0 20px;}
-.login-layout {display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;max-width:980px;margin:45px auto;}
+.login-layout {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:70px;align-items:center;width:100%;max-width:980px;min-width:0;margin:45px auto;}
+.login-layout > section {min-width:0;max-width:100%;overflow-wrap:anywhere;}
 .login-intro h1 {font-size:clamp(30px,3.5vw,43px);line-height:1.4;letter-spacing:-1.5px;}
 .login-intro>p:not(.eyebrow) {font-size:16px;color:var(--muted);line-height:1.9;margin:25px 0;}
 .login-features {display:grid;gap:12px;color:var(--brand);font-size:14px;font-weight:650;}
@@ -4189,9 +4190,10 @@ input::placeholder {
 .login-card {padding:36px;}
 .login-card h2 {font-size:30px;margin:10px 0;}
 .login-card>p {color:var(--muted);font-size:13px;line-height:1.8;}
-.login-card .member-form {margin:28px 0 20px;max-width:none;}
+.login-card .member-form {margin:28px 0 20px;width:100%;min-width:0;max-width:none;}
 .login-card .member-form label {font-size:14px;font-weight:700;}
-.login-card .member-form input {min-height:48px;font-size:16px;}
+.login-card .member-form input {width:100%;min-width:0;max-width:100%;min-height:48px;font-size:16px;}
+.login-card .member-form button,.login-card .button {min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
 .admin-stats {display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
 .admin-stats .panel {margin:0;padding:26px;}
 .admin-stats strong {display:block;font-size:34px;margin-top:14px;letter-spacing:-1px;}
@@ -4214,9 +4216,9 @@ input::placeholder {
  .account-list li {align-items:flex-start;flex-wrap:wrap;}
  .account-list .actions {padding-left:0;}
  .account-school strong {font-size:16px;}
- .login-layout {grid-template-columns:1fr;gap:24px;margin:12px 0;}
+ .login-layout {grid-template-columns:minmax(0,1fr);gap:24px;margin:12px auto;}
  .login-intro h1 {font-size:30px;}.login-intro>p:not(.eyebrow) {margin:15px 0;}
- .login-features {display:none;}.login-card {padding:25px;}
+ .login-features {display:none;}.login-card {padding:clamp(18px,5vw,25px);margin-bottom:0;}
  .admin-stats {grid-template-columns:1fr 1fr;gap:12px;}
  .admin-stats .panel {padding:20px;}.admin-stats strong {font-size:27px;}
  .admin-detail-grid {grid-template-columns:1fr;}
@@ -4309,5 +4311,5 @@ input::placeholder {
 .kakao-login { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 48px; padding: .8rem 1rem; border-radius: 10px; background: #fee500; color: #191919; font-weight: 600; text-decoration: none; }
 .kakao-login:hover { background: #f5dc00; }
 .kakao-login:focus-visible { outline: 3px solid #3157e5; outline-offset: 3px; }
-.login-divider { display: flex; align-items: center; gap: .8rem; margin: 1.25rem 0; color: #526078; font-size: .85rem; }
-.login-divider::before, .login-divider::after { content: ""; height: 1px; flex: 1; background: #dce2ec; }
+.login-divider { display: flex; align-items: center; gap: .8rem; margin: 1.25rem 0; color: #526078; font-size: .85rem; text-align: center; line-height: 1.5; }
+.login-divider::before, .login-divider::after { content: ""; height: 1px; flex: 1; min-width: 0; background: #dce2ec; }
