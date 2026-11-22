@@ -982,6 +982,11 @@ export const FULL_UI_PHRASES = {
     ja: "ID・パスワードをご確認いただくか、再度ログインしてください。",
     zh: "请检查账号密码或重新登录。",
   },
+  "6자 이상으로 자유롭게 입력하세요. (아이디와 동일한 비밀번호 제외)": {
+    en: "Enter at least 6 characters (cannot be identical to your username).",
+    ja: "6文字以上で自由に入力してください（IDと同一のパスワードは不可）。",
+    zh: "请输入至少6位密码（不可与用户名完全相同）。",
+  },
   "8자 이상으로 입력하세요. 아이디와 비슷하거나 흔한 비밀번호, 숫자로만 된 비밀번호는 사용할 수 없습니다.": {
     en: "Use at least 8 characters. Avoid common, numeric-only, or username-like passwords.",
     ja: "8文字以上で入力してください。IDに似たパスワード、よくあるパスワード、数字のみのパスワードは使用できません。",

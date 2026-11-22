@@ -16,9 +16,9 @@ export default function Register(){
  <form className="member-form" onSubmit={submit}>
  <label htmlFor="register-name">아이디</label><input id="register-name" name="username" autoComplete="username" maxLength={150} required/>
  <label htmlFor="register-email">이메일 (선택)</label><input id="register-email" name="email" type="email" autoComplete="email" maxLength={254}/>
- <label htmlFor="register-password">비밀번호</label><input id="register-password" name="password" type="password" autoComplete="new-password" minLength={8} maxLength={256} required/>
- <p className="help">8자 이상으로 입력하세요. 아이디와 비슷하거나 흔한 비밀번호, 숫자로만 된 비밀번호는 사용할 수 없습니다.</p>
- <label htmlFor="register-confirm">비밀번호 확인</label><input id="register-confirm" name="passwordConfirm" type="password" autoComplete="new-password" minLength={8} maxLength={256} required/>
+ <label htmlFor="register-password">비밀번호</label><input id="register-password" name="password" type="password" autoComplete="new-password" minLength={6} maxLength={256} required/>
+ <p className="help">6자 이상으로 자유롭게 입력하세요. (아이디와 동일한 비밀번호 제외)</p>
+ <label htmlFor="register-confirm">비밀번호 확인</label><input id="register-confirm" name="passwordConfirm" type="password" autoComplete="new-password" minLength={6} maxLength={256} required/>
  <button className="button primary" disabled={busy}>{busy?"가입 중...":"가입하고 시작하기"}</button></form>
  {error&&<p className="notice" role="alert">{error}</p>}<p><Link href="/login/">이미 계정이 있다면 로그인 →</Link></p></section>;
 }
