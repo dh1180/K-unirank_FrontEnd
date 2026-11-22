@@ -669,6 +669,319 @@ export const FULL_UI_PHRASES = {
   "공시 지표 목록을 불러오지 못했어요.": { en: "Could not load indicators list.", ja: "公示指標一覧を読み込めませんでした。", zh: "无法加载公示指标列表。" },
   "아직 표시할 순위가 없어요.": { en: "No rankings to display yet.", ja: "まだ表示できる順位がありません。", zh: "暂无可显示的排名。" },
   "이 조건에 해당하는 자료가 없습니다.": { en: "No data matches these criteria.", ja: "この条件に該当するデータがありません。", zh: "没有符合此条件的数据。" },
+
+  // Compare, Universities, Rankings Hub, AI Gate, VS & Remaining Full-Site Strings
+  "검색 조건 더 설정하기": { en: "More Search Filters", ja: "検索条件をさらに設定", zh: "更多筛选条件" },
+  "비교 범위": { en: "Compare Range", ja: "比較範囲", zh: "对比范围" },
+  "전형 범위": { en: "Track Scope", ja: "選考範囲", zh: "招生类型范围" },
+  "학과 검색": { en: "Major Search", ja: "学科検索", zh: "专业搜索" },
+  "학과 찾아보기": { en: "Find Majors", ja: "学科を探す", zh: "查找专业" },
+  "학과 입시결과": { en: "Major Admissions", ja: "学科入試結果", zh: "专业录取结果" },
+  "지역": { en: "Region", ja: "地域", zh: "地区" },
+  "전체 지역": { en: "All Regions", ja: "全国", zh: "全部地区" },
+  "대학 이름": { en: "University Name", ja: "大学名", zh: "大学名称" },
+  "대학 검색": { en: "Search Universities", ja: "大学検索", zh: "搜索大学" },
+  "대학 요약 최소 표본": { en: "Min. Samples per Univ.", ja: "大学要約の最小標本", zh: "大学汇总最少样本" },
+  "정확한 대학명, 쉼표로 최대 10곳": {
+    en: "Exact university names, up to 10 comma-separated",
+    ja: "正確な大学名（カンマ区切りで最大10校）",
+    zh: "输入完整大学名，逗号分隔最多10所",
+  },
+  "평균등급을 입력하면 비슷한 입결의 학과를 확인할 수 있어요.": {
+    en: "Enter your average GPA grade to discover matching majors.",
+    ja: "平均等級を入力すると、近い入試結果の学科を確認できます。",
+    zh: "输入平均等级即可查看录取线相近的专业。",
+  },
+  "70% 컷 우선 · 없으면 50% 컷": {
+    en: "70% Cut first · 50% Cut fallback",
+    ja: "70%カット優先・なければ50%カット",
+    zh: "优先70%线 · 无则用50%线",
+  },
+  "합격 가능성 예측이 아닌 과거 공개 입결과의 단순 비교입니다.": {
+    en: "Simple comparison with past published cutoffs, not an admission prediction.",
+    ja: "合格可能性の予測ではなく、過去の公式入試結果との単純比較です。",
+    zh: "并非录取概率预测，仅与历年官方公开录取线作参考对比。",
+  },
+  "내신 평균등급": { en: "Average GPA Grade", ja: "内申平均等級", zh: "内申平均等级" },
+  "평균등급 보기": { en: "View Average Grade", ja: "平均等級を見る", zh: "查看平均等级" },
+  "대학 정보 · 입시결과": { en: "University Info · Admissions", ja: "大学情報・入試結果", zh: "大学信息 · 录取结果" },
+  "대학 정보 보기 →": { en: "View University Info →", ja: "大学情報を見る →", zh: "查看大学详情 →" },
+  "대학 공식 홈페이지 ↗": { en: "Official Website ↗", ja: "大学公式サイト ↗", zh: "大学官方网站 ↗" },
+  "공개 입시결과 전체 보기 →": { en: "View All Published Cutoffs →", ja: "公式入試結果をすべて見る →", zh: "查看全部公开录取结果 →" },
+  "전체 결과 보기": { en: "View All Results", ja: "すべての結果を見る", zh: "查看全部结果" },
+  "전체 대학 비교 →": { en: "Compare All Universities →", ja: "全大学を比較 →", zh: "对比全部大学 →" },
+  "전형별 입결 →": { en: "Cutoffs by Track →", ja: "選考別入試結果 →", zh: "按类型查看录取线 →" },
+  "학과별 입결·원문 출처 보기 →": { en: "View Major Cutoffs & Sources →", ja: "学科別入試結果・出典を見る →", zh: "查看专业录取线与来源 →" },
+  "대학별 입결 요약": { en: "University Cutoffs Summary", ja: "大学別入試結果要約", zh: "各大学录取汇总" },
+  "대학별 비교": { en: "Compare by University", ja: "大学別比較", zh: "按大学对比" },
+  "입결 정보 보기": { en: "View Admissions Info", ja: "入試結果情報を見る", zh: "查看录取信息" },
+  "취업, 비용, 장학, 생활·교육 환경을 같은 연도 기준으로 살펴보세요.": {
+    en: "Compare employment, cost, scholarships, campus life, and faculty within the same year.",
+    ja: "就職・費用・奨学・生活・教育環境を同じ年度基準で比較できます。",
+    zh: "按同一年度标准对比就业、费用、奖学金与校园教育环境。",
+  },
+  "비용": { en: "Cost", ja: "費用", zh: "费用" },
+  "생활": { en: "Campus Life", ja: "生活", zh: "生活" },
+  "교육": { en: "Education", ja: "教育", zh: "教育" },
+  "졸업생 취업 현황": { en: "Graduate employment rate", ja: "卒業生の就職状況", zh: "毕业生就业情况" },
+  "연간 평균 등록금": { en: "Average annual tuition", ja: "年間平均学費", zh: "年均学费" },
+  "재학생 1인당 장학금": { en: "Scholarship per enrolled student", ja: "在学生1人あたり奨学金", zh: "在校生人均奖学金" },
+  "재학생 대비 기숙사 수용 가능 비율": { en: "Dormitory capacity vs. enrollment", ja: "在学生に対する寮収容可能比率", zh: "宿舍可容纳比例" },
+  "학생 1인당 교육 투자 규모": { en: "Education investment per student", ja: "学生1人あたり教育投資規模", zh: "生均教育投入规模" },
+  "전임교원 1명이 담당하는 학생 수": { en: "Students per full-time professor", ja: "専任教員1人が担当する学生数", zh: "每位专任教师负责学生数" },
+  "법정 정원 대비 전임교원 확보 수준": { en: "Full-time faculty vs. statutory quota", ja: "法定定員に対する専任教員確保水準", zh: "专任教师法定定额达标率" },
+  "관심 대학·학과의 입결 조회, 내신 비교, 공식 모집요강 확인을 이용할 수 있습니다.": {
+    en: "Search saved universities & majors, compare GPA cutoffs, and check official guidelines.",
+    ja: "気になる大学・学科の入試結果照会、内申比較、公式募集要項の確認が利用できます。",
+    zh: "可使用收藏大学与专业录取查询、内申对比及官方招生简章核对功能。",
+  },
+  "두 대학 중 더 선호하는 대학을 골라주세요. 선택이 모여 대학 선호도 순위를 만듭니다.": {
+    en: "Pick the university you prefer. Every vote shapes the community preference ranking.",
+    ja: "2つの大学からより好みの大学を選んでください。選択が集まり大学選好度順位が作られます。",
+    zh: "在两所大学中选择您更偏好的一所，每次投票共同决定大学偏好度排名。",
+  },
+  "잘 모르는 대학이라면 건너뛰고 다음 대진에 참여할 수 있어요.": {
+    en: "Not familiar with a university? Skip and move on to the next matchup.",
+    ja: "よく知らない大学ならスキップして次の対戦に参加できます。",
+    zh: "如不熟悉某所大学，可点击跳过进入下一组对决。",
+  },
+  "이 세션의 투표 참여": { en: "Votes in this session:", ja: "このセッションの投票数", zh: "本次会话已投票" },
+  "회": { en: "votes", ja: "回", zh: "次" },
+  "건너뛰고 다음 대진": { en: "Skip Matchup", ja: "スキップして次へ", zh: "跳过本组对决" },
+  "건너뛰기": { en: "Skip", ja: "スキップ", zh: "跳过" },
+  "현재 순위 보기": { en: "View Live Ranking", ja: "現在の順位を見る", zh: "查看当前排名" },
+  "대학 투표 참여하기 →": { en: "Start VS Voting →", ja: "大学投票に参加する →", zh: "立即参与大学投票 →" },
+  "사용자 선호도를 비교하는 투표입니다. 공식 대학 평가나 합격 가능성을 의미하지 않습니다.": {
+    en: "Community preference vote only. Does not represent official university ratings or admission odds.",
+    ja: "ユーザー選好度を比較する投票です。公式大学評価や合格可能性を意味するものではありません。",
+    zh: "本投票仅反映用户偏好度，不代表官方大学评价或录取概率。",
+  },
+  "사용자 VS 투표 기반 선호도입니다. 공식 대학평가나 입결 순위와는": {
+    en: "Built from community VS votes. Separate from official rankings and cutoffs.",
+    ja: "ユーザーVS投票に基づく選好度です。公式大学評価・入試順位とは",
+    zh: "基于用户VS投票的偏好度，与官方评价和录取排名",
+  },
+  "다릅니다.": { en: "", ja: "異なります。", zh: "不同。" },
+  "카카오 로그인": { en: "Sign in with Kakao", ja: "Kakaoでログイン", zh: "使用 Kakao 登录" },
+  "로그인하고 내 관심 목록 보기 →": { en: "Sign in to View Saved List →", ja: "ログインしてお気に入りを見る →", zh: "登录查看收藏列表 →" },
+  "로그인하고 비교하기": { en: "Sign in to Compare", ja: "ログインして比較", zh: "登录并对比" },
+  "다시 로그인 →": { en: "Sign In Again →", ja: "再ログイン →", zh: "重新登录 →" },
+  "관리자 페이지 →": { en: "Admin Console →", ja: "管理者ページ →", zh: "管理后台 →" },
+  "공시 출처 ↗": { en: "Disclosure Source ↗", ja: "公示出典 ↗", zh: "公示来源 ↗" },
+  "출처 ↗": { en: "Source ↗", ja: "出典 ↗", zh: "来源 ↗" },
+  "총": { en: "Total", ja: "計", zh: "共" },
+  "최신": { en: "Latest", ja: "最新", zh: "最新" },
+  "개 대학": { en: "universities", ja: "校", zh: "所大学" },
+  "건의": { en: "of", ja: "件の", zh: "条" },
+  "페이지 이동": { en: "Pagination", ja: "ページ移動", zh: "分页导航" },
+  "가입 중...": { en: "Signing up...", ja: "登録中...", zh: "正在注册..." },
+  "등록 중...": { en: "Saving...", ja: "登録中...", zh: "正在保存..." },
+  "인증 중...": { en: "Verifying...", ja: "認証中...", zh: "正在验证..." },
+  "검색 중입니다. 잠시 기다려 주세요.": { en: "Searching, please wait...", ja: "検索中です。しばらくお待ちください。", zh: "正在搜索，请稍候…" },
+  "같은 기준과 연도의 공개 자료를 비교합니다.": {
+    en: "Compares official data using the same criteria and year.",
+    ja: "同じ基準と年度の公式データを比較しています。",
+    zh: "采用相同标准与年度的官方数据进行对比。",
+  },
+  "공개 자료 확인": { en: "Verify Official Data", ja: "公式データ確認", zh: "核对官方数据" },
+  "등급·백분위별로 구분": { en: "Separated by Grade / Percentile", ja: "等級・百分位別に区分", zh: "按等级与百分位分类" },
+  "대학·학과별 모집인원, 경쟁률과 공개 입시결과": {
+    en: "Quota, competition rates, and official cutoffs by university & major",
+    ja: "大学・学科別の募集人員、競争率と公式入試結果",
+    zh: "各大学与专业招生人数、竞争率及官方录取结果",
+  },
+  "조건에 맞는 결과가 없어요. 입결 지표 필터를 해제해 보세요.": {
+    en: "No results found. Try turning off the cutoff-only filter.",
+    ja: "条件に合う結果がありません。入試指標フィルターを解除してみてください。",
+    zh: "没有符合条件的结果，请尝试关闭“仅看有分数线”筛选。",
+  },
+  "조건에 맞는 결과가 없어요. 검색어·전형·학년도 조건을 변경하거나": {
+    en: "No results found. Try changing your search, track, or year, or",
+    ja: "条件に合う結果がありません。検索語・選考・年度を変更するか、",
+    zh: "没有符合条件的结果，请更改搜索词、招生类型或学年，或",
+  },
+  "입결 지표 필터를 해제해 보세요.": {
+    en: "turn off the cutoff-only filter.",
+    ja: "入試指標フィルターを解除してみてください。",
+    zh: "关闭分数线筛选。",
+  },
+  "조건에 맞는 공개 자료가 없어요. 연도나 검색 조건을 변경해 주세요.": {
+    en: "No published data matches these filters. Please adjust the year or query.",
+    ja: "条件に合う公開データがありません。年度や検索条件を変更してください。",
+    zh: "没有符合条件的公开数据，请更改年份或搜索条件。",
+  },
+  "조건에 맞는 대학 요약이 없어요. 최소 표본 수를 낮춰 보세요.": {
+    en: "No university summaries match. Try lowering the minimum sample count.",
+    ja: "条件に合う大学要約がありません。最小標本数を下げてみてください。",
+    zh: "没有符合条件的大学汇总，请调低最少样本数。",
+  },
+  "조건에 맞는 학과가 없어요. 비교 범위를 넓혀 보세요.": {
+    en: "No matching majors found. Try widening the comparison range.",
+    ja: "条件に合う学科がありません。比較範囲を広げてみてください。",
+    zh: "没有符合条件的专业，请放宽对比范围。",
+  },
+  "현재 확인할 수 있는 공식 공시 지표가 없습니다.": {
+    en: "No official disclosure indicators are currently available.",
+    ja: "現在確認できる公式公示指標がありません。",
+    zh: "当前暂无可查看的官方公示指标。",
+  },
+  "대학 유형 정보 없음": { en: "Institution type unavailable", ja: "大学類型情報なし", zh: "暂无学校类型信息" },
+  "지역 정보 없음": { en: "Region unavailable", ja: "地域情報なし", zh: "暂无地区信息" },
+  "지역 미등록": { en: "Region unlisted", ja: "地域未登録", zh: "未登记地区" },
+  "지역 미상": { en: "Unknown region", ja: "地域不明", zh: "地区未知" },
+  "관심 대학과 학과를 저장하고": { en: "Save your favorite universities & majors", ja: "お気に入り大学・学科を保存して", zh: "收藏心仪的大学与专业" },
+  "이어서 시작하세요.": { en: "and pick up where you left off.", ja: "続きから始めましょう。", zh: "随时继续您的择校探索。" },
+  "나의 대학 탐색,": { en: "Your University Journey,", ja: "あなたの大学探し、", zh: "您的韩国择校之旅，" },
+  "나의 다음 캠퍼스": { en: "My Next Campus", ja: "次のキャンパスへ", zh: "我的下一站校园" },
+  "나의 다음 탐색": { en: "Continue Exploring", ja: "次の検索へ", zh: "继续探索" },
+  "기존 계정 그대로": { en: "Use Existing Account", ja: "既存アカウントでログイン", zh: "使用已有账号" },
+  "기존 K-unirank 아이디로 로그인하세요.": { en: "Sign in with your K-unirank username.", ja: "既存のK-unirank IDでログインしてください。", zh: "请使用已有 K-unirank 账号登录。" },
+  "관심 대학 목록에서 2~3곳을 선택해 주세요.": { en: "Select 2–3 saved universities to compare.", ja: "お気に入り大学から2〜3校を選択してください。", zh: "请从收藏大学中选择2～3所进行对比。" },
+  "관심 대학과 학과를 모아두고, 나의 입시 탐색을 이어가세요.": {
+    en: "Keep your saved universities and majors organized in one place.",
+    ja: "お気に入りの大学や学科をまとめて、入試検索を続けましょう。",
+    zh: "集中管理您收藏的大学与专业，随时继续查分对比。",
+  },
+  "관심 대학을 저장하고 나의 탐색 기록을 이어가세요.": {
+    en: "Save universities and track your exploration history.",
+    ja: "お気に入り大学を保存して検索履歴を引き継ぎましょう。",
+    zh: "收藏大学并同步您的浏览与投票记录。",
+  },
+  "모아둔 관심 대학과 학과에서 다음 탐색을 시작하세요.": {
+    en: "Start your next search from your saved universities and majors.",
+    ja: "保存したお気に入り大学・学科から次の検索を始めましょう。",
+    zh: "从已收藏的大学与专业开启下一次查询。",
+  },
+  "선택한 대학 비교": { en: "Compare Selected", ja: "選択した大学を比較", zh: "对比所选大学" },
+  "먼저 대학 상세 페이지에서 관심 대학을 저장해 주세요.": {
+    en: "Save universities from any university profile page first.",
+    ja: "先に大学詳細ページでお気に入り大学を保存してください。",
+    zh: "请先在大学详情页收藏您关注的大学。",
+  },
+  "저장한 대학 2~3곳을 선택해 공개 입결 요약을 비교하세요.": {
+    en: "Pick 2–3 saved universities to compare official cutoff summaries.",
+    ja: "保存した大学から2〜3校を選び、公式入試要約を比較してください。",
+    zh: "选择2～3所已收藏大学对比官方录取汇总。",
+  },
+  "아직 계정에 연결된 투표 기록이 없습니다. 로그인한 상태에서 투표하면 이곳에 표시됩니다.": {
+    en: "No vote history linked to your account yet. Votes cast while signed in will appear here.",
+    ja: "まだアカウントに紐づく投票履歴がありません。ログイン状態で投票するとここに表示されます。",
+    zh: "账号暂无投票记录，登录后参与投票将自动保存于此。",
+  },
+  "관심 대학으로 등록했습니다.": { en: "Added to saved universities.", ja: "お気に入り大学に登録しました。", zh: "已收藏该大学。" },
+  "관심 학과로 등록했습니다.": { en: "Added to saved majors.", ja: "お気に入り学科に登録しました。", zh: "已收藏该专业。" },
+  "로그인 후 관심 목록에 등록할 수 있습니다.": { en: "Sign in to save items.", ja: "ログイン後にお気に入り登録できます。", zh: "登录后即可收藏。" },
+  "로그인 후 내 기록을 확인할 수 있습니다.": { en: "Sign in to view your history.", ja: "ログイン後に履歴を確認できます。", zh: "登录后可查看个人记录。" },
+  "입결 검색어": { en: "Search Keyword", ja: "検索キーワード", zh: "搜索关键词" },
+  "입결 질문": { en: "Admissions Q&A", ja: "入試質問", zh: "录取提问" },
+  "입시 참고": { en: "Admissions Ref", ja: "入試参考", zh: "录取参考" },
+  "AI 입결 검색을 준비하고 있습니다": { en: "Preparing AI Admissions Search", ja: "AI入試検索を準備しています", zh: "正在准备 AI 录取查询" },
+  "지금은 공개된 입결을 검색하거나 내 점수와 직접 비교할 수 있습니다.": {
+    en: "You can browse published cutoffs or compare directly with your grade right now.",
+    ja: "現在は公式入試結果の検索や自分の成績との直接比較をご利用いただけます。",
+    zh: "您现在可以直接查询公开录取线或进行成绩对比。",
+  },
+  "이전 조건을 이어서 검색합니다. 대학·학과·학년도 등을 바꾸거나 새 질문을 시작할 수 있어요.": {
+    en: "Continuing with previous filters. Adjust university, major, or year, or start a new question.",
+    ja: "前の条件を引き継いで検索します。大学・学科・年度を変更するか新しい質問を始められます。",
+    zh: "将继续沿用上一轮条件搜索，您可更改大学、专业或学年，或开启新提问。",
+  },
+  "학과·전형별 공개값의 최솟값과 최댓값입니다. 대학 전체의": {
+    en: "Min–max range of published values across majors & tracks. Not a university-wide",
+    ja: "学科・選考別の公式値の最小〜最大範囲です。大学全体の",
+    zh: "此为各专业与招生类型公开值的最小～最大区间，不代表全校",
+  },
+  "합격선이나 합격 가능성을 뜻하지 않으며, 원문 출처는 개별": {
+    en: "cutoff or admission chance. Original sources are available in each",
+    ja: "合格ラインや合格可能性を示すものではなく、公式出典は個別の",
+    zh: "录取线或录取概率，官方来源请查看具体",
+  },
+  "입결에서 확인할 수 있습니다.": { en: "admission record.", ja: "入試結果で確認できます。", zh: "录取结果明细。" },
+  "공개 결과에 등급·백분위 요약 대상 지표가 없어 범위는 표시하지": {
+    en: "No grade or percentile summary metric in published data, so no range is shown.",
+    ja: "公開結果に等級・百分位の要約指標がないため、範囲は表示",
+    zh: "公开结果中无等级或百分位汇总指标，故不显示区间。",
+  },
+  "않습니다. 환산점수 등 상세 지표는 전체 입결에서 확인하세요.": {
+    en: "Check converted scores and detailed metrics in the full admissions list.",
+    ja: "されません。換算点数など詳細指標は全入試結果でご確認ください。",
+    zh: "换算分等详细指标请在全部录取结果中查看。",
+  },
+  "현재 입결 지표가 공개된 전형 결과가 없습니다. 대학 입학처의 최신": {
+    en: "No tracks with published cutoff metrics yet. Please check the university's latest",
+    ja: "現在、入試指標が公開された選考結果がありません。大学入試処の最新",
+    zh: "当前暂无公开分数线的招生结果，请查看大学招生办最新的",
+  },
+  "모집요강과 입시결과를 확인해 주세요.": {
+    en: "guidelines and admission results.",
+    ja: "募集要項と入試結果をご確認ください。",
+    zh: "招生简章与录取结果。",
+  },
+  "공개된 자료 범위의 판단이며 대학 전체 전형의 전수 검증을 뜻하지 않습니다.": {
+    en: "Based only on published data; does not represent an exhaustive audit of all tracks.",
+    ja: "公開データの範囲での判断であり、大学全選考の全数検証を意味するものではありません。",
+    zh: "仅基于公开数据范围判断，不代表对全校所有招生类型的全面核查。",
+  },
+  "주소가 변경되었거나 공개되지 않은 대학·학과입니다.": {
+    en: "This URL may have changed or the university/major is not published.",
+    ja: "URLが変更されたか、公開されていない大学・学科です。",
+    zh: "链接可能已变更，或该大学/专业尚未公开。",
+  },
+  "대학 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.": {
+    en: "Could not load university info. Please try again shortly.",
+    ja: "大学情報を読み込めませんでした。しばらくしてから再度お試しください。",
+    zh: "无法加载大学信息，请稍后再试。",
+  },
+  "순위 데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.": {
+    en: "Could not load ranking data. Please try again shortly.",
+    ja: "ランキングデータを読み込めませんでした。しばらくしてから再度お試しください。",
+    zh: "无法加载排名数据，请稍后再试。",
+  },
+  "입시결과를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.": {
+    en: "Could not load admission results. Please try again shortly.",
+    ja: "入試結果を読み込めませんでした。しばらくしてから再度お試しください。",
+    zh: "无法加载录取结果，请稍后再试。",
+  },
+  "공시 지표를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.": {
+    en: "Could not load official indicators. Please try again shortly.",
+    ja: "公示指標を読み込めませんでした。しばらくしてから再度ご確認ください。",
+    zh: "无法加载公示指标，请稍后再试。",
+  },
+  "입결 요약을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.": {
+    en: "Could not load cutoff summary. Please try again shortly.",
+    ja: "入試結果の要約を読み込めませんでした。しばらくしてから再度ご確認ください。",
+    zh: "无法加载录取汇总，请稍后再试。",
+  },
+  "잠시 데이터를 불러오지 못했어요. 잠시 후 다시 확인해 주세요.": {
+    en: "Temporarily unable to load data. Please try again shortly.",
+    ja: "一時的にデータを読み込めませんでした。しばらくしてから再度ご確認ください。",
+    zh: "暂时无法加载数据，请稍后重试。",
+  },
+  "잠시 결과를 불러오지 못했어요. 다시 조회해 주세요.": {
+    en: "Temporarily unable to load results. Please search again.",
+    ja: "一時的に結果を読み込めませんでした。再度照会してください。",
+    zh: "暂时无法加载结果，请重新查询。",
+  },
+  "결과를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.": {
+    en: "Could not load results. Please try again shortly.",
+    ja: "結果を読み込めませんでした。しばらくしてから再度ご確認ください。",
+    zh: "无法加载结果，请稍后再试。",
+  },
+  "기록을 불러오지 못했습니다.": { en: "Could not load history.", ja: "履歴を読み込めませんでした。", zh: "无法加载记录。" },
+  "대진을 불러올 수 없습니다.": { en: "Could not load matchup.", ja: "対戦を読み込めませんでした。", zh: "无法加载对决。" },
+  "투표가 실패했습니다.": { en: "Vote failed. Please try again.", ja: "投票に失敗しました。", zh: "投票失败，请重试。" },
+  "질문을 처리하지 못했습니다.": { en: "Could not process your question.", ja: "質問を処理できませんでした。", zh: "无法处理您的问题。" },
+  "아이디와 비밀번호를 확인해 주세요.": { en: "Please check your username and password.", ja: "IDとパスワードをご確認ください。", zh: "请检查用户名和密码。" },
+  "아이디·비밀번호를 확인하거나 다시 로그인해 주세요.": {
+    en: "Please check your credentials or sign in again.",
+    ja: "ID・パスワードをご確認いただくか、再度ログインしてください。",
+    zh: "请检查账号密码或重新登录。",
+  },
+  "8자 이상으로 입력하세요. 아이디와 비슷하거나 흔한 비밀번호, 숫자로만 된 비밀번호는 사용할 수 없습니다.": {
+    en: "Use at least 8 characters. Avoid common, numeric-only, or username-like passwords.",
+    ja: "8文字以上で入力してください。IDに似たパスワード、よくあるパスワード、数字のみのパスワードは使用できません。",
+    zh: "请输入至少8位密码，不可与用户名相似、过于常见或纯数字。",
+  },
 };
 
 // Common Korean department/major names for natural reading in admissions tables
@@ -790,6 +1103,23 @@ const INLINE_TOKENS = [
   ["경상북도", { en: "Gyeongbuk", ja: "慶尚北道", zh: "庆尚北道" }],
   ["경상남도", { en: "Gyeongnam", ja: "慶尚南道", zh: "庆尚南道" }],
   ["제주특별자치도", { en: "Jeju", ja: "済州特別自治道", zh: "济州特别自治道" }],
+  ["서울", { en: "Seoul", ja: "ソウル", zh: "首尔" }],
+  ["경기", { en: "Gyeonggi", ja: "京畿", zh: "京畿" }],
+  ["인천", { en: "Incheon", ja: "仁川", zh: "仁川" }],
+  ["부산", { en: "Busan", ja: "釜山", zh: "釜山" }],
+  ["대구", { en: "Daegu", ja: "大邱", zh: "大邱" }],
+  ["대전", { en: "Daejeon", ja: "大田", zh: "大田" }],
+  ["광주", { en: "Gwangju", ja: "光州", zh: "光州" }],
+  ["울산", { en: "Ulsan", ja: "蔚山", zh: "蔚山" }],
+  ["세종", { en: "Sejong", ja: "世宗", zh: "世宗" }],
+  ["강원", { en: "Gangwon", ja: "江原", zh: "江原" }],
+  ["충북", { en: "Chungbuk", ja: "忠北", zh: "忠北" }],
+  ["충남", { en: "Chungnam", ja: "忠南", zh: "忠南" }],
+  ["전북", { en: "Jeonbuk", ja: "全北", zh: "全北" }],
+  ["전남", { en: "Jeonnam", ja: "全南", zh: "全南" }],
+  ["경북", { en: "Gyeongbuk", ja: "慶北", zh: "庆北" }],
+  ["경남", { en: "Gyeongnam", ja: "慶南", zh: "庆南" }],
+  ["제주", { en: "Jeju", ja: "済州", zh: "济州" }],
   ["캠퍼스", { en: "Campus", ja: "キャンパス", zh: "校区" }],
   ["국립", { en: "National", ja: "国立", zh: "国立" }],
   ["사립", { en: "Private", ja: "私立", zh: "私立" }],
@@ -807,6 +1137,21 @@ function applyDynamicPatterns(text, locale) {
   // 2026학년도 -> AY 2026 / 2026年度 / 2026学年
   out = out.replace(/(\d{4})\s*학년도/g, (_, y) =>
     locale === "en" ? `AY ${y}` : locale === "ja" ? `${y}年度` : `${y}学年`
+  );
+
+  // 2026년 공시 -> Disclosed 2026 / 2026年公示 / 2026年公示
+  out = out.replace(/(\d{4})\s*년\s*공시/g, (_, y) =>
+    locale === "en" ? `Disclosed ${y}` : `${y}年公示`
+  );
+
+  // 2건 이상 -> 2+ records / 2件以上 / 2条以上
+  out = out.replace(/([\d,]+)\s*건\s*이상/g, (_, n) =>
+    locale === "en" ? `${n}+ records` : locale === "ja" ? `${n}件以上` : `${n}条以上`
+  );
+
+  // N회 -> N times / N回 / N次
+  out = out.replace(/([\d,]+)\s*회/g, (_, n) =>
+    locale === "en" ? `${n} times` : locale === "ja" ? `${n}回` : `${n}次`
   );
 
   // 2페이지 / 2 페이지 -> Page 2 / 2ページ / 第2页
