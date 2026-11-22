@@ -24,3 +24,13 @@ test("older API responses retain the primary address and missing data gets an ex
  const empty=renderToStaticMarkup(React.createElement(exports.UniversityLocations,{university:{...base,address:null}}));
  assert.match(empty,/등록된 주소 정보가 없습니다/);assert.doesNotMatch(empty,/undefined|null/);
 });
+test("multi-campus single university marks only the primary campus as current and others as belonging campuses",()=>{
+ const kangwon={...base,id:14,name:"강원대학교",campuses:[
+  {key:"k1",universityId:14,universityName:"강원대학교",label:"춘천캠퍼스",address:"강원특별자치도 춘천시 강원대학길 1"},
+  {key:"k2",universityId:14,universityName:"강원대학교",label:"강릉캠퍼스",address:"강원특별자치도 강릉시 죽헌길 7"},
+  {key:"k3",universityId:14,universityName:"강원대학교",label:"원주캠퍼스",address:"강원특별자치도 원주시 흥업면 남원로 150"},
+ ]};
+ const html=renderToStaticMarkup(React.createElement(exports.UniversityLocations,{university:kangwon}));
+ assert.equal((html.match(/현재 대학/g)||[]).length,1);
+ assert.equal((html.match(/소속 캠퍼스/g)||[]).length,2);
+});

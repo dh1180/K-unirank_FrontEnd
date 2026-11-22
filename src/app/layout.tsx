@@ -133,7 +133,7 @@ export default async function RootLayout({
           </div>
           <div className="shell footer-bottom">
             <span>© K-unirank</span>
-            <span className="preview-label">새로운 K-unirank 미리보기</span>
+            <span className="preview-label">대학 입시결과 · 선호도 데이터 플랫폼</span>
           </div>
         </footer>
       </body>
