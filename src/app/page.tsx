@@ -209,28 +209,46 @@ export default async function HomePage({
       </div>
       <section className="quick-bento-grid" aria-label="주요 기능 바로가기">
         <Link href="/admissions/compare/" className="quick-bento-card tone-indigo">
-          <span className="quick-bento-icon" aria-hidden="true">🎯</span>
+          <span className="quick-bento-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+            </svg>
+          </span>
           <div>
             <strong>내 점수로 학과 찾기</strong>
             <p>내신 등급과 50%·70% 컷을 시각화로 바로 비교</p>
           </div>
         </Link>
         <Link href="/ai/" className="quick-bento-card tone-violet">
-          <span className="quick-bento-icon" aria-hidden="true">✨</span>
+          <span className="quick-bento-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" />
+            </svg>
+          </span>
           <div>
             <strong>AI 입결 질문</strong>
             <p>대학군·학과·모집요강까지 자연어로 빠르게 탐색</p>
           </div>
         </Link>
         <Link href="/rankings/" className="quick-bento-card tone-emerald">
-          <span className="quick-bento-icon" aria-hidden="true">📊</span>
+          <span className="quick-bento-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 20h16M7 20v-7M12 20V8M17 20v-11" />
+            </svg>
+          </span>
           <div>
             <strong>대학 입결·공시 순위</strong>
             <p>입결·선호도·취업률·등록금 7종 지표 비교</p>
           </div>
         </Link>
         <Link href="/vs/" className="quick-bento-card tone-sky">
-          <span className="quick-bento-icon" aria-hidden="true">⚡</span>
+          <span className="quick-bento-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M8 7h12m0 0l-4-4m4 4l-4 4M16 17H4m0 0l4 4m-4-4l4-4" />
+            </svg>
+          </span>
           <div>
             <strong>대학 VS 투표</strong>
             <p>두 대학 중 선호 선택하고 나만의 TOP10 만들기</p>

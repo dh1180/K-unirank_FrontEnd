@@ -6119,10 +6119,10 @@ textarea:focus {
   border-color: rgba(49, 130, 246, 0.35);
   box-shadow: var(--card-shadow-hover);
 }
-.quick-bento-card.tone-indigo .quick-bento-icon { background: #e8f3ff; }
-.quick-bento-card.tone-violet .quick-bento-icon { background: #f2edff; }
-.quick-bento-card.tone-emerald .quick-bento-icon { background: #e6f9f1; }
-.quick-bento-card.tone-sky .quick-bento-icon { background: #e8f3ff; }
+.quick-bento-card.tone-indigo .quick-bento-icon { background: #e8f3ff; color: #1b64da; }
+.quick-bento-card.tone-violet .quick-bento-icon { background: #f2edff; color: #6d28d9; }
+.quick-bento-card.tone-emerald .quick-bento-icon { background: #e6f9f1; color: #059669; }
+.quick-bento-card.tone-sky .quick-bento-icon { background: #e8f3ff; color: #0284c7; }
 
 /* Admissions Table & Mobile Cards (Preserves 4~5 cards/screen density) */
 .admissions-table thead th {
