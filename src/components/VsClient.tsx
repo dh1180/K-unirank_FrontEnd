@@ -116,6 +116,7 @@ export default function VsPage() {
         )}
         {match && (
           <div className="vs-grid">
+            <span className="vs-versus-badge" aria-hidden="true">VS</span>
             {match.pair.map((school) => (
               <article className={`vote-card ${expanded === school.id ? "reference-open" : ""}`} key={school.id}>
               <button

@@ -4374,3 +4374,451 @@ input::placeholder {
   .campus-location-heading strong { font-size:14px; }
   .campus-street-address { font-size:12px; margin-top:13px; }
 }
+
+/* ==========================================================================
+   Site-wide Design Overhaul (2026-11-22)
+   Elevates visual hierarchy, contrast, card grids, mobile nav, VS & footer.
+   ========================================================================== */
+:root {
+  --ink: #171c2e;
+  --muted: #566075;
+  --brand: #5046e5;
+  --brand-dark: #4038c4;
+  --soft: #eef0ff;
+  --line: #e2e6f0;
+  --bg: #f6f7fb;
+  --surface-shadow: 0 1px 2px rgba(23, 28, 46, 0.04), 0 8px 24px rgba(23, 28, 46, 0.04);
+  --surface-shadow-hover: 0 4px 12px rgba(80, 70, 229, 0.08), 0 12px 28px rgba(23, 28, 46, 0.07);
+}
+
+/* Refined global surfaces & typography */
+.panel,
+.discovery-hero,
+.explorer-panel,
+.comparison-builder,
+.hub-main-card,
+.indicator-card {
+  border-color: var(--line);
+  box-shadow: var(--surface-shadow);
+}
+
+.discovery-hero {
+  background: radial-gradient(circle at 92% 10%, rgba(80, 70, 229, 0.08), transparent 42%), #ffffff;
+}
+
+.section-tabs {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.breadcrumb {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.breadcrumb a:hover {
+  color: var(--brand);
+}
+
+/* Prevent unfilled ad containers from creating large vertical voids */
+.display-ad {
+  min-height: 96px;
+  margin: 20px 0;
+}
+.display-ad:has(ins[data-ad-status="unfilled"]) {
+  display: none;
+}
+
+/* Header & Mobile Navigation: prevent right-edge clipping of "대학 투표" */
+.site-header {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom-color: var(--line);
+}
+
+@media (max-width: 760px) {
+  .header-inner {
+    height: auto;
+    min-height: 64px;
+    padding-top: 12px;
+    padding-bottom: 10px;
+    gap: 10px;
+  }
+  .site-header nav {
+    width: 100%;
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+  .site-header nav a {
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 9px;
+    background: #f4f5fa;
+    color: #464f66;
+  }
+  .site-header nav a.active {
+    background: var(--soft);
+    color: var(--brand);
+    box-shadow: inset 0 0 0 1px #d4d2fb;
+  }
+  .header-account {
+    top: 12px;
+  }
+}
+
+/* Footer: improved readability & mobile bottom clearance for sticky bars */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 40px 0 32px;
+}
+.footer p {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.footer-links {
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5368;
+}
+.footer-links a:hover {
+  color: var(--brand);
+}
+.footer-bottom {
+  font-size: 12px;
+  color: var(--muted);
+  border-top-color: var(--line);
+  padding-top: 18px;
+  margin-top: 24px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .footer {
+    padding: 32px 0 88px;
+  }
+  .footer-inner {
+    flex-direction: column;
+    gap: 22px;
+  }
+  .footer-inner > div:last-child {
+    text-align: left;
+  }
+  .footer-links {
+    gap: 10px 16px;
+    font-size: 13px;
+  }
+}
+
+/* Home: give mobile university quick-pick cards breathing room (2 columns) */
+@media (max-width: 640px) {
+  .home-school-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .home-school {
+    padding: 14px 12px;
+  }
+}
+
+/* University Detail & Campus Cards */
+.university-profile .university-detail-hero {
+  background: linear-gradient(125deg, #ffffff 55%, #f3f1ff 100%);
+  border: 1px solid var(--line);
+  box-shadow: var(--surface-shadow);
+}
+.university-profile .university-detail-hero .logo-large {
+  background: #ffffff;
+  border: 1px solid #e6e8f4;
+  box-shadow: 0 4px 14px rgba(23, 28, 46, 0.06);
+}
+.university-profile .university-detail-hero p:not(.eyebrow) {
+  color: #465066;
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.location-count {
+  border-color: #d6d3f8;
+  color: var(--brand-dark);
+  background: var(--soft);
+  font-weight: 700;
+}
+
+.campus-location-grid.is-single {
+  grid-template-columns: 1fr;
+}
+.campus-location-grid.is-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.campus-location-grid.is-multi {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+@media (max-width: 760px) {
+  .campus-location-grid.is-pair,
+  .campus-location-grid.is-multi {
+    grid-template-columns: 1fr;
+  }
+}
+
+.campus-location {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.campus-location.is-current {
+  border-color: #c7c3f8;
+  background: linear-gradient(180deg, #fafaff 0%, #ffffff 100%);
+}
+.campus-location.is-same-school {
+  border-color: var(--line);
+  background: #ffffff;
+}
+.campus-location.is-linked-school {
+  border-color: #d7d5f2;
+  background: #ffffff;
+}
+.campus-location.is-linked-school:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand);
+  box-shadow: var(--surface-shadow-hover);
+}
+.campus-location-heading strong {
+  font-size: 15.5px;
+  color: var(--ink);
+  font-weight: 750;
+}
+.campus-current-label,
+.campus-sibling-label,
+.campus-page-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.campus-current-label {
+  background: var(--soft);
+  color: var(--brand);
+  border: 1px solid #d5d2fb;
+}
+.campus-sibling-label {
+  background: #f1f3f8;
+  color: #4f5970;
+  border: 1px solid #e2e6f0;
+}
+.campus-page-label {
+  background: var(--brand);
+  color: #ffffff;
+}
+.campus-location.is-linked-school:hover .campus-page-label {
+  background: var(--brand-dark);
+}
+.campus-university-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.campus-street-address {
+  color: #364055;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.campus-official-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 20px 16px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #f5f4ff;
+  border: 1px solid #e0dcfb;
+  color: var(--brand-dark);
+  font-size: 11.5px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.campus-official-source:hover {
+  background: #eae7ff;
+  border-color: #c5bef7;
+}
+.campus-location-note {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* Official indicators: balanced 4-column desktop grid (7 items -> 4 + 3) */
+.official-indicator-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 1024px) {
+  .official-indicator-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .official-indicator-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.official-indicator-card {
+  border-color: var(--line);
+  border-radius: 15px;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.official-indicator-card:hover {
+  transform: translateY(-2px);
+  border-color: #cbc7f6;
+  box-shadow: var(--surface-shadow-hover);
+}
+
+/* Admission Snapshot range rows: prevent mobile collision */
+.overview-cut-ranges li strong {
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .overview-cut-ranges li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px;
+  }
+  .overview-cut-ranges li > strong {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+  .overview-cut-ranges li > a {
+    align-self: flex-end;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--brand);
+  }
+}
+
+/* Compare page: keep numeric grade & unit on one line, polish empty state */
+.compare-score-values strong {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+}
+.comparison-page .empty-state {
+  background: linear-gradient(180deg, #ffffff 0%, #fafaff 100%);
+  border: 1px dashed #cfd4e6;
+  border-radius: 18px;
+  padding: 40px 24px;
+}
+
+/* Rankings Hub: balanced indicator grid (7 items -> 4 + 3 on wide desktop) & visual lift */
+.heading-stamp {
+  background: linear-gradient(135deg, #f5f4ff 0%, #ffffff 100%);
+  border: 1px solid #dedbf8;
+  box-shadow: var(--surface-shadow);
+}
+.indicator-card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.indicator-card {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.indicator-card:hover {
+  transform: translateY(-3px);
+  border-color: #bdb8f5;
+  box-shadow: var(--surface-shadow-hover);
+}
+.indicator-card footer strong {
+  color: var(--brand);
+  font-weight: 750;
+}
+
+/* VS Voting: square logos, central VS emblem, high-contrast primary CTA */
+.vote-panel .vs-grid {
+  position: relative;
+  align-items: stretch;
+}
+.vs-versus-badge {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #6258f2, #4338ca);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  border: 4px solid #ffffff;
+  box-shadow: 0 8px 20px rgba(67, 56, 202, 0.28);
+  pointer-events: none;
+}
+.vote-panel .vote-card .vs-choice {
+  border: 1.5px solid var(--line);
+  box-shadow: var(--surface-shadow);
+}
+.vote-panel .vote-card .vs-choice:hover:not(:disabled),
+.vote-panel .vote-card .vs-choice:focus-visible {
+  border-color: var(--brand);
+  background: linear-gradient(180deg, #fafaff 0%, #f3f1ff 100%);
+  box-shadow: var(--surface-shadow-hover);
+}
+.vote-panel .vote-card .logo-large {
+  width: 120px;
+  height: 120px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+.vote-panel .vs-select {
+  background: var(--brand);
+  color: #ffffff;
+  padding: 11px 28px;
+  border-radius: 999px;
+  font-weight: 750;
+  font-size: 14px;
+  box-shadow: 0 6px 14px rgba(80, 70, 229, 0.24);
+  transition: background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+.vote-panel .vs-choice:hover:not(:disabled) .vs-select {
+  background: var(--brand-dark);
+  box-shadow: 0 8px 18px rgba(64, 56, 196, 0.32);
+}
+@media (max-width: 600px) {
+  .vs-versus-badge {
+    width: 36px;
+    height: 36px;
+    font-size: 11px;
+    border-width: 3px;
+    top: 44%;
+  }
+  .vote-panel .vote-card .logo-large {
+    width: 72px;
+    height: 72px;
+    aspect-ratio: 1 / 1;
+  }
+  .vote-panel .vs-select {
+    padding: 9px 18px;
+    font-size: 13px;
+  }
+}
