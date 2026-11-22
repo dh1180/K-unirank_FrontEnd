@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const data = await getUniversity(id);
   if (!data)
     return { title: "대학 상세", robots: { index: false } };
-  return pageMetadata(`${data.name} · 대학 정보`, `${data.name}의 기본 정보, 공식 홈페이지와 공개 입결 요약을 확인하세요. 대학알리미 공시 지표와 대학별 입시결과를 함께 볼 수 있습니다.`, `/universities/${id}/`);
+  return pageMetadata(`${data.name} · 대학 정보`, `${data.name}의 기본 정보, 공식 홈페이지, 공개 입결과 대학알리미 공시 지표를 확인하세요.`, `/universities/${id}/`);
 }
 
 export default async function UniversityDetailPage({ params }: Props) {

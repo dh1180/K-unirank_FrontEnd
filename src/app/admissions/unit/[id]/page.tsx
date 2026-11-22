@@ -23,7 +23,7 @@ export async function generateMetadata({
   if (!/^[1-9]\d*$/.test(id)) return { title: "학과별 입시결과" };
   const row = (await unitAdmissions(Number(id), 0, undefined, "all"))?.items[0];
   if (!row) return { title: "학과별 입시결과", robots: { index: false, follow: true } };
-  return pageMetadata(`${row.universityName} ${row.recruitmentUnitName} 입결`, `${row.universityName} ${row.recruitmentUnitName}의 전형별 공개 입결, 50%·70% 컷, 모집인원과 경쟁률을 원문 출처와 함께 확인하세요. 지표는 공개된 경우에 표시합니다.`, `/admissions/unit/${id}/`);
+  return pageMetadata(`${row.universityName} ${row.recruitmentUnitName} 입결`, `${row.universityName} ${row.recruitmentUnitName}의 전형별 공개 입결과 50%·70% 컷, 경쟁률·출처를 확인하세요.`, `/admissions/unit/${id}/`);
 }
 export default async function AdmissionUnitPage({
   params,

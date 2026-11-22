@@ -33,7 +33,20 @@ test("public entry pages have distinct descriptions rather than the layout fallb
     const source = readFileSync(new URL(`../src/app/${path}`, import.meta.url), "utf8");
     const match = source.match(/export const metadata = pageMetadata\("[^"]+", "([^"]+)"/);
     assert.ok(match, path);
+    assert.ok(Array.from(match[1]).length <= 80, `${path}: Naver description exceeds 80 characters`);
     return match[1];
   });
   assert.equal(new Set(descriptions).size, pages.length);
+});
+
+test("long university and major names keep all descriptions within Naver's limit", () => {
+  const description = "한국대학교 국제캠퍼스 첨단융합자율전공학부 인공지능소프트웨어전공 ".repeat(5) + "공개 입결을 확인하세요.";
+  const result = pageMetadata("학과 입결", description, "/admissions/unit/123/");
+  assert.ok(Array.from(result.description).length <= 80);
+  assert.ok(result.description.endsWith("…"));
+  assert.equal(result.openGraph.description, result.description);
+  assert.equal(result.twitter.description, result.description);
+  assert.ok(description.startsWith(result.description.slice(0, -1)));
+  const exact = "가".repeat(80);
+  assert.equal(pageMetadata("입결", exact, "/").description, exact);
 });
