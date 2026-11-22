@@ -2,6 +2,10 @@ import { LocalizedLanding, localizedLandingMetadata } from "@/components/Localiz
 
 export const metadata = localizedLandingMetadata("en");
 
-export default function EnglishHomePage() {
-  return <LocalizedLanding lang="en" />;
+export default function EnglishHomePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  return <LocalizedLanding lang="en" searchParams={searchParams} />;
 }
