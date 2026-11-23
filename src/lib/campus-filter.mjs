@@ -60,6 +60,108 @@ const CAMPUS_CONFIGS = {
       return "busan";
     },
   },
+  "경북대학교": {
+    campuses: [
+      { id: "daegu", label: "대구캠퍼스" },
+      { id: "sangju", label: "상주캠퍼스" },
+    ],
+    classify(unitName) {
+      const u = String(unitName || "").replace(/\s+/g, "");
+      if (
+        /(상주|생태환경|산림생태|식물자원|곤충생명|관광학과|축산|말\/특수동물|섬유패션|건설방재|환경안전|정밀기계|자동차공|소프트웨어학과|나노신소재|에너지화학|식품외식|패션디자인|레저스포츠|치위생)/.test(
+          u,
+        )
+      ) {
+        return "sangju";
+      }
+      return "daegu";
+    },
+  },
+  "강원대학교": {
+    campuses: [
+      { id: "chuncheon", label: "춘천캠퍼스" },
+      { id: "samcheok", label: "삼척·도계캠퍼스" },
+    ],
+    classify(unitName) {
+      const u = String(unitName || "").replace(/\s+/g, "");
+      if (
+        /(삼척|도계|방재안전|소방방재|지구물리|에너지자원|신소재공|기계시스템|메카트로닉스|전자정보통신|제어계측|멀티디자인|생활조형|스포츠과학|레저스포츠|유아교육|작업치료|물리치료|응급구조|치위생|방사선|안경광학|보건행정|보건과학|사회복지학부\(도계\)|간호학과\(도계\))/.test(
+          u,
+        )
+      ) {
+        return "samcheok";
+      }
+      return "chuncheon";
+    },
+  },
+  "성균관대학교": {
+    campuses: [
+      { id: "seoul", label: "인문사회과학캠퍼스(서울)" },
+      { id: "suwon", label: "자연과학캠퍼스(수원)" },
+    ],
+    classify(unitName) {
+      const u = String(unitName || "").replace(/\s+/g, "");
+      if (
+        /(자연과학|생명과학|수학과|물리학과|화학과|전자전기|반도체|컴퓨터|소프트웨어|지능형소프트웨어|글로벌바이오메디컬|공학계열|화학공|고분자|신소재|기계공|건설환경|시스템경영|나노공|건축학|약학|의예|스포츠과학|바이오메카트로닉스|식품생명|융합생명|에너지학|양자정보)/.test(
+          u,
+        )
+      ) {
+        return "suwon";
+      }
+      return "seoul";
+    },
+  },
+  "단국대학교": {
+    campuses: [
+      { id: "jukjeon", label: "죽전캠퍼스" },
+      { id: "cheonan", label: "천안캠퍼스" },
+    ],
+    classify(unitName) {
+      const u = String(unitName || "").replace(/\s+/g, "");
+      if (
+        /(천안|외국어대학|몽골|중동|포르투갈|러시아|독일|프랑스|스페인|중국|일본|영어과|공공정책|사회복지|해병대군사|에너지공|식품영양|식량생명|동물자원|환경원예|녹지조경|제약공|코스메디컬|보건행정|임상병리|물리치료|치위생|심리치료|의예|치의예|약학|간호|문예창작|공예|조소|동양화|서양화|뉴뮤직|생활체육|스포츠경영|국제스포츠|운동처방)/.test(
+          u,
+        )
+      ) {
+        return "cheonan";
+      }
+      return "jukjeon";
+    },
+  },
+  "명지대학교": {
+    campuses: [
+      { id: "seoul", label: "인문캠퍼스(서울)" },
+      { id: "yongin", label: "자연캠퍼스(용인)" },
+    ],
+    classify(unitName) {
+      const u = String(unitName || "").replace(/\s+/g, "");
+      if (
+        /(자연|수학과|물리학과|화학과|식품영양|생명과학|전기공|전자공|반도체|화학공|신소재|환경에너지|컴퓨터공|데이터테크|토목환경|교통공|기계공|산업경영공|건축학|공간디자인|전통건축|디자인학부|바둑|스포츠|예술학부|영화|뮤지컬|성악|피아노|작곡|정보통신공)/.test(
+          u,
+        )
+      ) {
+        return "yongin";
+      }
+      return "seoul";
+    },
+  },
+  "상명대학교": {
+    campuses: [
+      { id: "seoul", label: "서울캠퍼스" },
+      { id: "cheonan", label: "천안캠퍼스" },
+    ],
+    classify(unitName) {
+      const u = String(unitName || "").replace(/\s+/g, "");
+      if (
+        /(천안|글로벌지역학|글로벌금융|한국언어문화|디자인학부|커뮤니케이션디자인|패션디자인|텍스타일|스페이스디자인|세라믹|인더스트리얼|사진영상|영화영상|연극|무대미술|디지털만화|문화예술경영|시스템반도체|휴먼지능로봇|스마트정보통신|그린스마트시티|건설시스템|정보보안|소프트웨어|전자공|그린화학공|식물식품공|간호|스포츠융합|사회체육)/.test(
+          u,
+        )
+      ) {
+        return "cheonan";
+      }
+      return "seoul";
+    },
+  },
 };
 
 export function getCampusOptions(universityName) {

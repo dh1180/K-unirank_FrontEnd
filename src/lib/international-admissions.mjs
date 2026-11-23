@@ -6,19 +6,19 @@
 
 export const INTERNATIONAL_PORTALS = {
   "서울대학교": {
-    url: "https://admission.snu.ac.kr/international/undergraduate/notice",
+    url: "https://en.snu.ac.kr/admission",
     topik: "TOPIK 3+ (4–6 recommended) / English proficiency for English-taught programs",
     englishTrack: true,
     scholarship: "GSFS / SNU Global Scholarship & GKS",
   },
   "연세대학교": {
-    url: "https://admission.yonsei.ac.kr/international/",
+    url: "https://admission.yonsei.ac.kr/seoul/admission/html/main/main.asp",
     topik: "TOPIK 4+ (Korean Track) · IELTS 6.5+ / TOEFL 80+ (Underwood International College)",
     englishTrack: true,
     scholarship: "UIC Admission Scholarship & GKS",
   },
   "고려대학교": {
-    url: "https://oia.korea.ac.kr/listener.do?layout=itd_2_1",
+    url: "https://oia.korea.ac.kr/",
     topik: "TOPIK 4+ (Korean Track) · Division of International Studies (English Track)",
     englishTrack: true,
     scholarship: "KU Global Leader Scholarship & GKS",
@@ -36,7 +36,7 @@ export const INTERNATIONAL_PORTALS = {
     scholarship: "HISP International Scholarship (up to 100% tuition)",
   },
   "서강대학교": {
-    url: "https://oia.sogang.ac.kr/oia/index_new.html",
+    url: "https://oia.sogang.ac.kr/",
     topik: "TOPIK 4+ (Korean Track) · English Track (Global Korean Studies / Art & Tech)",
     englishTrack: true,
     scholarship: "Sogang Global Scholarship & GKS",
@@ -66,13 +66,13 @@ export const INTERNATIONAL_PORTALS = {
     scholarship: "Seoul Metropolitan Public Tuition + UOS Global Scholarship",
   },
   "건국대학교": {
-    url: "https://oia.konkuk.ac.kr/",
+    url: "https://enter.konkuk.ac.kr/",
     topik: "TOPIK 3–4+ (or Konkuk KLI Level 3–4 completion)",
     englishTrack: false,
     scholarship: "KU International Admission Scholarship (30–100% by TOPIK)",
   },
   "동국대학교": {
-    url: "https://oia.dongguk.edu/",
+    url: "https://ipsi.dongguk.edu/",
     topik: "TOPIK 3–4+ (Korean Track) · Global Convergence Track",
     englishTrack: true,
     scholarship: "Dongguk Foreign Student Scholarship (up to 100%)",
@@ -90,7 +90,7 @@ export const INTERNATIONAL_PORTALS = {
     scholarship: "EGPP / ISS International Scholarships (up to full tuition + dorm)",
   },
   "숙명여자대학교": {
-    url: "https://international.sookmyung.ac.kr/",
+    url: "https://admission.sookmyung.ac.kr/",
     topik: "TOPIK 3–4+ (Korean Track) · English Track available",
     englishTrack: true,
     scholarship: "Sookmyung Global Scholarship",
@@ -108,7 +108,7 @@ export const INTERNATIONAL_PORTALS = {
     scholarship: "POSTECH Global Scholarship & GKS",
   },
   "울산과학기술원": {
-    url: "https://adm-i.unist.ac.kr/",
+    url: "https://adm-u.unist.ac.kr/",
     topik: "100% English-taught STEM & Business curriculum (No TOPIK required)",
     englishTrack: true,
     scholarship: "UNIST Full Tuition + Living Stipend Scholarship",
@@ -162,7 +162,7 @@ export const INTERNATIONAL_PORTALS = {
     scholarship: "SSU International Scholarship (up to 100% by TOPIK)",
   },
   "단국대학교": {
-    url: "https://international.dankook.ac.kr/",
+    url: "https://ipsi.dankook.ac.kr/",
     topik: "TOPIK 3+ (Korean Track) · International College (English Track)",
     englishTrack: true,
     scholarship: "Dankook International Student Scholarship",
