@@ -6989,7 +6989,17 @@ html[data-site-locale="en"] .discovery-copy h1 {
   }
 }
 
-/* Google OAuth button */
+/* Social OAuth buttons (Google & Kakao) */
+.social-login {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 1.5rem 0;
+}
+.social-login .login-divider {
+  margin: 8px 0 2px;
+}
+.login-card a.google-login,
 .google-login {
   display: flex;
   align-items: center;
@@ -7001,13 +7011,40 @@ html[data-site-locale="en"] .discovery-copy h1 {
   border-radius: 12px;
   border: 1px solid #d7dde5;
   background: #ffffff;
-  color: #1f2937;
+  color: #1f1f1f;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.login-card a.google-login:hover,
+.google-login:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #111827;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+.login-card a.kakao-login,
+.kakao-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid #f2da00;
+  background: #fee500;
+  color: #191919;
+  font-size: 15px;
+  font-weight: 600;
   text-decoration: none;
   transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
-.google-login:hover {
-  background: #f8fafc;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+.login-card a.kakao-login:hover,
+.kakao-login:hover {
+  background: #f5dc00;
+  color: #191919;
+  box-shadow: 0 2px 8px rgba(25, 25, 25, 0.08);
 }
