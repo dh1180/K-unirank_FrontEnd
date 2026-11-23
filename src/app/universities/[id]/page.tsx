@@ -2,10 +2,13 @@ import { pageMetadata } from "@/lib/seo.mjs";
 import { DisplayAd } from "@/components/DisplayAd";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { getUniversity, universityOverview, universityCriteria } from "@/lib/api";
+import { normalizeLocale } from "@/lib/i18n.mjs";
 import { UniversityOverview } from "@/components/UniversityOverview";
 import { AdmissionCriteriaCard } from "@/components/AdmissionCriteriaCard";
+import { InternationalAdmissionsCard } from "@/components/InternationalAdmissionsCard";
 import { Notice } from "@/components/Notice";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { Icon } from "@/components/Icon";
@@ -30,6 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function UniversityDetailPage({ params }: Props) {
   const id = parseId((await params).id);
+  const requestHeaders = await headers();
+  const locale = (normalizeLocale(requestHeaders.get("x-site-locale")) ?? "ko") as "ko" | "en" | "ja" | "zh";
   const [data, overview, criteria] = await Promise.all([
     getUniversity(id),
     universityOverview(id),
@@ -100,6 +105,11 @@ export default async function UniversityDetailPage({ params }: Props) {
         </div>
       </section>
       <UniversityLocations university={data}/>
+      <InternationalAdmissionsCard
+        locale={locale}
+        universityName={data.name}
+        fallbackAdmissionsUrl={criteria?.admissionsUrl ?? data.homepageUrl}
+      />
       <AdmissionCriteriaCard data={criteria} />
       <DisplayAd />
       <UniversityOverview id={id} name={data.name} data={overview} />

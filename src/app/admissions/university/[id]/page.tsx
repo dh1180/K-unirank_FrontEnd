@@ -2,9 +2,12 @@ import { pageMetadata } from "@/lib/seo.mjs";
 import { DisplayAd } from "@/components/DisplayAd";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { universityAdmissions, getUniversity, universityCriteria } from "@/lib/api";
+import { normalizeLocale } from "@/lib/i18n.mjs";
 import { AdmissionCriteriaCard } from "@/components/AdmissionCriteriaCard";
+import { InternationalAdmissionsCard } from "@/components/InternationalAdmissionsCard";
 import { positivePage } from "@/lib/query.mjs";
 import { Notice } from "@/components/Notice";
 import { Pagination } from "@/components/Pagination";
@@ -36,6 +39,8 @@ export default async function UniversityAdmissionsPage({
 }: Props) {
   const { id } = await params;
   if (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id))) notFound();
+  const requestHeaders = await headers();
+  const locale = (normalizeLocale(requestHeaders.get("x-site-locale")) ?? "ko") as "ko" | "en" | "ja" | "zh";
   const query = await searchParams,
     page = positivePage(query.page);
   const year =
@@ -103,6 +108,11 @@ export default async function UniversityAdmissionsPage({
           대학 정보 보기 →
         </Link>
       </section>
+      <InternationalAdmissionsCard
+        locale={locale}
+        universityName={title}
+        fallbackAdmissionsUrl={criteria?.admissionsUrl ?? university?.homepageUrl}
+      />
       <AdmissionCriteriaCard data={criteria} />
       <DisplayAd />
       <UniversityAdmissionFilters
