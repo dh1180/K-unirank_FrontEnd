@@ -15,7 +15,7 @@ function rateLimited(ip: string): boolean {
 }
 
 export async function POST(request: NextRequest) {
-  if (!sameOrigin(request)) {
+  if (!sameOrigin(request.headers.get("origin"), request.headers.get("host"))) {
     return NextResponse.json({ detail: "Invalid origin" }, { status: 403 });
   }
   const ip =
