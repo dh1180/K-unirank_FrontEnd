@@ -63,11 +63,24 @@ export async function POST(request: NextRequest) {
 
   const webhook = process.env.CN_PARTNER_WEBHOOK_URL;
   if (webhook && /^https:\/\//.test(webhook)) {
+    const isDiscord = webhook.includes("discord.com/api/webhooks/");
+    const webhookBody = isDiscord
+      ? {
+          content: [
+            `🇨🇳 **신규 중국 유학 상담 신청**`,
+            `• **희망 대학**: ${university || "미입력"}`,
+            `• **희망 전공**: ${major || "미입력"}`,
+            `• **언어 수준**: ${languageLevel || "미입력"}`,
+            `• **연락처(위챗/이메일)**: ${contact}`,
+            `• **접속 국가**: ${payload.country} · ${payload.submittedAt}`,
+          ].join("\n"),
+        }
+      : payload;
     try {
       await fetch(webhook, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(webhookBody),
         signal: AbortSignal.timeout(8_000),
       });
     } catch {
