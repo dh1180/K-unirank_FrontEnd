@@ -3,8 +3,9 @@ import { DisplayAd } from "@/components/DisplayAd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getUniversity, universityOverview } from "@/lib/api";
+import { getUniversity, universityOverview, universityCriteria } from "@/lib/api";
 import { UniversityOverview } from "@/components/UniversityOverview";
+import { AdmissionCriteriaCard } from "@/components/AdmissionCriteriaCard";
 import { Notice } from "@/components/Notice";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { Icon } from "@/components/Icon";
@@ -29,9 +30,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function UniversityDetailPage({ params }: Props) {
   const id = parseId((await params).id);
-  const [data, overview] = await Promise.all([
+  const [data, overview, criteria] = await Promise.all([
     getUniversity(id),
     universityOverview(id),
+    universityCriteria(id),
   ]);
   if (!data)
     return (
@@ -98,6 +100,7 @@ export default async function UniversityDetailPage({ params }: Props) {
         </div>
       </section>
       <UniversityLocations university={data}/>
+      <AdmissionCriteriaCard data={criteria} />
       <DisplayAd />
       <UniversityOverview id={id} name={data.name} data={overview} />
     </div>
