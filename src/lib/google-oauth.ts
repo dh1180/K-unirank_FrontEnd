@@ -129,11 +129,13 @@ export async function completeGoogle(request: NextRequest) {
         request,
         error
           ? "cancelled"
-          : upstream.status === 422
-            ? "consent"
-            : upstream.status === 400
-              ? "expired"
-              : "unavailable",
+          : upstream.status === 409
+            ? "duplicate_email"
+            : upstream.status === 422
+              ? "consent"
+              : upstream.status === 400
+                ? "expired"
+                : "unavailable",
       );
     }
     const data = await upstream.json();

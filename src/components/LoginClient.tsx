@@ -26,6 +26,7 @@ export default function LoginClient({
       cancelled: "소셜 로그인이 취소되었습니다. 다시 시도할 수 있어요.",
       expired: "로그인 요청이 만료되었습니다. 로그인 버튼을 다시 눌러 주세요.",
       consent: "프로필과 이메일 정보 제공에 동의해 주세요.",
+      duplicate_email: "이미 같은 이메일로 가입된 계정이 있습니다. 기존에 사용하신 로그인 방식(카카오·Google·일반 아이디)으로 로그인해 주세요.",
       unavailable: "소셜 로그인을 완료하지 못했습니다. 잠시 후 다시 시도해 주세요.",
     };
     setError(errors[query.get("oauthError") || ""] || "");

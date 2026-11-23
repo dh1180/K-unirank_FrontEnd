@@ -60,7 +60,7 @@ export async function completeKakao(request: NextRequest) {
       || (code?.length || 0) > 2048 || (error?.length || 0) > 100) return finish(request, "expired");
   try {
     const upstream = await backend(request, "complete", { state, browserToken, code, error });
-    if (!upstream.ok) return finish(request, error ? "cancelled" : upstream.status === 422 ? "consent" : upstream.status === 400 ? "expired" : "unavailable");
+    if (!upstream.ok) return finish(request, error ? "cancelled" : upstream.status === 409 ? "duplicate_email" : upstream.status === 422 ? "consent" : upstream.status === 400 ? "expired" : "unavailable");
     const data = await upstream.json();
     const cookie = upstream.headers.getSetCookie().find(value => value.startsWith("kunirank_member="));
     if (!cookie) throw new Error("missing session");

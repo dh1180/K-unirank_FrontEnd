@@ -776,6 +776,16 @@ export const FULL_UI_PHRASES = {
   },
   "개인정보처리방침": { en: "Privacy Policy", ja: "プライバシーポリシー", zh: "隐私政策" },
   "이용약관": { en: "Terms of Service", ja: "利用規約", zh: "服务条款" },
+  "이미 같은 이메일로 가입된 계정이 있습니다. 기존에 사용하신 로그인 방식(카카오·Google·일반 아이디)으로 로그인해 주세요.": {
+    en: "An account with this email already exists. Please sign in using your original login method (Kakao, Google, or username).",
+    ja: "このメールアドレスはすでに登録されています。以前ご利用のログイン方法（Kakao・Google・ID）でログインしてください。",
+    zh: "该邮箱已注册账号，请使用您原有的登录方式（Kakao、Google 或用户名）登录。",
+  },
+  "이미 같은 이메일로 가입된 계정이 있습니다. 기존 로그인 방식을 이용해 주세요.": {
+    en: "An account with this email already exists. Please use your existing login method.",
+    ja: "このメールアドレスはすでに登録されています。既存のログイン方法をご利用ください。",
+    zh: "该邮箱已注册账号，请使用原有登录方式登录。",
+  },
   "로그인하고 내 관심 목록 보기 →": { en: "Sign in to View Saved List →", ja: "ログインしてお気に入りを見る →", zh: "登录查看收藏列表 →" },
   "로그인하고 비교하기": { en: "Sign in to Compare", ja: "ログインして比較", zh: "登录并对比" },
   "다시 로그인 →": { en: "Sign In Again →", ja: "再ログイン →", zh: "重新登录 →" },
