@@ -7179,6 +7179,9 @@ html[data-site-locale="en"] .discovery-copy h1 {
   grid-template-columns: 1.2fr 1fr;
   gap: 14px;
 }
+.cn-partner-grid.single-col {
+  grid-template-columns: 1fr;
+}
 .cn-lead-card {
   background: #ffffff;
   border: 1px solid #dbe6ff;

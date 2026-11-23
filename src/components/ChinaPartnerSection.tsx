@@ -8,8 +8,8 @@ export function ChinaPartnerSection({
   klookUrl,
 }: {
   universityName: string;
-  tripUrl: string;
-  klookUrl: string;
+  tripUrl?: string | null;
+  klookUrl?: string | null;
 }) {
   const [major, setMajor] = useState("");
   const [languageLevel, setLanguageLevel] = useState("TOPIK 3–4级");
@@ -49,16 +49,22 @@ export function ChinaPartnerSection({
     }
   }
 
+  const hasAffiliate = Boolean(tripUrl || klookUrl);
+
   return (
     <div className="cn-partner-box" data-no-translate="true">
       <div className="cn-partner-head">
         <div>
           <span className="cn-partner-pill">中国大陆专属服务</span>
-          <h3>免费获取 {universityName} 留学申请评估 &amp; 赴韩必备</h3>
+          <h3>
+            {hasAffiliate
+              ? `免费获取 ${universityName} 留学申请评估 & 赴韩必备`
+              : `免费获取 ${universityName} 留学申请评估`}
+          </h3>
         </div>
       </div>
 
-      <div className="cn-partner-grid">
+      <div className={`cn-partner-grid${hasAffiliate ? "" : " single-col"}`}>
         <div className="cn-lead-card">
           <h4>1对1 韩国留学免费咨询</h4>
           <p className="cn-lead-desc">
@@ -105,28 +111,34 @@ export function ChinaPartnerSection({
           )}
         </div>
 
-        <div className="cn-aff-col">
-          <a
-            className="cn-aff-card"
-            href={tripUrl}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
-          >
-            <span className="cn-aff-tag">携程国际版 · Trip.com</span>
-            <strong>赴韩机票与面试/开学住宿预订 ↗</strong>
-            <p>支持支付宝 / 微信支付，中国大陆直连预订首尔·釜山高校周边酒店与机票。</p>
-          </a>
-          <a
-            className="cn-aff-card"
-            href={klookUrl}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
-          >
-            <span className="cn-aff-tag">Klook 客路</span>
-            <strong>韩国手机卡 / eSIM / 仁川机场接机 ↗</strong>
-            <p>抵达韩国落地即用高速流量与机场直达交通，留学生入学必备。</p>
-          </a>
-        </div>
+        {hasAffiliate ? (
+          <div className="cn-aff-col">
+            {tripUrl ? (
+              <a
+                className="cn-aff-card"
+                href={tripUrl}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+              >
+                <span className="cn-aff-tag">携程国际版 · Trip.com</span>
+                <strong>赴韩机票与面试/开学住宿预订 ↗</strong>
+                <p>支持支付宝 / 微信支付，中国大陆直连预订首尔·釜山高校周边酒店与机票。</p>
+              </a>
+            ) : null}
+            {klookUrl ? (
+              <a
+                className="cn-aff-card"
+                href={klookUrl}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+              >
+                <span className="cn-aff-tag">Klook 客路</span>
+                <strong>韩国手机卡 / eSIM / 仁川机场接机 ↗</strong>
+                <p>抵达韩国落地即用高速流量与机场直达交通，留学生入学必备。</p>
+              </a>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </div>
   );

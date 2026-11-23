@@ -19,10 +19,8 @@ export function InternationalAdmissionsCard({
   if (locale === "ko") return null;
   const copy = INTL_COPY[locale];
   const guide = getInternationalGuide(universityName, fallbackAdmissionsUrl);
-  const tripUrl =
-    process.env.NEXT_PUBLIC_TRIP_AFFILIATE_URL || "https://cn.trip.com/";
-  const klookUrl =
-    process.env.NEXT_PUBLIC_KLOOK_AFFILIATE_URL || "https://www.klook.com/zh-CN/";
+  const tripUrl = process.env.NEXT_PUBLIC_TRIP_AFFILIATE_URL || null;
+  const klookUrl = process.env.NEXT_PUBLIC_KLOOK_AFFILIATE_URL || null;
 
   return (
     <section
