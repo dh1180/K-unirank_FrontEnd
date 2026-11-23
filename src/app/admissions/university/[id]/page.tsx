@@ -3,7 +3,8 @@ import { DisplayAd } from "@/components/DisplayAd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { universityAdmissions, getUniversity } from "@/lib/api";
+import { universityAdmissions, getUniversity, universityCriteria } from "@/lib/api";
+import { AdmissionCriteriaCard } from "@/components/AdmissionCriteriaCard";
 import { positivePage } from "@/lib/query.mjs";
 import { Notice } from "@/components/Notice";
 import { Pagination } from "@/components/Pagination";
@@ -50,9 +51,10 @@ export default async function UniversityAdmissionsPage({
     ? query.track!
     : "";
   const filters = { q, phase, track, year, metrics };
-  const [data, university] = await Promise.all([
+  const [data, university, criteria] = await Promise.all([
     universityAdmissions(Number(id), page, year, metrics, { q, phase, track }),
     getUniversity(Number(id)),
+    universityCriteria(Number(id)),
   ]);
   const title = university?.name ?? data?.items[0]?.universityName ?? "대학";
   return (
@@ -89,6 +91,7 @@ export default async function UniversityAdmissionsPage({
           대학 정보 보기 →
         </Link>
       </section>
+      <AdmissionCriteriaCard data={criteria} />
       <DisplayAd />
       <UniversityAdmissionFilters id={id} {...filters} />
       {!data ? (

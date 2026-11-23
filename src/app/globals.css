@@ -6742,6 +6742,82 @@ html[data-site-locale="en"] .discovery-copy h1 {
   font-size: clamp(28px, 3.2vw, 40px);
   line-height: 1.3;
 }
+
+/* Official 2026 Admission Criteria & CSAT Minimum Card */
+.criteria-card {
+  padding: 26px 28px;
+  margin-top: 20px;
+}
+.criteria-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.criteria-head h2 {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 4px 0 0;
+}
+.criteria-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.criteria-item {
+  background: #f8f9fb;
+  border-radius: 16px;
+  padding: 18px 18px 20px;
+  min-width: 0;
+}
+.criteria-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.criteria-item h3 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #191f28;
+}
+.criteria-item p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #4e5968;
+  overflow-wrap: anywhere;
+}
+.criteria-hold-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #fff4e5;
+  color: #c25e00;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.criteria-hold-reason {
+  margin: 0 0 8px !important;
+  font-size: 12.5px !important;
+  font-weight: 700;
+  color: #c25e00 !important;
+}
+@media (max-width: 860px) {
+  .criteria-card {
+    padding: 20px 18px;
+  }
+  .criteria-grid {
+    grid-template-columns: 1fr;
+  }
+}
 .intl-stat-item {
   padding: 14px 16px;
   border-radius: 14px;

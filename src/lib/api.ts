@@ -52,6 +52,27 @@ export function universityOverview(
   return apiGet<UniversityOverview>(`/api/v1/universities/${id}/overview`);
 }
 
+export type UniversityCriteria = {
+  available: boolean;
+  universityId: number;
+  university?: string;
+  year?: number;
+  sourceUrl?: string;
+  csatMinimum?: string;
+  susiReflection?: string;
+  jeongsiReflection?: string;
+  susiSelectiveHold?: boolean;
+  susiHoldReason?: string | null;
+  jeongsiSelectiveHold?: boolean;
+  jeongsiHoldReason?: string | null;
+};
+
+export function universityCriteria(
+  id: number,
+): Promise<UniversityCriteria | null> {
+  return apiGet<UniversityCriteria>(`/api/v1/universities/${id}/criteria`);
+}
+
 export function listUniversities(
   q: string,
   page: number,
