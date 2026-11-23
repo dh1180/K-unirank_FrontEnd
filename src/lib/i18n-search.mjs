@@ -400,8 +400,9 @@ export function translateSearchQueryToKorean(q) {
   const lower = trimmed.toLowerCase();
   const nq = normText(trimmed);
 
-  // 1. Direct major keyword match (exact)
+  // 1. Direct major keyword match or exact university alias match
   if (MAJOR_KEYWORDS[lower]) return MAJOR_KEYWORDS[lower];
+  if (UNIVERSITY_ALIASES[lower]) return UNIVERSITY_ALIASES[lower][0];
 
   // 2. Direct university match (only when query does NOT also contain a major keyword)
   const tokens = trimmed.split(/\s+/).filter(Boolean);
