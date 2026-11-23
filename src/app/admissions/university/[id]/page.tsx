@@ -6,6 +6,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { universityAdmissions, getUniversity, universityCriteria } from "@/lib/api";
 import { normalizeLocale } from "@/lib/i18n.mjs";
+import { classifyCampus, getCampusOptions } from "@/lib/campus-filter.mjs";
 import { AdmissionCriteriaCard } from "@/components/AdmissionCriteriaCard";
 import { InternationalAdmissionsCard } from "@/components/InternationalAdmissionsCard";
 import { positivePage } from "@/lib/query.mjs";
@@ -31,6 +32,7 @@ type Props = {
     q?: string;
     phase?: string;
     track?: string;
+    campus?: string;
   }>;
 };
 export default async function UniversityAdmissionsPage({
@@ -59,12 +61,51 @@ export default async function UniversityAdmissionsPage({
   )
     ? query.track!
     : "";
-  const filters = { q, phase, track, year, metrics };
-  const [data, university, criteria] = await Promise.all([
-    universityAdmissions(Number(id), page, year, metrics, { q, phase, track }),
+  const rawCampus = typeof query.campus === "string" ? query.campus.slice(0, 30) : "";
+  const [university, criteria] = await Promise.all([
     getUniversity(Number(id)),
     universityCriteria(Number(id)),
   ]);
+  const campusOptions = getCampusOptions(university?.name ?? "");
+  const campus = campusOptions.some((c) => c.id === rawCampus) ? rawCampus : "";
+  const filters = { q, phase, track, year, metrics, campus };
+
+  let data = await universityAdmissions(
+    Number(id),
+    campus ? 0 : page,
+    year,
+    metrics,
+    { q, phase, track },
+  );
+  if (campus && data && university?.name) {
+    // Load up to 400 rows (pages 0..19) when campus filter is active, then filter & paginate cleanly.
+    const extraPages = Math.min(10, Math.max(0, Math.ceil(data.totalCount / 20) - 1));
+    let combined = [...data.items];
+    if (extraPages > 0) {
+      const rest = await Promise.all(
+        Array.from({ length: extraPages }, (_, idx) =>
+          universityAdmissions(Number(id), idx + 1, year, metrics, { q, phase, track }),
+        ),
+      );
+      for (const r of rest) {
+        if (r?.items) combined = combined.concat(r.items);
+      }
+    }
+    const filtered = combined.filter(
+      (item) => classifyCampus(university.name, item.recruitmentUnitName) === campus,
+    );
+    const size = 20;
+    const start = page * size;
+    data = {
+      ...data,
+      items: filtered.slice(start, start + size),
+      page,
+      size,
+      totalCount: filtered.length,
+      totalPages: Math.max(1, Math.ceil(filtered.length / size)),
+      hasNext: start + size < filtered.length,
+    };
+  }
   const yearSet = new Set<number>([2026]);
   for (const item of data?.items ?? []) {
     if (typeof item.admissionYear === "number" && item.admissionYear >= 2000) {
@@ -119,6 +160,7 @@ export default async function UniversityAdmissionsPage({
         id={id}
         {...filters}
         availableYears={availableYears}
+        campusOptions={campusOptions}
       />
       {!data ? (
         <Notice>

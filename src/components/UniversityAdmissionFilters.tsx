@@ -11,6 +11,8 @@ export function UniversityAdmissionFilters({
   year,
   metrics,
   availableYears = [2026],
+  campus = "",
+  campusOptions = [],
 }: {
   id: string;
   q: string;
@@ -19,12 +21,14 @@ export function UniversityAdmissionFilters({
   year?: number;
   metrics: string;
   availableYears?: number[];
+  campus?: string;
+  campusOptions?: Array<{ id: string; label: string }>;
 }) {
   const href = `/admissions/university/${id}/`;
-  const filters = { q, phase, track, year, metrics };
+  const filters = { q, phase, track, year, metrics, campus };
   function chips(
     label: string,
-    key: "phase" | "track",
+    key: "phase" | "track" | "campus",
     options: [string, string][],
   ) {
     return (
@@ -68,7 +72,7 @@ export function UniversityAdmissionFilters({
             placeholder="학과, 모집단위, 전형 검색"
             defaultValue={q}
           />
-          {Object.entries({ phase, track, year, metrics }).map(
+          {Object.entries({ phase, track, year, metrics, campus }).map(
             ([key, value]) => (
               <input key={key} type="hidden" name={key} value={value ?? ""} />
             ),
@@ -76,6 +80,11 @@ export function UniversityAdmissionFilters({
           <button className="button primary">검색</button>
         </form>
         <div className="filter-groups">
+          {campusOptions.length > 0 &&
+            chips("캠퍼스", "campus", [
+              ["", "전체"],
+              ...campusOptions.map((c) => [c.id, c.label] as [string, string]),
+            ])}
           {chips("모집 구분", "phase", [
             ["", "전체"],
             ["SUSI", "수시"],
@@ -97,7 +106,7 @@ export function UniversityAdmissionFilters({
           >
             <label htmlFor="admission-year">입결 학년도</label>
             <div>
-              {Object.entries({ q, phase, track, metrics }).map(
+              {Object.entries({ q, phase, track, metrics, campus }).map(
                 ([key, value]) => (
                   <input key={key} type="hidden" name={key} value={value} />
                 ),
