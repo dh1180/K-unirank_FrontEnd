@@ -9,6 +9,7 @@ export function AdmissionCriteriaCard({ data }: { data: UniversityCriteria | nul
   if (!data || !data.available) return null;
   const admissionsUrl = safeHttp(data.admissionsUrl);
   const guidePageUrl = safeHttp(data.guidePageUrl);
+  const resultsPageUrl = safeHttp(data.resultsPageUrl);
   const adigaUrl = safeHttp(data.sourceUrl);
   const pdfs = (data.officialPdfs ?? []).filter((p) => Boolean(safeHttp(p.url)));
   const hasCriteriaText =
@@ -45,7 +46,17 @@ export function AdmissionCriteriaCard({ data }: { data: UniversityCriteria | nul
               target="_blank"
               rel="noopener noreferrer"
             >
-              모집요강 안내 페이지 ↗
+              모집요강 안내 ↗
+            </a>
+          ) : null}
+          {resultsPageUrl && resultsPageUrl !== admissionsUrl && resultsPageUrl !== guidePageUrl ? (
+            <a
+              className="button"
+              href={resultsPageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              공식 입시결과 ↗
             </a>
           ) : null}
           {adigaUrl ? (

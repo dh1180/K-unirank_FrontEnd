@@ -131,7 +131,7 @@ export default function AiAdmissionsPage() {
           <blockquote className="ai-document-excerpt">{passage.text}</blockquote>
           {safeSource(passage.sourceUrl)&&<a href={safeSource(passage.sourceUrl)!} target="_blank" rel="noopener noreferrer">이 페이지를 공식 PDF에서 보기 ↗</a>}
         </li>)}</ul>
-        <p className="help">현재 모집요강 검색: 항공대 2027 수시, 가천대 2026·2027 수시. 문서가 없는 대학·학년도는 임의로 대체하지 않습니다.</p>
+        <p className="help">공식 모집요강 검색: 서울대·연세대·고려대·성균관대·한양대 등 주요 85개 대학 2027 수시모집요강 PDF 색인 완료. 문서가 없는 대학·학년도는 임의로 대체하지 않습니다.</p>
       </>}
       {response.admissions && <Link className="button" href={response.filters.grade!=null?`/admissions/compare/?${new URLSearchParams({grade:String(response.filters.grade),track:response.filters.track,special:response.filters.special,scope:response.filters.scope,...(response.context.year?{year:String(response.context.year)}:{}),...(response.filters.region?{region:response.filters.region}:{}),...(response.filters.major?{q:response.filters.major}:{}),...(response.filters.university?{university:response.filters.university}:{})})}`:`/?${new URLSearchParams({q:response.filters.university?.split(",")[0]??response.filters.major?.split(",")[0]??"",phase:"SUSI",track:response.filters.track})}#explore`}>{response.filters.grade!=null?"같은 조건으로 전체 결과 보기 →":"입결 찾기에서 검색 →"}</Link>}
       <p className="help">{response.evidencePolicy}</p>
