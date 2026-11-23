@@ -776,7 +776,7 @@ export const FULL_UI_PHRASES = {
   "출처 ↗": { en: "Source ↗", ja: "出典 ↗", zh: "来源 ↗" },
   "총": { en: "Total", ja: "計", zh: "共" },
   "최신": { en: "Latest", ja: "最新", zh: "最新" },
-  "개 대학": { en: "universities", ja: "校", zh: "所大学" },
+  "개 대학": { en: " universities", ja: "校", zh: "所大学" },
   "건의": { en: "of", ja: "件の", zh: "条" },
   "페이지 이동": { en: "Pagination", ja: "ページ移動", zh: "分页导航" },
   "가입 중...": { en: "Signing up...", ja: "登録中...", zh: "正在注册..." },

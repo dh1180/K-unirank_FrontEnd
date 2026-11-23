@@ -5,6 +5,7 @@ import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import ts from 'typescript';
 import * as query from '../src/lib/query.mjs';
+import * as i18nSearch from '../src/lib/i18n-search.mjs';
 import {sameOrigin} from '../src/lib/request-origin.mjs';
 const require=createRequire(import.meta.url);
 const compile=path=>ts.transpileModule(readFileSync(new URL(path,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
@@ -15,6 +16,7 @@ test('confirmed missing detail is 404 while upstream failure remains recoverable
   if(name==='server-only')return {};
   if(name==='next/navigation')return {notFound:()=>{throw Object.assign(new Error('not found'),{code:'NOT_FOUND'});}};
   if(name==='@/lib/query.mjs')return query;
+  if(name==='@/lib/i18n-search.mjs')return i18nSearch;
   return require(name);
  },process:{env:{API_INTERNAL_URL:'https://api.test'}},URL,AbortSignal,fetch:async()=>{
   if(mode==='network')throw new Error('network offline');

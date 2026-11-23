@@ -9,6 +9,11 @@ import type {
   UniversityOverview,
 } from "@/lib/types";
 import { toQuery } from "@/lib/query.mjs";
+import {
+  hasNonKoreanQuery,
+  matchKoreanUniversityNames,
+  translateSearchQueryToKorean,
+} from "@/lib/i18n-search.mjs";
 
 /**
  * Next.js server fetches Spring Boot's API over the private network.
@@ -35,10 +40,14 @@ export async function apiGet<T>(path: string, missingIs404 = false): Promise<T |
   try { return (await response.json()) as T; } catch { return null; }
 }
 
-export function searchAdmissions(
+export async function searchAdmissions(
   params: Record<string, string | number | undefined>,
 ): Promise<AdmissionPage | null> {
-  return apiGet<AdmissionPage>(`/api/v1/admissions/results?${toQuery(params)}`);
+  const nextParams = { ...params };
+  if (typeof nextParams.q === "string" && hasNonKoreanQuery(nextParams.q)) {
+    nextParams.q = translateSearchQueryToKorean(nextParams.q);
+  }
+  return apiGet<AdmissionPage>(`/api/v1/admissions/results?${toQuery(nextParams)}`);
 }
 
 export function getUniversity(id: number): Promise<UniversityDetail | null> {
@@ -84,11 +93,48 @@ export function universityCriteria(
   return apiGet<UniversityCriteria>(`/api/v1/universities/${id}/criteria`);
 }
 
-export function listUniversities(
+export async function listUniversities(
   q: string,
   page: number,
   region?: string,
 ): Promise<UniversityPage | null> {
+  if (hasNonKoreanQuery(q)) {
+    const matchedNames = matchKoreanUniversityNames(q);
+    if (matchedNames.length > 0) {
+      const first = await apiGet<UniversityPage>(
+        `/api/v1/universities?${toQuery({ page: 0, region, size: 100 })}`,
+      );
+      if (!first) return null;
+      let allItems = [...first.items];
+      if (first.totalPages > 1) {
+        const rest = await Promise.all(
+          Array.from({ length: first.totalPages - 1 }, (_, i) =>
+            apiGet<UniversityPage>(
+              `/api/v1/universities?${toQuery({ page: i + 1, region, size: 100 })}`,
+            ),
+          ),
+        );
+        for (const p of rest) {
+          if (p?.items) allItems = allItems.concat(p.items);
+        }
+      }
+      const rank = new Map(matchedNames.map((name, idx) => [name, idx]));
+      const filtered = allItems
+        .filter((item) => rank.has(item.name))
+        .sort((a, b) => (rank.get(a.name) ?? 9999) - (rank.get(b.name) ?? 9999));
+      const size = 20;
+      const safePage = Math.max(0, page);
+      const start = safePage * size;
+      return {
+        ...first,
+        items: filtered.slice(start, start + size),
+        page: safePage,
+        size,
+        totalCount: filtered.length,
+        totalPages: Math.max(1, Math.ceil(filtered.length / size)),
+      };
+    }
+  }
   return apiGet<UniversityPage>(
     `/api/v1/universities?${toQuery({ q, page, region, size: 20 })}`,
   );
@@ -109,8 +155,12 @@ export function universityAdmissions(
   metrics: string = "public",
   filters: { q?: string; phase?: string; track?: string } = {},
 ): Promise<AdmissionPage | null> {
+  const nextFilters = { ...filters };
+  if (nextFilters.q && hasNonKoreanQuery(nextFilters.q)) {
+    nextFilters.q = translateSearchQueryToKorean(nextFilters.q);
+  }
   return apiGet<AdmissionPage>(
-    `/api/v1/admissions/universities/${id}?${toQuery({ ...filters, page, size: 20, year, metrics })}`,
+    `/api/v1/admissions/universities/${id}?${toQuery({ ...nextFilters, page, size: 20, year, metrics })}`,
     true,
   );
 }
