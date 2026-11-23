@@ -52,12 +52,22 @@ export function universityOverview(
   return apiGet<UniversityOverview>(`/api/v1/universities/${id}/overview`);
 }
 
+export type OfficialPdf = {
+  title: string;
+  url: string;
+  year?: number | null;
+  phase?: string | null;
+};
+
 export type UniversityCriteria = {
   available: boolean;
   universityId: number;
   university?: string;
   year?: number;
-  sourceUrl?: string;
+  admissionsUrl?: string | null;
+  guidePageUrl?: string | null;
+  officialPdfs?: OfficialPdf[];
+  sourceUrl?: string | null;
   csatMinimum?: string;
   susiReflection?: string;
   jeongsiReflection?: string;
