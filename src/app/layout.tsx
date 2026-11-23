@@ -170,6 +170,8 @@ export default async function RootLayout({
                 <Link href="/universities/">{copy.universities}</Link>
                 <Link href="/rankings/">{copy.rankings}</Link>
                 <Link href="/vs/">{copy.vs}</Link>
+                <Link href="/privacy/">개인정보처리방침</Link>
+                <Link href="/terms/">이용약관</Link>
               </div>
               <p>
                 {copy.footerDisclaimer1}
