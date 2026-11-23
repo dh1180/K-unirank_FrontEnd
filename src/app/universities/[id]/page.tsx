@@ -17,7 +17,10 @@ import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 import {FavoriteButton} from "@/components/FavoriteButton";
 import { UniversityLocations } from "@/components/UniversityLocations";
 
-type Props = { params: Promise<{ id: string }> };
+type Props = {
+  params: Promise<{ id: string }>;
+  searchParams?: Promise<{ cnPreview?: string }>;
+};
 function parseId(id: string) {
   if (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id))) notFound();
   return Number(id);
@@ -31,10 +34,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata(`${data.name} · 대학 정보`, `${data.name}의 기본 정보, 공식 홈페이지, 공개 입결과 대학알리미 공시 지표를 확인하세요.`, `/universities/${id}/`);
 }
 
-export default async function UniversityDetailPage({ params }: Props) {
+export default async function UniversityDetailPage({ params, searchParams }: Props) {
   const id = parseId((await params).id);
+  const sp = searchParams ? await searchParams : {};
   const requestHeaders = await headers();
   const locale = (normalizeLocale(requestHeaders.get("x-site-locale")) ?? "ko") as "ko" | "en" | "ja" | "zh";
+  const isMainlandChina =
+    (requestHeaders.get("cf-ipcountry") || "").toUpperCase() === "CN" ||
+    sp.cnPreview === "1";
   const [data, overview, criteria] = await Promise.all([
     getUniversity(id),
     universityOverview(id),
@@ -109,6 +116,7 @@ export default async function UniversityDetailPage({ params }: Props) {
         locale={locale}
         universityName={data.name}
         fallbackAdmissionsUrl={criteria?.admissionsUrl ?? data.homepageUrl}
+        isMainlandChina={isMainlandChina}
       />
       <AdmissionCriteriaCard data={criteria} />
       <DisplayAd />

@@ -3,19 +3,26 @@ import {
   INTL_COPY,
   STUDY_IN_KOREA_URL,
 } from "@/lib/international-admissions.mjs";
+import { ChinaPartnerSection } from "@/components/ChinaPartnerSection";
 
 export function InternationalAdmissionsCard({
   locale,
   universityName,
   fallbackAdmissionsUrl,
+  isMainlandChina = false,
 }: {
   locale: "ko" | "en" | "ja" | "zh";
   universityName: string;
   fallbackAdmissionsUrl?: string | null;
+  isMainlandChina?: boolean;
 }) {
   if (locale === "ko") return null;
   const copy = INTL_COPY[locale];
   const guide = getInternationalGuide(universityName, fallbackAdmissionsUrl);
+  const tripUrl =
+    process.env.NEXT_PUBLIC_TRIP_AFFILIATE_URL || "https://cn.trip.com/";
+  const klookUrl =
+    process.env.NEXT_PUBLIC_KLOOK_AFFILIATE_URL || "https://www.klook.com/zh-CN/";
 
   return (
     <section
@@ -76,6 +83,14 @@ export function InternationalAdmissionsCard({
           <p>{copy.card3Body}</p>
         </div>
       </div>
+
+      {isMainlandChina && locale === "zh" ? (
+        <ChinaPartnerSection
+          universityName={universityName}
+          tripUrl={tripUrl}
+          klookUrl={klookUrl}
+        />
+      ) : null}
     </section>
   );
 }
