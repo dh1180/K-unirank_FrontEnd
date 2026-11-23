@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import type { GradeComparison, UniversityOverview } from "@/lib/types";
 
 type Conditions = {
@@ -76,6 +76,10 @@ export default function AiAdmissionsPage() {
   const [error,setError]=useState("");
   const [needsLogin,setNeedsLogin]=useState(false);
   const [history,setHistory]=useState<string[]>([]);
+  useEffect(()=>{
+    const initial=new URLSearchParams(window.location.search).get("q")?.trim();
+    if(initial && initial.length<=200) setQuestion(initial);
+  },[]);
   async function submit(event:FormEvent<HTMLFormElement>) {
     event.preventDefault(); if(pending) return;
     setPending(true);setError("");setNeedsLogin(false);

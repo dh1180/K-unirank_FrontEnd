@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { UniversityCriteria } from "@/lib/api";
 
 function safeHttp(url?: string | null): string | null {
@@ -12,21 +13,22 @@ export function AdmissionCriteriaCard({ data }: { data: UniversityCriteria | nul
   const resultsPageUrl = safeHttp(data.resultsPageUrl);
   const adigaUrl = safeHttp(data.sourceUrl);
   const pdfs = (data.officialPdfs ?? []).filter((p) => Boolean(safeHttp(p.url)));
-  const hasCriteriaText =
-    Boolean(data.csatMinimum) ||
-    Boolean(data.susiReflection) ||
-    Boolean(data.jeongsiReflection) ||
-    Boolean(data.susiSelectiveHold) ||
-    Boolean(data.jeongsiSelectiveHold);
+  const hasHoldNotice = Boolean(data.susiSelectiveHold) || Boolean(data.jeongsiSelectiveHold);
 
-  if (!admissionsUrl && !guidePageUrl && pdfs.length === 0 && !hasCriteriaText) return null;
+  if (!admissionsUrl && !guidePageUrl && !resultsPageUrl && pdfs.length === 0 && !hasHoldNotice) {
+    return null;
+  }
+
+  const aiQuery = data.university
+    ? `${data.university} 2027 수능최저 반영비율 알려줘`
+    : "2027 모집요강 수능최저 알려줘";
 
   return (
-    <section className="panel criteria-card" aria-label="대학 공식 모집요강 및 반영 기준">
+    <section className="panel criteria-card" aria-label="대학 공식 모집요강 및 입학처 자료">
       <div className="criteria-head">
         <div>
           <p className="eyebrow">OFFICIAL ADMISSIONS · {data.year ?? 2026}</p>
-          <h2>공식 입학처 모집요강 · 반영 기준</h2>
+          <h2>공식 입학처 · 모집요강 자료</h2>
         </div>
         <div className="criteria-actions">
           {admissionsUrl ? (
@@ -58,6 +60,14 @@ export function AdmissionCriteriaCard({ data }: { data: UniversityCriteria | nul
             >
               공식 입시결과 ↗
             </a>
+          ) : null}
+          {process.env.AI_FRONTEND_ENABLED === "true" ? (
+            <Link
+              className="button"
+              href={`/ai/?q=${encodeURIComponent(aiQuery)}`}
+            >
+              AI 입결에 모집요강 물어보기 →
+            </Link>
           ) : null}
           {adigaUrl ? (
             <a
@@ -93,38 +103,20 @@ export function AdmissionCriteriaCard({ data }: { data: UniversityCriteria | nul
         </div>
       ) : null}
 
-      {hasCriteriaText ? (
-        <div className="criteria-grid">
-          <article className="criteria-item">
-            <div className="criteria-item-head">
-              <h3>수능 최저학력기준</h3>
-            </div>
-            <p>{data.csatMinimum || "전형별 세부 기준은 대학 입학처 공식 모집요강을 확인해 주세요."}</p>
-          </article>
-          <article className="criteria-item">
-            <div className="criteria-item-head">
-              <h3>수시 학생부교과 반영 기준</h3>
-              {data.susiSelectiveHold ? (
-                <span className="criteria-hold-pill">선택 반영 · 순위 보류</span>
-              ) : null}
-            </div>
-            {data.susiHoldReason ? (
-              <p className="criteria-hold-reason">{data.susiHoldReason}</p>
-            ) : null}
-            <p>{data.susiReflection || "전형별 반영 과목은 대학 입학처 공식 모집요강을 확인해 주세요."}</p>
-          </article>
-          <article className="criteria-item">
-            <div className="criteria-item-head">
-              <h3>정시 수능 반영 기준</h3>
-              {data.jeongsiSelectiveHold ? (
-                <span className="criteria-hold-pill">선택 반영 · 순위 보류</span>
-              ) : null}
-            </div>
-            {data.jeongsiHoldReason ? (
-              <p className="criteria-hold-reason">{data.jeongsiHoldReason}</p>
-            ) : null}
-            <p>{data.jeongsiReflection || "전형별 반영 영역·비율은 대학 입학처 공식 모집요강을 확인해 주세요."}</p>
-          </article>
+      {hasHoldNotice ? (
+        <div className="criteria-hold-strip" role="note">
+          {data.susiSelectiveHold ? (
+            <p className="criteria-hold-reason">
+              <span className="criteria-hold-pill">수시 선택 반영 · 순위 보류</span>{" "}
+              {data.susiHoldReason || "학생부교과 일부 과목 선택 반영 방식으로 대학 전체 순위에서 보류되었습니다."}
+            </p>
+          ) : null}
+          {data.jeongsiSelectiveHold ? (
+            <p className="criteria-hold-reason">
+              <span className="criteria-hold-pill">정시 선택 반영 · 순위 보류</span>{" "}
+              {data.jeongsiHoldReason || "수능 일부 영역 선택 반영 방식으로 대학 전체 순위에서 보류되었습니다."}
+            </p>
+          ) : null}
         </div>
       ) : null}
     </section>
