@@ -69,6 +69,16 @@ export default function LoginClient({
       </section>
       <section className="panel login-card">
         <p className="eyebrow">WELCOME BACK</p><h2>로그인</h2><p>{kakao || google ? "소셜 계정 또는 기존 아이디로 로그인하세요." : "기존 K-unirank 아이디로 로그인하세요."}</p>
+        {error && (
+          <div role="alert" className="login-alert">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <span>{error}</span>
+          </div>
+        )}
         {(kakao || google) && <div className="social-login">
           {google && (
             <a className="google-login" href={`/oauth2/authorization/google/?next=${encodeURIComponent(next)}`}>
@@ -100,7 +110,6 @@ export default function LoginClient({
             {pending ? "인증 중..." : "로그인"}
           </button>
         </form>
-        {error && <p role="alert" className="notice">{error}</p>}
         <p className="help">공용 컴퓨터에서는 이용 후 로그아웃해 주세요.</p>
         <p><Link className="button" href="/register/">새 계정 만들기 →</Link></p>
         <p><Link href="/universities/">로그인 없이 대학 둘러보기 →</Link></p>

@@ -7128,3 +7128,23 @@ html[data-site-locale="en"] .discovery-copy h1 {
     grid-template-columns: 1fr;
   }
 }
+
+/* Prominent top alert banner on login card */
+.login-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 14px 0 6px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px solid #fca5a5;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+.login-alert svg {
+  flex: 0 0 20px;
+  margin-top: 2px;
+}
