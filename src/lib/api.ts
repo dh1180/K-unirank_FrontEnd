@@ -66,6 +66,7 @@ export type UniversityCriteria = {
   year?: number;
   admissionsUrl?: string | null;
   guidePageUrl?: string | null;
+  resultsPageUrl?: string | null;
   officialPdfs?: OfficialPdf[];
   sourceUrl?: string | null;
   csatMinimum?: string;
