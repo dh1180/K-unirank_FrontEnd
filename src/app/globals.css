@@ -3405,10 +3405,17 @@ input::placeholder {
 .admission-year-filter {
   margin: 0;
 }
+.admission-year-filter select,
 .admission-year-filter input[type="number"] {
-  width: 160px;
+  min-width: 140px;
   min-height: 39px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
   font-size: 13px;
+  font-weight: 600;
 }
 .admission-year-filter .button {
   min-height: 39px;

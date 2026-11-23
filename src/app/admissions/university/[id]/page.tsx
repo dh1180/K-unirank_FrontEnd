@@ -39,7 +39,11 @@ export default async function UniversityAdmissionsPage({
   const query = await searchParams,
     page = positivePage(query.page);
   const year =
-    query.year && /^\d{4}$/.test(query.year) ? Number(query.year) : undefined;
+    query.year === "all"
+      ? undefined
+      : query.year && /^\d{4}$/.test(query.year)
+        ? Number(query.year)
+        : 2026;
   const metrics = query.metrics === "all" ? "all" : "public";
   const q = typeof query.q === "string" ? query.q.slice(0, 100) : "";
   const phase = ["SUSI", "JEONGSI"].includes(query.phase ?? "")
@@ -56,6 +60,14 @@ export default async function UniversityAdmissionsPage({
     getUniversity(Number(id)),
     universityCriteria(Number(id)),
   ]);
+  const yearSet = new Set<number>([2026]);
+  for (const item of data?.items ?? []) {
+    if (typeof item.admissionYear === "number" && item.admissionYear >= 2000) {
+      yearSet.add(item.admissionYear);
+    }
+  }
+  if (year) yearSet.add(year);
+  const availableYears = [...yearSet].sort((a, b) => b - a);
   const title = university?.name ?? data?.items[0]?.universityName ?? "대학";
   return (
     <>
@@ -93,7 +105,11 @@ export default async function UniversityAdmissionsPage({
       </section>
       <AdmissionCriteriaCard data={criteria} />
       <DisplayAd />
-      <UniversityAdmissionFilters id={id} {...filters} />
+      <UniversityAdmissionFilters
+        id={id}
+        {...filters}
+        availableYears={availableYears}
+      />
       {!data ? (
         <Notice>
           입시결과를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.

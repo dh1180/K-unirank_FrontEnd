@@ -10,6 +10,7 @@ export function UniversityAdmissionFilters({
   track,
   year,
   metrics,
+  availableYears = [2026],
 }: {
   id: string;
   q: string;
@@ -17,6 +18,7 @@ export function UniversityAdmissionFilters({
   track: string;
   year?: number;
   metrics: string;
+  availableYears?: number[];
 }) {
   const href = `/admissions/university/${id}/`;
   const filters = { q, phase, track, year, metrics };
@@ -100,15 +102,21 @@ export function UniversityAdmissionFilters({
                   <input key={key} type="hidden" name={key} value={value} />
                 ),
               )}
-              <input
+              <select
                 id="admission-year"
-                type="number"
                 name="year"
-                min="2000"
-                max="2100"
-                placeholder="전체 학년도"
-                defaultValue={year ?? ""}
-              />
+                aria-label="입결 학년도"
+                defaultValue={year ? String(year) : "all"}
+              >
+                {availableYears.map((y) => (
+                  <option key={y} value={String(y)}>
+                    {y}학년도
+                  </option>
+                ))}
+                {availableYears.length > 1 && (
+                  <option value="all">전체 학년도</option>
+                )}
+              </select>
               <button className="button">적용</button>
             </div>
           </form>
