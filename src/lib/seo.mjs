@@ -1,6 +1,6 @@
 import { SITE_ORIGIN } from "./site-policy.mjs";
 
-const OG_IMAGE_URL = `${SITE_ORIGIN}/opengraph-image`;
+const OG_IMAGE_URL = `${SITE_ORIGIN}/og-k-unirank.png`;
 
 // Keep search snippets and link previews tied to the same visible page content.
 export function pageMetadata(title, description, path, keywords) {
