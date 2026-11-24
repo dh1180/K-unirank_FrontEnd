@@ -13,6 +13,7 @@ import {
 import "./globals.css";
 import { Navigation } from "@/components/Navigation";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
+import { SideRailAds } from "@/components/SideRailAds";
 import { AsyncNavigationEnhancer } from "@/components/AsyncNavigationEnhancer";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { LocaleRuntime } from "@/components/LocaleRuntime";
@@ -161,6 +162,7 @@ export default async function RootLayout({
             />
           </div>
         </header>
+        <SideRailAds />
         <main className="shell main-content">{children}</main>
         <ScrollToTopButton />
         <footer className="footer">
