@@ -87,7 +87,7 @@ button {
   .page-frame:has(.side-rail-column) {
     max-width: 1380px;
     display: flex;
-    align-items: flex-start;
+    align-items: stretch;
     justify-content: center;
     gap: 24px;
   }
@@ -7304,10 +7304,6 @@ html[data-site-locale="en"] .discovery-copy h1 {
   flex: 0 0 240px;
   padding-top: 34px;
   padding-bottom: 76px;
-}
-.side-rail-sticky {
-  position: sticky;
-  top: 96px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -7369,6 +7365,8 @@ html[data-site-locale="en"] .discovery-copy h1 {
   line-height: 1;
 }
 .side-rail-ad-box {
+  position: sticky;
+  top: 96px;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 16px;

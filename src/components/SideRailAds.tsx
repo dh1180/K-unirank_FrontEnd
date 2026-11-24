@@ -104,25 +104,23 @@ function ActiveRightRail() {
 
   return (
     <aside className="side-rail-column" aria-label="빠른 입결 탐색 및 광고">
-      <div className="side-rail-sticky">
-        <nav className="side-rail-card" aria-label="빠른 입결 바로가기">
-          <div className="side-rail-card-head">
-            <strong>빠른 입결 탐색</strong>
-            <span>2026</span>
-          </div>
-          <ul className="side-rail-links">
-            {QUICK_LINKS.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href}>
-                  <span>{item.label}</span>
-                  <span className="side-rail-arrow" aria-hidden="true">›</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <RailAdUnit key={routeKey} />
-      </div>
+      <nav className="side-rail-card" aria-label="빠른 입결 바로가기">
+        <div className="side-rail-card-head">
+          <strong>빠른 입결 탐색</strong>
+          <span>2026</span>
+        </div>
+        <ul className="side-rail-links">
+          {QUICK_LINKS.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href}>
+                <span>{item.label}</span>
+                <span className="side-rail-arrow" aria-hidden="true">›</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <RailAdUnit key={routeKey} />
     </aside>
   );
 }
