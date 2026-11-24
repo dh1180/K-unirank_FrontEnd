@@ -4,6 +4,7 @@ export const GA_ID: string;
 export const AD_CLIENT: string;
 export const AD_SLOT: string;
 export const AD_SLOT_MULTIPLEX: string;
+export const AD_SLOT_RAIL: string;
 export function sitemapDate(value: string): string;
 export function productionHost(host: string | null, mode?: string): boolean;
 export function privatePath(path: string): boolean;

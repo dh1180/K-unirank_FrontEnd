@@ -1,7 +1,7 @@
 "use client";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { AD_CLIENT, AD_SLOT, productionHost } from "@/lib/site-policy.mjs";
+import { AD_CLIENT, AD_SLOT_RAIL, productionHost } from "@/lib/site-policy.mjs";
 import { requestDisplayAd } from "@/lib/ad-request.mjs";
 
 const EXCLUDED_PREFIXES = [
@@ -18,7 +18,7 @@ const EXCLUDED_PREFIXES = [
 
 function RailSlot({ side }: { side: "left" | "right" }) {
   const ref = useRef<HTMLModElement>(null);
-  const slot = process.env.NEXT_PUBLIC_AD_SLOT_RAIL || AD_SLOT;
+  const slot = process.env.NEXT_PUBLIC_AD_SLOT_RAIL || AD_SLOT_RAIL;
   useEffect(() => {
     const ad = ref.current;
     if (!ad) return;
@@ -40,10 +40,11 @@ function RailSlot({ side }: { side: "left" | "right" }) {
       <ins
         ref={ref}
         className="adsbygoogle"
-        style={{ display: "inline-block", width: "160px", height: "600px" }}
+        style={{ display: "block", width: "160px", height: "600px" }}
         data-ad-client={AD_CLIENT}
         data-ad-slot={slot}
         data-ad-format="vertical"
+        data-full-width-responsive="false"
       />
     </aside>
   );
