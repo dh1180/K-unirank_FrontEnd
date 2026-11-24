@@ -4,6 +4,7 @@ export const SOCIAL_IMAGE =
 export const GA_ID = "G-5WK14ZDHSP";
 export const AD_CLIENT = "ca-pub-3862816878614020";
 export const AD_SLOT = "8829169633";
+export const AD_SLOT_MULTIPLEX = "8132544292";
 // Django's sitemap renders local calendar dates in TIME_ZONE=Asia/Seoul.
 export function sitemapDate(value) {
   return new Date(new Date(value).getTime() + 9 * 60 * 60 * 1000)

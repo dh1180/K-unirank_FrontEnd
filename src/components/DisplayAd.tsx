@@ -1,24 +1,28 @@
 "use client";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { AD_CLIENT, AD_SLOT, productionHost } from "@/lib/site-policy.mjs";
+import { AD_CLIENT, AD_SLOT, AD_SLOT_MULTIPLEX, productionHost } from "@/lib/site-policy.mjs";
 import { requestDisplayAd } from "@/lib/ad-request.mjs";
 
 type AdVariant = "display" | "multiplex" | "infeed";
 
-function resolveSlotConfig(variant: AdVariant): { slot: string; format: string } {
-  if (variant === "multiplex" && process.env.NEXT_PUBLIC_AD_SLOT_MULTIPLEX) {
-    return { slot: process.env.NEXT_PUBLIC_AD_SLOT_MULTIPLEX, format: "autorelaxed" };
+function resolveSlotConfig(variant: AdVariant): { slot: string; format: string; responsive: boolean } {
+  if (variant === "multiplex") {
+    return {
+      slot: process.env.NEXT_PUBLIC_AD_SLOT_MULTIPLEX || AD_SLOT_MULTIPLEX,
+      format: "autorelaxed",
+      responsive: false,
+    };
   }
   if (variant === "infeed" && process.env.NEXT_PUBLIC_AD_SLOT_INFEED) {
-    return { slot: process.env.NEXT_PUBLIC_AD_SLOT_INFEED, format: "fluid" };
+    return { slot: process.env.NEXT_PUBLIC_AD_SLOT_INFEED, format: "fluid", responsive: true };
   }
-  return { slot: AD_SLOT, format: "auto" };
+  return { slot: AD_SLOT, format: "auto", responsive: true };
 }
 
 function AdSlot({ variant = "display" }: { variant?: AdVariant }) {
   const ref = useRef<HTMLModElement>(null);
-  const { slot, format } = resolveSlotConfig(variant);
+  const { slot, format, responsive } = resolveSlotConfig(variant);
   useEffect(() => {
     const ad = ref.current;
     if (!ad) return;
@@ -40,7 +44,7 @@ function AdSlot({ variant = "display" }: { variant?: AdVariant }) {
         data-ad-client={AD_CLIENT}
         data-ad-slot={slot}
         data-ad-format={format}
-        data-full-width-responsive="true"
+        {...(responsive ? { "data-full-width-responsive": "true" } : {})}
       />
     </aside>
   );
