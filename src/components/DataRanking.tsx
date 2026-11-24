@@ -211,7 +211,27 @@ export async function DataRanking({
                         logoPath={row.logoPath}
                       />
                       <span>
-                        <strong>{row.name}</strong>
+                        <strong>
+                          {row.name}
+                          {admissions && phase === "JEONGSI" && row.singleInquiry && (
+                            <span
+                              title="정시 일반학과 과반이 탐구 1과목만 반영"
+                              style={{
+                                marginLeft: "6px",
+                                padding: "2px 6px",
+                                borderRadius: "999px",
+                                fontSize: "11px",
+                                fontWeight: 600,
+                                background: "#eef2ff",
+                                color: "#3b5bdb",
+                                verticalAlign: "middle",
+                                whiteSpace: "nowrap",
+                              }}
+                            >
+                              탐구 1과목
+                            </span>
+                          )}
+                        </strong>
                         <small>{row.region}</small>
                         {row.rankAssessment?.held && <small className="ranking-held-label">반영 기준 상이 · 순위 산정 보류</small>}
                       </span>
@@ -265,7 +285,7 @@ export async function DataRanking({
                 : "대학알리미의 동일 공시연도, 0보다 큰 공개값을 기준으로 정렬합니다."}{" "}
               개별 대학이나 학과의 종합적인 우열을 뜻하지 않습니다.
             </p>
-            {admissions && <p>공식 자료로 확인된 일부 영역·우수 과목 선택 반영이 공개 모집단위·전형 조합의 50%를 초과하면 해당 학년도·모집 구분의 대학 순위를 —로 표시합니다. 보류 대학도 입결과 상세 정보를 유지하며 숫자 순위 뒤에 이름순으로 표시합니다. 미확인 사례는 임의로 보류하지 않습니다.</p>}
+            {admissions && <p>공식 자료로 확인된 일부 영역·우수 과목 선택 반영이 공개 모집단위·전형 조합의 50%를 초과하면 해당 학년도·모집 구분의 대학 순위를 —로 표시합니다. 보류 대학도 입결과 상세 정보를 유지하며 숫자 순위 뒤에 이름순으로 표시합니다. 미확인 사례는 임의로 보류하지 않습니다.{phase === "JEONGSI" ? " 또한 정시 일반학과 공개 표본 중 과반이 탐구 1과목만 반영하는 대학에는 '탐구 1과목' 배지를 자동 표시합니다." : ""}</p>}
             <Link href="/rankings/">다른 순위 둘러보기 →</Link>
           </div>
         </>

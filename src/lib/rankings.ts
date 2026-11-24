@@ -34,6 +34,7 @@ export type DataRankPage = {
     sampleCount: number;
     sourceUrl: string;
     year: number;
+    singleInquiry?: boolean | null;
     rankAssessment?: {
       held: boolean;
       selectiveCount: number;
