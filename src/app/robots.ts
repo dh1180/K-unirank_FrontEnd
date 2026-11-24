@@ -14,7 +14,17 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
           {
             userAgent: "*",
             allow: "/",
-            disallow: ["/admin/", "/api/", "/health/", "/swagger-ui/", "/api-docs/"],
+            disallow: [
+              "/admin/",
+              "/api/",
+              "/health/",
+              "/swagger-ui/",
+              "/api-docs/",
+              "/mypage/",
+              "/login/",
+              "/accounts/",
+              "/register/",
+            ],
           },
         ],
         sitemap: `${SITE_ORIGIN}/sitemap.xml`,

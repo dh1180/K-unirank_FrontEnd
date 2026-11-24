@@ -12,7 +12,7 @@ import { Pagination } from "@/components/Pagination";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { Icon } from "@/components/Icon";
 
-export const metadata = pageMetadata("전국 대학 찾기 · 지역별 대학 정보", "전국 대학을 이름과 지역으로 찾아보세요. 대학 정보, 공식 홈페이지, 입시결과와 공시 지표를 확인하세요.", "/universities/");
+export const metadata = pageMetadata("전국 363개 대학 찾기 · 지역별 4년제·전문대 입결·정보", "전국 363개 4년제·전문대를 이름과 지역으로 검색하고 2026 입결, 모집요강, 공시 지표를 확인하세요.", "/universities/", ["전국 대학 목록", "지역별 대학 찾기", "4년제 대학", "전문대 목록", "대학 입학처"]);
 type Search = { q?: string; region?: string; page?: string };
 export default async function UniversitiesPage({
   searchParams,

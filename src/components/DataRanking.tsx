@@ -48,27 +48,44 @@ export async function DataRanking({
   return (
     <>
       {data && (
-        <StructuredData
-          data={{
-            "@type": "CollectionPage",
-            name: admissions
-              ? "대학 입결 순위"
-              : `${data.metric.label} 대학 순위`,
-            url: SITE_ORIGIN + path,
-            mainEntity: {
-              "@type": "ItemList",
-              itemListElement: data.items.filter((row) => row.rank != null).map((row) => ({
-                "@type": "ListItem",
-                position: row.rank,
-                item: {
-                  "@type": "CollegeOrUniversity",
-                  name: row.name,
-                  url: `${SITE_ORIGIN}/universities/${row.universityId}/`,
+        <>
+          <StructuredData
+            data={{
+              "@type": "CollectionPage",
+              name: admissions
+                ? "2026 대학 입결 순위"
+                : `${data.metric.label} 대학 순위`,
+              url: SITE_ORIGIN + path,
+              mainEntity: {
+                "@type": "ItemList",
+                itemListElement: data.items.filter((row) => row.rank != null).map((row) => ({
+                  "@type": "ListItem",
+                  position: row.rank,
+                  item: {
+                    "@type": "CollegeOrUniversity",
+                    name: row.name,
+                    url: `${SITE_ORIGIN}/universities/${row.universityId}/`,
+                  },
+                })),
+              },
+            }}
+          />
+          <StructuredData
+            data={{
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "홈", item: `${SITE_ORIGIN}/` },
+                { "@type": "ListItem", position: 2, name: "대학 순위", item: `${SITE_ORIGIN}/rankings/` },
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: admissions ? "2026 대학 입결 순위" : `${data.metric.label} 대학 순위`,
+                  item: SITE_ORIGIN + path,
                 },
-              })),
-            },
-          }}
-        />
+              ],
+            }}
+          />
+        </>
       )}
       <p className="breadcrumb">
         <Link href="/rankings/">대학 순위</Link>

@@ -9,7 +9,7 @@ import { Icon } from "@/components/Icon";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 
-export const metadata = pageMetadata("대학 선호도 순위 · VS 투표 결과", "사용자 VS 투표로 집계한 대학 선호도와 투표 수를 비교하세요. 공식 대학평가·입결 순위와는 다릅니다.", "/ranking/");
+export const metadata = pageMetadata("2026 대학 선호도 순위 · 정시 평백·VS 투표 363개 대학", "2026 정시 평백 초기 레이팅과 사용자 VS 투표 전적을 반영한 전국 363개 대학 선호도 순위입니다.", "/ranking/", ["대학 선호도 순위", "대학 순위", "대학 월드컵", "대학 VS 투표", "전국 363개 대학 순위"]);
 export default async function RankingPage() {
   const data = await ranking("overall", 500);
   return (

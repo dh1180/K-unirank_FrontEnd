@@ -15,13 +15,27 @@ import { Pagination } from "@/components/Pagination";
 import { AdmissionsTable } from "@/components/AdmissionsTable";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { UniversityAdmissionFilters } from "@/components/UniversityAdmissionFilters";
+import { StructuredData } from "@/components/StructuredData";
+import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  if (!/^[1-9]\d*$/.test(id)) return { title: "대학별 입시결과" };
+  if (!/^[1-9]\d*$/.test(id)) return { title: "2026 대학별 입시결과" };
   const university = await getUniversity(Number(id));
-  if (!university) return { title: "대학별 입시결과", robots: { index: false, follow: true } };
-  return pageMetadata(`${university.name} 입결 · 수시·정시 입시결과`, `${university.name}의 학과·전형별 수시·정시 입결과 공개 50%·70% 컷, 경쟁률·출처를 확인하세요.`, `/admissions/university/${id}/`);
+  if (!university) return { title: "2026 대학별 입시결과", robots: { index: false, follow: true } };
+  return pageMetadata(
+    `2026 ${university.name} 입결 · 수시 등급·정시 백분위`,
+    `2026 ${university.name} 학과·전형별 수시 내신 등급, 정시 백분위 50%·70% 컷, 경쟁률과 공식 모집요강을 확인하세요.`,
+    `/admissions/university/${id}/`,
+    [
+      `${university.name} 입결`,
+      `2026 ${university.name} 입결`,
+      `${university.name} 수시 등급`,
+      `${university.name} 정시 백분위`,
+      `${university.name} 경쟁률`,
+      `${university.name} 모집요강`,
+    ],
+  );
 }
 type Props = {
   params: Promise<{ id: string }>;
@@ -121,6 +135,31 @@ export default async function UniversityAdmissionsPage({
   const title = university?.name ?? data?.items[0]?.universityName ?? "대학";
   return (
     <>
+      <StructuredData
+        data={{
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "대학 입결 찾기", item: `${SITE_ORIGIN}/` },
+            { "@type": "ListItem", position: 2, name: title, item: `${SITE_ORIGIN}/universities/${id}/` },
+            { "@type": "ListItem", position: 3, name: `${title} 2026 입시결과`, item: `${SITE_ORIGIN}/admissions/university/${id}/` },
+          ],
+        }}
+      />
+      <StructuredData
+        data={{
+          "@type": "Dataset",
+          name: `2026학년도 ${title} 수시·정시 입시결과`,
+          description: `${title} 학과·전형별 공개 50%·70% 컷, 경쟁률, 모집인원 및 공식 입학처 출처 데이터`,
+          url: `${SITE_ORIGIN}/admissions/university/${id}/`,
+          creator: { "@type": "Organization", name: "K-unirank", url: SITE_ORIGIN },
+          variableMeasured: [
+            "학생부교과 50%·70% 컷(등급)",
+            "수능 평균 백분위 50%·70% 컷",
+            "경쟁률",
+            "모집인원",
+          ],
+        }}
+      />
       <p className="breadcrumb">
         <Link href="/">입결 찾기</Link>
         <span>/</span>

@@ -40,11 +40,22 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(SITE_ORIGIN),
     title: {
-      default: "대학 입결 검색 · 입시결과 비교 | K-unirank",
+      default: "2026 대학 입결 검색 · 수시 등급컷·정시 백분위 비교 | K-unirank",
       template: "%s | K-unirank",
     },
     description:
-      "전국 대학과 학과별 입시결과를 검색하고 내 점수와 비교해 보세요.",
+      "2026 전국 363개 대학 수시·정시 입결, 학과별 50%·70% 컷, 대학 순위와 내신 매칭을 비교하세요.",
+    keywords: [
+      "2026 대학 입결",
+      "대학 입결 순위",
+      "수시 등급컷",
+      "정시 백분위",
+      "내신 등급 대학 찾기",
+      "4년제 입결 순위",
+      "전문대 입결 순위",
+      "대학 선호도 순위",
+      "K-unirank",
+    ],
     alternates: {
       canonical: path,
       ...(path === "/"
@@ -68,8 +79,8 @@ export async function generateMetadata(): Promise<Metadata> {
       shortcut: "/favicon.ico",
       apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
     },
-    openGraph: pageMetadata("대학 입결 검색 · 수시·정시 입시결과", "전국 대학·학과별 공개 입시결과와 대학 정보를 검색하고 비교하세요.", path).openGraph,
-    twitter: pageMetadata("대학 입결 검색 · 수시·정시 입시결과", "전국 대학·학과별 공개 입시결과와 대학 정보를 검색하고 비교하세요.", path).twitter,
+    openGraph: pageMetadata("2026 대학 입결 검색 · 수시 등급컷·정시 백분위", "2026 전국 363개 대학·학과별 공개 입시결과와 대학 순위를 비교하세요.", path).openGraph,
+    twitter: pageMetadata("2026 대학 입결 검색 · 수시 등급컷·정시 백분위", "2026 전국 363개 대학·학과별 공개 입시결과와 대학 순위를 비교하세요.", path).twitter,
     other: { "google-adsense-account": AD_CLIENT },
     robots: {
       index: policy.index,

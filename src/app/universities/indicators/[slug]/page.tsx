@@ -17,7 +17,12 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
   if(!Object.hasOwn(labels,slug)) notFound();
   const label=labels[slug];
   if(!label) notFound();
-  return pageMetadata(`${label} 대학 순위`, `대학알리미 공식 ${label} 지표를 연도·지역·대학별로 비교하세요.`, `/universities/indicators/${slug}/`);
+  return pageMetadata(
+    `2026 대학 ${label} 순위 · 대학알리미 공식 지표`,
+    `대학알리미 공식 ${label} 지표를 전국 4년제·전문대, 연도·지역별로 한눈에 비교하세요.`,
+    `/universities/indicators/${slug}/`,
+    [`대학 ${label} 순위`, `2026 ${label}`, `대학알리미 ${label}`, "대학 순위"],
+  );
 }
 export default async function Page({
   params,

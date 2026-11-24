@@ -1,7 +1,9 @@
-import { SITE_ORIGIN, SOCIAL_IMAGE } from "./site-policy.mjs";
+import { SITE_ORIGIN } from "./site-policy.mjs";
+
+const OG_IMAGE_URL = `${SITE_ORIGIN}/opengraph-image`;
 
 // Keep search snippets and link previews tied to the same visible page content.
-export function pageMetadata(title, description, path) {
+export function pageMetadata(title, description, path, keywords) {
   const fullTitle = `${title} | K-unirank`;
   // University/major names can be very long. Naver recommends <=80 characters.
   const characters = Array.from(description);
@@ -13,6 +15,7 @@ export function pageMetadata(title, description, path) {
   return {
     title,
     description,
+    ...(Array.isArray(keywords) && keywords.length ? { keywords } : {}),
     alternates: { canonical: path },
     openGraph: {
       type: "website",
@@ -21,14 +24,20 @@ export function pageMetadata(title, description, path) {
       title: fullTitle,
       description,
       url: `${SITE_ORIGIN}${path}`,
-      images: [{ url: SOCIAL_IMAGE, alt: "K-unirank" }],
+      images: [
+        {
+          url: OG_IMAGE_URL,
+          width: 1200,
+          height: 630,
+          alt: fullTitle,
+        },
+      ],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [SOCIAL_IMAGE],
+      images: [OG_IMAGE_URL],
     },
   };
 }
-

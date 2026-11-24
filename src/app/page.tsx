@@ -70,8 +70,55 @@ export default async function HomePage({
     <>
       <StructuredData
         data={{
+          "@type": "Organization",
+          name: "K-unirank",
+          url: SITE_ORIGIN,
+          logo: `${SITE_ORIGIN}/brand/k-unirank.png`,
+        }}
+      />
+      <StructuredData
+        data={{
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "2026 대학 입결 데이터 출처는 어디인가요?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "어디가(대입정보포털 ADIGA), 전문대학포털(프로칼리지), 대학알리미 및 각 대학 입학처 공식 공개 입시결과를 바탕으로 집계합니다.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "수시·정시 50% 컷과 70% 컷의 차이는 무엇인가요?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "50% 컷은 최종 등록자 중 상위 50%(중앙값)의 성적이며, 70% 컷은 상위 70% 위치의 성적으로 안정 지원 기준을 가늠할 때 주로 활용합니다.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "일부 대학 입결 순위가 '—'(보류)로 표시되는 이유는 무엇인가요?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "소수 과목(상위 12과목 이하)이나 수능 2~3개 영역만 선택 반영하는 대학은 전과목·4영역 반영 대학과 동일 선상 비교 시 점수가 과대 산출되므로 순위를 보류하고 공식 근거와 원본 입결만 공개합니다.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "내신 등급으로 갈 수 있는 대학은 어떻게 찾나요?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "상단 '내 점수' 메뉴에서 9등급제 내신 평균을 입력하면 2026 수시 학생부교과·종합 공개 50%·70% 컷과 비교해 지원 가능한 전국 대학·학과를 바로 확인할 수 있습니다.",
+              },
+            },
+          ],
+        }}
+      />
+      <StructuredData
+        data={{
           "@type": "CollectionPage",
-          name: "대학·학과 입결 찾기",
+          name: "2026 대학·학과 입결 찾기",
           url: SITE_ORIGIN,
         }}
       />

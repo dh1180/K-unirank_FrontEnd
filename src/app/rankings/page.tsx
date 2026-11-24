@@ -5,7 +5,7 @@ import { rankingCatalog } from "@/lib/rankings";
 import { Icon } from "@/components/Icon";
 import { IndicatorIcon } from "@/components/IndicatorIcon";
 import { Notice } from "@/components/Notice";
-export const metadata = pageMetadata("대학 순위 · 입결·선호도·공시 지표", "대학 입결, 사용자 선호도, 취업률·등록금 등 공시 지표를 비교하고 각 순위의 출처와 산정 기준을 확인하세요.", "/rankings/");
+export const metadata = pageMetadata("2026 대학 순위 · 입결·선호도·취업률·등록금·장학금", "2026 4년제·전문대 입결 순위, 대학 선호도, 취업률·등록금·장학금·기숙사 공시 지표를 비교하세요.", "/rankings/", ["2026 대학 순위", "대학 입결 순위", "대학 취업률 순위", "대학 등록금 순위", "대학 장학금 순위"]);
 export default async function RankingsHub() {
   const cards = await rankingCatalog();
   return (

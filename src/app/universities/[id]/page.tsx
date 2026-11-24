@@ -31,7 +31,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const data = await getUniversity(id);
   if (!data)
     return { title: "대학 상세", robots: { index: false } };
-  return pageMetadata(`${data.name} · 대학 정보`, `${data.name}의 기본 정보, 공식 홈페이지, 공개 입결과 대학알리미 공시 지표를 확인하세요.`, `/universities/${id}/`);
+  return pageMetadata(
+    `2026 ${data.name} 대학 정보 · 입결·취업률·등록금`,
+    `2026 ${data.name} 수시·정시 입결 요약, 취업률·등록금·장학금 등 대학알리미 공시 지표와 공식 입학처를 확인하세요.`,
+    `/universities/${id}/`,
+    [
+      `${data.name}`,
+      `${data.name} 입결`,
+      `${data.name} 취업률`,
+      `${data.name} 등록금`,
+      `${data.name} 장학금`,
+    ],
+  );
 }
 
 export default async function UniversityDetailPage({ params, searchParams }: Props) {
@@ -68,6 +79,16 @@ export default async function UniversityDetailPage({ params, searchParams }: Pro
           ...(data.homepageUrl?.startsWith("http")
             ? { sameAs: [data.homepageUrl] }
             : {}),
+        }}
+      />
+      <StructuredData
+        data={{
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "홈", item: `${SITE_ORIGIN}/` },
+            { "@type": "ListItem", position: 2, name: "전국 대학 찾기", item: `${SITE_ORIGIN}/universities/` },
+            { "@type": "ListItem", position: 3, name: data.name, item: `${SITE_ORIGIN}/universities/${id}/` },
+          ],
         }}
       />
       <p className="breadcrumb">

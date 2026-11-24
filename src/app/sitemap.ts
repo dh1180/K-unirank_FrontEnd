@@ -28,6 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
               en: `${SITE_ORIGIN}/en/`,
               ja: `${SITE_ORIGIN}/ja/`,
               "zh-Hans": `${SITE_ORIGIN}/zh/`,
+              "x-default": `${SITE_ORIGIN}/`,
             },
           },
         }
@@ -44,6 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           en: `${SITE_ORIGIN}/en/`,
           ja: `${SITE_ORIGIN}/ja/`,
           "zh-Hans": `${SITE_ORIGIN}/zh/`,
+          "x-default": `${SITE_ORIGIN}/`,
         },
       },
     }),

@@ -11,7 +11,7 @@ import { UniversityLogo } from "@/components/UniversityLogo";
 import { Icon } from "@/components/Icon";
 import { GradePositionBar } from "@/components/GradePositionBar";
 
-export const metadata = pageMetadata("내신 등급으로 학과 찾기 · 입결 비교", "9등급제 내신을 수시 교과·종합의 공개 50%·70% 컷과 비교하세요. 합격을 보장하는 예측은 아닙니다.", "/admissions/compare/");
+export const metadata = pageMetadata("2026 내신 등급으로 대학·학과 찾기 · 수시 입결 비교", "9등급제 내신 평균을 2026 수시 교과·종합 공개 50%·70% 컷과 비교해 지원 가능 학과를 찾으세요.", "/admissions/compare/", ["내신 등급으로 대학 찾기", "내신 2등급 대학", "내신 3등급 대학", "내신 4등급 대학", "2026 수시 입결 비교", "학생부교과 등급컷"]);
 type Search = {
   grade?: string;
   year?: string;
