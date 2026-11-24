@@ -11,7 +11,7 @@ import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 
 export const metadata = pageMetadata("대학 선호도 순위 · VS 투표 결과", "사용자 VS 투표로 집계한 대학 선호도와 투표 수를 비교하세요. 공식 대학평가·입결 순위와는 다릅니다.", "/ranking/");
 export default async function RankingPage() {
-  const data = await ranking("overall", 100);
+  const data = await ranking("overall", 500);
   return (
     <>
       {data && (
@@ -53,8 +53,7 @@ export default async function RankingPage() {
       <DisplayAd />
       <div className="ranking-notice">
         <span className="status-dot" />
-        사용자 VS 투표 기반 선호도입니다. 공식 대학평가나 입결 순위와는
-        다릅니다.
+        정시 평균 백분위 기반 초기 레이팅(순위 미산출·보류 대학은 기본 1500점)에 현재 사용자 VS 투표 전적을 반영한 Glicko-2 순위입니다.
       </div>
       {!data ? (
         <Notice>잠시 순위를 불러오지 못했어요.</Notice>
@@ -99,8 +98,8 @@ export default async function RankingPage() {
           </div>
           <section className="ranking-panel">
             <div className="ranking-table-heading">
-              <h2>전체 선호도 순위</h2>
-              <span>Glicko-2 Rating 기준</span>
+              <h2>전체 선호도 순위 ({data.ranking.length.toLocaleString("ko-KR")}개 대학)</h2>
+              <span>정시 평백 가중치 + Glicko-2 Rating</span>
             </div>
             <ol className="ranking-list">
               {data.ranking.map((item) => (

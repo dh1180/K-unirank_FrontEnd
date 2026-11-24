@@ -210,6 +210,6 @@ export function ranking(
 ): Promise<RankingResult | null> {
   const safeSlug = encodeURIComponent(slug);
   return apiGet<RankingResult>(
-    `/api/v1/boards/${safeSlug}/ranking?limit=${Math.min(200, Math.max(1, limit))}`,
+    `/api/v1/boards/${safeSlug}/ranking?limit=${Math.min(500, Math.max(1, limit))}`,
   );
 }
