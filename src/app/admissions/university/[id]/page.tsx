@@ -222,10 +222,7 @@ export default async function UniversityAdmissionsPage({
             <span>모집인원·경쟁률은 해당 전형의 공개값입니다.</span>
           </div>
           {data.items.length ? (
-            <>
-              <AdmissionsTable items={data.items} detailed />
-              {data.items.length >= 6 && <DisplayAd variant="multiplex" />}
-            </>
+            <AdmissionsTable items={data.items} detailed />
           ) : (
             <Notice>
               조건에 맞는 결과가 없어요. 검색어·전형·학년도 조건을 변경하거나
@@ -238,6 +235,7 @@ export default async function UniversityAdmissionsPage({
             hasNext={data.hasNext}
             params={filters}
           />
+          {data.items.length >= 6 && <DisplayAd variant="multiplex" />}
         </>
       )}
     </>

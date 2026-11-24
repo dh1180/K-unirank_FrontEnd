@@ -155,13 +155,13 @@ export default async function UniversitiesPage({
               ))}
             </div>
           )}
-          {data.items.length >= 12 && <DisplayAd />}
           <Pagination
             href="/universities/"
             page={page}
             hasNext={data.hasNext}
             params={{ q, region }}
           />
+          {data.items.length >= 12 && <DisplayAd />}
         </>
       )}
     </>
