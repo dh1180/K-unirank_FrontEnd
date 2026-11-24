@@ -8,6 +8,7 @@ const permitted = new Set([
   "/api/v1/member/register",
   "/api/v1/member/history",
   "/api/v1/member/logout",
+  "/api/v1/member/withdraw",
   "/api/v1/member/me",
   "/api/v1/member/favorites/universities",
   "/api/v1/member/favorites/units",

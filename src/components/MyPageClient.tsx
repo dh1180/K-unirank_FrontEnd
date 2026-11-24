@@ -12,6 +12,7 @@ export function MyPageClient({profile,universities,units}:{profile:Member;univer
   const [majors,setMajors]=useState(units);
   const [pending,setPending]=useState("");
   const [error,setError]=useState("");
+  const [confirmWithdraw,setConfirmWithdraw]=useState(false);
   async function remove(type:"universities"|"units",id:number) {
     if(pending)return;setPending(`${type}-${id}`);setError("");
     try {
@@ -28,6 +29,20 @@ export function MyPageClient({profile,universities,units}:{profile:Member;univer
       window.dispatchEvent(new Event("member-change"));router.replace("/login/");router.refresh();
     }catch(e){setError(e instanceof Error?e.message:"연결하지 못했습니다.");}finally{setPending("");}
   }
+  async function withdraw() {
+    if(pending)return;setPending("withdraw");setError("");
+    try {
+      const result=await fetch("/api/member/withdraw/",{method:"POST",credentials:"same-origin"});
+      const body=await result.json().catch(()=>null) as {detail?:string}|null;
+      if(!result.ok)throw new Error(body?.detail || "회원 탈퇴를 처리하지 못했습니다. 다시 시도해 주세요.");
+      window.dispatchEvent(new Event("member-change"));
+      router.replace("/");
+      router.refresh();
+    }catch(e){
+      setError(e instanceof Error?e.message:"연결하지 못했습니다.");
+      setConfirmWithdraw(false);
+    }finally{setPending("");}
+  }
   return <div className="account-page">
     <section className="account-hero panel"><div><p className="eyebrow">MY SPACE</p><h1>{profile.nickname || profile.username}님의 마이페이지</h1><p>모아둔 관심 대학과 학과에서 다음 탐색을 시작하세요.</p>{profile.email && <p className="help">{profile.email}</p>}</div>
       <div className="actions">{profile.admin&&<Link className="button" href="/admin/">관리자 페이지 →</Link>}<button className="button" disabled={!!pending} onClick={()=>void logout()}>로그아웃</button></div>
@@ -43,5 +58,47 @@ export function MyPageClient({profile,universities,units}:{profile:Member;univer
       {!majors.length?<div className="account-empty"><h3>관심 있는 학과를 저장해 보세요</h3><p>학과 입시결과에서 관심 학과를 등록할 수 있습니다.</p><Link className="button" href="/">입결 찾기</Link></div>:
         <ul>{majors.map(s=><li key={s.id}><Link className="account-school" href={`/admissions/unit/${s.id}/`}><UniversityLogo id={s.universityId} name={s.universityName}/><div><strong>{s.name}</strong><p>{s.universityName}{s.collegeName?` · ${s.collegeName}`:""}</p></div></Link><button className="account-remove" disabled={!!pending} aria-label={`${s.name} 관심 해제`} onClick={()=>void remove("units",s.id)}>관심 해제</button></li>)}</ul>}
     </section>
+    {!profile.admin && (
+      <section className="panel" style={{ marginTop: "16px", borderColor: "#fee2e2" }}>
+        <div className="account-section-title" style={{ marginBottom: confirmWithdraw ? "12px" : 0 }}>
+          <div>
+            <h2 style={{ fontSize: "16px", color: "#991b1b" }}>계정 관리</h2>
+            <p className="help" style={{ marginTop: "4px" }}>탈퇴 시 관심 대학·학과 및 소셜 연동 정보가 삭제되며 복구할 수 없습니다.</p>
+          </div>
+          {!confirmWithdraw && (
+            <button
+              type="button"
+              className="button"
+              disabled={!!pending}
+              onClick={() => setConfirmWithdraw(true)}
+              style={{ color: "#b91c1c", borderColor: "#fecaca", background: "#fff5f5" }}
+            >
+              회원 탈퇴
+            </button>
+          )}
+        </div>
+        {confirmWithdraw && (
+          <div style={{ padding: "14px 16px", borderRadius: "12px", background: "#fef2f2", border: "1px solid #fecaca", display: "flex", flexDirection: "column", gap: "12px" }}>
+            <p style={{ margin: 0, fontSize: "14px", color: "#7f1d1d", fontWeight: 600 }}>
+              정말로 회원 탈퇴하시겠어요? 저장된 관심 대학·학과 목록과 로그인 정보가 즉시 삭제됩니다.
+            </p>
+            <div className="actions" style={{ justifyContent: "flex-end" }}>
+              <button type="button" className="button" disabled={!!pending} onClick={() => setConfirmWithdraw(false)}>
+                취소
+              </button>
+              <button
+                type="button"
+                className="button"
+                disabled={!!pending}
+                onClick={() => void withdraw()}
+                style={{ background: "#dc2626", color: "#ffffff", borderColor: "#dc2626" }}
+              >
+                {pending === "withdraw" ? "탈퇴 처리 중..." : "영구 탈퇴 확인"}
+              </button>
+            </div>
+          </div>
+        )}
+      </section>
+    )}
   </div>;
 }
