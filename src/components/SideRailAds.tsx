@@ -63,7 +63,7 @@ function ActiveRails() {
       const isExcluded = EXCLUDED_PREFIXES.some(
         (prefix) => path === prefix || path.startsWith(`${prefix}/`),
       );
-      setVisible(isProd && !isExcluded && window.innerWidth >= 1620);
+      setVisible(isProd && !isExcluded && window.innerWidth >= 1420);
     };
     check();
     window.addEventListener("resize", check);

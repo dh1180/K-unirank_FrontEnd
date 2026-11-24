@@ -66,9 +66,9 @@ button {
     transform 0.18s;
 }
 .shell {
-  max-width: 1240px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0 36px;
+  padding: 0 24px;
 }
 .main-content {
   min-height: 70vh;
@@ -7276,7 +7276,7 @@ html[data-site-locale="en"] .discovery-copy h1 {
 }
 
 
-/* Wide desktop sticky side rail ads (>=1620px only) */
+/* Desktop sticky side rail ads (>=1420px) */
 .side-rail-ad {
   position: fixed;
   top: 96px;
@@ -7293,12 +7293,12 @@ html[data-site-locale="en"] .discovery-copy h1 {
   letter-spacing: 0.02em;
 }
 .side-rail-left {
-  left: max(12px, calc(50% - 620px - 180px));
+  left: max(8px, calc(50% - 720px));
 }
 .side-rail-right {
-  right: max(12px, calc(50% - 620px - 180px));
+  right: max(8px, calc(50% - 720px));
 }
-@media (max-width: 1619px) {
+@media (max-width: 1419px) {
   .side-rail-ad {
     display: none;
   }
