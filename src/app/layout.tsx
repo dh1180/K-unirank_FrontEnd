@@ -162,8 +162,10 @@ export default async function RootLayout({
             />
           </div>
         </header>
-        <SideRailAds />
-        <main className="shell main-content">{children}</main>
+        <div className="page-frame">
+          <main className="main-content">{children}</main>
+          <SideRailAds />
+        </div>
         <ScrollToTopButton />
         <footer className="footer">
           <div className="shell footer-inner">

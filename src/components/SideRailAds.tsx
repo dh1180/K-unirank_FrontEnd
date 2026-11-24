@@ -1,5 +1,6 @@
 "use client";
 import { Suspense, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { AD_CLIENT, AD_SLOT_RAIL, productionHost } from "@/lib/site-policy.mjs";
 import { requestDisplayAd } from "@/lib/ad-request.mjs";
@@ -16,10 +17,52 @@ const EXCLUDED_PREFIXES = [
   "/accounts",
 ];
 
-function RailSlot({ side }: { side: "left" | "right" }) {
+const QUICK_LINKS = [
+  {
+    label: "4년제 수시 등급컷 순위",
+    href: "/admissions/ranking/?school_type=university&admission_category=susi",
+  },
+  {
+    label: "4년제 정시 백분위 순위",
+    href: "/admissions/ranking/?school_type=university&admission_category=jeongsi",
+  },
+  {
+    label: "전문대 수시·정시 순위",
+    href: "/admissions/ranking/?school_type=college&admission_category=susi",
+  },
+  {
+    label: "내 점수로 학과 찾기",
+    href: "/admissions/compare/",
+  },
+  {
+    label: "전체 대학 선호도 순위",
+    href: "/ranking/",
+  },
+  {
+    label: "대학 1:1 선호도 투표",
+    href: "/vs/",
+  },
+];
+
+function RailAdUnit() {
   const ref = useRef<HTMLModElement>(null);
   const slot = process.env.NEXT_PUBLIC_AD_SLOT_RAIL || AD_SLOT_RAIL;
+  const [enabled, setEnabled] = useState(false);
+
   useEffect(() => {
+    const check = () => {
+      const isProd =
+        productionHost(location.hostname) &&
+        document.documentElement.dataset.siteProduction === "true";
+      setEnabled(isProd && window.innerWidth >= 1360);
+    };
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) return;
     const ad = ref.current;
     if (!ad) return;
     const request = () => {
@@ -29,14 +72,13 @@ function RailSlot({ side }: { side: "left" | "right" }) {
     observer.observe(ad);
     request();
     return () => observer.disconnect();
-  }, []);
+  }, [enabled]);
+
+  if (!enabled) return null;
 
   return (
-    <aside
-      className={`side-rail-ad side-rail-${side}`}
-      aria-label={side === "left" ? "좌측 사이드 광고" : "우측 사이드 광고"}
-    >
-      <span>광고</span>
+    <div className="side-rail-ad-box" aria-label="사이드바 광고">
+      <span className="side-rail-ad-label">광고</span>
       <ins
         ref={ref}
         className="adsbygoogle"
@@ -46,44 +88,49 @@ function RailSlot({ side }: { side: "left" | "right" }) {
         data-ad-format="vertical"
         data-full-width-responsive="false"
       />
-    </aside>
+    </div>
   );
 }
 
-function ActiveRails() {
+function ActiveRightRail() {
   const path = usePathname() || "/";
   const params = useSearchParams();
-  const [visible, setVisible] = useState(false);
+  const isExcluded = EXCLUDED_PREFIXES.some(
+    (prefix) => path === prefix || path.startsWith(`${prefix}/`),
+  );
 
-  useEffect(() => {
-    const check = () => {
-      const isProd =
-        productionHost(location.hostname) &&
-        document.documentElement.dataset.siteProduction === "true";
-      const isExcluded = EXCLUDED_PREFIXES.some(
-        (prefix) => path === prefix || path.startsWith(`${prefix}/`),
-      );
-      setVisible(isProd && !isExcluded && window.innerWidth >= 1420);
-    };
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, [path]);
-
-  if (!visible) return null;
+  if (isExcluded) return null;
   const routeKey = `${path}?${params.toString()}`;
+
   return (
-    <>
-      <RailSlot key={`left:${routeKey}`} side="left" />
-      <RailSlot key={`right:${routeKey}`} side="right" />
-    </>
+    <aside className="side-rail-column" aria-label="빠른 입결 탐색 및 광고">
+      <div className="side-rail-sticky">
+        <nav className="side-rail-card" aria-label="빠른 입결 바로가기">
+          <div className="side-rail-card-head">
+            <strong>빠른 입결 탐색</strong>
+            <span>2026</span>
+          </div>
+          <ul className="side-rail-links">
+            {QUICK_LINKS.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href}>
+                  <span>{item.label}</span>
+                  <span className="side-rail-arrow" aria-hidden="true">›</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <RailAdUnit key={routeKey} />
+      </div>
+    </aside>
   );
 }
 
 export function SideRailAds() {
   return (
     <Suspense fallback={null}>
-      <ActiveRails />
+      <ActiveRightRail />
     </Suspense>
   );
 }
