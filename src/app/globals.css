@@ -82,10 +82,10 @@ button {
 }
 @media (min-width: 1360px) {
   body:has(.side-rail-column) .shell {
-    max-width: 1380px;
+    max-width: 1392px;
   }
   .page-frame:has(.side-rail-column) {
-    max-width: 1380px;
+    max-width: 1392px;
     display: flex;
     align-items: stretch;
     justify-content: center;
@@ -94,7 +94,7 @@ button {
   .page-frame:has(.side-rail-column) > .main-content {
     flex: 1 1 auto;
     min-width: 0;
-    max-width: 1068px;
+    max-width: 1020px;
   }
 }
 .site-header {
@@ -7298,10 +7298,10 @@ html[data-site-locale="en"] .discovery-copy h1 {
 }
 
 
-/* Desktop right sidebar (Namuwiki / Arca.live style, >=1360px) */
+/* Desktop right sidebar (Namuwiki / Arca.live style, 300x600 Half Page, >=1360px) */
 .side-rail-column {
-  width: 240px;
-  flex: 0 0 240px;
+  width: 300px;
+  flex: 0 0 300px;
   padding-top: 34px;
   padding-bottom: 76px;
   display: flex;
@@ -7367,20 +7367,10 @@ html[data-site-locale="en"] .discovery-copy h1 {
 .side-rail-ad-box {
   position: sticky;
   top: 96px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 12px 10px 14px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  box-shadow: 0 4px 16px rgba(32, 38, 56, 0.04);
-}
-.side-rail-ad-label {
-  font-size: 11px;
-  color: var(--muted);
-  letter-spacing: 0.02em;
+  width: 300px;
+  min-height: 600px;
+  border-radius: 12px;
+  overflow: hidden;
 }
 @media (max-width: 1359px) {
   .side-rail-column {

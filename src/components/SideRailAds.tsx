@@ -81,7 +81,7 @@ function RailAdUnit() {
       <ins
         ref={ref}
         className="adsbygoogle"
-        style={{ display: "block", width: "160px", height: "600px" }}
+        style={{ display: "block", width: "300px", height: "600px" }}
         data-ad-client={AD_CLIENT}
         data-ad-slot={slot}
         data-ad-format="vertical"
