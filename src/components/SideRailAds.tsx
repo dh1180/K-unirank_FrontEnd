@@ -78,7 +78,6 @@ function RailAdUnit() {
 
   return (
     <div className="side-rail-ad-box" aria-label="사이드바 광고">
-      <span className="side-rail-ad-label">광고</span>
       <ins
         ref={ref}
         className="adsbygoogle"

@@ -36,7 +36,6 @@ function AdSlot({ variant = "display" }: { variant?: AdVariant }) {
   }, []);
   return (
     <aside className="display-ad" aria-label="광고">
-      <span>광고</span>
       <ins
         ref={ref}
         className="adsbygoogle"
