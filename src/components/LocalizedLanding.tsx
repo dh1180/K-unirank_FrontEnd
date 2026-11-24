@@ -9,6 +9,7 @@ import { SITE_ORIGIN, SOCIAL_IMAGE } from "@/lib/site-policy.mjs";
 import { Icon } from "@/components/Icon";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { StructuredData } from "@/components/StructuredData";
+import { DisplayAd } from "@/components/DisplayAd";
 import { AdmissionsTable } from "@/components/AdmissionsTable";
 import { MetricToggle } from "@/components/MetricToggle";
 import { Pagination } from "@/components/Pagination";
@@ -158,6 +159,8 @@ export async function LocalizedLanding({
         </aside>
       </section>
 
+      <DisplayAd />
+
       <section className="intl-section">
         <h2>{copy.quickTitle}</h2>
         <div className="quick-bento-grid">
@@ -278,6 +281,8 @@ export async function LocalizedLanding({
           </Notice>
         )}
       </section>
+
+      <DisplayAd />
 
       <section className="intl-section">
         <h2>{copy.guideHeading}</h2>

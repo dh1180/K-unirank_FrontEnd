@@ -399,6 +399,7 @@ export default async function HomePage({
           </div>
         )}
       </section>
+      {data && data.items.length >= 8 && <DisplayAd variant="multiplex" />}
       <section className="discover-universities">
         <div className="section-heading">
           <div>

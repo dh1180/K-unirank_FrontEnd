@@ -148,7 +148,10 @@ export default async function AdmissionUnitPage({
             </p>
           </div>
           {data.items.length ? (
-            <AdmissionsTable items={data.items} detailed />
+            <>
+              <AdmissionsTable items={data.items} detailed />
+              {data.items.length >= 6 && <DisplayAd variant="multiplex" />}
+            </>
           ) : (
             <Notice>
               조건에 맞는 결과가 없어요. 입결 지표 필터를 해제해 보세요.

@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/seo.mjs";
 import { ExploreTabs } from "@/components/ExploreTabs";
+import { DisplayAd } from "@/components/DisplayAd";
 import Link from "next/link";
 import { rankingCatalog } from "@/lib/rankings";
 import { Icon } from "@/components/Icon";
@@ -71,6 +72,7 @@ export default async function RankingsHub() {
           대학 투표 참여하기 →
         </Link>
       </div>
+      <DisplayAd />
       <div className="section-heading">
         <div>
           <p className="eyebrow">OFFICIAL DATA</p>

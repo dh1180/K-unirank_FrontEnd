@@ -142,6 +142,7 @@ export default async function UniversityDetailPage({ params, searchParams }: Pro
       <AdmissionCriteriaCard data={criteria} />
       <DisplayAd />
       <UniversityOverview id={id} name={data.name} data={overview} />
+      <DisplayAd variant="multiplex" />
     </div>
   );
 }

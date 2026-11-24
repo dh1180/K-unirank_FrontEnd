@@ -155,6 +155,7 @@ export default async function UniversitiesPage({
               ))}
             </div>
           )}
+          {data.items.length >= 12 && <DisplayAd />}
           <Pagination
             href="/universities/"
             page={page}
