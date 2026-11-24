@@ -70,14 +70,6 @@ export default async function HomePage({
     <>
       <StructuredData
         data={{
-          "@type": "Organization",
-          name: "K-unirank",
-          url: SITE_ORIGIN,
-          logo: `${SITE_ORIGIN}/brand/k-unirank.png`,
-        }}
-      />
-      <StructuredData
-        data={{
           "@type": "FAQPage",
           mainEntity: [
             {
@@ -436,4 +428,4 @@ export default async function HomePage({
   );
 }
 
-export const metadata = pageMetadata("대학 입결 검색 · 수시·정시 입시결과", "전국 대학·학과별 수시·정시 입결을 검색하고 50%·70% 컷, 경쟁률과 원문 출처를 확인하세요.", "/");
+export const metadata = pageMetadata("2026 대학 입결 검색 · 수시 등급컷·정시 백분위", "2026 전국 363개 대학·학과별 수시·정시 입결 50%·70% 컷, 경쟁률과 원문 출처를 확인하세요.", "/", ["2026 대학 입결", "대학 입결 순위", "수시 등급컷", "정시 백분위", "내신 등급 대학 찾기", "K-unirank"]);
