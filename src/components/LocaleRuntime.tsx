@@ -82,7 +82,7 @@ export function LocaleRuntime({ locale }: { locale: "ko" | NonKoLocale }) {
       if (batchTexts.length === 0) return;
 
       try {
-        const res = await fetch("/api/i18n/translate", {
+        const res = await fetch("/api/i18n/translate/", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ locale, texts: batchTexts }),
