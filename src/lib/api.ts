@@ -15,6 +15,14 @@ import {
   translateSearchQueryToKorean,
 } from "@/lib/i18n-search.mjs";
 
+const API_CACHE_MAX = 500;
+const API_CACHE = new Map<string, { value: unknown; expiresAt: number }>();
+
+function cacheTtlMs(path: string): number {
+  if (path.startsWith("/api/v1/boards/")) return 60_000;
+  return 300_000;
+}
+
 /**
  * Next.js server fetches Spring Boot's API over the private network.
  * In an unconfigured preview, return null and show an explicit error.
@@ -23,6 +31,12 @@ import {
 export async function apiGet<T>(path: string, missingIs404 = false): Promise<T | null> {
   const base = process.env.API_INTERNAL_URL;
   if (!base) return null;
+  const cacheKey = `${base}|${path}`;
+  const now = Date.now();
+  const cached = API_CACHE.get(cacheKey);
+  if (cached && cached.expiresAt > now) {
+    return cached.value as T;
+  }
   let response: Response;
   try {
     const url = new URL(path, base);
@@ -37,7 +51,17 @@ export async function apiGet<T>(path: string, missingIs404 = false): Promise<T |
   // An upstream 404 is different from a network outage or invalid JSON.
   if (missingIs404 && response.status === 404) notFound();
   if (!response.ok) return null;
-  try { return (await response.json()) as T; } catch { return null; }
+  try {
+    const data = (await response.json()) as T;
+    if (API_CACHE.size >= API_CACHE_MAX) {
+      const oldestKey = API_CACHE.keys().next().value;
+      if (oldestKey !== undefined) API_CACHE.delete(oldestKey);
+    }
+    API_CACHE.set(cacheKey, { value: data, expiresAt: Date.now() + cacheTtlMs(path) });
+    return data;
+  } catch {
+    return null;
+  }
 }
 
 export async function searchAdmissions(

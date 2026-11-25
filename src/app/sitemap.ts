@@ -1,7 +1,13 @@
 import type { MetadataRoute } from "next";
 import { SITE_ORIGIN, sitemapDate } from "@/lib/site-policy.mjs";
 export const dynamic = "force-dynamic";
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+
+const SITEMAP_TTL_MS = 3_600_000;
+let cachedSitemap: MetadataRoute.Sitemap | null = null;
+let cachedAt = 0;
+let inflightSitemap: Promise<MetadataRoute.Sitemap> | null = null;
+
+async function buildSitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.API_INTERNAL_URL;
   if (!base) throw new Error("Sitemap API is not configured");
   const response = await fetch(new URL("/api/v1/seo/urls", base), {
@@ -51,4 +57,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
   );
   return [...baseEntries, ...intlEntries];
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const now = Date.now();
+  if (cachedSitemap && now - cachedAt < SITEMAP_TTL_MS) {
+    return cachedSitemap;
+  }
+  if (!inflightSitemap) {
+    inflightSitemap = buildSitemap()
+      .then((entries) => {
+        cachedSitemap = entries;
+        cachedAt = Date.now();
+        return entries;
+      })
+      .finally(() => {
+        inflightSitemap = null;
+      });
+  }
+  return inflightSitemap;
 }

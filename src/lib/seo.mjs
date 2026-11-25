@@ -13,7 +13,7 @@ export function pageMetadata(title, description, path, keywords) {
     description = (boundary >= 40 ? prefix.slice(0, boundary) : prefix).trimEnd() + "…";
   }
   return {
-    title,
+    title: path === "/" ? { absolute: fullTitle } : title,
     description,
     ...(Array.isArray(keywords) && keywords.length ? { keywords } : {}),
     alternates: { canonical: path },
