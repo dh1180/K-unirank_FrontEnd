@@ -1,10 +1,12 @@
 import { replaceUniversityNamesInText } from "./i18n-universities.mjs";
+import { EXTRA_UI_PHRASES } from "./i18n-extra-phrases.mjs";
 
 /**
  * Comprehensive UI phrase dictionary for K-unirank (en / ja / zh).
  * Covers all static UI labels, headings, descriptions, buttons, filters, notices, and errors.
  */
 export const FULL_UI_PHRASES = {
+  ...EXTRA_UI_PHRASES,
   // Navigation & Global
   "입결 찾기": { en: "Admissions", ja: "入試結果", zh: "录取分数" },
   "내 점수": { en: "My Score", ja: "成績比較", zh: "成绩对比" },
@@ -1176,6 +1178,30 @@ const INLINE_TOKENS = [
 
 function applyDynamicPatterns(text, locale) {
   let out = text;
+
+  // 전체 선호도 순위 (363개 대학)
+  out = out.replace(/전체\s*선호도\s*순위\s*\(([\d,]+)\s*개\s*대학\)/g, (_, n) =>
+    locale === "en" ? `Full Preference Ranking (${n} Universities)` : locale === "ja" ? `全体選好度ランキング（${n}校）` : `全部偏好度排名（${n}所大学）`
+  );
+
+  // {name}님의 마이페이지
+  out = out.replace(/^(.+?)님의\s*마이페이지$/g, (_, name) =>
+    locale === "en" ? `${name}'s My Page` : locale === "ja" ? `${name}さんのマイページ` : `${name}的个人中心`
+  );
+
+  // Official PDF guide titles (before generic 학년도 replacement)
+  out = out.replace(/(\d{4})\s*학년도\s*수시\s*모집요강(?:\s*PDF)?/g, (_, y) =>
+    locale === "en" ? `${y} Early (Susi) Admissions Guide PDF` : locale === "ja" ? `${y}年度 随時募集要項 PDF` : `${y}学年 随时招生简章 PDF`
+  );
+  out = out.replace(/(\d{4})\s*학년도\s*정시\s*모집요강(?:\s*PDF)?/g, (_, y) =>
+    locale === "en" ? `${y} Regular (Jeongsi) Admissions Guide PDF` : locale === "ja" ? `${y}年度 定時募集要項 PDF` : `${y}学年 定时招生简章 PDF`
+  );
+  out = out.replace(/(\d{4})\s*학년도\s*신입학\s*모집요강(?:\s*PDF)?/g, (_, y) =>
+    locale === "en" ? `${y} Undergraduate Admissions Guide PDF` : locale === "ja" ? `${y}年度 新入学募集要項 PDF` : `${y}学年 本科招生简章 PDF`
+  );
+  out = out.replace(/(\d{4})\s*학년도\s*입학전형\s*시행계획(?:\s*PDF)?/g, (_, y) =>
+    locale === "en" ? `${y} Admissions Implementation Plan PDF` : locale === "ja" ? `${y}年度 入試選考施行計画 PDF` : `${y}学年 招生实施计划 PDF`
+  );
 
   // 2026학년도 -> AY 2026 / 2026年度 / 2026学年
   out = out.replace(/(\d{4})\s*학년도/g, (_, y) =>

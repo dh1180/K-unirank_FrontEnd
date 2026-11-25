@@ -6,8 +6,13 @@ import { translateText } from "@/lib/i18n-phrases.mjs";
 
 type NonKoLocale = "en" | "ja" | "zh";
 
-const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "CODE", "PRE", "SVG", "TEXTAREA"]);
+const SKIP_TEXT_TAGS = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "CODE", "PRE", "SVG", "TEXTAREA"]);
+const SKIP_ATTR_TAGS = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "CODE", "PRE", "SVG"]);
 const ATTRS = ["placeholder", "title", "aria-label"] as const;
+
+type PendingTarget =
+  | { kind: "text"; node: Node }
+  | { kind: "attr"; el: Element; attr: (typeof ATTRS)[number] };
 
 function loadClientCache(locale: NonKoLocale): Record<string, string> {
   try {
@@ -43,24 +48,31 @@ export function LocaleRuntime({ locale }: { locale: "ko" | NonKoLocale }) {
     const originals = new Map<Node, string>();
     const originalTitle = document.title;
     const clientCache = loadClientCache(locale);
-    const pendingNodes = new Map<string, Set<Node>>();
+    const pendingTargets = new Map<string, PendingTarget[]>();
     const inFlight = new Set<string>();
     const attempted = new Set<string>();
     let flushTimer: ReturnType<typeof setTimeout> | null = null;
 
-    const applyTranslationToNode = (node: Node, translated: string) => {
-      if (!node.isConnected) return;
-      const current = node.nodeValue ?? "";
-      const leading = current.match(/^\s*/)?.[0] ?? "";
-      const trailing = current.match(/\s*$/)?.[0] ?? "";
-      const next = `${leading}${translated}${trailing}`;
-      if (node.nodeValue !== next) node.nodeValue = next;
+    const applyTranslation = (target: PendingTarget, translated: string) => {
+      if (target.kind === "text") {
+        if (!target.node.isConnected) return;
+        const current = target.node.nodeValue ?? "";
+        const leading = current.match(/^\s*/)?.[0] ?? "";
+        const trailing = current.match(/\s*$/)?.[0] ?? "";
+        const next = `${leading}${translated}${trailing}`;
+        if (target.node.nodeValue !== next) target.node.nodeValue = next;
+      } else {
+        if (!target.el.isConnected) return;
+        if (target.el.getAttribute(target.attr) !== translated) {
+          target.el.setAttribute(target.attr, translated);
+        }
+      }
     };
 
     const flushRemoteBatch = async () => {
-      if (cancelled || pendingNodes.size === 0) return;
+      if (cancelled || pendingTargets.size === 0) return;
       const batchTexts: string[] = [];
-      for (const text of pendingNodes.keys()) {
+      for (const text of pendingTargets.keys()) {
         if (!inFlight.has(text)) {
           batchTexts.push(text);
           inFlight.add(text);
@@ -84,17 +96,17 @@ export function LocaleRuntime({ locale }: { locale: "ko" | NonKoLocale }) {
           if (translated && translated !== orig) {
             clientCache[orig] = translated;
             updatedCache = true;
-            const nodes = pendingNodes.get(orig);
-            if (nodes) {
-              for (const n of nodes) applyTranslationToNode(n, translated);
+            const targets = pendingTargets.get(orig);
+            if (targets) {
+              for (const t of targets) applyTranslation(t, translated);
             }
           }
-          pendingNodes.delete(orig);
+          pendingTargets.delete(orig);
           inFlight.delete(orig);
           attempted.add(orig);
         }
         if (updatedCache) saveClientCache(locale, clientCache);
-        if (pendingNodes.size > 0 && !cancelled) {
+        if (pendingTargets.size > 0 && !cancelled) {
           flushTimer = setTimeout(() => void flushRemoteBatch(), 40);
         }
       } catch {
@@ -102,38 +114,47 @@ export function LocaleRuntime({ locale }: { locale: "ko" | NonKoLocale }) {
       }
     };
 
-    const scheduleRemote = (text: string, node: Node) => {
+    const scheduleRemote = (text: string, target: PendingTarget) => {
       const trimmed = text.trim();
       if (!trimmed || trimmed.length > 240 || attempted.has(trimmed)) return;
       const cached = clientCache[trimmed];
       if (cached) {
-        applyTranslationToNode(node, cached);
+        applyTranslation(target, cached);
         return;
       }
-      let set = pendingNodes.get(trimmed);
-      if (!set) {
-        set = new Set();
-        pendingNodes.set(trimmed, set);
+      let list = pendingTargets.get(trimmed);
+      if (!list) {
+        list = [];
+        pendingTargets.set(trimmed, list);
       }
-      set.add(node);
+      list.push(target);
       if (flushTimer) clearTimeout(flushTimer);
       flushTimer = setTimeout(() => void flushRemoteBatch(), 60);
     };
 
+    const isSkippedSubtree = (el: Element | null): boolean => {
+      if (!el) return false;
+      return Boolean(el.closest("[data-no-translate='true'], .lang-switcher"));
+    };
+
     const translateElementAttrs = (el: Element) => {
-      if (SKIP_TAGS.has(el.tagName)) return;
+      if (SKIP_ATTR_TAGS.has(el.tagName) || isSkippedSubtree(el)) return;
       for (const attr of ATTRS) {
         const val = el.getAttribute(attr);
         if (val && /[가-힣]/.test(val)) {
           const next = translateText(val, locale);
           if (next !== val) el.setAttribute(attr, next);
+          const after = el.getAttribute(attr) ?? "";
+          if (/[가-힣]/.test(after)) {
+            scheduleRemote(after, { kind: "attr", el, attr });
+          }
         }
       }
     };
 
     const translateTextNode = (node: Node) => {
-      const parentTag = node.parentElement?.tagName;
-      if (parentTag && SKIP_TAGS.has(parentTag)) return;
+      const parentEl = node.parentElement;
+      if (!parentEl || SKIP_TEXT_TAGS.has(parentEl.tagName) || isSkippedSubtree(parentEl)) return;
       const raw = node.nodeValue;
       if (!raw || !/[가-힣]/.test(raw)) return;
 
@@ -148,7 +169,7 @@ export function LocaleRuntime({ locale }: { locale: "ko" | NonKoLocale }) {
       // Tier 2: if ANY Korean remains (DB majors, tracks, addresses, etc.), batch-translate via /api/i18n/translate
       const after = node.nodeValue ?? "";
       if (/[가-힣]/.test(after)) {
-        scheduleRemote(after, node);
+        scheduleRemote(after, { kind: "text", node });
       }
     };
 
@@ -160,7 +181,7 @@ export function LocaleRuntime({ locale }: { locale: "ko" | NonKoLocale }) {
 
       if (root.nodeType !== Node.ELEMENT_NODE) return;
       const rootEl = root as Element;
-      if (SKIP_TAGS.has(rootEl.tagName)) return;
+      if (SKIP_ATTR_TAGS.has(rootEl.tagName) || isSkippedSubtree(rootEl)) return;
 
       translateElementAttrs(rootEl);
 
@@ -168,6 +189,8 @@ export function LocaleRuntime({ locale }: { locale: "ko" | NonKoLocale }) {
       for (const el of attrTargets) {
         translateElementAttrs(el);
       }
+
+      if (SKIP_TEXT_TAGS.has(rootEl.tagName)) return;
 
       const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
       let node = walker.nextNode();
@@ -177,12 +200,20 @@ export function LocaleRuntime({ locale }: { locale: "ko" | NonKoLocale }) {
       }
     };
 
-    if (document.title && /[가-힣]/.test(document.title)) {
-      document.title = translateText(document.title, locale);
-    }
+    const translateDocumentTitle = () => {
+      if (document.title && /[가-힣]/.test(document.title)) {
+        const next = translateText(document.title, locale);
+        if (next !== document.title) document.title = next;
+      }
+    };
 
-    const main = document.querySelector("main") ?? document.body;
-    translateSubtree(main);
+    translateDocumentTitle();
+
+    // Translate .page-frame (covers BOTH <main> AND <SideRailAds />) plus floating scroll button
+    const root = document.querySelector(".page-frame") ?? document.querySelector("main") ?? document.body;
+    translateSubtree(root);
+    const scrollBtn = document.querySelector(".scroll-top-btn");
+    if (scrollBtn) translateElementAttrs(scrollBtn);
 
     const observer = new MutationObserver((mutations) => {
       for (const m of mutations) {
@@ -196,13 +227,24 @@ export function LocaleRuntime({ locale }: { locale: "ko" | NonKoLocale }) {
           }
         }
       }
+      translateDocumentTitle();
     });
 
-    observer.observe(main, { childList: true, subtree: true, characterData: true });
+    observer.observe(root, { childList: true, subtree: true, characterData: true });
+
+    const titleEl = document.querySelector("title");
+    const titleObserver = titleEl
+      ? new MutationObserver(() => translateDocumentTitle())
+      : null;
+    if (titleEl && titleObserver) {
+      titleObserver.observe(titleEl, { childList: true, characterData: true, subtree: true });
+    }
+
     return () => {
       cancelled = true;
       if (flushTimer) clearTimeout(flushTimer);
       observer.disconnect();
+      titleObserver?.disconnect();
       for (const [node, orig] of originals.entries()) {
         if (node.isConnected) node.nodeValue = orig;
       }

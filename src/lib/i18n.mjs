@@ -117,6 +117,8 @@ export const NAV_COPY = {
     footerDisclaimer1: "입시 데이터는 원문 출처와 함께 제공합니다.",
     footerDisclaimer2: "사용자 선호도 순위는 공식 대학평가가 아닙니다.",
     footerBottom: "대학 입시결과 · 선호도 데이터 플랫폼",
+    privacy: "개인정보처리방침",
+    terms: "이용약관",
   },
   en: {
     admissions: "Admissions",
@@ -134,6 +136,8 @@ export const NAV_COPY = {
     footerDisclaimer1: "Admissions data is published with official source links.",
     footerDisclaimer2: "User preference rankings are not official evaluations.",
     footerBottom: "Korea University Admissions & Rankings Platform",
+    privacy: "Privacy Policy",
+    terms: "Terms of Service",
   },
   ja: {
     admissions: "入試結果",
@@ -151,6 +155,8 @@ export const NAV_COPY = {
     footerDisclaimer1: "入試データは公式出典リンクとともに提供しています。",
     footerDisclaimer2: "ユーザー選好度ランキングは公式大学評価ではありません。",
     footerBottom: "韓国大学入試結果・選好度データプラットフォーム",
+    privacy: "プライバシーポリシー",
+    terms: "利用規約",
   },
   zh: {
     admissions: "录取查询",
@@ -168,6 +174,8 @@ export const NAV_COPY = {
     footerDisclaimer1: "所有录取分数线均附带韩国官方数据来源链接。",
     footerDisclaimer2: "用户偏好度排名仅供参考，并非官方大学评价。",
     footerBottom: "韩国大学录取分数线与排名数据平台",
+    privacy: "隐私政策",
+    terms: "服务条款",
   },
 };
 
