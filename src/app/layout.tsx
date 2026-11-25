@@ -180,11 +180,13 @@ export default async function RootLayout({
             </div>
             <div>
               <div className="footer-links">
-                {process.env.MEMBER_FRONTEND_ENABLED==="true"&&<Link href="/mypage/">{copy.mypage}</Link>}
                 <Link href="/">{copy.admissions}</Link>
+                <Link href="/admissions/compare/">{copy.compare}</Link>
                 <Link href="/universities/">{copy.universities}</Link>
                 <Link href="/rankings/">{copy.rankings}</Link>
+                {process.env.AI_FRONTEND_ENABLED==="true"&&<Link href="/ai/">{copy.ai}</Link>}
                 <Link href="/vs/">{copy.vs}</Link>
+                {process.env.MEMBER_FRONTEND_ENABLED==="true"&&<Link href="/mypage/">{copy.mypage}</Link>}
                 <Link href="/privacy/">{copy.privacy}</Link>
                 <Link href="/terms/">{copy.terms}</Link>
               </div>

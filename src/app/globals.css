@@ -81,7 +81,8 @@ button {
   padding-bottom: 76px;
 }
 @media (min-width: 1360px) {
-  body:has(.side-rail-column) .shell {
+  .site-header .shell,
+  .footer .shell {
     max-width: 1392px;
   }
   .page-frame:has(.side-rail-column) {
