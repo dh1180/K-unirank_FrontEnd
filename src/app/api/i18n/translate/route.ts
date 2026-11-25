@@ -1,4 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+import dbFullRaw from "@/lib/i18n-db-full.json";
+
+const DB_FULL = dbFullRaw as Record<string, Partial<Record<"en" | "ja" | "zh", string>>>;
 
 const ALLOWED_LOCALES: Record<string, string> = {
   en: "en",
@@ -89,6 +92,11 @@ export async function POST(req: NextRequest) {
   const toFetch: string[] = [];
 
   for (const text of uniqueTexts) {
+    const staticHit = DB_FULL[text]?.[locale as "en" | "ja" | "zh"];
+    if (staticHit) {
+      translations[text] = staticHit;
+      continue;
+    }
     const cached = cacheGet(`${locale}:${text}`);
     if (cached !== undefined) {
       translations[text] = cached;

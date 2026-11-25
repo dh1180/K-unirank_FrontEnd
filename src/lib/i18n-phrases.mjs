@@ -1,5 +1,6 @@
 import { replaceUniversityNamesInText } from "./i18n-universities.mjs";
 import { EXTRA_UI_PHRASES } from "./i18n-extra-phrases.mjs";
+import { DB_TOP_TERMS } from "./i18n-db-top.mjs";
 
 /**
  * Comprehensive UI phrase dictionary for K-unirank (en / ja / zh).
@@ -1313,6 +1314,12 @@ export function translateText(raw, locale) {
   const exactPhrase = FULL_UI_PHRASES[trimmed]?.[locale];
   if (exactPhrase !== undefined) {
     return raw.replace(trimmed, exactPhrase);
+  }
+
+  // 1.5 High-frequency DB track & major match (instant Tier 1)
+  const exactDbTop = DB_TOP_TERMS[trimmed]?.[locale];
+  if (exactDbTop) {
+    return raw.replace(trimmed, exactDbTop);
   }
 
   // 2. Exact major match

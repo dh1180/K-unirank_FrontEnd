@@ -58,6 +58,22 @@ const CRITICAL_UI_SAMPLES = [
   "사이트 운영 현황",
   "전체 AI 요청 기록",
   "집계 제외 자료 점검",
+  // Top DB Categories, Tracks & Majors
+  "특별전형",
+  "농어촌학생전형",
+  "특성화고",
+  "일반고",
+  "대학자체",
+  "지역인재전형",
+  "기회균형전형",
+  "수능(농어촌학생)",
+  "영어교육과",
+  "국어교육과",
+  "문헌정보학과",
+  "경찰행정학과",
+  "자율전공학부",
+  "도시공학과",
+  "상담심리학과",
 ];
 
 test("all new and existing critical UI sections translate cleanly to en, ja, and zh with zero leftover Hangul", () => {
