@@ -1,11 +1,30 @@
 import type { MetadataRoute } from "next";
 import { SITE_ORIGIN, sitemapDate } from "@/lib/site-policy.mjs";
+import { isLocalizedSeoPath, localizePath } from "@/lib/i18n.mjs";
 export const dynamic = "force-dynamic";
 
 const SITEMAP_TTL_MS = 3_600_000;
 let cachedSitemap: MetadataRoute.Sitemap | null = null;
 let cachedAt = 0;
 let inflightSitemap: Promise<MetadataRoute.Sitemap> | null = null;
+
+function shouldEmitLocalizedSitemapEntries(path: string): boolean {
+  // Emit en/ja/zh entries for home, hub/ranking/indicator pages, and university profile & admissions pages
+  // (keeps total sitemap well under the 50,000 URL limit while covering all high-intent international queries).
+  if (!isLocalizedSeoPath(path)) return false;
+  if (path.startsWith("/admissions/unit/")) return false;
+  return true;
+}
+
+function buildSitemapLanguages(basePath: string) {
+  return {
+    ko: `${SITE_ORIGIN}${localizePath(basePath, "ko")}`,
+    en: `${SITE_ORIGIN}${localizePath(basePath, "en")}`,
+    ja: `${SITE_ORIGIN}${localizePath(basePath, "ja")}`,
+    "zh-Hans": `${SITE_ORIGIN}${localizePath(basePath, "zh")}`,
+    "x-default": `${SITE_ORIGIN}${localizePath(basePath, "ko")}`,
+  };
+}
 
 async function buildSitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.API_INTERNAL_URL;
@@ -21,42 +40,32 @@ async function buildSitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "daily" | "weekly";
     priority: number;
   }> = await response.json();
-  const baseEntries: MetadataRoute.Sitemap = urls.map((item) => ({
-    url: SITE_ORIGIN + item.path,
-    lastModified: item.lastModified ? sitemapDate(item.lastModified) : undefined,
-    changeFrequency: item.changeFrequency,
-    priority: item.priority,
-    ...(item.path === "/"
-      ? {
-          alternates: {
-            languages: {
-              ko: `${SITE_ORIGIN}/`,
-              en: `${SITE_ORIGIN}/en/`,
-              ja: `${SITE_ORIGIN}/ja/`,
-              "zh-Hans": `${SITE_ORIGIN}/zh/`,
-              "x-default": `${SITE_ORIGIN}/`,
-            },
-          },
-        }
-      : {}),
-  }));
-  const intlEntries: MetadataRoute.Sitemap = (["en", "ja", "zh"] as const).map(
-    (lang) => ({
-      url: `${SITE_ORIGIN}/${lang}/`,
-      changeFrequency: "weekly",
-      priority: 0.9,
-      alternates: {
-        languages: {
-          ko: `${SITE_ORIGIN}/`,
-          en: `${SITE_ORIGIN}/en/`,
-          ja: `${SITE_ORIGIN}/ja/`,
-          "zh-Hans": `${SITE_ORIGIN}/zh/`,
-          "x-default": `${SITE_ORIGIN}/`,
-        },
-      },
-    }),
-  );
-  return [...baseEntries, ...intlEntries];
+
+  const entries: MetadataRoute.Sitemap = [];
+  for (const item of urls) {
+    const lastModified = item.lastModified ? sitemapDate(item.lastModified) : undefined;
+    const localized = shouldEmitLocalizedSitemapEntries(item.path);
+    const languages = localized ? buildSitemapLanguages(item.path) : undefined;
+    entries.push({
+      url: SITE_ORIGIN + item.path,
+      lastModified,
+      changeFrequency: item.changeFrequency,
+      priority: item.priority,
+      ...(languages ? { alternates: { languages } } : {}),
+    });
+    if (localized) {
+      for (const lang of ["en", "ja", "zh"] as const) {
+        entries.push({
+          url: `${SITE_ORIGIN}${localizePath(item.path, lang)}`,
+          lastModified,
+          changeFrequency: item.changeFrequency,
+          priority: item.path === "/" ? 0.9 : Math.max(0.5, Number((item.priority - 0.1).toFixed(1))),
+          alternates: { languages },
+        });
+      }
+    }
+  }
+  return entries;
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

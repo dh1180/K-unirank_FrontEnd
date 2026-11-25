@@ -17,7 +17,21 @@ import { SideRailAds } from "@/components/SideRailAds";
 import { AsyncNavigationEnhancer } from "@/components/AsyncNavigationEnhancer";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { LocaleRuntime } from "@/components/LocaleRuntime";
-import { LOCALE_META, NAV_COPY, normalizeLocale } from "@/lib/i18n.mjs";
+import {
+  LOCALE_META,
+  NAV_COPY,
+  localizePath,
+  normalizeLocale,
+  type SiteLocale,
+} from "@/lib/i18n.mjs";
+import { buildHreflangAlternates } from "@/lib/seo.mjs";
+
+const ORG_DESCRIPTION: Record<SiteLocale, string> = {
+  ko: "대학 입결과 학과별 입시결과, 사용자 VS 기반 대학 선호도 랭킹을 제공하는 대학 정보 서비스",
+  en: "Data platform providing official South Korean university admission cutoffs, tuition, employment indicators, and student preference rankings.",
+  ja: "韓国大学の公式入試結果、学科別カット、学費・就職率、ユーザーVS選好度ランキングを提供する大学データプラットフォーム。",
+  zh: "提供韩国大学官方录取分数线、专业录取结果、学费就业率与用户VS偏好度排名的高校数据平台。",
+};
 
 const pretendard = localFont({
   src: "../../public/fonts/PretendardVariable.woff2",
@@ -38,6 +52,7 @@ export async function generateMetadata(): Promise<Metadata> {
     requestHeaders.get("x-site-query") === "1",
     process.env.SITE_MODE,
   );
+  const languages = buildHreflangAlternates(path);
   return {
     metadataBase: new URL(SITE_ORIGIN),
     title: {
@@ -59,17 +74,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ],
     alternates: {
       canonical: path,
-      ...(path === "/"
-        ? {
-            languages: {
-              ko: "/",
-              en: "/en/",
-              ja: "/ja/",
-              "zh-Hans": "/zh/",
-              "x-default": "/",
-            },
-          }
-        : {}),
+      ...(languages ? { languages } : {}),
     },
     icons: {
       icon: [
@@ -145,8 +150,8 @@ export default async function RootLayout({
               name: "K-unirank",
               url: SITE_ORIGIN,
               logo: SOCIAL_IMAGE,
-              description:
-                "대학 입결과 학과별 입시결과, 사용자 VS 기반 대학 선호도 랭킹을 제공하는 대학 정보 서비스",
+              inLanguage: localeMeta.htmlLang,
+              description: ORG_DESCRIPTION[locale],
             }).replaceAll("<", "\\u003c"),
           }}
         />
@@ -164,7 +169,7 @@ export default async function RootLayout({
         </header>
         <div className="page-frame">
           <main className="main-content">{children}</main>
-          <SideRailAds />
+          <SideRailAds locale={locale} />
         </div>
         <ScrollToTopButton />
         <footer className="footer">
@@ -180,15 +185,15 @@ export default async function RootLayout({
             </div>
             <div>
               <div className="footer-links">
-                <Link href="/">{copy.admissions}</Link>
-                <Link href="/admissions/compare/">{copy.compare}</Link>
-                <Link href="/universities/">{copy.universities}</Link>
-                <Link href="/rankings/">{copy.rankings}</Link>
+                <Link href={localizePath("/", locale)}>{copy.admissions}</Link>
+                <Link href={localizePath("/admissions/compare/", locale)}>{copy.compare}</Link>
+                <Link href={localizePath("/universities/", locale)}>{copy.universities}</Link>
+                <Link href={localizePath("/rankings/", locale)}>{copy.rankings}</Link>
                 {process.env.AI_FRONTEND_ENABLED==="true"&&<Link href="/ai/">{copy.ai}</Link>}
                 <Link href="/vs/">{copy.vs}</Link>
                 {process.env.MEMBER_FRONTEND_ENABLED==="true"&&<Link href="/mypage/">{copy.mypage}</Link>}
-                <Link href="/privacy/">{copy.privacy}</Link>
-                <Link href="/terms/">{copy.terms}</Link>
+                <Link href={localizePath("/privacy/", locale)}>{copy.privacy}</Link>
+                <Link href={localizePath("/terms/", locale)}>{copy.terms}</Link>
               </div>
               <p>
                 {copy.footerDisclaimer1}

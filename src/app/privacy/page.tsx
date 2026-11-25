@@ -1,11 +1,30 @@
 import Link from "next/link";
-import { pageMetadata } from "@/lib/seo.mjs";
+import type { Metadata } from "next";
+import { localizedPageMetadata } from "@/lib/seo-server";
 
-export const metadata = pageMetadata(
-  "개인정보처리방침",
-  "K-unirank 개인정보처리방침입니다. 회원 가입, Google·카카오 소셜 로그인, 관심대학 및 성적 저장, 쿠키 처리 및 삭제 권리에 대해 안내합니다.",
-  "/privacy/",
-);
+export async function generateMetadata(): Promise<Metadata> {
+  return localizedPageMetadata(
+    {
+      ko: {
+        title: "개인정보처리방침",
+        description: "K-unirank 개인정보처리방침입니다. 회원 가입, Google·카카오 소셜 로그인, 관심대학 및 성적 저장, 쿠키 처리 및 삭제 권리에 대해 안내합니다.",
+      },
+      en: {
+        title: "Privacy Policy",
+        description: "K-unirank Privacy Policy covering account registration, Google & Kakao sign-in, saved universities, cookies, and data deletion rights.",
+      },
+      ja: {
+        title: "プライバシーポリシー",
+        description: "K-unirankのプライバシーポリシーです。会員登録、Google・Kakaoログイン、お気に入り大学・成績保存、Cookieの取り扱いをご案内します。",
+      },
+      zh: {
+        title: "隐私政策",
+        description: "K-unirank 隐私政策，说明账号注册、Google与Kakao登录、收藏大学与成绩保存、Cookie及数据删除权利。",
+      },
+    },
+    "/privacy/",
+  );
+}
 
 export default function PrivacyPage() {
   return (

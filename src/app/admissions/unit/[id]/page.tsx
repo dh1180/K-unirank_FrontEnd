@@ -5,6 +5,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { unitAdmissions } from "@/lib/api";
 import { positivePage } from "@/lib/query.mjs";
+import { localizePath } from "@/lib/i18n.mjs";
+import {
+  getRequestLocale,
+  translateServerText,
+  translateServerUniversity,
+} from "@/lib/seo-server";
 import { Notice } from "@/components/Notice";
 import { Pagination } from "@/components/Pagination";
 import { FavoriteButton } from "@/components/FavoriteButton";
@@ -21,8 +27,41 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   if (!/^[1-9]\d*$/.test(id)) return { title: "학과별 입시결과" };
-  const row = (await unitAdmissions(Number(id), 0, undefined, "all"))?.items[0];
+  const [unitRes, locale] = await Promise.all([
+    unitAdmissions(Number(id), 0, undefined, "all"),
+    getRequestLocale(),
+  ]);
+  const row = unitRes?.items[0];
   if (!row) return { title: "학과별 입시결과", robots: { index: false, follow: true } };
+  const uName = translateServerUniversity(row.universityName, locale);
+  const mName = translateServerText(row.recruitmentUnitName, locale);
+  if (locale === "en") {
+    return pageMetadata(
+      `2026 ${uName} ${mName} Admission Cutoffs & Competition Rate`,
+      `Check 2026 ${uName} ${mName} official 50%/70% admission cutoffs, competition rates, and original sources for Susi & Jeongsi.`,
+      `/admissions/unit/${id}/`,
+      [`${uName} ${mName}`, `${uName} admission`, `${mName} cutoff`, row.universityName, row.recruitmentUnitName],
+      "en",
+    );
+  }
+  if (locale === "ja") {
+    return pageMetadata(
+      `2026 ${uName} ${mName} 入試結果・50%/70%カット・競争率`,
+      `2026年 ${uName} ${mName}の随時・定時公式50%・70%カット、募集人員、競争率と公式出典を確認できます。`,
+      `/admissions/unit/${id}/`,
+      [`${uName} ${mName}`, `${uName} 入試結果`, `${mName} カット`, row.universityName, row.recruitmentUnitName],
+      "ja",
+    );
+  }
+  if (locale === "zh") {
+    return pageMetadata(
+      `2026 ${uName} ${mName} 录取分数线·50%/70% Cut·报录比`,
+      `查询2026年${uName}${mName}随时与定时官方50%·70%录取分数线、招生人数、竞争率及官方来源。`,
+      `/admissions/unit/${id}/`,
+      [`${uName}${mName}`, `${uName}录取分数线`, `${mName}分数线`, row.universityName, row.recruitmentUnitName],
+      "zh",
+    );
+  }
   return pageMetadata(
     `2026 ${row.universityName} ${row.recruitmentUnitName} 입결 · 등급컷·백분위`,
     `2026 ${row.universityName} ${row.recruitmentUnitName} 수시·정시 전형별 50%·70% 컷, 경쟁률과 공식 출처를 확인하세요.`,
@@ -33,6 +72,7 @@ export async function generateMetadata({
       `${row.recruitmentUnitName} 등급컷`,
       `${row.recruitmentUnitName} 정시 백분위`,
     ],
+    "ko",
   );
 }
 export default async function AdmissionUnitPage({
@@ -44,8 +84,8 @@ export default async function AdmissionUnitPage({
 }) {
   const { id } = await params;
   if (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id))) notFound();
-  const query = await searchParams,
-    page = positivePage(query.page);
+  const [query, locale] = await Promise.all([searchParams, getRequestLocale()]);
+  const page = positivePage(query.page);
   const year =
     query.year && /^\d{4}$/.test(query.year) ? Number(query.year) : undefined;
   const metrics = query.metrics === "all" ? "all" : "public";
@@ -53,6 +93,9 @@ export default async function AdmissionUnitPage({
   const row =
     data?.items[0] ??
     (await unitAdmissions(Number(id), 0, undefined, "all"))?.items[0];
+  const uName = row ? translateServerUniversity(row.universityName, locale) : "";
+  const mName = row ? translateServerText(row.recruitmentUnitName, locale) : translateServerText("모집단위 입시결과", locale);
+  const unitHref = localizePath(`/admissions/unit/${id}/`, locale);
   return (
     <>
       {row && (
@@ -60,14 +103,14 @@ export default async function AdmissionUnitPage({
           data={{
             "@type": "BreadcrumbList",
             itemListElement: [
-              { name: "대학 입결 찾기", item: `${SITE_ORIGIN}/` },
+              { name: translateServerText("대학 입결 찾기", locale), item: `${SITE_ORIGIN}${localizePath("/", locale)}` },
               {
-                name: row.universityName,
-                item: `${SITE_ORIGIN}/universities/${row.universityId}/`,
+                name: uName,
+                item: `${SITE_ORIGIN}${localizePath(`/universities/${row.universityId}/`, locale)}`,
               },
               {
-                name: row.recruitmentUnitName,
-                item: `${SITE_ORIGIN}/admissions/unit/${id}/`,
+                name: mName,
+                item: `${SITE_ORIGIN}${unitHref}`,
               },
             ].map((item, index) => ({
               "@type": "ListItem",
@@ -78,14 +121,14 @@ export default async function AdmissionUnitPage({
         />
       )}
       <p className="breadcrumb">
-        <Link href="/">입결 찾기</Link>
+        <Link href={localizePath("/", locale)}>{translateServerText("입결 찾기", locale)}</Link>
         <span>/</span>
         {row && (
-          <Link href={`/admissions/university/${row.universityId}/`}>
-            {row.universityName}
+          <Link href={localizePath(`/admissions/university/${row.universityId}/`, locale)}>
+            {uName}
           </Link>
         )}
-        <span>/</span>학과 입시결과
+        <span>/</span>{translateServerText("학과 입시결과", locale)}
       </p>
       <section
         className="university-detail-hero admissions-detail-heading"
@@ -96,24 +139,25 @@ export default async function AdmissionUnitPage({
         {row && (
           <UniversityLogo
             id={row.universityId}
-            name={row.universityName}
+            name={uName}
             size="large"
           />
         )}
         <div>
           <p className="eyebrow">MAJOR RESULTS</p>
-          <h1>{row?.recruitmentUnitName ?? "모집단위 입시결과"}</h1>
+          <h1>{mName}</h1>
           <p>
-            {row?.universityName} · 전형별 모집인원, 경쟁률과 공개된 입결 지표
+            {uName} · {translateServerText("전형별 모집인원, 경쟁률과 공개된 입결 지표", locale)}
           </p>
         </div>
       </section>
       <DisplayAd />
       <div className="admission-controls">
         <MetricToggle
-          href={`/admissions/unit/${id}/`}
+          href={unitHref}
           params={{ year }}
           publicOnly={metrics !== "all"}
+          locale={locale}
         />
         <form method="get">
           <input type="hidden" name="metrics" value={metrics} />
@@ -141,24 +185,27 @@ export default async function AdmissionUnitPage({
         <>
           <div className="result-toolbar" id="results">
             <p>
-              <b>{data.totalCount.toLocaleString("ko-KR")}</b>건{" "}
+              <b>{data.totalCount.toLocaleString(locale === "ko" ? "ko-KR" : "en-US")}</b>{locale === "ko" ? "건 " : " "}
               <span>
-                {metrics === "all" ? "전체 입시결과" : "입결 지표 공개 결과"}
+                {metrics === "all"
+                  ? translateServerText("전체 입시결과", locale)
+                  : translateServerText("입결 지표 공개 결과", locale)}
               </span>
             </p>
           </div>
           {data.items.length ? (
-            <AdmissionsTable items={data.items} detailed />
+            <AdmissionsTable items={data.items} detailed locale={locale} />
           ) : (
             <Notice>
-              조건에 맞는 결과가 없어요. 입결 지표 필터를 해제해 보세요.
+              {translateServerText("조건에 맞는 결과가 없어요. 입결 지표 필터를 해제해 보세요.", locale)}
             </Notice>
           )}
           <Pagination
-            href={`/admissions/unit/${id}/`}
+            href={unitHref}
             page={page}
             hasNext={data.hasNext}
             params={{ year, metrics }}
+            locale={locale}
           />
           {data.items.length >= 6 && <DisplayAd variant="multiplex" />}
         </>

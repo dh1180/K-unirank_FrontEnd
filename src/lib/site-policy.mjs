@@ -20,46 +20,54 @@ export function productionHost(host, mode = "auto") {
     )
   );
 }
+function stripLocale(path) {
+  const match = (path || "/").match(/^\/(en|ja|zh)(\/.*)?$/);
+  return match ? match[2] || "/" : path || "/";
+}
 export function privatePath(path) {
+  const base = stripLocale(path);
   return /^\/(api|api-docs|swagger-ui|swagger-ui.html|admin|mypage|health|accounts|login|oauth2|register|favorites|ai|vs|result|support)(\/|$)/.test(
-    path,
+    base,
   );
 }
 export function legacyPath(path) {
-  if (/^\/admin\/?$/.test(path) || /^\/accounts\/(login|me)\/?$/.test(path)) return false;
+  const base = stripLocale(path);
+  if (/^\/admin\/?$/.test(base) || /^\/accounts\/(login|me)\/?$/.test(base)) return false;
   return (
-    /^\/(accounts|support|result|static|admin)(\/|$)/.test(path) ||
-    /^\/vs\/[^/]+\/submit\/?$/.test(path) ||
-    /^\/api\/v1\/boards\/[^/]+\/(next|vote|ranking)\/?$/.test(path) ||
-    path === "/admissions/results/" ||
-    (path.startsWith("/ranking/") && path !== "/ranking/")
+    /^\/(accounts|support|result|static|admin)(\/|$)/.test(base) ||
+    /^\/vs\/[^/]+\/submit\/?$/.test(base) ||
+    /^\/api\/v1\/boards\/[^/]+\/(next|vote|ranking)\/?$/.test(base) ||
+    base === "/admissions/results/" ||
+    (base.startsWith("/ranking/") && base !== "/ranking/")
   );
 }
 export function pagePolicy(host, path, hasQuery, mode = "auto") {
   const production = productionHost(host, mode);
-  const index = production && !hasQuery && !privatePath(path);
+  const base = stripLocale(path);
+  const index = production && !hasQuery && !privatePath(base);
   return {
     production,
     index,
     follow:
       production &&
-      !/^\/(api|admin|mypage|accounts|login|register|favorites|result)(\/|$)/.test(path),
+      !/^\/(api|admin|mypage|accounts|login|register|favorites|result)(\/|$)/.test(base),
     canonical: SITE_ORIGIN + path,
   };
 }
 export function viewEvent(path) {
-  if (path === "/") return "admission_overview_view";
-  if (path === "/admissions/compare/") return "admission_compare_view";
-  if (path === "/rankings/") return "ranking_hub_view";
-  if (path.startsWith("/ranking/")) return "ranking_view";
-  if (path === "/admissions/ranking/") return "admission_ranking_view";
-  if (path.startsWith("/universities/indicators/"))
+  const base = stripLocale(path);
+  if (base === "/") return "admission_overview_view";
+  if (base === "/admissions/compare/") return "admission_compare_view";
+  if (base === "/rankings/") return "ranking_hub_view";
+  if (base.startsWith("/ranking/")) return "ranking_view";
+  if (base === "/admissions/ranking/") return "admission_ranking_view";
+  if (base.startsWith("/universities/indicators/"))
     return "official_indicator_ranking_view";
-  if (path === "/universities/") return "university_list_view";
-  if (/^\/universities\/\d+\/$/.test(path)) return "university_view";
+  if (base === "/universities/") return "university_list_view";
+  if (/^\/universities\/\d+\/$/.test(base)) return "university_view";
   if (
-    path.startsWith("/admissions/university/") ||
-    path.startsWith("/admissions/unit/")
+    base.startsWith("/admissions/university/") ||
+    base.startsWith("/admissions/unit/")
   )
     return "admission_view";
   return null;

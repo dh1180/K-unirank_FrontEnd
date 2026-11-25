@@ -1,4 +1,4 @@
-import { pageMetadata } from "@/lib/seo.mjs";
+import { localizedPageMetadata } from "@/lib/seo-server";
 import { ExploreTabs } from "@/components/ExploreTabs";
 import { DisplayAd } from "@/components/DisplayAd";
 import type { Metadata } from "next";
@@ -11,7 +11,33 @@ import { UniversityLogo } from "@/components/UniversityLogo";
 import { Icon } from "@/components/Icon";
 import { GradePositionBar } from "@/components/GradePositionBar";
 
-export const metadata = pageMetadata("2026 내신 등급으로 대학·학과 찾기 · 수시 입결 비교", "9등급제 내신 평균을 2026 수시 교과·종합 공개 50%·70% 컷과 비교해 지원 가능 학과를 찾으세요.", "/admissions/compare/", ["내신 등급으로 대학 찾기", "내신 2등급 대학", "내신 3등급 대학", "내신 4등급 대학", "2026 수시 입결 비교", "학생부교과 등급컷"]);
+export async function generateMetadata(): Promise<Metadata> {
+  return localizedPageMetadata(
+    {
+      ko: {
+        title: "2026 내신 등급으로 대학·학과 찾기 · 수시 입결 비교",
+        description: "9등급제 내신 평균을 2026 수시 교과·종합 공개 50%·70% 컷과 비교해 지원 가능 학과를 찾으세요.",
+        keywords: ["내신 등급으로 대학 찾기", "내신 2등급 대학", "내신 3등급 대학", "내신 4등급 대학", "2026 수시 입결 비교", "학생부교과 등급컷"],
+      },
+      en: {
+        title: "2026 Match Korean Universities & Majors by GPA Grade",
+        description: "Enter your 9-scale Korean high school GPA to compare against 2026 official Susi 50% and 70% admission cutoffs across 363 universities.",
+        keywords: ["Korean GPA university match", "Susi admission cutoff calculator", "Korean university grade comparison"],
+      },
+      ja: {
+        title: "2026 内申等級で韓国の大学・学科を検索・随時入試比較",
+        description: "9等級制の内申平均を2026年随時（教科・総合）公式50%・70%カットと比較し、出願可能な韓国の大学・学科を検索できます。",
+        keywords: ["韓国大学 内申等級 検索", "随時 50% 70% カット比較", "韓国大学 学科検索"],
+      },
+      zh: {
+        title: "2026 按内申等级匹配韩国大学与专业 · 随时录取线对比",
+        description: "输入9等级制内申平均分，与2026年韩国随时（教科/综合）官方50%·70%录取线直观对比，快速筛选可申请院校与专业。",
+        keywords: ["韩国大学内申匹配", "随时录取分数线对比", "韩国专业录取线查询"],
+      },
+    },
+    "/admissions/compare/",
+  );
+}
 type Search = {
   grade?: string;
   year?: string;

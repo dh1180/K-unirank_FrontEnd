@@ -31,12 +31,54 @@ test("public entry pages have distinct descriptions rather than the layout fallb
   const pages = ["page.tsx", "universities/page.tsx", "rankings/page.tsx", "ranking/page.tsx", "admissions/ranking/page.tsx", "admissions/compare/page.tsx"];
   const descriptions = pages.map(path => {
     const source = readFileSync(new URL(`../src/app/${path}`, import.meta.url), "utf8");
-    const match = source.match(/export const metadata = pageMetadata\("[^"]+", "([^"]+)"/);
+    const staticMatch = source.match(/export const metadata = pageMetadata\("[^"]+", "([^"]+)"/);
+    const localizedMatch = source.match(/ko:\s*\{[\s\S]*?description:\s*"([^"]+)"/);
+    const match = staticMatch || localizedMatch;
     assert.ok(match, path);
     assert.ok(Array.from(match[1]).length <= 80, `${path}: Naver description exceeds 80 characters`);
     return match[1];
   });
   assert.equal(new Set(descriptions).size, pages.length);
+});
+
+test("multilingual SEO metadata emits self-referencing canonical, bidirectional hreflang, and locale-specific OG tags", () => {
+  const koHome = pageMetadata("2026 대학 입결", "2026 대학 입결 비교", "/", undefined, "ko");
+  assert.deepEqual(koHome.alternates.languages, {
+    ko: "/",
+    en: "/en/",
+    ja: "/ja/",
+    "zh-Hans": "/zh/",
+    "x-default": "/",
+  });
+  const enUni = pageMetadata(
+    "2026 Seoul National University Admissions",
+    "Explore Seoul National University 2026 official admission cutoffs, tuition, and scholarships.",
+    "/universities/1/",
+    ["Seoul National University"],
+    "en",
+  );
+  assert.equal(enUni.alternates.canonical, "/en/universities/1/");
+  assert.equal(enUni.openGraph.locale, "en_US");
+  assert.equal(enUni.openGraph.url, `${SITE_ORIGIN}/en/universities/1/`);
+  assert.deepEqual(enUni.alternates.languages, {
+    ko: "/universities/1/",
+    en: "/en/universities/1/",
+    ja: "/ja/universities/1/",
+    "zh-Hans": "/zh/universities/1/",
+    "x-default": "/universities/1/",
+  });
+  const zhUni = pageMetadata(
+    "2026 首尔大学 录取分数线",
+    "查询首尔大学2026年官方录取分数线、学费与就业率。",
+    "/universities/1/",
+    ["首尔大学"],
+    "zh",
+  );
+  assert.equal(zhUni.alternates.canonical, "/zh/universities/1/");
+  assert.equal(zhUni.openGraph.locale, "zh_CN");
+  assert.equal(pagePolicy("k-unirank.com", "/en/universities/1/", false).index, true);
+  assert.equal(pagePolicy("k-unirank.com", "/zh/rankings/", false).index, true);
+  assert.equal(pagePolicy("k-unirank.com", "/ja/mypage/", false).index, false);
 });
 
 test("long university and major names keep all descriptions within Naver's limit", () => {

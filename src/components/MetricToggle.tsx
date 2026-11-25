@@ -2,15 +2,25 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { toQuery } from "@/lib/query.mjs";
+import type { SiteLocale } from "@/lib/i18n.d.mts";
+
+const TOGGLE_LABEL: Record<SiteLocale, string> = {
+  ko: "입결 지표 있는 결과만 보기",
+  en: "Show results with published cutoffs only",
+  ja: "公開カットのある結果のみ表示",
+  zh: "仅显示有公开分数线的结果",
+};
 
 export function MetricToggle({
   href,
   params,
   publicOnly,
+  locale = "ko",
 }: {
   href: string;
   params: Record<string, string | number | undefined>;
   publicOnly: boolean;
+  locale?: SiteLocale;
 }) {
   const router = useRouter();
   const [checked, setChecked] = useState(publicOnly);
@@ -33,7 +43,7 @@ export function MetricToggle({
           );
         }}
       />
-      <span>입결 지표 있는 결과만 보기</span>
+      <span>{TOGGLE_LABEL[locale] ?? TOGGLE_LABEL.ko}</span>
     </label>
   );
 }

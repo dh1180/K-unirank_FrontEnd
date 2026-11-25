@@ -10,6 +10,9 @@ export const LOCALE_META: Record<
 
 export function isCrawler(userAgent?: string): boolean;
 export function normalizeLocale(value: unknown): SiteLocale | null;
+export function stripLocalePrefix(pathname?: string): string;
+export function isLocalizedSeoPath(pathname?: string): boolean;
+export function localizePath(pathname?: string, locale?: SiteLocale): string;
 export function localeFromCountry(countryCode?: string): SiteLocale | null;
 export function localeFromAcceptLanguage(header?: string): SiteLocale | null;
 export function detectLocale(input?: {

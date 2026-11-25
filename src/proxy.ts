@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { pagePolicy } from "@/lib/site-policy.mjs";
-import { detectLocale, extractCountryCode } from "@/lib/i18n.mjs";
+import {
+  detectLocale,
+  extractCountryCode,
+  isLocalizedSeoPath,
+  stripLocalePrefix,
+} from "@/lib/i18n.mjs";
 
 export function proxy(request: NextRequest) {
   const headers = new Headers(request.headers);
@@ -22,8 +27,28 @@ export function proxy(request: NextRequest) {
     process.env.SITE_MODE,
   );
   const board = path.match(/^\/api\/v1\/boards\/overall\/(next|vote)\/?$/);
-  const response = board ? NextResponse.rewrite(new URL(`/api/vs/${board[1]}/${request.nextUrl.search}`,request.url),{request:{headers}})
-    : NextResponse.next({request:{headers}});
+  const localeSubpathMatch = path.match(/^\/(en|ja|zh)(\/.+)$/);
+  let response: NextResponse;
+  if (board) {
+    response = NextResponse.rewrite(
+      new URL(`/api/vs/${board[1]}/${request.nextUrl.search}`, request.url),
+      { request: { headers } },
+    );
+  } else if (localeSubpathMatch) {
+    const stripped = stripLocalePrefix(path);
+    const normalized = stripped.endsWith("/") ? stripped : `${stripped}/`;
+    if (isLocalizedSeoPath(normalized)) {
+      headers.set("x-site-base-path", normalized);
+      response = NextResponse.rewrite(
+        new URL(`${normalized}${request.nextUrl.search}`, request.url),
+        { request: { headers } },
+      );
+    } else {
+      response = NextResponse.next({ request: { headers } });
+    }
+  } else {
+    response = NextResponse.next({ request: { headers } });
+  }
   response.headers.append("Vary", "Accept-Language, CF-IPCountry, Cookie");
   if (!policy.index)
     response.headers.set(

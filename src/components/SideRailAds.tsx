@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { AD_CLIENT, AD_SLOT_RAIL, productionHost } from "@/lib/site-policy.mjs";
 import { requestDisplayAd } from "@/lib/ad-request.mjs";
+import { localizePath, stripLocalePrefix, type SiteLocale } from "@/lib/i18n.mjs";
 
 const EXCLUDED_PREFIXES = [
   "/admin",
@@ -17,32 +18,79 @@ const EXCLUDED_PREFIXES = [
   "/accounts",
 ];
 
-const QUICK_LINKS = [
+const RAIL_COPY: Record<
+  SiteLocale,
   {
-    label: "4년제 수시 등급컷 순위",
-    href: "/admissions/ranking/?school_type=university&admission_category=susi",
+    asideAria: string;
+    navAria: string;
+    heading: string;
+    adAria: string;
+    links: Array<{ label: string; href: string }>;
+  }
+> = {
+  ko: {
+    asideAria: "빠른 입결 탐색 및 광고",
+    navAria: "빠른 입결 바로가기",
+    heading: "빠른 입결 탐색",
+    adAria: "사이드바 광고",
+    links: [
+      { label: "4년제 수시 등급컷 순위", href: "/admissions/ranking/?school_type=university&admission_category=susi" },
+      { label: "4년제 정시 백분위 순위", href: "/admissions/ranking/?school_type=university&admission_category=jeongsi" },
+      { label: "전문대 수시·정시 순위", href: "/admissions/ranking/?school_type=college&admission_category=susi" },
+      { label: "내 점수로 학과 찾기", href: "/admissions/compare/" },
+      { label: "전체 대학 선호도 순위", href: "/ranking/" },
+      { label: "대학 1:1 선호도 투표", href: "/vs/" },
+    ],
   },
-  {
-    label: "4년제 정시 백분위 순위",
-    href: "/admissions/ranking/?school_type=university&admission_category=jeongsi",
+  en: {
+    asideAria: "Quick admissions links and ad",
+    navAria: "Quick admissions shortcuts",
+    heading: "Quick Cutoffs",
+    adAria: "Sidebar advertisement",
+    links: [
+      { label: "4-Year Susi GPA Rankings", href: "/admissions/ranking/?school_type=university&admission_category=susi" },
+      { label: "4-Year Jeongsi CSAT Rankings", href: "/admissions/ranking/?school_type=university&admission_category=jeongsi" },
+      { label: "College Susi & Jeongsi Rankings", href: "/admissions/ranking/?school_type=college&admission_category=susi" },
+      { label: "Find Majors by Grade", href: "/admissions/compare/" },
+      { label: "University Preference Ranking", href: "/ranking/" },
+      { label: "University 1:1 VS Vote", href: "/vs/" },
+    ],
   },
-  {
-    label: "전문대 수시·정시 순위",
-    href: "/admissions/ranking/?school_type=college&admission_category=susi",
+  ja: {
+    asideAria: "クイック入試リンク・広告",
+    navAria: "クイック入試ショートカット",
+    heading: "クイック入試検索",
+    adAria: "サイドバー広告",
+    links: [
+      { label: "4年制 随時等級カット順位", href: "/admissions/ranking/?school_type=university&admission_category=susi" },
+      { label: "4年制 定時百分位順位", href: "/admissions/ranking/?school_type=university&admission_category=jeongsi" },
+      { label: "専門大 随時・定時順位", href: "/admissions/ranking/?school_type=college&admission_category=susi" },
+      { label: "自分の成績で学科検索", href: "/admissions/compare/" },
+      { label: "全大学 選好度ランキング", href: "/ranking/" },
+      { label: "大学 1:1 選好度投票", href: "/vs/" },
+    ],
   },
-  {
-    label: "내 점수로 학과 찾기",
-    href: "/admissions/compare/",
+  zh: {
+    asideAria: "快捷录取入口与广告",
+    navAria: "快捷录取导航",
+    heading: "快速查录取线",
+    adAria: "侧边栏广告",
+    links: [
+      { label: "四年制随时等级线排名", href: "/admissions/ranking/?school_type=university&admission_category=susi" },
+      { label: "四年制定时百分位排名", href: "/admissions/ranking/?school_type=university&admission_category=jeongsi" },
+      { label: "专科随时·定时排名", href: "/admissions/ranking/?school_type=college&admission_category=susi" },
+      { label: "按成绩匹配专业", href: "/admissions/compare/" },
+      { label: "韩国大学偏好度总榜", href: "/ranking/" },
+      { label: "大学 1:1 偏好度投票", href: "/vs/" },
+    ],
   },
-  {
-    label: "전체 대학 선호도 순위",
-    href: "/ranking/",
-  },
-  {
-    label: "대학 1:1 선호도 투표",
-    href: "/vs/",
-  },
-];
+};
+
+function localizeHrefWithQuery(href: string, locale: SiteLocale) {
+  const [base, query] = href.split("?");
+  const localized = localizePath(base, locale);
+  return query ? `${localized}?${query}` : localized;
+}
 
 function RailAdUnit() {
   const ref = useRef<HTMLModElement>(null);
@@ -91,27 +139,29 @@ function RailAdUnit() {
   );
 }
 
-function ActiveRightRail() {
-  const path = usePathname() || "/";
+function ActiveRightRail({ locale }: { locale: SiteLocale }) {
+  const rawPath = usePathname() || "/";
+  const path = stripLocalePrefix(rawPath);
   const params = useSearchParams();
   const isExcluded = EXCLUDED_PREFIXES.some(
     (prefix) => path === prefix || path.startsWith(`${prefix}/`),
   );
 
   if (isExcluded) return null;
-  const routeKey = `${path}?${params.toString()}`;
+  const routeKey = `${rawPath}?${params.toString()}`;
+  const copy = RAIL_COPY[locale] ?? RAIL_COPY.ko;
 
   return (
-    <aside className="side-rail-column" aria-label="빠른 입결 탐색 및 광고">
-      <nav className="side-rail-card" aria-label="빠른 입결 바로가기">
+    <aside className="side-rail-column" aria-label={copy.asideAria}>
+      <nav className="side-rail-card" aria-label={copy.navAria}>
         <div className="side-rail-card-head">
-          <strong>빠른 입결 탐색</strong>
+          <strong>{copy.heading}</strong>
           <span>2026</span>
         </div>
         <ul className="side-rail-links">
-          {QUICK_LINKS.map((item) => (
+          {copy.links.map((item) => (
             <li key={item.href}>
-              <Link href={item.href}>
+              <Link href={localizeHrefWithQuery(item.href, locale)}>
                 <span>{item.label}</span>
                 <span className="side-rail-arrow" aria-hidden="true">›</span>
               </Link>
@@ -124,10 +174,10 @@ function ActiveRightRail() {
   );
 }
 
-export function SideRailAds() {
+export function SideRailAds({ locale = "ko" }: { locale?: SiteLocale }) {
   return (
     <Suspense fallback={null}>
-      <ActiveRightRail />
+      <ActiveRightRail locale={locale} />
     </Suspense>
   );
 }

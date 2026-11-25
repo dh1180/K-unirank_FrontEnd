@@ -1,4 +1,5 @@
-import { pageMetadata } from "@/lib/seo.mjs";
+import { localizedPageMetadata } from "@/lib/seo-server";
+import type { Metadata } from "next";
 import { ExploreTabs } from "@/components/ExploreTabs";
 import { DisplayAd } from "@/components/DisplayAd";
 import Link from "next/link";
@@ -6,7 +7,34 @@ import { rankingCatalog } from "@/lib/rankings";
 import { Icon } from "@/components/Icon";
 import { IndicatorIcon } from "@/components/IndicatorIcon";
 import { Notice } from "@/components/Notice";
-export const metadata = pageMetadata("2026 대학 순위 · 입결·선호도·취업률·등록금·장학금", "2026 4년제·전문대 입결 순위, 대학 선호도, 취업률·등록금·장학금·기숙사 공시 지표를 비교하세요.", "/rankings/", ["2026 대학 순위", "대학 입결 순위", "대학 취업률 순위", "대학 등록금 순위", "대학 장학금 순위"]);
+
+export async function generateMetadata(): Promise<Metadata> {
+  return localizedPageMetadata(
+    {
+      ko: {
+        title: "2026 대학 순위 · 입결·선호도·취업률·등록금·장학금",
+        description: "2026 4년제·전문대 입결 순위, 대학 선호도, 취업률·등록금·장학금·기숙사 공시 지표를 비교하세요.",
+        keywords: ["2026 대학 순위", "대학 입결 순위", "대학 취업률 순위", "대학 등록금 순위", "대학 장학금 순위"],
+      },
+      en: {
+        title: "2026 South Korea University Rankings · Cutoffs, Employment & Tuition",
+        description: "Compare 2026 South Korean university rankings across official admission cutoffs, student preference, employment rate, tuition, and scholarships.",
+        keywords: ["2026 South Korea university rankings", "Korean university tuition", "Korea university employment rate", "K-unirank"],
+      },
+      ja: {
+        title: "2026 韓国大学ランキング・入試順位・選好度・就職率・学費",
+        description: "2026年韓国4年制・専門大学の入試結果順位、選好度、就職率・学費・奨学金・寮収容率の公式公示指標を比較できます。",
+        keywords: ["2026 韓国大学ランキング", "韓国大学 入試順位", "韓国大学 学費ランキング", "韓国大学 就職率"],
+      },
+      zh: {
+        title: "2026 韩国大学综合排名 · 录取线·偏好度·就业率·学费·奖学金",
+        description: "对比2026年韩国四年制与专科高校录取线排名、偏好度榜单及就业率、平均学费、奖学金、宿舍容纳率等官方公示指标。",
+        keywords: ["2026韩国大学排名", "韩国大学录取排名", "韩国大学就业率排名", "韩国大学学费排名"],
+      },
+    },
+    "/rankings/",
+  );
+}
 export default async function RankingsHub() {
   const cards = await rankingCatalog();
   return (

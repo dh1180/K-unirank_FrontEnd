@@ -1,4 +1,5 @@
-import { pageMetadata } from "@/lib/seo.mjs";
+import { localizedPageMetadata, getRequestLocale, translateServerText, translateServerUniversity } from "@/lib/seo-server";
+import { localizePath } from "@/lib/i18n.mjs";
 import { DisplayAd } from "@/components/DisplayAd";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -9,17 +10,43 @@ import { Icon } from "@/components/Icon";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 
-export const metadata = pageMetadata("2026 대학 선호도 순위 · 정시 평백·VS 투표 363개 대학", "2026 정시 평백 초기 레이팅과 사용자 VS 투표 전적을 반영한 전국 363개 대학 선호도 순위입니다.", "/ranking/", ["대학 선호도 순위", "대학 순위", "대학 월드컵", "대학 VS 투표", "전국 363개 대학 순위"]);
+export async function generateMetadata(): Promise<Metadata> {
+  return localizedPageMetadata(
+    {
+      ko: {
+        title: "2026 대학 선호도 순위 · 정시 평백·VS 투표 363개 대학",
+        description: "2026 정시 평백 초기 레이팅과 사용자 VS 투표 전적을 반영한 전국 363개 대학 선호도 순위입니다.",
+        keywords: ["대학 선호도 순위", "대학 순위", "대학 월드컵", "대학 VS 투표", "전국 363개 대학 순위"],
+      },
+      en: {
+        title: "2026 South Korea University Preference Ranking · 363 Universities",
+        description: "Student preference rankings across all 363 South Korean universities combining 2026 CSAT baseline ratings and live 1:1 VS voting.",
+        keywords: ["Korean university preference ranking", "South Korea university tier list", "363 Korean universities ranking"],
+      },
+      ja: {
+        title: "2026 韓国大学選好度ランキング・全363校VS投票順位",
+        description: "2026年定時修能百分位ベースとユーザーVS投票結果を反映した韓国全国363大学の選好度ランキングです。",
+        keywords: ["韓国大学 選好度ランキング", "韓国大学 序列", "韓国363大学順位"],
+      },
+      zh: {
+        title: "2026 韩国大学偏好度排名 · 全韩363所高校VS投票总榜",
+        description: "结合2026年定时修能百分位初始评分与用户1对1 VS投票记录，呈现韩国363所高校实时偏好度排名。",
+        keywords: ["韩国大学偏好度排名", "韩国大学档次排名", "韩国363所大学榜单"],
+      },
+    },
+    "/ranking/",
+  );
+}
 export default async function RankingPage() {
-  const data = await ranking("overall", 500);
+  const [data, locale] = await Promise.all([ranking("overall", 500), getRequestLocale()]);
   return (
     <>
       {data && (
         <StructuredData
           data={{
             "@type": "CollectionPage",
-            name: "대학 선호도 순위",
-            url: `${SITE_ORIGIN}/ranking/`,
+            name: translateServerText("대학 선호도 순위", locale),
+            url: `${SITE_ORIGIN}${localizePath("/ranking/", locale)}`,
             mainEntity: {
               "@type": "ItemList",
               itemListElement: data.ranking.map((row, index) => ({
@@ -27,8 +54,8 @@ export default async function RankingPage() {
                 position: index + 1,
                 item: {
                   "@type": "CollegeOrUniversity",
-                  name: row.name,
-                  url: `${SITE_ORIGIN}/universities/${row.university_id}/`,
+                  name: translateServerUniversity(row.name, locale),
+                  url: `${SITE_ORIGIN}${localizePath(`/universities/${row.university_id}/`, locale)}`,
                 },
               })),
             },

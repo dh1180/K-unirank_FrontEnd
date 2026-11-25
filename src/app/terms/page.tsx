@@ -1,11 +1,30 @@
 import Link from "next/link";
-import { pageMetadata } from "@/lib/seo.mjs";
+import type { Metadata } from "next";
+import { localizedPageMetadata } from "@/lib/seo-server";
 
-export const metadata = pageMetadata(
-  "서비스 이용약관",
-  "K-unirank 서비스 이용약관입니다. 대학 입시결과 조회, 내 점수 비교, AI 입결 검색, 대학 VS 투표 및 회원 서비스 이용 기준을 안내합니다.",
-  "/terms/",
-);
+export async function generateMetadata(): Promise<Metadata> {
+  return localizedPageMetadata(
+    {
+      ko: {
+        title: "서비스 이용약관",
+        description: "K-unirank 서비스 이용약관입니다. 대학 입시결과 조회, 내 점수 비교, AI 입결 검색, 대학 VS 투표 및 회원 서비스 이용 기준을 안내합니다.",
+      },
+      en: {
+        title: "Terms of Service",
+        description: "K-unirank Terms of Service for Korean university admissions data lookup, grade matching, rankings, AI search, and VS voting.",
+      },
+      ja: {
+        title: "利用規約",
+        description: "K-unirankのサービス利用規約です。韓国大学入試結果検索、成績比較、大学ランキング、AI検索、VS投票の利用条件をご案内します。",
+      },
+      zh: {
+        title: "服务条款",
+        description: "K-unirank 服务条款，说明韩国大学录取结果查询、成绩对比、大学排名、AI查分及VS投票等服务使用规范。",
+      },
+    },
+    "/terms/",
+  );
+}
 
 export default function TermsPage() {
   return (

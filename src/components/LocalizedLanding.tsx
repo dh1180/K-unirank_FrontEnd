@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { listUniversities, searchAdmissions } from "@/lib/api";
-import { LANDING_COPY, LOCALE_META } from "@/lib/i18n.mjs";
+import { LANDING_COPY, LOCALE_META, localizePath } from "@/lib/i18n.mjs";
 import { translateUniversityName } from "@/lib/i18n-universities.mjs";
 import { translateText } from "@/lib/i18n-phrases.mjs";
+import { pageMetadata } from "@/lib/seo.mjs";
 import { positivePage, toQuery } from "@/lib/query.mjs";
-import { SITE_ORIGIN, SOCIAL_IMAGE } from "@/lib/site-policy.mjs";
+import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 import { Icon } from "@/components/Icon";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { StructuredData } from "@/components/StructuredData";
@@ -17,42 +18,44 @@ import { Notice } from "@/components/Notice";
 
 export type IntlLocale = "en" | "ja" | "zh";
 
+const LANDING_KEYWORDS: Record<IntlLocale, string[]> = {
+  en: [
+    "South Korea university rankings",
+    "Korean university admission cutoffs",
+    "study in Korea",
+    "Seoul National University admission",
+    "Korean CSAT percentile",
+    "Korea university tuition",
+    "K-unirank",
+  ],
+  ja: [
+    "韓国大学ランキング",
+    "韓国大学 入試結果",
+    "韓国留学 大学一覧",
+    "ソウル大学 入試",
+    "韓国 大学 学費 就職率",
+    "K-unirank",
+  ],
+  zh: [
+    "韩国大学排名",
+    "韩国大学录取分数线",
+    "韩国留学大学名录",
+    "首尔大学录取线",
+    "韩国大学学费就业率",
+    "韩国高校招生简章",
+    "K-unirank",
+  ],
+};
+
 export function localizedLandingMetadata(key: IntlLocale): Metadata {
   const copy = LANDING_COPY[key];
-  const meta = LOCALE_META[key];
-  const path = `/${key}/`;
-  return {
-    title: copy.seoTitle,
-    description: copy.seoDescription,
-    alternates: {
-      canonical: path,
-      languages: {
-        ko: "/",
-        en: "/en/",
-        ja: "/ja/",
-        "zh-Hans": "/zh/",
-        "x-default": "/",
-      },
-    },
-    openGraph: {
-      type: "website",
-      locale: meta.ogLocale,
-      alternateLocale: ["ko_KR", "en_US", "ja_JP", "zh_CN"].filter(
-        (l) => l !== meta.ogLocale,
-      ),
-      siteName: "K-unirank",
-      title: `${copy.seoTitle} | K-unirank`,
-      description: copy.seoDescription,
-      url: `${SITE_ORIGIN}${path}`,
-      images: [{ url: SOCIAL_IMAGE, alt: "K-unirank" }],
-    },
-    twitter: {
-      card: "summary",
-      title: `${copy.seoTitle} | K-unirank`,
-      description: copy.seoDescription,
-      images: [SOCIAL_IMAGE],
-    },
-  };
+  return pageMetadata(
+    copy.seoTitle,
+    copy.seoDescription,
+    `/${key}/`,
+    LANDING_KEYWORDS[key],
+    key,
+  );
 }
 
 export async function LocalizedLanding({
@@ -165,7 +168,7 @@ export async function LocalizedLanding({
         <h2>{copy.quickTitle}</h2>
         <div className="quick-bento-grid">
           {copy.quickLinks.map((item) => (
-            <Link key={item.href} href={item.href} className="quick-bento-card">
+            <Link key={item.href} href={localizePath(item.href, lang)} className="quick-bento-card">
               <div>
                 <strong>{item.title}</strong>
                 <p>{item.desc}</p>
@@ -184,11 +187,11 @@ export async function LocalizedLanding({
         <div className="section-heading">
           <div>
             <p className="eyebrow">01 / EXPLORE</p>
-            <h2>대학·학과 입결 찾기</h2>
-            <p>궁금한 대학과 학과를 검색하고, 조건을 좁혀보세요.</p>
+            <h2>{translateText("대학·학과 입결 찾기", lang)}</h2>
+            <p>{translateText("궁금한 대학과 학과를 검색하고, 조건을 좁혀보세요.", lang)}</p>
           </div>
-          <Link className="text-link" href="/universities/">
-            대학 둘러보기 <Icon name="arrow" size={17} />
+          <Link className="text-link" href={localizePath("/universities/", lang)}>
+            {translateText("대학 둘러보기", lang)} <Icon name="arrow" size={17} />
           </Link>
         </div>
         <div className="explorer-panel">
@@ -202,8 +205,8 @@ export async function LocalizedLanding({
             <Icon name="search" />
             <input
               name="q"
-              aria-label="입결 검색어"
-              placeholder="대학, 학과, 전형 검색"
+              aria-label={translateText("입결 검색어", lang)}
+              placeholder={translateText("대학, 학과, 전형 검색", lang)}
               defaultValue={q}
             />
             {Object.entries({ kind, phase, track, metrics }).map(
@@ -211,26 +214,26 @@ export async function LocalizedLanding({
                 <input key={key} type="hidden" name={key} value={value} />
               ),
             )}
-            <button className="button primary">검색</button>
+            <button className="button primary">{translateText("검색", lang)}</button>
           </form>
           <div className="filter-groups">
-            {chips("대학 유형", "kind", [
-              ["", "전체"],
-              ["four", "4년제"],
-              ["college", "전문대"],
+            {chips(translateText("대학 유형", lang), "kind", [
+              ["", translateText("전체", lang)],
+              ["four", translateText("4년제", lang)],
+              ["college", translateText("전문대", lang)],
             ])}
-            {chips("모집 구분", "phase", [
-              ["", "전체"],
-              ["SUSI", "수시"],
-              ["JEONGSI", "정시"],
+            {chips(translateText("모집 구분", lang), "phase", [
+              ["", translateText("전체", lang)],
+              ["SUSI", translateText("수시", lang)],
+              ["JEONGSI", translateText("정시", lang)],
             ])}
-            {chips("전형 유형", "track", [
-              ["", "전체"],
-              ["student", "학생부교과"],
-              ["holistic", "학생부종합"],
-              ["csat", "수능"],
-              ["essay", "논술"],
-              ["practical", "실기"],
+            {chips(translateText("전형 유형", lang), "track", [
+              ["", translateText("전체", lang)],
+              ["student", translateText("학생부교과", lang)],
+              ["holistic", translateText("학생부종합", lang)],
+              ["csat", translateText("수능", lang)],
+              ["essay", translateText("논술", lang)],
+              ["practical", translateText("실기", lang)],
             ])}
           </div>
         </div>
@@ -239,44 +242,48 @@ export async function LocalizedLanding({
             href={basePath}
             params={filters}
             publicOnly={metrics !== "all"}
+            locale={lang}
           />
-          <Link scroll={false} href={basePath}>조건 초기화 ↻</Link>
+          <Link scroll={false} href={basePath}>{translateText("조건 초기화 ↻", lang)}</Link>
         </div>
         <div className="result-toolbar" id="results">
           <p>
-            <b>{data?.totalCount.toLocaleString("en-US") ?? "—"}</b>건{" "}
+            <b>{data?.totalCount.toLocaleString("en-US") ?? "—"}</b>{" "}
             <span>
-              {metrics === "all" ? "전체 입시결과" : "입결 지표 공개"}
+              {metrics === "all"
+                ? translateText("전체 입시결과", lang)
+                : translateText("입결 지표 공개", lang)}
             </span>
           </p>
-          <Link scroll={false} href={basePath}>조건 초기화 ↻</Link>
+          <Link scroll={false} href={basePath}>{translateText("조건 초기화 ↻", lang)}</Link>
         </div>
         {data ? (
           data.items.length ? (
             <>
-              <AdmissionsTable items={data.items} />
+              <AdmissionsTable items={data.items} locale={lang} />
               <Pagination
                 href={basePath}
                 params={filters}
                 page={data.page}
                 hasNext={data.hasNext}
+                locale={lang}
               />
             </>
           ) : (
             <Notice>
-              <strong>조건에 맞는 입결이 없어요</strong>
-              <p>검색어를 줄이거나 필터를 변경해 보세요.</p>
+              <strong>{translateText("조건에 맞는 입결이 없어요", lang)}</strong>
+              <p>{translateText("검색어를 줄이거나 필터를 변경해 보세요.", lang)}</p>
               <Link className="button primary" href={basePath}>
-                조건 초기화 ↻
+                {translateText("조건 초기화 ↻", lang)}
               </Link>
             </Notice>
           )
         ) : (
           <Notice>
-            <strong>입시결과를 불러오지 못했어요.</strong>
-            <p>잠시 후 다시 시도해 주세요.</p>
+            <strong>{translateText("입시결과를 불러오지 못했어요.", lang)}</strong>
+            <p>{translateText("잠시 후 다시 시도해 주세요.", lang)}</p>
             <Link className="button primary" href={basePath}>
-              다시 시도
+              {translateText("다시 시도", lang)}
             </Link>
           </Notice>
         )}
@@ -302,7 +309,7 @@ export async function LocalizedLanding({
             <p className="eyebrow">02 / UNIVERSITIES</p>
             <h2>{copy.featuredTitle}</h2>
           </div>
-          <Link className="text-link" href="/universities/">
+          <Link className="text-link" href={localizePath("/universities/", lang)}>
             {copy.featuredAll}
           </Link>
         </div>
@@ -311,9 +318,9 @@ export async function LocalizedLanding({
             <Link
               key={u.id}
               className="home-school"
-              href={`/universities/${u.id}/`}
+              href={localizePath(`/universities/${u.id}/`, lang)}
             >
-              <UniversityLogo id={u.id} name={u.name} logoPath={u.logoPath} />
+              <UniversityLogo id={u.id} name={translateUniversityName(u.name, lang)} logoPath={u.logoPath} />
               <strong>{translateUniversityName(u.name, lang)}</strong>
               <small>{translateText(u.region ?? "", lang)}</small>
             </Link>

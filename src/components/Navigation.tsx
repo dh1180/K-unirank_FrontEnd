@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {useEffect,useState} from "react";
-import { NAV_COPY } from "@/lib/i18n.mjs";
+import { NAV_COPY, localizePath, stripLocalePrefix } from "@/lib/i18n.mjs";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export function Navigation({ ai, member, locale = "ko" }: { ai: boolean; member: boolean; locale?: "ko" | "en" | "ja" | "zh" }) {
@@ -35,26 +35,27 @@ export function Navigation({ ai, member, locale = "ko" }: { ai: boolean; member:
     update();window.addEventListener("member-change",update);
     return()=>{alive=false;window.removeEventListener("member-change",update);};
   },[member,pathname]);
+  const basePathname = stripLocalePrefix(pathname);
   const rankingPath = [
     "/rankings/",
     "/ranking/",
     "/admissions/ranking/",
     "/universities/indicators/",
-  ].some((prefix) => pathname.startsWith(prefix));
-  function active(href: string) {
-    if (href === "/") return pathname === "/";
-    if (href === "/rankings/") return rankingPath;
-    if (href === "/universities/")
-      return !rankingPath && pathname.startsWith(href);
-    return pathname.startsWith(href);
+  ].some((prefix) => basePathname.startsWith(prefix));
+  function active(baseHref: string) {
+    if (baseHref === "/") return basePathname === "/";
+    if (baseHref === "/rankings/") return rankingPath;
+    if (baseHref === "/universities/")
+      return !rankingPath && basePathname.startsWith(baseHref);
+    return basePathname.startsWith(baseHref);
   }
   const links = [
-    { href: "/", label: copy.admissions },
-    { href: "/admissions/compare/", label: copy.compare },
-    { href: "/universities/", label: copy.universities },
-    { href: "/rankings/", label: copy.rankings },
-    ...(ai ? [{ href: "/ai/", label: copy.ai }] : []),
-    { href: "/vs/", label: copy.vs },
+    { baseHref: "/", href: localizePath("/", locale), label: copy.admissions },
+    { baseHref: "/admissions/compare/", href: localizePath("/admissions/compare/", locale), label: copy.compare },
+    { baseHref: "/universities/", href: localizePath("/universities/", locale), label: copy.universities },
+    { baseHref: "/rankings/", href: localizePath("/rankings/", locale), label: copy.rankings },
+    ...(ai ? [{ baseHref: "/ai/", href: "/ai/", label: copy.ai }] : []),
+    { baseHref: "/vs/", href: "/vs/", label: copy.vs },
   ];
   return (
     <>
@@ -72,10 +73,10 @@ export function Navigation({ ai, member, locale = "ko" }: { ai: boolean; member:
       >
         {links.map((link) => (
           <Link
-            key={link.href}
+            key={link.baseHref}
             href={link.href}
-            className={active(link.href) ? "active" : ""}
-            aria-current={active(link.href) ? "page" : undefined}
+            className={active(link.baseHref) ? "active" : ""}
+            aria-current={active(link.baseHref) ? "page" : undefined}
             onClick={() => setMenuOpen(false)}
           >
             {link.label}

@@ -7,6 +7,42 @@ export const LOCALE_META = {
   zh: { htmlLang: "zh-Hans", ogLocale: "zh_CN", hreflang: "zh-Hans", label: "简体中文", short: "中文" },
 };
 
+const LOCALIZED_SEO_PATH_PATTERNS = [
+  /^\/$/,
+  /^\/universities\/$/,
+  /^\/universities\/\d+\/$/,
+  /^\/universities\/indicators\/[a-z-]+\/$/,
+  /^\/rankings\/$/,
+  /^\/ranking\/$/,
+  /^\/admissions\/ranking\/$/,
+  /^\/admissions\/compare\/$/,
+  /^\/admissions\/university\/\d+\/$/,
+  /^\/admissions\/unit\/\d+\/$/,
+  /^\/privacy\/$/,
+  /^\/terms\/$/,
+];
+
+export function stripLocalePrefix(pathname = "/") {
+  if (!pathname) return "/";
+  const match = pathname.match(/^\/(en|ja|zh)(\/.*)?$/);
+  if (!match) return pathname;
+  const rest = match[2] || "/";
+  return rest.startsWith("/") ? rest : `/${rest}`;
+}
+
+export function isLocalizedSeoPath(pathname = "/") {
+  const base = stripLocalePrefix(pathname);
+  const normalized = base.endsWith("/") ? base : `${base}/`;
+  return LOCALIZED_SEO_PATH_PATTERNS.some((re) => re.test(normalized));
+}
+
+export function localizePath(pathname = "/", locale = "ko") {
+  const base = stripLocalePrefix(pathname);
+  if (!locale || locale === "ko") return base;
+  if (!isLocalizedSeoPath(base)) return base;
+  return base === "/" ? `/${locale}/` : `/${locale}${base}`;
+}
+
 const ZH_COUNTRIES = new Set(["CN", "HK", "MO", "TW", "SG"]);
 const JA_COUNTRIES = new Set(["JP"]);
 const EN_COUNTRIES = new Set(["US", "GB", "CA", "AU", "NZ", "IE", "IN", "PH"]);
