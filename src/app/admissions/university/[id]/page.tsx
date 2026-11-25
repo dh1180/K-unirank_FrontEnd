@@ -151,6 +151,7 @@ export default async function UniversityAdmissionsPage({
           name: `2026학년도 ${title} 수시·정시 입시결과`,
           description: `${title} 학과·전형별 공개 50%·70% 컷, 경쟁률, 모집인원 및 공식 입학처 출처 데이터`,
           url: `${SITE_ORIGIN}/admissions/university/${id}/`,
+          license: `${SITE_ORIGIN}/terms/`,
           creator: { "@type": "Organization", name: "K-unirank", url: SITE_ORIGIN },
           variableMeasured: [
             "학생부교과 50%·70% 컷(등급)",
