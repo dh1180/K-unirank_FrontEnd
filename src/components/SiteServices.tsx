@@ -17,7 +17,13 @@ export async function SiteServices({ isMainlandChina = false }: { isMainlandChin
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
         strategy="afterInteractive"
       />
-      {!isMainlandChina && (
+      {isMainlandChina ? (
+        <Script
+          id="kunirank-mgid-loader"
+          src="https://jsc.mgid.com/site/1123738.js"
+          strategy="afterInteractive"
+        />
+      ) : (
         <Script
           id="kunirank-adsense-loader"
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT}`}
