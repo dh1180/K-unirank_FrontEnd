@@ -74,7 +74,7 @@ function ActiveAd({ variant = "display" }: { variant?: AdVariant }) {
   if (state.isCn) {
     return (
       <aside className="display-ad" aria-label="广告">
-        <AdsterraBanner key={`${routeKey}:${state.isDesktop ? "d" : "m"}`} variant={state.isDesktop ? "728x90" : "320x50"} />
+        <AdsterraBanner key={`${routeKey}:${state.isDesktop ? "d" : "m"}`} variant={state.isDesktop ? "728x90" : "300x250"} />
       </aside>
     );
   }

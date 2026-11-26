@@ -1,6 +1,6 @@
 "use client";
 
-export type AdsterraVariant = "728x90" | "160x600" | "320x50";
+export type AdsterraVariant = "728x90" | "160x600" | "300x250";
 
 const ADSTERRA_UNITS: Record<
   AdsterraVariant,
@@ -18,11 +18,11 @@ const ADSTERRA_UNITS: Record<
     height: 600,
     src: "https://bicea.org/22/8f54c6215af1a38b57265774f84870e1",
   },
-  "320x50": {
-    key: "20f50d5c95e202cb97c11b40d1e1bedd",
-    width: 320,
-    height: 50,
-    src: "https://bicea.org/22/20f50d5c95e202cb97c11b40d1e1bedd",
+  "300x250": {
+    key: "9e0dbb9552b70b2ae5a6220fe9e6b312",
+    width: 300,
+    height: 250,
+    src: "https://bicea.org/22/9e0dbb9552b70b2ae5a6220fe9e6b312",
   },
 };
 
