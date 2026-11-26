@@ -192,12 +192,12 @@ export default async function UniversityAdmissionsPage({
                   : `2026학년도 ${title} 수시·정시 입시결과`,
           description:
             locale === "en"
-              ? `${localizedTitle} department-level official 50%/70% admission cutoffs, competition rates, recruitment quotas, and official sources.`
+              ? `Official 2026 admission results dataset for ${localizedTitle}, including department-level Susi and Jeongsi 50% and 70% cutoffs, competition rates, recruitment quotas, and verified university admissions office source links.`
               : locale === "ja"
-                ? `${localizedTitle}の学科・選考別公式50%・70%カット、競争率、募集人員、公式入試処データ`
+                ? `${localizedTitle}の2026年度公式入試結果データセットです。学科・選考別の随時・定時50%・70%カット、募集人員、競争率、および大入情報ポータル(ADIGA)・大学入試処の公式出典データをまとめて提供します。`
                 : locale === "zh"
-                  ? `${localizedTitle}各专业与批次官方50%·70%录取分数线、竞争率、招生名额与官方来源数据`
-                  : `${title} 학과·전형별 공개 50%·70% 컷, 경쟁률, 모집인원 및 공식 입학처 출처 데이터`,
+                  ? `${localizedTitle}2026学年官方公开录取结果数据集，完整收录各专业与招生批次的随时·定时50%及70%录取分数线、招生名额、竞争率，以及韩国大入信息门户(ADIGA)与大学招生处官方来源链接。`
+                  : `${title} 2026학년도 수시·정시 공식 공개 입시결과 데이터세트입니다. 학과 및 전형별 50%·70% 컷, 모집인원, 경쟁률과 대입정보포털 어디가(ADIGA)·대학 입학처 원문 출처 정보를 제공합니다.`,
           url: `${SITE_ORIGIN}${admHref}`,
           license: `${SITE_ORIGIN}${localizePath("/terms/", locale)}`,
           creator: { "@type": "Organization", name: "K-unirank", url: SITE_ORIGIN },
