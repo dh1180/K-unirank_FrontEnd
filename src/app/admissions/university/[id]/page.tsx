@@ -81,7 +81,6 @@ type Props = {
     phase?: string;
     track?: string;
     campus?: string;
-    cnPreview?: string;
   }>;
 };
 export default async function UniversityAdmissionsPage({
@@ -94,9 +93,6 @@ export default async function UniversityAdmissionsPage({
   const locale = (normalizeLocale(requestHeaders.get("x-site-locale")) ?? "ko") as "ko" | "en" | "ja" | "zh";
   const query = await searchParams,
     page = positivePage(query.page);
-  const isMainlandChina =
-    (requestHeaders.get("cf-ipcountry") || "").toUpperCase() === "CN" ||
-    query.cnPreview === "1";
   const year =
     query.year === "all"
       ? undefined
@@ -249,7 +245,6 @@ export default async function UniversityAdmissionsPage({
         locale={locale}
         universityName={title}
         fallbackAdmissionsUrl={criteria?.admissionsUrl ?? university?.homepageUrl}
-        isMainlandChina={isMainlandChina}
       />
       <AdmissionCriteriaCard data={criteria} />
       <DisplayAd />

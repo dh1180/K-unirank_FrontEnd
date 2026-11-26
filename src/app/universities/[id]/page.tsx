@@ -24,7 +24,6 @@ import { UniversityLocations } from "@/components/UniversityLocations";
 
 type Props = {
   params: Promise<{ id: string }>;
-  searchParams?: Promise<{ cnPreview?: string }>;
 };
 function parseId(id: string) {
   if (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id))) notFound();
@@ -79,14 +78,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   );
 }
 
-export default async function UniversityDetailPage({ params, searchParams }: Props) {
+export default async function UniversityDetailPage({ params }: Props) {
   const id = parseId((await params).id);
-  const sp = searchParams ? await searchParams : {};
   const requestHeaders = await headers();
   const locale = (normalizeLocale(requestHeaders.get("x-site-locale")) ?? "ko") as "ko" | "en" | "ja" | "zh";
-  const isMainlandChina =
-    (requestHeaders.get("cf-ipcountry") || "").toUpperCase() === "CN" ||
-    sp.cnPreview === "1";
   const [data, overview, criteria] = await Promise.all([
     getUniversity(id),
     universityOverview(id),
@@ -176,7 +171,6 @@ export default async function UniversityDetailPage({ params, searchParams }: Pro
         locale={locale}
         universityName={data.name}
         fallbackAdmissionsUrl={criteria?.admissionsUrl ?? data.homepageUrl}
-        isMainlandChina={isMainlandChina}
       />
       <AdmissionCriteriaCard data={criteria} />
       <DisplayAd />
