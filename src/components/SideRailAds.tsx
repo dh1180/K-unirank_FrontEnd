@@ -97,6 +97,7 @@ function RailAdUnit({ isMainlandChina }: { isMainlandChina: boolean }) {
   const ref = useRef<HTMLModElement>(null);
   const slot = process.env.NEXT_PUBLIC_AD_SLOT_RAIL || AD_SLOT_RAIL;
   const [enabled, setEnabled] = useState(false);
+  const [isCn, setIsCn] = useState(isMainlandChina);
 
   useEffect(() => {
     const check = () => {
@@ -104,14 +105,15 @@ function RailAdUnit({ isMainlandChina }: { isMainlandChina: boolean }) {
         productionHost(location.hostname) &&
         document.documentElement.dataset.siteProduction === "true";
       setEnabled(isProd && window.innerWidth >= 1360);
+      setIsCn(isMainlandChina || document.documentElement.dataset.siteCn === "true");
     };
     check();
     window.addEventListener("resize", check);
     return () => window.removeEventListener("resize", check);
-  }, []);
+  }, [isMainlandChina]);
 
   useEffect(() => {
-    if (!enabled || isMainlandChina) return;
+    if (!enabled || isCn) return;
     const ad = ref.current;
     if (!ad) return;
     const request = () => {
@@ -121,11 +123,11 @@ function RailAdUnit({ isMainlandChina }: { isMainlandChina: boolean }) {
     observer.observe(ad);
     request();
     return () => observer.disconnect();
-  }, [enabled, isMainlandChina]);
+  }, [enabled, isCn]);
 
   if (!enabled) return null;
 
-  if (isMainlandChina) {
+  if (isCn) {
     return (
       <div className="side-rail-ad-box" aria-label="侧边栏广告">
         <AdsterraBanner variant="160x600" />
