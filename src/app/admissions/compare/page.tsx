@@ -179,7 +179,7 @@ export default async function GradeComparisonPage({
               className={grade === g || grade === `${g}0` ? "active" : ""}
               href={`${compareBase}?grade=${g}&track=${track}#comparison-results`}
             >
-              {g}등급
+              {`${g}등급`}
             </Link>
           ))}
         </div>
@@ -237,7 +237,7 @@ export default async function GradeComparisonPage({
               <select id="chart_min" name="chart_min" defaultValue={chartMin}>
                 {[1, 2, 3, 5].map((n) => (
                   <option key={n} value={n}>
-                    {n}건 이상
+                    {`${n}건 이상`}
                   </option>
                 ))}
               </select>

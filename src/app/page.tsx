@@ -225,7 +225,7 @@ export default async function HomePage({
                 key={g}
                 href={`/admissions/compare/?grade=${g}&track=student#comparison-results`}
               >
-                {g}등급
+                {`${g}등급`}
               </Link>
             ))}
           </div>
