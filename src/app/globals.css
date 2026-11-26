@@ -6676,12 +6676,22 @@ html[data-nav-pending="true"] .school-grid {
 }
 .intl-landing {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   gap: 32px;
   padding-top: 12px;
 }
+.intl-landing > * {
+  min-width: 0;
+  max-width: 100%;
+}
 .intl-hero {
-  padding: 36px 38px !important;
-  overflow: visible;
+  padding: 36px 38px;
+  overflow: hidden;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 .intl-hero h1 {
   font-size: clamp(28px, 3.4vw, 42px) !important;
@@ -7264,6 +7274,28 @@ html[data-site-locale="zh"] body {
 }
 
 @media (max-width: 760px) {
+  .page-frame {
+    padding: 0 16px;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  .main-content {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .intl-landing {
+    gap: 22px;
+    padding-top: 4px;
+  }
+  .intl-hero {
+    padding: 22px 18px !important;
+    gap: 20px !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .intl-hero h1 {
+    font-size: clamp(23px, 6.2vw, 30px) !important;
+    line-height: 1.32 !important;
+  }
   .header-inner {
     gap: 8px;
     padding-left: 16px;
