@@ -2,10 +2,20 @@
 
 import { useEffect, useState } from "react";
 
+const BACK_TO_TOP_LABEL: Record<string, string> = {
+  ko: "맨 위로 이동",
+  en: "Back to top",
+  ja: "トップへ戻る",
+  zh: "返回顶部",
+};
+
 export function ScrollToTopButton() {
   const [visible, setVisible] = useState(false);
+  const [label, setLabel] = useState("맨 위로 이동");
 
   useEffect(() => {
+    const loc = document.documentElement.dataset.siteLocale || "ko";
+    setLabel(BACK_TO_TOP_LABEL[loc] ?? BACK_TO_TOP_LABEL.ko);
     const onScroll = () => setVisible(window.scrollY > 420);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -18,7 +28,7 @@ export function ScrollToTopButton() {
     <button
       type="button"
       className="scroll-top-fab"
-      aria-label="맨 위로 이동"
+      aria-label={label}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
     >
       <svg

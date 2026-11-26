@@ -9,6 +9,29 @@ export const EXTRA_UI_PHRASES = {
   "개인정보처리방침": { en: "Privacy Policy", ja: "プライバシーポリシー", zh: "隐私政策" },
   "이용약관": { en: "Terms of Service", ja: "利用規約", zh: "服务条款" },
   "서비스 이용약관": { en: "Terms of Service", ja: "サービス利用規約", zh: "服务使用条款" },
+  "내 계정": { en: "My Account", ja: "マイアカウント", zh: "我的账户" },
+
+  // Mobile Audit Fixes (Compare, University Profile, Units)
+  "1건 이상": { en: "1+ records", ja: "1件以上", zh: "1条以上" },
+  "2건 이상": { en: "2+ records", ja: "2件以上", zh: "2条以上" },
+  "3건 이상": { en: "3+ records", ja: "3件以上", zh: "3条以上" },
+  "5건 이상": { en: "5+ records", ja: "5件以上", zh: "5条以上" },
+  "내 등급과 가까운 학과": { en: "Majors Near My Grade", ja: "自分の等級に近い学科", zh: "与我等级相近的专业" },
+  "기능대학": { en: "Polytechnic College", ja: "ポリテク大学", zh: "理工技术大学" },
+  "제1캠퍼스": { en: "Main Campus", ja: "第1キャンパス", zh: "第一校区" },
+  "제2캠퍼스": { en: "2nd Campus", ja: "第2キャンパス", zh: "第二校区" },
+  "현재 입결 지표가 공개된 전형 결과가 없습니다. 대학 입학처의 최신 모집요강과 입시결과를 확인해 주세요.": {
+    en: "No published admission cutoffs are currently available. Please check the university admissions office for the latest guidelines and results.",
+    ja: "現在公開されている入試結果データはありません。大学入試処の最新募集要項・入試結果をご確認ください。",
+    zh: "暂无公开的录取分数线数据，请前往大学招生处官网查看最新招生简章与录取结果。",
+  },
+  "1.5등급": { en: "Grade 1.5", ja: "1.5等級", zh: "1.5等级" },
+  "2.0등급": { en: "Grade 2.0", ja: "2.0等級", zh: "2.0等级" },
+  "2.5등급": { en: "Grade 2.5", ja: "2.5等級", zh: "2.5等级" },
+  "3.0등급": { en: "Grade 3.0", ja: "3.0等級", zh: "3.0等级" },
+  "3.5등급": { en: "Grade 3.5", ja: "3.5等級", zh: "3.5等级" },
+  "4.0등급": { en: "Grade 4.0", ja: "4.0等級", zh: "4.0等级" },
+  "5.0등급": { en: "Grade 5.0", ja: "5.0等級", zh: "5.0等级" },
 
   // Right Sidebar (SideRailAds)
   "빠른 입결 탐색": { en: "Quick Admissions", ja: "クイック入試検索", zh: "快速录取导航" },

@@ -1,4 +1,5 @@
-import { localizedPageMetadata } from "@/lib/seo-server";
+import { localizedPageMetadata, getRequestLocale } from "@/lib/seo-server";
+import { localizePath } from "@/lib/i18n.mjs";
 import { ExploreTabs } from "@/components/ExploreTabs";
 import { DisplayAd } from "@/components/DisplayAd";
 import type { Metadata } from "next";
@@ -74,7 +75,8 @@ export default async function GradeComparisonPage({
 }: {
   searchParams: Promise<Search>;
 }) {
-  const raw = await searchParams;
+  const [raw, locale] = await Promise.all([searchParams, getRequestLocale()]);
+  const compareBase = localizePath("/admissions/compare/", locale);
   const grade = typeof raw.grade === "string" ? raw.grade.trim() : "";
   const requestedYear = Number(raw.year);
   const year = Number.isInteger(requestedYear) && requestedYear >= 2000 && requestedYear <= 2100
@@ -136,7 +138,7 @@ export default async function GradeComparisonPage({
       </section>
       <form
         method="get"
-        action="/admissions/compare/#comparison-results"
+        action={`${compareBase}#comparison-results`}
         data-ga-submit="admission_compare_search"
         data-ga-search-field="q"
         className="comparison-builder"
@@ -175,7 +177,7 @@ export default async function GradeComparisonPage({
             <Link
               key={g}
               className={grade === g || grade === `${g}0` ? "active" : ""}
-              href={`/admissions/compare/?grade=${g}&track=${track}#comparison-results`}
+              href={`${compareBase}?grade=${g}&track=${track}#comparison-results`}
             >
               {g}등급
             </Link>

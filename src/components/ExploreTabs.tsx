@@ -1,5 +1,27 @@
 import Link from "next/link";
-export function ExploreTabs({active}:{active:"admissions"|"compare"|"rankings"}) {
-  const items=[{key:"admissions",href:"/",label:"입결 찾기"},{key:"compare",href:"/admissions/compare/",label:"내 점수 학과 찾기"},{key:"rankings",href:"/rankings/",label:"대학 순위"}];
-  return <nav className="section-tabs" aria-label="입결 탐색 메뉴">{items.map(item=><Link key={item.key} href={item.href} className={active===item.key?"active":""} aria-current={active===item.key?"page":undefined}>{item.label}</Link>)}</nav>;
+import { NAV_COPY, localizePath } from "@/lib/i18n.mjs";
+import { getRequestLocale } from "@/lib/seo-server";
+
+export async function ExploreTabs({ active }: { active: "admissions" | "compare" | "rankings" }) {
+  const locale = await getRequestLocale();
+  const copy = NAV_COPY[locale] ?? NAV_COPY.ko;
+  const items = [
+    { key: "admissions", href: localizePath("/", locale), label: copy.admissions },
+    { key: "compare", href: localizePath("/admissions/compare/", locale), label: copy.compare },
+    { key: "rankings", href: localizePath("/rankings/", locale), label: copy.rankings },
+  ] as const;
+  return (
+    <nav className="section-tabs" aria-label={copy.admissions}>
+      {items.map((item) => (
+        <Link
+          key={item.key}
+          href={item.href}
+          className={active === item.key ? "active" : ""}
+          aria-current={active === item.key ? "page" : undefined}
+        >
+          {item.label}
+        </Link>
+      ))}
+    </nav>
+  );
 }

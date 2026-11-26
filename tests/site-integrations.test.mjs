@@ -20,10 +20,9 @@ test("existing Google identities and ads.txt remain in the same account", () => 
   assert.equal(GA_ID, "G-5WK14ZDHSP");
   assert.equal(AD_CLIENT, "ca-pub-3862816878614020");
   assert.equal(AD_SLOT, "8829169633");
-  assert.equal(
-    readFileSync(new URL("../public/ads.txt", import.meta.url), "utf8").trim(),
-    "google.com, pub-3862816878614020, DIRECT, f08c47fec0942fa0",
-  );
+  const adsTxt = readFileSync(new URL("../public/ads.txt", import.meta.url), "utf8");
+  assert.ok(adsTxt.includes("google.com, pub-3862816878614020, DIRECT, f08c47fec0942fa0"));
+  assert.ok(adsTxt.includes("mgid.com, 1002735, DIRECT, d4c29acad76ce94f"));
   assert.ok(
     readFileSync(new URL("../public/brand/k-unirank.png", import.meta.url))
       .subarray(0, 8)
