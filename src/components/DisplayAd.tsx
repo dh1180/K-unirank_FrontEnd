@@ -3,6 +3,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { AD_CLIENT, AD_SLOT, AD_SLOT_MULTIPLEX, productionHost } from "@/lib/site-policy.mjs";
 import { requestDisplayAd } from "@/lib/ad-request.mjs";
+import { AdsterraBanner } from "@/components/AdsterraBanner";
 
 type AdVariant = "display" | "multiplex" | "infeed";
 
@@ -51,16 +52,33 @@ function AdSlot({ variant = "display" }: { variant?: AdVariant }) {
 function ActiveAd({ variant = "display" }: { variant?: AdVariant }) {
   const path = usePathname(),
     params = useSearchParams();
-  const [enabled, setEnabled] = useState(false);
-  useEffect(
-    () =>
-      setEnabled(
+  const [state, setState] = useState<{ enabled: boolean; isCn: boolean; isDesktop: boolean }>({
+    enabled: false,
+    isCn: false,
+    isDesktop: false,
+  });
+  useEffect(() => {
+    const update = () => {
+      const enabled =
         productionHost(location.hostname) &&
-          document.documentElement.dataset.siteProduction === "true",
-      ),
-    [],
-  );
-  return enabled ? <AdSlot key={`${variant}:${path}?${params.toString()}`} variant={variant} /> : null;
+        document.documentElement.dataset.siteProduction === "true";
+      const isCn = document.documentElement.dataset.siteCn === "true";
+      setState({ enabled, isCn, isDesktop: window.innerWidth >= 768 });
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+  if (!state.enabled) return null;
+  const routeKey = `${variant}:${path}?${params.toString()}`;
+  if (state.isCn) {
+    return (
+      <aside className="display-ad" aria-label="广告">
+        <AdsterraBanner key={`${routeKey}:${state.isDesktop ? "d" : "m"}`} variant={state.isDesktop ? "728x90" : "320x50"} />
+      </aside>
+    );
+  }
+  return <AdSlot key={routeKey} variant={variant} />;
 }
 export function DisplayAd({ variant = "display" }: { variant?: AdVariant }) {
   return (

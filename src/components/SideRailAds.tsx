@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { AD_CLIENT, AD_SLOT_RAIL, productionHost } from "@/lib/site-policy.mjs";
 import { requestDisplayAd } from "@/lib/ad-request.mjs";
 import { localizePath, stripLocalePrefix, type SiteLocale } from "@/lib/i18n.mjs";
+import { AdsterraBanner } from "@/components/AdsterraBanner";
 
 const EXCLUDED_PREFIXES = [
   "/admin",
@@ -92,7 +93,7 @@ function localizeHrefWithQuery(href: string, locale: SiteLocale) {
   return query ? `${localized}?${query}` : localized;
 }
 
-function RailAdUnit() {
+function RailAdUnit({ isMainlandChina }: { isMainlandChina: boolean }) {
   const ref = useRef<HTMLModElement>(null);
   const slot = process.env.NEXT_PUBLIC_AD_SLOT_RAIL || AD_SLOT_RAIL;
   const [enabled, setEnabled] = useState(false);
@@ -110,7 +111,7 @@ function RailAdUnit() {
   }, []);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || isMainlandChina) return;
     const ad = ref.current;
     if (!ad) return;
     const request = () => {
@@ -120,9 +121,17 @@ function RailAdUnit() {
     observer.observe(ad);
     request();
     return () => observer.disconnect();
-  }, [enabled]);
+  }, [enabled, isMainlandChina]);
 
   if (!enabled) return null;
+
+  if (isMainlandChina) {
+    return (
+      <div className="side-rail-ad-box" aria-label="侧边栏广告">
+        <AdsterraBanner variant="160x600" />
+      </div>
+    );
+  }
 
   return (
     <div className="side-rail-ad-box" aria-label="사이드바 광고">
@@ -139,7 +148,7 @@ function RailAdUnit() {
   );
 }
 
-function ActiveRightRail({ locale }: { locale: SiteLocale }) {
+function ActiveRightRail({ locale, isMainlandChina }: { locale: SiteLocale; isMainlandChina: boolean }) {
   const rawPath = usePathname() || "/";
   const path = stripLocalePrefix(rawPath);
   const params = useSearchParams();
@@ -169,15 +178,21 @@ function ActiveRightRail({ locale }: { locale: SiteLocale }) {
           ))}
         </ul>
       </nav>
-      <RailAdUnit key={routeKey} />
+      <RailAdUnit key={routeKey} isMainlandChina={isMainlandChina} />
     </aside>
   );
 }
 
-export function SideRailAds({ locale = "ko" }: { locale?: SiteLocale }) {
+export function SideRailAds({
+  locale = "ko",
+  isMainlandChina = false,
+}: {
+  locale?: SiteLocale;
+  isMainlandChina?: boolean;
+}) {
   return (
     <Suspense fallback={null}>
-      <ActiveRightRail locale={locale} />
+      <ActiveRightRail locale={locale} isMainlandChina={isMainlandChina} />
     </Suspense>
   );
 }

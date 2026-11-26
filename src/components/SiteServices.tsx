@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { headers } from "next/headers";
 import { productionHost, GA_ID, AD_CLIENT } from "@/lib/site-policy.mjs";
 import { AnalyticsEvents } from "@/components/AnalyticsEvents";
-export async function SiteServices() {
+export async function SiteServices({ isMainlandChina = false }: { isMainlandChina?: boolean }) {
   const host = (await headers()).get("host");
   if (!productionHost(host, process.env.SITE_MODE)) return null;
   return (
@@ -17,12 +17,14 @@ export async function SiteServices() {
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
         strategy="afterInteractive"
       />
-      <Script
-        id="kunirank-adsense-loader"
-        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT}`}
-        crossOrigin="anonymous"
-        strategy="afterInteractive"
-      />
+      {!isMainlandChina && (
+        <Script
+          id="kunirank-adsense-loader"
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT}`}
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
+      )}
       <Suspense fallback={null}>
         <AnalyticsEvents />
       </Suspense>

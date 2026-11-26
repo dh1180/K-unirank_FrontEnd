@@ -20,6 +20,8 @@ import { LocaleRuntime } from "@/components/LocaleRuntime";
 import {
   LOCALE_META,
   NAV_COPY,
+  extractCountryCode,
+  isCrawler,
   localizePath,
   normalizeLocale,
   type SiteLocale,
@@ -115,12 +117,16 @@ export default async function RootLayout({
     false,
     process.env.SITE_MODE,
   ).production;
+  const isMainlandChina =
+    extractCountryCode(requestHeaders) === "CN" &&
+    !isCrawler(requestHeaders.get("user-agent") ?? "");
   return (
     <html
       lang={localeMeta.htmlLang}
       className={pretendard.variable}
       data-site-production={production ? "true" : "false"}
       data-site-locale={locale}
+      data-site-cn={isMainlandChina ? "true" : "false"}
     >
       {locale === "ja" || locale === "zh" ? (
         <head>
@@ -137,7 +143,7 @@ export default async function RootLayout({
         </head>
       ) : null}
       <body>
-        <SiteServices />
+        <SiteServices isMainlandChina={isMainlandChina} />
         <AsyncNavigationEnhancer />
         <LocaleRuntime locale={locale} />
         <script
@@ -169,7 +175,7 @@ export default async function RootLayout({
         </header>
         <div className="page-frame">
           <main className="main-content">{children}</main>
-          <SideRailAds locale={locale} />
+          <SideRailAds locale={locale} isMainlandChina={isMainlandChina} />
         </div>
         <ScrollToTopButton />
         <footer className="footer">
