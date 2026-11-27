@@ -765,6 +765,14 @@ export const FULL_UI_PHRASES = {
     ja: "定時百分位・随時教科・理工系特性化大学の公式シードに同ティアVS投票戦績を反映したGlicko-2ランキングです。",
     zh: "结合定时百分位、随时教科及理工特性化院校多维初始评分与同梯队1对1 VS投票战绩的Glicko-2排名。",
   },
+  "클릭하여 선택 →": { en: "Click to Vote →", ja: "クリックして選択 →", zh: "点击选择此校 →" },
+  "대학 단위 집계 · 전형별 상이": {
+    en: "University-level summary · varies by track",
+    ja: "大学単位集計・選考により異なる",
+    zh: "全校汇总 · 各批次有异",
+  },
+  "선택 기록": { en: "Vote Recorded", ja: "選択記録", zh: "已记录选择" },
+  "대학 정보 →": { en: "Details →", ja: "大学詳細 →", zh: "查看详情 →" },
   "이공계특성화": { en: "IST · Research", ja: "理工系特性化", zh: "理工特性化" },
   "특수대학": { en: "National Academy", ja: "特殊大学校", zh: "特殊院校" },
   "교육대": { en: "Education Univ.", ja: "教育大", zh: "教育大学" },
@@ -1327,6 +1335,15 @@ function applyDynamicPatterns(text, locale) {
   // N만원 -> N0k KRW / N万ウォン / N万韩元
   out = out.replace(/([\d,.]+)\s*만원/g, (_, n) =>
     locale === "en" ? `${n}0k KRW` : locale === "ja" ? `${n}万ウォン` : `${n}万韩元`
+  );
+
+  // +6.18점 상승 -> +6.18 pts / +6.18点上昇 / +6.18分上升
+  out = out.replace(/\+(\d+(?:\.\d+)?)점\s*상승/g, (_, n) =>
+    locale === "en" ? `+${n} pts` : locale === "ja" ? `+${n}点上昇` : `+${n}分上升`
+  );
+  // 2026학년도 입시 참고
+  out = out.replace(/(\d{4})\s*학년도\s*입시\s*참고/g, (_, y) =>
+    locale === "en" ? `AY ${y} Cutoffs` : locale === "ja" ? `${y}年度 入試参考` : `${y}学年 参考线`
   );
 
   // N점 -> N pts / N点 / N分

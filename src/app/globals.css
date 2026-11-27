@@ -7536,3 +7536,96 @@ html[data-site-locale="zh"] body {
   flex-wrap: wrap;
   gap: 6px;
 }
+
+/* Clickable VS cutoff overlay & post-vote rating delta feedback toast */
+.vote-card .vote-reference-overlay {
+  cursor: pointer;
+}
+.vote-card .vote-reference-overlay:hover .vote-reference {
+  border-color: var(--brand);
+  box-shadow: 0 16px 36px rgba(37, 99, 235, 0.16);
+}
+.vote-reference-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eef1f8;
+}
+.vote-reference-footer .vote-reference-note {
+  margin: 0;
+}
+.vote-reference-cta {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brand);
+  white-space: nowrap;
+}
+.vs-vote-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-bottom: 16px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #eff6ff 0%, #f5f3ff 100%);
+  border: 1px solid #c7d7fe;
+  animation: vsFeedbackSlideIn 0.22s ease-out;
+}
+@keyframes vsFeedbackSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.vs-feedback-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.vs-feedback-copy {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13.5px;
+  color: #1e293b;
+}
+.vs-feedback-copy span {
+  color: #475569;
+  font-size: 13px;
+}
+.vs-feedback-link {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--brand);
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .vote-reference-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .vs-vote-feedback {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .vs-feedback-copy {
+    font-size: 12.5px;
+  }
+}
