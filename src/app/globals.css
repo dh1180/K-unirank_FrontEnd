@@ -7540,6 +7540,11 @@ html[data-site-locale="zh"] body {
 /* Clickable VS cutoff overlay & post-vote rating delta feedback toast */
 .vote-card .vote-reference-overlay {
   cursor: pointer;
+  z-index: 5;
+}
+.vote-card .vote-reference {
+  background: #ffffff !important;
+  backdrop-filter: none !important;
 }
 .vote-card .vote-reference-overlay:hover .vote-reference {
   border-color: var(--brand);
