@@ -166,7 +166,7 @@ export default async function RankingPage({
                   <span>점</span>
                 </p>
                 <small>
-                  {item.match_count.toLocaleString("ko-KR")}번의 선택이 모였어요
+                  {translateServerText(`${item.match_count.toLocaleString("ko-KR")}번의 선택이 모였어요`, locale)}
                 </small>
               </Link>
             ))}
@@ -174,13 +174,16 @@ export default async function RankingPage({
           <section className="ranking-panel">
             <div className="ranking-table-heading">
               <h2>
-                {kind === "four"
-                  ? `4년제 선호도 순위 (${data.ranking.length.toLocaleString("ko-KR")}개 대학)`
-                  : kind === "college"
-                    ? `전문대 선호도 순위 (${data.ranking.length.toLocaleString("ko-KR")}개 대학)`
-                    : `전체 선호도 순위 (${data.ranking.length.toLocaleString("ko-KR")}개 대학)`}
+                {translateServerText(
+                  kind === "four"
+                    ? `4년제 선호도 순위 (${data.ranking.length.toLocaleString("ko-KR")}개 대학)`
+                    : kind === "college"
+                      ? `전문대 선호도 순위 (${data.ranking.length.toLocaleString("ko-KR")}개 대학)`
+                      : `전체 선호도 순위 (${data.ranking.length.toLocaleString("ko-KR")}개 대학)`,
+                  locale,
+                )}
               </h2>
-              <span>공식 입결 다중 시드 + Glicko-2 Rating</span>
+              <span>{translateServerText("공식 입결 다중 시드 + Glicko-2 Rating", locale)}</span>
             </div>
             <ol className="ranking-list">
               {data.ranking.map((item) => (
@@ -190,7 +193,7 @@ export default async function RankingPage({
                   >
                     {item.rank}
                   </span>
-                  <UniversityLogo id={item.university_id} name={item.name} />
+                  <UniversityLogo id={item.university_id} name={translateServerUniversity(item.name, locale)} />
                   <div>
                     <div className="ranking-row-title">
                       <Link
@@ -200,16 +203,19 @@ export default async function RankingPage({
                         data-ga-param-university={item.name}
                         href={localizePath(`/universities/${item.university_id}/`, locale)}
                       >
-                        {item.name}
+                        {translateServerUniversity(item.name, locale)}
                       </Link>
                       {item.category_badge && item.category_badge !== "4년제" && (
-                        <span className="ranking-category-badge">{item.category_badge}</span>
+                        <span className="ranking-category-badge">
+                          {translateServerText(item.category_badge, locale)}
+                        </span>
                       )}
                     </div>
                     <small>
-                      {item.match_count.toLocaleString("ko-KR")}전 ·{" "}
-                      {item.win_count.toLocaleString("ko-KR")}승 ·{" "}
-                      {item.loss_count.toLocaleString("ko-KR")}패
+                      {translateServerText(
+                        `${item.match_count.toLocaleString("ko-KR")}전 · ${item.win_count.toLocaleString("ko-KR")}승 · ${item.loss_count.toLocaleString("ko-KR")}패`,
+                        locale,
+                      )}
                     </small>
                   </div>
                   <span className="rank-rating">
