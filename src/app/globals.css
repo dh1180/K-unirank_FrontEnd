@@ -5787,33 +5787,46 @@ input::placeholder {
 }
 @media (max-width: 640px) {
   .compare-result-row {
+    grid-template-columns: auto minmax(0, 1fr);
     gap: 10px 10px;
     padding: 14px 13px;
   }
   .compare-result-score {
-    padding: 9px 10px;
+    grid-column: 1 / -1;
+    grid-row: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
     border-radius: 12px;
   }
   .compare-score-values {
-    gap: 8px;
+    flex: 1 1 auto;
+    gap: 12px;
   }
   .compare-score-values > div + div {
-    padding-left: 8px;
+    padding-left: 12px;
   }
-  .compare-score-values span {
-    font-size: 10px;
+  .compare-score-values > div > span {
+    font-size: 11px;
+    margin-bottom: 3px;
   }
   .compare-score-values strong {
-    font-size: 13.5px;
+    font-size: 15.5px;
     letter-spacing: -0.02em;
   }
   .compare-score-values small {
-    font-size: 9.5px;
-    margin-left: 1px;
+    font-size: 10.5px;
+    margin-left: 2px;
   }
   .compare-position {
-    font-size: 10.5px;
-    padding: 3px 8px;
+    align-self: center;
+    flex-shrink: 0;
+    font-size: 11px;
+    padding: 4px 9px;
+    white-space: nowrap;
   }
 }
 
