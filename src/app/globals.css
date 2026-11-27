@@ -1978,25 +1978,29 @@ input::placeholder {
   font-size: 13px;
 }
 .col-university {
-  width: 18%;
+  width: 17%;
 }
 .col-phase {
-  width: 9%;
+  width: 11%;
 }
 .col-major {
-  width: 24%;
+  width: 23%;
 }
 .col-count {
-  width: 10%;
+  width: 8%;
 }
 .col-competition {
-  width: 11%;
+  width: 10%;
 }
 .col-metrics {
   width: 20%;
 }
 .col-source {
-  width: 8%;
+  width: 11%;
+}
+.admissions-table .source-link {
+  white-space: nowrap;
+  word-break: keep-all;
 }
 .admissions-table th {
   padding: 16px 13px;

@@ -1466,10 +1466,10 @@ const MAJOR_MORPHEMES = [
   ["융합", { en: "Convergence ", ja: "融合", zh: "融合" }],
   ["공학", { en: "Engineering ", ja: "工学", zh: "工程" }],
   ["과학", { en: "Science ", ja: "科学", zh: "科学" }],
-  ["학과", { en: "Dept.", ja: "学科", zh: "系" }],
-  ["학부", { en: "School", ja: "学部", zh: "学部" }],
-  ["전공", { en: "Major", ja: "専攻", zh: "专业" }],
-  ["과", { en: "Dept.", ja: "科", zh: "系" }],
+  ["학과", { en: " Dept.", ja: "学科", zh: "系" }],
+  ["학부", { en: " School", ja: "学部", zh: "学部" }],
+  ["전공", { en: " Major", ja: "専攻", zh: "专业" }],
+  ["과", { en: " Dept.", ja: "科", zh: "系" }],
 ];
 
 function translateCompoundMajor(text, locale) {

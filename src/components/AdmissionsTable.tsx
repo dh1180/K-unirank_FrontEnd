@@ -79,6 +79,13 @@ export function AdmissionsTable({
   const formatYear = (y: number) =>
     locale === "en" ? `AY ${y}` : locale === "ja" ? `${y}年度` : locale === "zh" ? `${y}学年` : `${y}학년도`;
   const sourceLabel = (sourceType: string) => {
+    if (locale === "en") {
+      return sourceType === "ADIGA"
+        ? "ADIGA"
+        : sourceType === "PROCOLLEGE"
+          ? "ProCollege"
+          : "Official";
+    }
     const ko =
       sourceType === "ADIGA"
         ? "어디가"
@@ -86,6 +93,15 @@ export function AdmissionsTable({
           ? "전문대학포털"
           : "대학 입학처";
     return t(ko);
+  };
+  const phaseLabel = (phase: string) => {
+    if (phase === "SUSI") {
+      return locale === "en" ? "Susi" : locale === "ja" ? "随時" : locale === "zh" ? "随时" : "수시";
+    }
+    if (phase === "JEONGSI") {
+      return locale === "en" ? "Jeongsi" : locale === "ja" ? "定時" : locale === "zh" ? "定时" : "정시";
+    }
+    return phase;
   };
   return (
     <div className="table-scroll">
@@ -119,12 +135,7 @@ export function AdmissionsTable({
             const majorName = t(row.recruitmentUnitName);
             const selCategory = t(row.selectionCategory);
             const selName = t(row.selectionName);
-            const phaseText =
-              row.phase === "SUSI"
-                ? t("수시")
-                : row.phase === "JEONGSI"
-                  ? t("정시")
-                  : row.phase;
+            const phaseText = phaseLabel(row.phase);
             return (
               <tr key={row.id}>
                 <td className="university-cell" data-label={t("대학")}>
