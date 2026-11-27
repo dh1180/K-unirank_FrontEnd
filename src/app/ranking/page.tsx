@@ -14,31 +14,50 @@ export async function generateMetadata(): Promise<Metadata> {
   return localizedPageMetadata(
     {
       ko: {
-        title: "2026 대학 선호도 순위 · 정시 평백·VS 투표 363개 대학",
-        description: "2026 정시 평백 초기 레이팅과 사용자 VS 투표 전적을 반영한 전국 363개 대학 선호도 순위입니다.",
-        keywords: ["대학 선호도 순위", "대학 순위", "대학 월드컵", "대학 VS 투표", "전국 363개 대학 순위"],
+        title: "2026 대학 선호도 순위 · 4년제·전문대 VS 투표 순위",
+        description: "2026 정시·수시 공식 입결 다중 시드와 라이벌 VS 투표 전적을 결합한 4년제·전문대 대학 선호도 순위입니다.",
+        keywords: ["대학 선호도 순위", "4년제 대학 순위", "대학 월드컵", "대학 VS 투표", "전문대 순위"],
       },
       en: {
-        title: "2026 South Korea University Preference Ranking · 363 Universities",
-        description: "Student preference rankings across all 363 South Korean universities combining 2026 CSAT baseline ratings and live 1:1 VS voting.",
-        keywords: ["Korean university preference ranking", "South Korea university tier list", "363 Korean universities ranking"],
+        title: "2026 South Korea University Preference Ranking · 4-Year & Colleges",
+        description: "Student preference rankings across South Korean 4-year universities, ISTs, and colleges combining 2026 official admission priors and 1:1 VS voting.",
+        keywords: ["Korean university preference ranking", "South Korea university tier list", "Korean universities ranking"],
       },
       ja: {
-        title: "2026 韓国大学選好度ランキング・全363校VS投票順位",
-        description: "2026年定時修能百分位ベースとユーザーVS投票結果を反映した韓国全国363大学の選好度ランキングです。",
-        keywords: ["韓国大学 選好度ランキング", "韓国大学 序列", "韓国363大学順位"],
+        title: "2026 韓国大学選好度ランキング・4年制・専門大VS投票順位",
+        description: "2026年公式入試データ（定時・随時・科学技術院）の初期シードとライバルVS投票結果を反映した韓国大学選好度ランキングです。",
+        keywords: ["韓国大学 選好度ランキング", "韓国大学 序列", "韓国4年制大学順位"],
       },
       zh: {
-        title: "2026 韩国大学偏好度排名 · 全韩363所高校VS投票总榜",
-        description: "结合2026年定时修能百分位初始评分与用户1对1 VS投票记录，呈现韩国363所高校实时偏好度排名。",
-        keywords: ["韩国大学偏好度排名", "韩国大学档次排名", "韩国363所大学榜单"],
+        title: "2026 韩国大学偏好度排名 · 四年制与专科VS投票榜单",
+        description: "结合2026年官方录取数据多维初始评分与同梯队1对1 VS投票记录，呈现韩国四年制大学与专科高校偏好度排名。",
+        keywords: ["韩国大学偏好度排名", "韩国四年制大学排名", "韩国大学榜单"],
       },
     },
     "/ranking/",
   );
 }
-export default async function RankingPage() {
-  const [data, locale] = await Promise.all([ranking("overall", 500), getRequestLocale()]);
+
+type Search = { kind?: string };
+
+export default async function RankingPage({
+  searchParams,
+}: {
+  searchParams?: Promise<Search>;
+}) {
+  const [rawParams, locale] = await Promise.all([
+    searchParams ?? Promise.resolve({} as Search),
+    getRequestLocale(),
+  ]);
+  const kind: "four" | "college" | "all" =
+    rawParams.kind === "college"
+      ? "college"
+      : rawParams.kind === "all"
+        ? "all"
+        : "four";
+  const data = await ranking("overall", 500, kind);
+  const baseHref = localizePath("/ranking/", locale);
+
   return (
     <>
       {data && (
@@ -46,7 +65,7 @@ export default async function RankingPage() {
           data={{
             "@type": "CollectionPage",
             name: translateServerText("대학 선호도 순위", locale),
-            url: `${SITE_ORIGIN}${localizePath("/ranking/", locale)}`,
+            url: `${SITE_ORIGIN}${baseHref}`,
             mainEntity: {
               "@type": "ItemList",
               itemListElement: data.ranking.map((row, index) => ({
@@ -66,6 +85,7 @@ export default async function RankingPage() {
         className="directory-heading"
         data-ga-view="ranking_view"
         data-ga-param-board="overall"
+        data-ga-param-kind={kind}
       >
         <div>
           <p className="eyebrow">COMMUNITY RANKING</p>
@@ -77,10 +97,38 @@ export default async function RankingPage() {
           <span>함께 만드는 순위</span>
         </span>
       </section>
+      <div className="ranking-filter-bar">
+        <nav className="ranking-kind-tabs" aria-label="대학 유형 선택">
+          <Link
+            scroll={false}
+            className={`chip ${kind === "four" ? "active" : ""}`}
+            href={baseHref}
+          >
+            4년제 대학
+          </Link>
+          <Link
+            scroll={false}
+            className={`chip ${kind === "college" ? "active" : ""}`}
+            href={`${baseHref}?kind=college`}
+          >
+            전문대
+          </Link>
+          <Link
+            scroll={false}
+            className={`chip ${kind === "all" ? "active" : ""}`}
+            href={`${baseHref}?kind=all`}
+          >
+            전체 대학
+          </Link>
+        </nav>
+        <Link className="button primary" href={localizePath("/vs/", locale)}>
+          VS 투표 참여하기 →
+        </Link>
+      </div>
       <DisplayAd />
       <div className="ranking-notice">
         <span className="status-dot" />
-        정시 평균 백분위 기반 초기 레이팅(순위 미산출·보류 대학은 기본 1500점)에 현재 사용자 VS 투표 전적을 반영한 Glicko-2 순위입니다.
+        정시 백분위·수시 교과·이공계특성화 입결 기반 다중 시드에 동일 티어 라이벌 VS 투표 전적을 반영한 Glicko-2 순위입니다.
       </div>
       {!data ? (
         <Notice>잠시 순위를 불러오지 못했어요.</Notice>
@@ -125,28 +173,39 @@ export default async function RankingPage() {
           </div>
           <section className="ranking-panel">
             <div className="ranking-table-heading">
-              <h2>전체 선호도 순위 ({data.ranking.length.toLocaleString("ko-KR")}개 대학)</h2>
-              <span>정시 평백 가중치 + Glicko-2 Rating</span>
+              <h2>
+                {kind === "four"
+                  ? `4년제 선호도 순위 (${data.ranking.length.toLocaleString("ko-KR")}개 대학)`
+                  : kind === "college"
+                    ? `전문대 선호도 순위 (${data.ranking.length.toLocaleString("ko-KR")}개 대학)`
+                    : `전체 선호도 순위 (${data.ranking.length.toLocaleString("ko-KR")}개 대학)`}
+              </h2>
+              <span>공식 입결 다중 시드 + Glicko-2 Rating</span>
             </div>
             <ol className="ranking-list">
               {data.ranking.map((item) => (
                 <li className="ranking-row" key={item.university_id}>
                   <span
-                    className={`rank-number ${item.rank <= 3 ? "top" : ""}`}
+                    className={`rank-number ${item.rank <= 3 ? `top rank-${item.rank}` : ""}`}
                   >
                     {item.rank}
                   </span>
                   <UniversityLogo id={item.university_id} name={item.name} />
                   <div>
-                    <Link
-                      data-ga-event="ranking_university_open"
-                      data-ga-param-board="overall"
-                      data-ga-param-rank={item.rank}
-                      data-ga-param-university={item.name}
-                      href={localizePath(`/universities/${item.university_id}/`, locale)}
-                    >
-                      {item.name}
-                    </Link>
+                    <div className="ranking-row-title">
+                      <Link
+                        data-ga-event="ranking_university_open"
+                        data-ga-param-board="overall"
+                        data-ga-param-rank={item.rank}
+                        data-ga-param-university={item.name}
+                        href={localizePath(`/universities/${item.university_id}/`, locale)}
+                      >
+                        {item.name}
+                      </Link>
+                      {item.category_badge && item.category_badge !== "4년제" && (
+                        <span className="ranking-category-badge">{item.category_badge}</span>
+                      )}
+                    </div>
                     <small>
                       {item.match_count.toLocaleString("ko-KR")}전 ·{" "}
                       {item.win_count.toLocaleString("ko-KR")}승 ·{" "}

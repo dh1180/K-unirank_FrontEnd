@@ -37,7 +37,10 @@ async function readJson<T>(response: Response): Promise<T> {
   return body as T;
 }
 
+type VsKind = "four" | "college" | "all";
+
 export default function VsPage() {
+  const [kind, setKind] = useState<VsKind>("four");
   const [match, setMatch] = useState<VsMatch | null>(null);
   const [pending, setPending] = useState(true);
   const [error, setError] = useState("");
@@ -45,11 +48,11 @@ export default function VsPage() {
   const [expanded, setExpanded] = useState<number | null>(null);
   const [pickedId, setPickedId] = useState<number | null>(null);
 
-  const nextPair = useCallback(async () => {
+  const nextPair = useCallback(async (targetKind: VsKind = kind) => {
     setPending(true);
     setError("");
     try {
-      const response = await fetch("/api/vs/next", {
+      const response = await fetch(`/api/vs/next?kind=${targetKind}`, {
         credentials: "same-origin",
         cache: "no-store",
       });
@@ -66,11 +69,11 @@ export default function VsPage() {
     } finally {
       setPending(false);
     }
-  }, []);
+  }, [kind]);
 
   useEffect(() => {
-    void nextPair();
-  }, [nextPair]);
+    void nextPair(kind);
+  }, [kind, nextPair]);
 
   const vote = useCallback(async (selected: number | null) => {
     if (!match || pending) return;
@@ -128,13 +131,34 @@ export default function VsPage() {
         </p>
       </section>
       <section className="panel vote-panel" aria-busy={pending}>
-        {voteCount !== null && (
-          <div className="vote-session-bar">
+        <div className="vs-toolbar">
+          <div className="vs-kind-tabs" role="tablist" aria-label="투표 대학 유형">
+            {(
+              [
+                ["four", "4년제 대학"],
+                ["college", "전문대"],
+                ["all", "전체"],
+              ] as const
+            ).map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                role="tab"
+                aria-selected={kind === value}
+                className={`chip ${kind === value ? "active" : ""}`}
+                disabled={pending}
+                onClick={() => setKind(value)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          {voteCount !== null && (
             <span className="vote-session-pill">
               이 세션의 투표 참여 <b>{voteCount.toLocaleString("ko-KR")}</b>회
             </span>
-          </div>
-        )}
+          )}
+        </div>
         {error && (
           <p role="alert" className="notice">
             {error}
@@ -153,6 +177,9 @@ export default function VsPage() {
                 onClick={() => void vote(school.id)}
               >
                 <UniversityLogo id={school.id} name={school.name} logoPath={school.logo_path} size="large" />
+                {school.category_badge && (
+                  <span className="vs-school-badge">{school.category_badge}</span>
+                )}
                 <strong>{school.name}</strong>
                 <span className="muted">{school.region ? regionLabel(school.region) : "지역 미등록"}</span>
                 <span className="vs-select">선택하기</span>
@@ -183,7 +210,7 @@ export default function VsPage() {
             {pending ? "불러오는 중..." : "다시 시도"}
           </button>}
           <PersonalResultButton/>
-          <Link className="button" href="/ranking/">
+          <Link className="button" href={`/ranking/${kind !== "four" ? `?kind=${kind}` : ""}`}>
             현재 순위 보기
           </Link>
         </div>

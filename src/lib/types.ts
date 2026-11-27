@@ -144,6 +144,8 @@ export type RankingEntry = {
   match_count: number;
   win_count: number;
   loss_count: number;
+  school_kind?: string;
+  category_badge?: string;
 };
 
 export type RankingResult = {

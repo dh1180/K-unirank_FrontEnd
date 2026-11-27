@@ -63,6 +63,12 @@ async function proxy(request: NextRequest, method: "GET" | "POST", context: Para
       body = Buffer.concat(chunks).toString("utf8");
     }
     const endpoint = new URL(`/api/v1/boards/overall/${action}`, internal);
+    if (method === "GET" && action === "next") {
+      const requestedKind = request.nextUrl.searchParams.get("kind");
+      if (requestedKind && ["four", "college", "all"].includes(requestedKind)) {
+        endpoint.searchParams.set("kind", requestedKind);
+      }
+    }
     const upstream = await fetch(endpoint, {
       method,
       cache: "no-store",

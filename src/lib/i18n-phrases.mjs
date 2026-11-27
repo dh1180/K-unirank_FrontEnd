@@ -752,6 +752,24 @@ export const FULL_UI_PHRASES = {
   "회": { en: "votes", ja: "回", zh: "次" },
   "건너뛰고 다음 대진": { en: "Skip Matchup", ja: "スキップして次へ", zh: "跳过本组对决" },
   "건너뛰기": { en: "Skip", ja: "スキップ", zh: "跳过" },
+  "4년제 대학": { en: "4-Year Universities", ja: "4年制大学", zh: "四年制大学" },
+  "전체 대학": { en: "All Universities", ja: "全大学", zh: "全部高校" },
+  "VS 투표 참여하기 →": { en: "Join VS Vote →", ja: "VS投票に参加 →", zh: "参与VS投票 →" },
+  "공식 입결 다중 시드 + Glicko-2 Rating": {
+    en: "Multi-Source Official Priors + Glicko-2 Rating",
+    ja: "公式入試マルチシード + Glicko-2 Rating",
+    zh: "官方录取多维初始分 + Glicko-2 Rating",
+  },
+  "정시 백분위·수시 교과·이공계특성화 입결 기반 다중 시드에 동일 티어 라이벌 VS 투표 전적을 반영한 Glicko-2 순위입니다.": {
+    en: "Glicko-2 preference ranking combining multi-source official priors (CSAT, GPA & IST benchmarks) with same-tier rival VS votes.",
+    ja: "定時百分位・随時教科・理工系特性化大学の公式シードに同ティアVS投票戦績を反映したGlicko-2ランキングです。",
+    zh: "结合定时百分位、随时教科及理工特性化院校多维初始评分与同梯队1对1 VS投票战绩的Glicko-2排名。",
+  },
+  "이공계특성화": { en: "IST · Research", ja: "理工系特性化", zh: "理工特性化" },
+  "특수대학": { en: "National Academy", ja: "特殊大学校", zh: "特殊院校" },
+  "교육대": { en: "Education Univ.", ja: "教育大", zh: "教育大学" },
+  "4년제 · 캠퍼스": { en: "4-Year · Campus", ja: "4年制・キャンパス", zh: "四年制·分校区" },
+  "사이버·원격": { en: "Cyber · Open", ja: "サイバー・遠隔", zh: "网络·远程" },
   "현재 순위 보기": { en: "View Live Ranking", ja: "現在の順位を見る", zh: "查看当前排名" },
   "대학 투표 참여하기 →": { en: "Start VS Voting →", ja: "大学投票に参加する →", zh: "立即参与大学投票 →" },
   "사용자 선호도를 비교하는 투표입니다. 공식 대학 평가나 합격 가능성을 의미하지 않습니다.": {
@@ -1189,7 +1207,13 @@ const INLINE_TOKENS = [
 function applyDynamicPatterns(text, locale) {
   let out = text;
 
-  // 전체 선호도 순위 (363개 대학)
+  // 전체/4년제/전문대 선호도 순위 (N개 대학)
+  out = out.replace(/4년제\s*선호도\s*순위\s*\(([\d,]+)\s*개\s*대학\)/g, (_, n) =>
+    locale === "en" ? `4-Year Preference Ranking (${n} Universities)` : locale === "ja" ? `4年制選好度ランキング（${n}校）` : `四年制偏好度排名（${n}所大学）`
+  );
+  out = out.replace(/전문대\s*선호도\s*순위\s*\(([\d,]+)\s*개\s*대학\)/g, (_, n) =>
+    locale === "en" ? `College Preference Ranking (${n} Colleges)` : locale === "ja" ? `専門大選好度ランキング（${n}校）` : `专科偏好度排名（${n}所院校）`
+  );
   out = out.replace(/전체\s*선호도\s*순위\s*\(([\d,]+)\s*개\s*대학\)/g, (_, n) =>
     locale === "en" ? `Full Preference Ranking (${n} Universities)` : locale === "ja" ? `全体選好度ランキング（${n}校）` : `全部偏好度排名（${n}所大学）`
   );

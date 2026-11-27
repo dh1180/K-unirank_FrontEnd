@@ -231,9 +231,12 @@ export function unitAdmissions(
 export function ranking(
   slug: string,
   limit: number,
+  kind?: "four" | "college" | "all",
 ): Promise<RankingResult | null> {
   const safeSlug = encodeURIComponent(slug);
+  const capped = Math.min(500, Math.max(1, limit));
+  const kindParam = kind && ["four", "college", "all"].includes(kind) ? `&kind=${kind}` : "";
   return apiGet<RankingResult>(
-    `/api/v1/boards/${safeSlug}/ranking?limit=${Math.min(500, Math.max(1, limit))}`,
+    `/api/v1/boards/${safeSlug}/ranking?limit=${capped}${kindParam}`,
   );
 }
