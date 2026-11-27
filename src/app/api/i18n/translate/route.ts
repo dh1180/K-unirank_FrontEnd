@@ -11,7 +11,7 @@ const ALLOWED_LOCALES: Record<string, string> = {
 
 const MAX_BATCH = 40;
 const MAX_TEXT_LEN = 240;
-const MAX_CACHE_SIZE = 20000;
+const MAX_CACHE_SIZE = 5000;
 
 // Shared in-memory LRU cache across requests on the server
 const cache = new Map<string, string>();

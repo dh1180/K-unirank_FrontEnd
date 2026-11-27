@@ -15,7 +15,7 @@ import {
   translateSearchQueryToKorean,
 } from "@/lib/i18n-search.mjs";
 
-const API_CACHE_MAX = 500;
+const API_CACHE_MAX = 200;
 const API_CACHE = new Map<string, { value: unknown; expiresAt: number }>();
 
 function cacheTtlMs(path: string): number {
