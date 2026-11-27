@@ -1,18 +1,33 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { localizePath, type SiteLocale } from "@/lib/i18n.mjs";
 import type { UniversityDetail } from "@/lib/types";
 
-export function UniversityLocations({ university }: { university: UniversityDetail }) {
+export function UniversityLocations({
+  university,
+  locale = "ko",
+}: {
+  university: UniversityDetail;
+  locale?: SiteLocale;
+}) {
   const locations = university.campuses?.length ? university.campuses : university.address ? [{
     key: "campus-primary", universityId: university.id, universityName: university.name,
     label: "등록 소재지", address: university.address, region: university.region, sourceUrl: null,
   }] : [];
   const firstCurrentIndex = locations.findIndex((location) => location.universityId === university.id);
+  const locationCountText =
+    locale === "en"
+      ? `${locations.length} ${locations.length === 1 ? "Location" : "Locations"}`
+      : locale === "ja"
+        ? `${locations.length}か所`
+        : locale === "zh"
+          ? `${locations.length}处校区`
+          : `${locations.length}개 소재지`;
   return (
     <section className="panel university-locations" id="university-locations" aria-labelledby="university-locations-title">
       <div className="locations-heading">
         <div><p className="eyebrow">CAMPUS & LOCATION</p><h2 id="university-locations-title">캠퍼스 · 주소</h2></div>
-        <span className="location-count">{locations.length}개 소재지</span>
+        <span className="location-count">{locationCountText}</span>
       </div>
       <dl className="university-info-strip">
         <div><dt>설립 구분</dt><dd>{university.establishmentType || "정보 준비 중"}</dd></div>
@@ -26,7 +41,7 @@ export function UniversityLocations({ university }: { university: UniversityDeta
           const badgeText = isPrimaryCurrent ? "현재 대학" : sameUniversity ? "소속 캠퍼스" : "대학 정보";
           const badgeClass = isPrimaryCurrent ? "campus-current-label" : sameUniversity ? "campus-sibling-label" : "campus-page-label";
           return <article className={`campus-location ${isPrimaryCurrent ? "is-current" : sameUniversity ? "is-same-school" : "is-linked-school"}`} key={location.key} id={location.key}>
-            <Link className="campus-location-link" href={`/universities/${location.universityId}/#${location.key}`} aria-label={`${location.universityName} ${location.label} 대학 정보 보기`}>
+            <Link className="campus-location-link" href={`${localizePath(`/universities/${location.universityId}/`, locale)}#${location.key}`} aria-label={`${location.universityName} ${location.label}`}>
               <span className="campus-location-heading"><strong>{location.label}</strong><span className={badgeClass}>{badgeText}{!sameUniversity && <Icon name="arrow" size={15}/>}</span></span>
               <span className="campus-university-name">{location.universityName}</span>
               <span className="campus-street-address"><Icon name="pin" size={17}/><span>{location.address}</span></span>

@@ -6,6 +6,8 @@ import { createRequire } from "node:module";
 import ts from "typescript";
 import * as query from "../src/lib/query.mjs";
 import * as site from "../src/lib/site-policy.mjs";
+import * as i18n from "../src/lib/i18n.mjs";
+import * as regions from "../src/lib/regions.mjs";
 const require=createRequire(import.meta.url),React=require("react");
 const {renderToStaticMarkup}=require("react-dom/server");
 test("held universities retain values, explain evidence and never receive structured numeric ranks",async()=>{
@@ -19,6 +21,9 @@ test("held universities retain values, explain evidence and never receive struct
     if(name==="@/lib/rankings")return {dataRanking:async()=>data};
     if(name==="@/lib/query.mjs")return query;
     if(name==="@/lib/site-policy.mjs")return site;
+    if(name==="@/lib/i18n.mjs")return i18n;
+    if(name==="@/lib/regions.mjs")return regions;
+    if(name==="@/lib/seo-server")return {getRequestLocale:async()=>"ko",translateServerText:t=>t,translateServerUniversity:t=>t};
     if(name==="@/components/StructuredData")return {StructuredData:({data})=>{structured.push(data);return null;}};
     if(name.startsWith("@/components/"))return new Proxy({},{get:()=>({children})=>children||null});
     return require(name);

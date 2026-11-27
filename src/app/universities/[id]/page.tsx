@@ -166,7 +166,7 @@ export default async function UniversityDetailPage({ params }: Props) {
           {process.env.MEMBER_FRONTEND_ENABLED==="true"&&<FavoriteButton universityId={id}/>}
         </div>
       </section>
-      <UniversityLocations university={data}/>
+      <UniversityLocations university={data} locale={locale} />
       <InternationalAdmissionsCard
         locale={locale}
         universityName={data.name}
@@ -174,7 +174,7 @@ export default async function UniversityDetailPage({ params }: Props) {
       />
       <AdmissionCriteriaCard data={criteria} />
       <DisplayAd />
-      <UniversityOverview id={id} name={data.name} data={overview} />
+      <UniversityOverview id={id} name={data.name} data={overview} locale={locale} />
       <DisplayAd variant="multiplex" />
     </div>
   );

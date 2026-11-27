@@ -7,11 +7,13 @@ export function UniversityLogo({
   name,
   logoPath,
   size = "medium",
+  eager = false,
 }: {
   id?: number;
   name: string;
   logoPath?: string | null;
   size?: "small" | "medium" | "large";
+  eager?: boolean;
 }) {
   const [failed, setFailed] = useState<string | null>(null);
   const path =
@@ -26,14 +28,15 @@ export function UniversityLogo({
       {src && failed !== src ? (
         <img
           src={src}
-          alt={`${name} 로고`}
+          alt={name}
           width={64}
           height={64}
-          loading="lazy"
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
           onError={() => setFailed(src)}
         />
       ) : (
-        <span className="logo-fallback" aria-label={`${name} 로고 미등록`}>
+        <span className="logo-fallback" aria-label={name}>
           {name.slice(0, 1)}
         </span>
       )}

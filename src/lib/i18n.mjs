@@ -225,7 +225,7 @@ export const LANDING_COPY = {
     heroEm: "with Official Admissions & Campus Data",
     heroDesc:
       "Compare official 50% & 70% admission cutoffs, tuition, scholarships, employment rates, and user VS preference rankings across 360+ Korean universities.",
-    searchPlaceholder: "Search Korean university or major (e.g. 서울대, 연세대, Computer)",
+    searchPlaceholder: "Search university or major (e.g. SNU, CS)",
     searchButton: "Search Admissions",
     statsUnis: "Universities",
     statsResults: "Admission Records",
@@ -264,7 +264,7 @@ export const LANDING_COPY = {
     heroEm: "公式入試データとランキングで",
     heroDesc:
       "韓国360校以上の大学・学科別公式入試結果（50%・70%カット）、学費、奨学金、就職率、学生VS選好度ランキングを一括比較できます。",
-    searchPlaceholder: "大学名・学科名で検索（例：서울대、연세대、경영）",
+    searchPlaceholder: "大学・学科を検索（例：ソウル大、経営）",
     searchButton: "入試結果を検索",
     statsUnis: "収録大学数",
     statsResults: "公開入試データ",
@@ -303,7 +303,7 @@ export const LANDING_COPY = {
     heroEm: "官方录取线与排名数据",
     heroDesc:
       "汇聚韩国360余所高校、5.4万+条专业级官方录取结果（50%/70% Cut）、平均学费、宿舍容纳率、就业率与用户VS偏好度排名。",
-    searchPlaceholder: "搜索韩国大学或专业（例：서울대、연세대、컴퓨터）",
+    searchPlaceholder: "搜索韩国大学或专业（例：首尔大、计算机）",
     searchButton: "搜索录取线",
     statsUnis: "收录韩国高校",
     statsResults: "公开录取数据",

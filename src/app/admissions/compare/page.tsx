@@ -230,7 +230,7 @@ export default async function GradeComparisonPage({
               </select>
             </label>
             <label htmlFor="university">대학 이름
-              <input id="university" name="university" defaultValue={university} placeholder="정확한 대학명, 쉼표로 최대 10곳" maxLength={160} />
+              <input id="university" name="university" defaultValue={university} placeholder="대학명 (쉼표로 구분)" maxLength={160} />
             </label>
             <label htmlFor="chart_min">
               대학 요약 최소 표본
@@ -264,7 +264,10 @@ export default async function GradeComparisonPage({
               <div>
                 <h2>
                   내 등급과 가까운 학과{" "}
-                  <span>{data.totalCount.toLocaleString("ko-KR")}건</span>
+                  <span>
+                    {data.totalCount.toLocaleString(locale === "ko" ? "ko-KR" : "en-US")}
+                    {locale === "en" ? " items" : "건"}
+                  </span>
                 </h2>
                 <p>
                   {data.selectedYear}학년도 ·{" "}
@@ -317,13 +320,13 @@ export default async function GradeComparisonPage({
                     <div className="compare-result-copy">
                       <Link
                         className="compare-university-name"
-                        href={`/universities/${row.universityId}/`}
+                        href={localizePath(`/universities/${row.universityId}/`, locale)}
                       >
                         {row.universityName}
                       </Link>
                       <Link
                         className="compare-major-name"
-                        href={`/admissions/unit/${row.recruitmentUnitId}/`}
+                        href={localizePath(`/admissions/unit/${row.recruitmentUnitId}/`, locale)}
                       >
                         {row.recruitmentUnitName}
                       </Link>
@@ -356,6 +359,7 @@ export default async function GradeComparisonPage({
                       cut70={row.cut70}
                       fallbackCut={row.referenceCut}
                       tone={row.positionTone}
+                      locale={locale}
                     />
                     <details className="compare-row-details">
                       <summary>전형 상세·출처</summary>
@@ -385,7 +389,7 @@ export default async function GradeComparisonPage({
                         </dl>
                         <Link
                           className="compare-source-link"
-                          href={`/admissions/unit/${row.recruitmentUnitId}/`}
+                          href={localizePath(`/admissions/unit/${row.recruitmentUnitId}/`, locale)}
                         >
                           학과별 입결·원문 출처 보기 →
                         </Link>
@@ -397,9 +401,10 @@ export default async function GradeComparisonPage({
             )}
             <Pagination
               anchor="comparison-results"
-              href="/admissions/compare/"
+              href={compareBase}
               page={page}
               hasNext={data.hasNext}
+              locale={locale}
               params={{
                 grade,
                 year,
@@ -437,7 +442,7 @@ export default async function GradeComparisonPage({
                       name={row.universityName}
                       size="small"
                     />
-                    <Link href={`/admissions/university/${row.universityId}/`}>
+                    <Link href={localizePath(`/admissions/university/${row.universityId}/`, locale)}>
                       {row.universityName}
                       <small>
                         {row.sampleCount}개 표본 · {row.referenceBasis}

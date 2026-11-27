@@ -1,4 +1,5 @@
-import { localizedPageMetadata } from "@/lib/seo-server";
+import { localizedPageMetadata, getRequestLocale } from "@/lib/seo-server";
+import { localizePath } from "@/lib/i18n.mjs";
 import type { Metadata } from "next";
 import { ExploreTabs } from "@/components/ExploreTabs";
 import { DisplayAd } from "@/components/DisplayAd";
@@ -36,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
   );
 }
 export default async function RankingsHub() {
-  const cards = await rankingCatalog();
+  const [cards, locale] = await Promise.all([rankingCatalog(), getRequestLocale()]);
   return (
     <>
       <ExploreTabs active="rankings" />
@@ -59,7 +60,7 @@ export default async function RankingsHub() {
       </div>
       <div className="ranking-hub-primary">
         <Link
-          href="/admissions/ranking/"
+          href={localizePath("/admissions/ranking/", locale)}
           className="hub-main-card"
           data-ga-event="ranking_hub_open"
           data-ga-param-ranking="admissions"
@@ -75,7 +76,7 @@ export default async function RankingsHub() {
           <Icon name="arrow" />
         </Link>
         <Link
-          href="/ranking/"
+          href={localizePath("/ranking/", locale)}
           className="hub-main-card"
           data-ga-event="ranking_hub_open"
           data-ga-param-ranking="preference"
@@ -96,7 +97,7 @@ export default async function RankingsHub() {
           <strong>내 선택으로 만드는 대학 선호도</strong>
           <p>두 대학 중 더 선호하는 대학을 골라보세요.</p>
         </div>
-        <Link className="button primary" href="/vs/">
+        <Link className="button primary" href={localizePath("/vs/", locale)}>
           대학 투표 참여하기 →
         </Link>
       </div>
@@ -118,7 +119,7 @@ export default async function RankingsHub() {
               className="indicator-card"
               data-ga-event="ranking_hub_open"
               data-ga-param-ranking={metric.code}
-              href={`/universities/indicators/${metric.slug}/${year ? `?year=${year}` : ""}`}
+              href={`${localizePath(`/universities/indicators/${metric.slug}/`, locale)}${year ? `?year=${year}` : ""}`}
             >
               <div className="indicator-card-top">
                 <span className="indicator-card-meta">

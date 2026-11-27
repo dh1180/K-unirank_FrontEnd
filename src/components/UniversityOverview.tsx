@@ -2,31 +2,42 @@ import Link from "next/link";
 import type { UniversityOverview as Overview } from "@/lib/types";
 import { metricLabel } from "@/components/AdmissionsTable";
 import { toQuery } from "@/lib/query.mjs";
+import { localizePath, type SiteLocale } from "@/lib/i18n.mjs";
 import { IndicatorIcon } from "@/components/IndicatorIcon";
 
-function indicatorValue(value: number, kind: string) {
-  if (kind === "money")
+function indicatorValue(value: number, kind: string, locale: SiteLocale = "ko") {
+  if (kind === "money") {
+    if (locale === "en") {
+      return value >= 1_000_000
+        ? { value: `₩${(value / 1_000_000).toFixed(2)}M`, unit: "" }
+        : { value: `₩${Math.round(value / 1000).toLocaleString("en-US")}k`, unit: "" };
+    }
     return {
       value: (value / 10000).toLocaleString("ko-KR", {
         maximumFractionDigits: 1,
       }),
-      unit: "만원",
+      unit: locale === "ja" ? "万ウォン" : locale === "zh" ? "万韩元" : "만원",
     };
+  }
+  const personUnit =
+    locale === "en" ? "students" : locale === "ja" ? "名" : locale === "zh" ? "人" : "명";
   return {
-    value: value.toLocaleString("ko-KR", { maximumFractionDigits: 2 }),
-    unit: kind === "percent" ? "%" : "명",
+    value: value.toLocaleString(locale === "ko" ? "ko-KR" : "en-US", { maximumFractionDigits: 2 }),
+    unit: kind === "percent" ? "%" : personUnit,
   };
 }
 export function UniversityOverview({
   id,
   data,
   name,
+  locale = "ko",
 }: {
   id: number;
   data: Overview | null;
   name: string;
+  locale?: SiteLocale;
 }) {
-  const href = `/admissions/university/${id}/`;
+  const href = localizePath(`/admissions/university/${id}/`, locale);
   const admissions = data?.admissions;
   return (
     <>
@@ -170,7 +181,7 @@ export function UniversityOverview({
         ) : data.indicators.length ? (
           <div className="official-indicator-grid">
             {data.indicators.map((item) => {
-              const display = indicatorValue(item.value, item.kind);
+              const display = indicatorValue(item.value, item.kind, locale);
               return (
                 <article className="official-indicator-card" key={item.slug}>
                   <div className="indicator-card-label">
@@ -178,15 +189,15 @@ export function UniversityOverview({
                       <IndicatorIcon slug={item.slug} label={item.label} size={16} />
                       <h3>{item.label}</h3>
                     </span>
-                    <span>{item.year}년</span>
+                    <span>{locale === "en" ? item.year : `${item.year}년`}</span>
                   </div>
                   <p className="indicator-card-value">
                     {display.value}
-                    <small>{display.unit}</small>
+                    {display.unit ? <small>{display.unit}</small> : null}
                   </p>
                   <div className="indicator-card-links">
                     <Link
-                      href={`/universities/indicators/${item.slug}/?year=${item.year}#results`}
+                      href={`${localizePath(`/universities/indicators/${item.slug}/`, locale)}?year=${item.year}#results`}
                     >
                       전체 대학 비교 →
                     </Link>
@@ -199,7 +210,7 @@ export function UniversityOverview({
                         공시 출처 ↗
                       </a>
                     ) : (
-                      <span>대학알리미</span>
+                      <span>{locale === "en" ? "Higher Education in Korea" : "대학알리미"}</span>
                     )}
                   </div>
                 </article>

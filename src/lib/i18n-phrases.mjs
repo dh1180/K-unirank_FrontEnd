@@ -209,12 +209,12 @@ export const FULL_UI_PHRASES = {
   "대학 공식 공시 지표": { en: "Official University Indicators", ja: "大学公式公示指標", zh: "大学官方公示指标" },
   "대학알리미": { en: "Higher Education in Korea (Alimi)", ja: "大学アリミ", zh: "韩国大学信息公示网(Alimi)" },
   "대학알리미 · 지표별 최신 공개 자료": {
-    en: "Alimi · Latest official data by indicator",
+    en: "Higher Education in Korea · Latest official data",
     ja: "大学アリミ・指標別最新公式データ",
-    zh: "大学Alimi · 各指标最新官方数据",
+    zh: "韩国大学信息公示网 · 各指标最新官方数据",
   },
   "대학알리미의 동일 공시연도, 0보다 큰 공개값을 기준으로 정렬합니다.": {
-    en: "Sorted by positive official values within the same disclosure year from Alimi.",
+    en: "Sorted by positive official values within the same disclosure year from Higher Education in Korea.",
     ja: "大学アリミの同一公示年度における0より大きい公式値で並べ替えています。",
     zh: "按韩国大学信息公示网同一公示年度大于0的官方数据排序。",
   },
@@ -1119,12 +1119,21 @@ const MAJOR_TERMS = {
 const INLINE_TOKENS = [
   ["학생부교과", { en: "GPA Track", ja: "学生簿教科", zh: "学生簿教科" }],
   ["학생부종합", { en: "Holistic Track", ja: "学生簿総合", zh: "学生簿综合" }],
+  ["학생부우수자", { en: "Top GPA Track", ja: "学生簿優秀者", zh: "内申优秀生" }],
+  ["일반학생전형", { en: "General Student Track", ja: "一般学生選考", zh: "普通学生招生" }],
+  ["지역인재", { en: "Regional Talent", ja: "地域人材", zh: "地区人才" }],
   ["지역균형", { en: "Regional Balance", ja: "地域均衡", zh: "地区均衡" }],
   ["일반전형", { en: "General Track", ja: "一般選考", zh: "普通招生" }],
   ["교과전형", { en: "GPA Track", ja: "教科選考", zh: "教科招生" }],
   ["종합전형", { en: "Holistic Track", ja: "総合選考", zh: "综合招生" }],
   ["논술전형", { en: "Essay Track", ja: "論述選考", zh: "论述招生" }],
   ["실기전형", { en: "Practical Track", ja: "実技選考", zh: "实技招生" }],
+  ["정원외", { en: "Supernumerary", ja: "定員外", zh: "定员外" }],
+  ["특성화고졸업자", { en: "Vocational High School", ja: "特性化高校卒業者", zh: "职业高中毕业生" }],
+  ["특성화고", { en: "Vocational HS", ja: "特性化高", zh: "职业高中" }],
+  ["농어촌학생", { en: "Rural Student", ja: "農漁村学生", zh: "农渔村学生" }],
+  ["기초생활수급자", { en: "Low-Income", ja: "基礎生活受給者", zh: "基础生活保障" }],
+  ["전남·광주", { en: "Jeonnam·Gwangju", ja: "全南・光州", zh: "全南·光州" }],
   ["수시", { en: "Early", ja: "随時", zh: "随时" }],
   ["정시", { en: "Regular", ja: "定時", zh: "定时" }],
   ["교과", { en: "GPA", ja: "教科", zh: "教科" }],
@@ -1251,6 +1260,11 @@ function applyDynamicPatterns(text, locale) {
     locale === "en" ? `${n} results` : locale === "ja" ? `${n}件` : `${n}条`
   );
 
+  // N개 소재지 -> N Locations / Nか所 / N处校区
+  out = out.replace(/([\d,]+)\s*개\s*소재지/g, (_, n) =>
+    locale === "en" ? `${n} ${n === "1" ? "Location" : "Locations"}` : locale === "ja" ? `${n}か所` : `${n}处校区`
+  );
+
   // N개 대학 -> N universities / N校 / N所大学
   out = out.replace(/([\d,]+)\s*개\s*대학/g, (_, n) =>
     locale === "en" ? `${n} universities` : locale === "ja" ? `${n}校` : `${n}所大学`
@@ -1359,26 +1373,34 @@ export function translateText(raw, locale) {
     out = translateCompoundMajor(out, locale);
   }
 
+  // Clean raw underscore separators (e.g. 정원외_특성화고) for natural multilingual display
+  if (out.includes("_") && !out.includes("http")) {
+    out = out.replace(/_/g, " · ");
+  }
+
   return out;
 }
 
 const MAJOR_MORPHEMES = [
-  ["특수교육", { en: "Special Education", ja: "特殊教育", zh: "特殊教育" }],
-  ["유아교육", { en: "Early Childhood Education", ja: "幼児教育", zh: "幼儿教育" }],
-  ["초등교육", { en: "Elementary Education", ja: "初等教育", zh: "初等教育" }],
-  ["체육교육", { en: "Physical Education", ja: "体育教育", zh: "体育教育" }],
-  ["물리치료", { en: "Physical Therapy", ja: "理学療法", zh: "物理治疗" }],
-  ["작업치료", { en: "Occupational Therapy", ja: "作業療法", zh: "作业治疗" }],
-  ["임상병리", { en: "Clinical Pathology", ja: "臨床病理", zh: "临床病理" }],
-  ["응급구조", { en: "Emergency Medical", ja: "救急救助", zh: "急救医疗" }],
-  ["사회복지", { en: "Social Welfare", ja: "社会福祉", zh: "社会福利" }],
-  ["경찰행정", { en: "Police Administration", ja: "警察行政", zh: "警察行政" }],
-  ["소방안전", { en: "Fire Safety", ja: "消防安全", zh: "消防安全" }],
-  ["항공서비스", { en: "Aviation Service", ja: "航空サービス", zh: "航空服务" }],
-  ["항공정비", { en: "Aviation Maintenance", ja: "航空整備", zh: "航空维修" }],
-  ["치기공", { en: "Dental Technology", ja: "歯科技工", zh: "口腔工艺" }],
-  ["치위생", { en: "Dental Hygiene", ja: "歯科衛生", zh: "口腔卫生" }],
-  ["안경광학", { en: "Optometry", ja: "眼鏡光学", zh: "眼视光学" }],
+  ["특수교육", { en: "Special Education ", ja: "特殊教育", zh: "特殊教育" }],
+  ["유아교육", { en: "Early Childhood Education ", ja: "幼児教育", zh: "幼儿教育" }],
+  ["초등교육", { en: "Elementary Education ", ja: "初等教育", zh: "初等教育" }],
+  ["체육교육", { en: "Physical Education ", ja: "体育教育", zh: "体育教育" }],
+  ["물리치료", { en: "Physical Therapy ", ja: "理学療法", zh: "物理治疗" }],
+  ["작업치료", { en: "Occupational Therapy ", ja: "作業療法", zh: "作业治疗" }],
+  ["임상병리", { en: "Clinical Pathology ", ja: "臨床病理", zh: "临床病理" }],
+  ["응급구조", { en: "Emergency Medical ", ja: "救急救助", zh: "急救医疗" }],
+  ["사회복지", { en: "Social Welfare ", ja: "社会福祉", zh: "社会福利" }],
+  ["경찰행정", { en: "Police Administration ", ja: "警察行政", zh: "警察行政" }],
+  ["소방안전", { en: "Fire Safety ", ja: "消防安全", zh: "消防安全" }],
+  ["항공서비스", { en: "Aviation Service ", ja: "航空サービス", zh: "航空服务" }],
+  ["항공정비", { en: "Aviation Maintenance ", ja: "航空整備", zh: "航空维修" }],
+  ["치기공", { en: "Dental Technology ", ja: "歯科技工", zh: "口腔工艺" }],
+  ["치위생", { en: "Dental Hygiene ", ja: "歯科衛生", zh: "口腔卫生" }],
+  ["안경광학", { en: "Optometry ", ja: "眼鏡光学", zh: "眼视光学" }],
+  ["수송시스템", { en: "Transport Systems ", ja: "輸送システム", zh: "运输系统" }],
+  ["제약", { en: "Pharmaceutical ", ja: "製薬", zh: "制药" }],
+  ["공공", { en: "Public ", ja: "公共", zh: "公共" }],
   ["스포츠", { en: "Sports ", ja: "スポーツ", zh: "体育" }],
   ["재활", { en: "Rehabilitation ", ja: "リハビリ", zh: "康复" }],
   ["복지", { en: "Welfare ", ja: "福祉", zh: "福利" }],

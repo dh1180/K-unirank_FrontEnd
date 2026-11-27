@@ -244,7 +244,6 @@ export async function LocalizedLanding({
             publicOnly={metrics !== "all"}
             locale={lang}
           />
-          <Link scroll={false} href={basePath}>{translateText("조건 초기화 ↻", lang)}</Link>
         </div>
         <div className="result-toolbar" id="results">
           <p>
@@ -320,7 +319,7 @@ export async function LocalizedLanding({
               className="home-school"
               href={localizePath(`/universities/${u.id}/`, lang)}
             >
-              <UniversityLogo id={u.id} name={translateUniversityName(u.name, lang)} logoPath={u.logoPath} />
+              <UniversityLogo id={u.id} name={translateUniversityName(u.name, lang)} logoPath={u.logoPath} eager />
               <strong>{translateUniversityName(u.name, lang)}</strong>
               <small>{translateText(u.region ?? "", lang)}</small>
             </Link>

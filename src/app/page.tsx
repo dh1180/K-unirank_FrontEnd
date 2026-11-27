@@ -361,7 +361,6 @@ export default async function HomePage({
             params={filters}
             publicOnly={metrics !== "all"}
           />
-          <Link scroll={false} href="/">조건 초기화 ↻</Link>
         </div>
         <div className="result-toolbar" id="results">
           <p>
@@ -418,7 +417,7 @@ export default async function HomePage({
               className="home-school"
               href={`/universities/${u.id}/`}
             >
-              <UniversityLogo id={u.id} name={u.name} logoPath={u.logoPath} />
+              <UniversityLogo id={u.id} name={u.name} logoPath={u.logoPath} eager />
               <strong>{u.name}</strong>
               <small>{u.region}</small>
             </Link>

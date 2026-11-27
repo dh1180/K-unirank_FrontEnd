@@ -2,6 +2,9 @@ import { DisplayAd } from "@/components/DisplayAd";
 import Link from "next/link";
 import { dataRanking, type RankSearch } from "@/lib/rankings";
 import { positivePage, toQuery } from "@/lib/query.mjs";
+import { localizePath } from "@/lib/i18n.mjs";
+import { regionLabel } from "@/lib/regions.mjs";
+import { getRequestLocale, translateServerText, translateServerUniversity } from "@/lib/seo-server";
 import { Pagination } from "@/components/Pagination";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { Notice } from "@/components/Notice";
@@ -44,7 +47,12 @@ export async function DataRanking({
   const year =
     search.year && /^\d{4}$/.test(search.year) ? search.year : undefined;
   const params = { year, q, region, ...(admissions ? { kind, phase } : {}) };
-  const data = await dataRanking(slug, { ...params, page, size: 40 });
+  const [data, locale] = await Promise.all([
+    dataRanking(slug, { ...params, page, size: 40 }),
+    getRequestLocale(),
+  ]);
+  const localizedPath = localizePath(path, locale);
+  const rankingsHref = localizePath("/rankings/", locale);
   return (
     <>
       {data && (
@@ -52,10 +60,11 @@ export async function DataRanking({
           <StructuredData
             data={{
               "@type": "CollectionPage",
-              name: admissions
-                ? "2026 대학 입결 순위"
-                : `${data.metric.label} 대학 순위`,
-              url: SITE_ORIGIN + path,
+              name: translateServerText(
+                admissions ? "2026 대학 입결 순위" : `${data.metric.label} 대학 순위`,
+                locale,
+              ),
+              url: SITE_ORIGIN + localizedPath,
               mainEntity: {
                 "@type": "ItemList",
                 itemListElement: data.items.filter((row) => row.rank != null).map((row) => ({
@@ -63,8 +72,8 @@ export async function DataRanking({
                   position: row.rank,
                   item: {
                     "@type": "CollegeOrUniversity",
-                    name: row.name,
-                    url: `${SITE_ORIGIN}/universities/${row.universityId}/`,
+                    name: translateServerUniversity(row.name, locale),
+                    url: `${SITE_ORIGIN}${localizePath(`/universities/${row.universityId}/`, locale)}`,
                   },
                 })),
               },
@@ -74,13 +83,13 @@ export async function DataRanking({
             data={{
               "@type": "BreadcrumbList",
               itemListElement: [
-                { "@type": "ListItem", position: 1, name: "홈", item: `${SITE_ORIGIN}/` },
-                { "@type": "ListItem", position: 2, name: "대학 순위", item: `${SITE_ORIGIN}/rankings/` },
+                { "@type": "ListItem", position: 1, name: translateServerText("홈", locale), item: `${SITE_ORIGIN}${localizePath("/", locale)}` },
+                { "@type": "ListItem", position: 2, name: translateServerText("대학 순위", locale), item: `${SITE_ORIGIN}${rankingsHref}` },
                 {
                   "@type": "ListItem",
                   position: 3,
-                  name: admissions ? "2026 대학 입결 순위" : `${data.metric.label} 대학 순위`,
-                  item: SITE_ORIGIN + path,
+                  name: translateServerText(admissions ? "2026 대학 입결 순위" : `${data.metric.label} 대학 순위`, locale),
+                  item: SITE_ORIGIN + localizedPath,
                 },
               ],
             }}
@@ -88,7 +97,7 @@ export async function DataRanking({
         </>
       )}
       <p className="breadcrumb">
-        <Link href="/rankings/">대학 순위</Link>
+        <Link href={rankingsHref}>대학 순위</Link>
         <span>/</span>
         {admissions ? "입결 순위" : (data?.metric.label ?? "공시 지표")}
       </p>
@@ -133,7 +142,7 @@ export async function DataRanking({
         </Notice>
       ) : (
         <>
-          <form className="ranking-controls" data-async-scroll="false" method="get" action={path}>
+          <form className="ranking-controls" data-async-scroll="false" method="get" action={localizedPath}>
             {admissions && (
               <>
                 <label>
@@ -178,7 +187,7 @@ export async function DataRanking({
             <Link
               scroll={false}
               className={`chip ${!region ? "active" : ""}`}
-              href={`${path}?${toQuery({ ...params, region: "" })}`}
+              href={`${localizedPath}?${toQuery({ ...params, region: "" })}`}
             >
               전체 지역
             </Link>
@@ -187,9 +196,9 @@ export async function DataRanking({
                 key={r}
                 scroll={false}
                 className={`chip ${r === region ? "active" : ""}`}
-                href={`${path}?${toQuery({ ...params, region: r })}`}
+                href={`${localizedPath}?${toQuery({ ...params, region: r })}`}
               >
-                {r}
+                {regionLabel(r)}
               </Link>
             ))}
           </div>
@@ -220,7 +229,7 @@ export async function DataRanking({
                     </b>
                     <Link
                       className="data-ranking-university"
-                      href={`/universities/${row.universityId}/`}
+                      href={localizePath(`/universities/${row.universityId}/`, locale)}
                     >
                       <UniversityLogo
                         id={row.universityId}
@@ -249,7 +258,7 @@ export async function DataRanking({
                             </span>
                           )}
                         </strong>
-                        <small>{row.region}</small>
+                        <small>{regionLabel(row.region)}</small>
                         {row.rankAssessment?.held && <small className="ranking-held-label">반영 기준 상이 · 순위 산정 보류</small>}
                       </span>
                     </Link>
@@ -287,10 +296,11 @@ export async function DataRanking({
             </Notice>
           )}
           <Pagination
-            href={path}
+            href={localizedPath}
             page={page}
             hasNext={data.hasNext}
             params={params}
+            locale={locale}
           />
           {data.items.length >= 12 && <DisplayAd />}
           <div className="method-note">
@@ -303,7 +313,7 @@ export async function DataRanking({
               개별 대학이나 학과의 종합적인 우열을 뜻하지 않습니다.
             </p>
             {admissions && <p>공식 자료로 확인된 일부 영역·우수 과목 선택 반영이 공개 모집단위·전형 조합의 50%를 초과하면 해당 학년도·모집 구분의 대학 순위를 —로 표시합니다. 보류 대학도 입결과 상세 정보를 유지하며 숫자 순위 뒤에 이름순으로 표시합니다. 미확인 사례는 임의로 보류하지 않습니다.{phase === "JEONGSI" ? " 또한 정시 일반학과 공개 표본 중 과반이 탐구 1과목만 반영하는 대학에는 '탐구 1과목' 배지를 자동 표시합니다." : ""}</p>}
-            <Link href="/rankings/">다른 순위 둘러보기 →</Link>
+            <Link href={rankingsHref}>다른 순위 둘러보기 →</Link>
           </div>
         </>
       )}

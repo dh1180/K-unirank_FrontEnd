@@ -5,10 +5,22 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   async headers() {
-    return ["/brand/k-unirank.png", "/university/logos/:file", "/static/university/logos/:file"].map((source) => ({
-      source,
-      headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
-    }));
+    const securityHeaders = [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+    ];
+    return [
+      {
+        source: "/:path*",
+        headers: securityHeaders,
+      },
+      ...["/brand/k-unirank.png", "/university/logos/:file", "/static/university/logos/:file"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
+      })),
+    ];
   },
   async redirects() {
     return [

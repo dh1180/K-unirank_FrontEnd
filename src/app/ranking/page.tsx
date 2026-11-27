@@ -96,7 +96,7 @@ export default async function RankingPage() {
                 data-ga-param-board="overall"
                 data-ga-param-rank={item.rank}
                 data-ga-param-university={item.name}
-                href={`/universities/${item.university_id}/`}
+                href={localizePath(`/universities/${item.university_id}/`, locale)}
                 key={item.university_id}
               >
                 <span className="podium-rank">
@@ -143,7 +143,7 @@ export default async function RankingPage() {
                       data-ga-param-board="overall"
                       data-ga-param-rank={item.rank}
                       data-ga-param-university={item.name}
-                      href={`/universities/${item.university_id}/`}
+                      href={localizePath(`/universities/${item.university_id}/`, locale)}
                     >
                       {item.name}
                     </Link>

@@ -29,67 +29,95 @@ export function computeGradeScale(
   };
 }
 
+import type { SiteLocale } from "@/lib/i18n.mjs";
+
 export function GradePositionBar({
   myGrade,
   cut50,
   cut70,
   fallbackCut,
   tone = "neutral",
+  locale = "ko",
 }: {
   myGrade: number;
   cut50?: number | null;
   cut70?: number | null;
   fallbackCut?: number | null;
   tone?: string;
+  locale?: SiteLocale;
 }) {
   const scale = computeGradeScale(myGrade, cut50, cut70, fallbackCut);
   const hasBand = scale.cut50Pct !== null && scale.cut70Pct !== null;
   const bandLeft = hasBand ? Math.min(scale.cut50Pct!, scale.cut70Pct!) : 0;
   const bandWidth = hasBand ? Math.max(3, Math.abs(scale.cut70Pct! - scale.cut50Pct!)) : 0;
+  const lowLabel =
+    locale === "en"
+      ? `${scale.low.toFixed(1)} (Top)`
+      : locale === "ja"
+        ? `${scale.low.toFixed(1)}等級 (上位)`
+        : locale === "zh"
+          ? `${scale.low.toFixed(1)}级 (前)`
+          : `${scale.low.toFixed(1)}등급 (상위)`;
+  const highLabel =
+    locale === "en"
+      ? `${scale.high.toFixed(1)} Grade`
+      : locale === "ja"
+        ? `${scale.high.toFixed(1)}等級`
+        : locale === "zh"
+          ? `${scale.high.toFixed(1)}级`
+          : `${scale.high.toFixed(1)}등급`;
+  const myLabel =
+    locale === "en"
+      ? "My Grade"
+      : locale === "ja"
+        ? "自分の等級"
+        : locale === "zh"
+          ? "我的等级"
+          : "내 등급";
   return (
     <div
       className="grade-pos-bar"
-      aria-label={`내 등급 ${myGrade.toFixed(2)} 위치 비교 (${scale.low.toFixed(1)}~${scale.high.toFixed(1)}등급 범위)`}
+      aria-label={`${myLabel} ${myGrade.toFixed(2)} (${scale.low.toFixed(1)}~${scale.high.toFixed(1)})`}
     >
       <div className="grade-pos-track">
         {hasBand && (
           <span
             className="grade-pos-band"
             style={{ left: `${bandLeft}%`, width: `${bandWidth}%` }}
-            title="50% ~ 70% 컷 구간"
+            title="50% ~ 70%"
           />
         )}
         {scale.cut50Pct !== null && (
           <span
             className="grade-pos-tick is-50"
             style={{ left: `${scale.cut50Pct}%` }}
-            title={`50% 컷 ${cut50?.toFixed(2)}등급`}
+            title={`50% ${cut50?.toFixed(2)}`}
           />
         )}
         {scale.cut70Pct !== null && (
           <span
             className="grade-pos-tick is-70"
             style={{ left: `${scale.cut70Pct}%` }}
-            title={`70% 컷 ${cut70?.toFixed(2)}등급`}
+            title={`70% ${cut70?.toFixed(2)}`}
           />
         )}
         {scale.fallbackPct !== null && (
           <span
             className="grade-pos-tick is-70"
             style={{ left: `${scale.fallbackPct}%` }}
-            title={`기준 컷 ${fallbackCut?.toFixed(2)}등급`}
+            title={`${fallbackCut?.toFixed(2)}`}
           />
         )}
         <span
           className={`grade-pos-pin tone-${tone}`}
           style={{ left: `${scale.myPct}%` }}
-          title={`내 등급 ${myGrade.toFixed(2)}`}
+          title={`${myLabel} ${myGrade.toFixed(2)}`}
         />
       </div>
       <div className="grade-pos-legend">
-        <span>{scale.low.toFixed(1)}등급 (상위)</span>
+        <span>{lowLabel}</span>
         <span className="grade-pos-legend-keys">
-          <i className={`grade-dot tone-${tone}`} />내 등급
+          <i className={`grade-dot tone-${tone}`} />{myLabel}
           {scale.cut50Pct !== null && (
             <>
               <i className="grade-dot is-50" />
@@ -103,7 +131,7 @@ export function GradePositionBar({
             </>
           )}
         </span>
-        <span>{scale.high.toFixed(1)}등급</span>
+        <span>{highLabel}</span>
       </div>
     </div>
   );
