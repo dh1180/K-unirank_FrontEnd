@@ -124,6 +124,35 @@ export async function LocalizedLanding({
           inLanguage: meta.htmlLang,
         }}
       />
+      <StructuredData
+        data={{
+          "@type": "WebSite",
+          name: "K-unirank",
+          url: `${SITE_ORIGIN}${basePath}`,
+          inLanguage: meta.htmlLang,
+          potentialAction: {
+            "@type": "SearchAction",
+            target: {
+              "@type": "EntryPoint",
+              urlTemplate: `${SITE_ORIGIN}${basePath}?q={search_term_string}`,
+            },
+            "query-input": "required name=search_term_string",
+          },
+        }}
+      />
+      <StructuredData
+        data={{
+          "@type": "FAQPage",
+          mainEntity: copy.guideCards.map((card) => ({
+            "@type": "Question",
+            name: card.title,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: card.body,
+            },
+          })),
+        }}
+      />
       <section className="discovery-hero intl-hero">
         <div className="discovery-copy">
           <p className="eyebrow">

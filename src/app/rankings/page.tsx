@@ -1,8 +1,10 @@
-import { localizedPageMetadata, getRequestLocale } from "@/lib/seo-server";
+import { localizedPageMetadata, getRequestLocale, translateServerText } from "@/lib/seo-server";
 import { localizePath } from "@/lib/i18n.mjs";
 import type { Metadata } from "next";
 import { ExploreTabs } from "@/components/ExploreTabs";
 import { DisplayAd } from "@/components/DisplayAd";
+import { StructuredData } from "@/components/StructuredData";
+import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 import Link from "next/link";
 import { rankingCatalog } from "@/lib/rankings";
 import { Icon } from "@/components/Icon";
@@ -38,8 +40,42 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 export default async function RankingsHub() {
   const [cards, locale] = await Promise.all([rankingCatalog(), getRequestLocale()]);
+  const hubUrl = `${SITE_ORIGIN}${localizePath("/rankings/", locale)}`;
+  const rankingLinks = [
+    { name: translateServerText("입결 순위", locale), url: `${SITE_ORIGIN}${localizePath("/admissions/ranking/", locale)}` },
+    { name: translateServerText("대학 선호도 순위", locale), url: `${SITE_ORIGIN}${localizePath("/ranking/", locale)}` },
+    ...(cards ?? []).map(({ metric }) => ({
+      name: translateServerText(metric.label, locale),
+      url: `${SITE_ORIGIN}${localizePath(`/universities/indicators/${metric.slug}/`, locale)}`,
+    })),
+  ];
   return (
     <>
+      <StructuredData
+        data={{
+          "@type": "CollectionPage",
+          name: translateServerText("대학 순위", locale),
+          url: hubUrl,
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: rankingLinks.map((item, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              name: item.name,
+              url: item.url,
+            })),
+          },
+        }}
+      />
+      <StructuredData
+        data={{
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: translateServerText("홈", locale), item: `${SITE_ORIGIN}${localizePath("/", locale)}` },
+            { "@type": "ListItem", position: 2, name: translateServerText("대학 순위", locale), item: hubUrl },
+          ],
+        }}
+      />
       <ExploreTabs active="rankings" />
       <section className="directory-heading" data-ga-view="ranking_hub_view">
         <div>

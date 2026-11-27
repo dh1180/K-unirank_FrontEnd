@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import VsClient from "@/components/VsClient";
 import { DisplayAd } from "@/components/DisplayAd";
-import { localizedPageMetadata } from "@/lib/seo-server";
+import { StructuredData } from "@/components/StructuredData";
+import { getRequestLocale, localizedPageMetadata, translateServerText } from "@/lib/seo-server";
+import { localizePath } from "@/lib/i18n.mjs";
+import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 
 export async function generateMetadata(): Promise<Metadata> {
   return localizedPageMetadata(
@@ -31,9 +34,30 @@ export async function generateMetadata(): Promise<Metadata> {
   );
 }
 
-export default function VotingPage() {
+export default async function VotingPage() {
+  const locale = await getRequestLocale();
+  const vsHref = localizePath("/vs/", locale);
   return (
     <>
+      <StructuredData
+        data={{
+          "@type": "WebApplication",
+          name: translateServerText("당신의 선택, 대학 투표", locale),
+          url: `${SITE_ORIGIN}${vsHref}`,
+          applicationCategory: "EducationalApplication",
+          operatingSystem: "All",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" },
+        }}
+      />
+      <StructuredData
+        data={{
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: translateServerText("홈", locale), item: `${SITE_ORIGIN}${localizePath("/", locale)}` },
+            { "@type": "ListItem", position: 2, name: translateServerText("대학 투표", locale), item: `${SITE_ORIGIN}${vsHref}` },
+          ],
+        }}
+      />
       <VsClient />
       <DisplayAd />
     </>

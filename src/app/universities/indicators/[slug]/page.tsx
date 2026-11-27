@@ -85,7 +85,7 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
   }
   return pageMetadata(
     `2026 대학 ${entry.ko} 순위 · 대학알리미 공식 지표`,
-    `대학알리미 공식 ${entry.ko} 지표를 전국 4년제·전문대, 연도·지역별로 한눈에 비교하세요.`,
+    `2026 전국 4년제·전문대 대학알리미 공식 ${entry.ko} 순위를 연도·지역별로 비교하고 원문 출처를 확인하세요.`,
     path,
     [`대학 ${entry.ko} 순위`, `2026 ${entry.ko}`, `대학알리미 ${entry.ko}`, "대학 순위"],
     "ko",

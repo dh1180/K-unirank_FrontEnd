@@ -155,9 +155,20 @@ export default async function RootLayout({
               "@id": `${SITE_ORIGIN}/#organization`,
               name: "K-unirank",
               url: SITE_ORIGIN,
-              logo: SOCIAL_IMAGE,
+              logo: {
+                "@type": "ImageObject",
+                url: SOCIAL_IMAGE,
+                width: 512,
+                height: 512,
+              },
               inLanguage: localeMeta.htmlLang,
               description: ORG_DESCRIPTION[locale],
+              contactPoint: {
+                "@type": "ContactPoint",
+                email: "support@k-unirank.com",
+                contactType: "customer support",
+                availableLanguage: ["ko", "en", "ja", "zh-Hans"],
+              },
             }).replaceAll("<", "\\u003c"),
           }}
         />
@@ -196,7 +207,7 @@ export default async function RootLayout({
                 <Link href={localizePath("/universities/", locale)}>{copy.universities}</Link>
                 <Link href={localizePath("/rankings/", locale)}>{copy.rankings}</Link>
                 {process.env.AI_FRONTEND_ENABLED==="true"&&<Link href="/ai/">{copy.ai}</Link>}
-                <Link href="/vs/">{copy.vs}</Link>
+                <Link href={localizePath("/vs/", locale)}>{copy.vs}</Link>
                 {process.env.MEMBER_FRONTEND_ENABLED==="true"&&<Link href="/mypage/">{copy.mypage}</Link>}
                 <Link href={localizePath("/privacy/", locale)}>{copy.privacy}</Link>
                 <Link href={localizePath("/terms/", locale)}>{copy.terms}</Link>

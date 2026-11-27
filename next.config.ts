@@ -16,7 +16,15 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
-      ...["/brand/k-unirank.png", "/university/logos/:file", "/static/university/logos/:file"].map((source) => ({
+      ...[
+        "/brand/k-unirank.png",
+        "/brand/k-unirank.svg",
+        "/og-k-unirank.png",
+        "/apple-touch-icon.png",
+        "/llms.txt",
+        "/university/logos/:file",
+        "/static/university/logos/:file",
+      ].map((source) => ({
         source,
         headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
       })),

@@ -3,6 +3,7 @@ import { pagePolicy } from "@/lib/site-policy.mjs";
 import {
   detectLocale,
   extractCountryCode,
+  isCrawler,
   isLocalizedSeoPath,
   stripLocalePrefix,
 } from "@/lib/i18n.mjs";
@@ -49,7 +50,13 @@ export function proxy(request: NextRequest) {
   } else {
     response = NextResponse.next({ request: { headers } });
   }
-  response.headers.append("Vary", "Accept-Language, CF-IPCountry, Cookie");
+  const ua = request.headers.get("user-agent") ?? "";
+  response.headers.append(
+    "Vary",
+    isCrawler(ua) || /^\/(en|ja|zh)(\/|$)/.test(path)
+      ? "Accept-Language"
+      : "Accept-Language, CF-IPCountry, Cookie",
+  );
   if (!policy.index)
     response.headers.set(
       "X-Robots-Tag",
@@ -59,6 +66,6 @@ export function proxy(request: NextRequest) {
 }
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|brand/|university/|fonts/|ads.txt|favicon.ico|icon.png).*)",
+    "/((?!_next/static|_next/image|brand/|university/|fonts/|ads\\.txt|llms\\.txt|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|favicon\\.ico|apple-touch-icon\\.png|og-k-unirank\\.png|icon\\.png|naver[a-z0-9]+\\.html).*)",
   ],
 };

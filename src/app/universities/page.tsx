@@ -78,6 +78,15 @@ export default async function UniversitiesPage({
           }}
         />
       )}
+      <StructuredData
+        data={{
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: t("홈"), item: `${SITE_ORIGIN}${localizePath("/", locale)}` },
+            { "@type": "ListItem", position: 2, name: t("전국 대학 찾기"), item: `${SITE_ORIGIN}${baseHref}` },
+          ],
+        }}
+      />
       <section
         className="directory-heading"
         data-ga-view="university_list_view"

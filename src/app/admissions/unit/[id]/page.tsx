@@ -99,26 +99,57 @@ export default async function AdmissionUnitPage({
   return (
     <>
       {row && (
-        <StructuredData
-          data={{
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { name: translateServerText("대학 입결 찾기", locale), item: `${SITE_ORIGIN}${localizePath("/", locale)}` },
-              {
+        <>
+          <StructuredData
+            data={{
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { name: translateServerText("대학 입결 찾기", locale), item: `${SITE_ORIGIN}${localizePath("/", locale)}` },
+                {
+                  name: uName,
+                  item: `${SITE_ORIGIN}${localizePath(`/universities/${row.universityId}/`, locale)}`,
+                },
+                {
+                  name: mName,
+                  item: `${SITE_ORIGIN}${unitHref}`,
+                },
+              ].map((item, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                ...item,
+              })),
+            }}
+          />
+          <StructuredData
+            data={{
+              "@type": "Dataset",
+              name:
+                locale === "en"
+                  ? `2026 ${uName} ${mName} Admission Cutoffs & Competition Rates`
+                  : locale === "ja"
+                    ? `2026年度 ${uName} ${mName} 随時・定時入試結果データ`
+                    : locale === "zh"
+                      ? `2026学年 ${uName} ${mName} 随时·定时官方录取分数线数据`
+                      : `2026학년도 ${row.universityName} ${row.recruitmentUnitName} 수시·정시 입시결과`,
+              description:
+                locale === "en"
+                  ? `Official 2026 admission cutoff dataset for ${mName} at ${uName}, covering Susi GPA and Jeongsi CSAT 50% and 70% cutoffs, recruitment quotas, competition rates, and official admissions office sources.`
+                  : locale === "ja"
+                    ? `${uName} ${mName}の2026年度公式入試結果データセットです。随時・定時の50%・70%カット、募集人員、競争率、および大入情報ポータル(ADIGA)・大学入試処の公式出典を提供します。`
+                    : locale === "zh"
+                      ? `${uName}${mName}2026学年官方公开录取分数线数据集，包含随时与定时50%及70%录取线、招生人数、报录比以及韩国官方招生来源链接。`
+                      : `${row.universityName} ${row.recruitmentUnitName} 모집단위의 2026학년도 수시·정시 공식 공개 입시결과 데이터세트입니다. 전형별 50%·70% 등급컷 및 백분위, 모집인원, 경쟁률과 원문 출처를 제공합니다.`,
+              url: `${SITE_ORIGIN}${unitHref}`,
+              license: `${SITE_ORIGIN}${localizePath("/terms/", locale)}`,
+              creator: { "@type": "Organization", name: "K-unirank", url: SITE_ORIGIN },
+              isPartOf: {
+                "@type": "CollegeOrUniversity",
                 name: uName,
-                item: `${SITE_ORIGIN}${localizePath(`/universities/${row.universityId}/`, locale)}`,
+                url: `${SITE_ORIGIN}${localizePath(`/universities/${row.universityId}/`, locale)}`,
               },
-              {
-                name: mName,
-                item: `${SITE_ORIGIN}${unitHref}`,
-              },
-            ].map((item, index) => ({
-              "@type": "ListItem",
-              position: index + 1,
-              ...item,
-            })),
-          }}
-        />
+            }}
+          />
+        </>
       )}
       <p className="breadcrumb">
         <Link href={localizePath("/", locale)}>{translateServerText("입결 찾기", locale)}</Link>

@@ -1,7 +1,9 @@
-import { localizedPageMetadata, getRequestLocale } from "@/lib/seo-server";
+import { localizedPageMetadata, getRequestLocale, translateServerText } from "@/lib/seo-server";
 import { localizePath } from "@/lib/i18n.mjs";
 import { ExploreTabs } from "@/components/ExploreTabs";
 import { DisplayAd } from "@/components/DisplayAd";
+import { StructuredData } from "@/components/StructuredData";
+import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { compareGrades } from "@/lib/api";
@@ -111,6 +113,25 @@ export default async function GradeComparisonPage({
       : null;
   return (
     <div className="comparison-page">
+      <StructuredData
+        data={{
+          "@type": "WebApplication",
+          name: translateServerText("내 점수로 학과 찾기", locale),
+          url: `${SITE_ORIGIN}${compareBase}`,
+          applicationCategory: "EducationalApplication",
+          operatingSystem: "All",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" },
+        }}
+      />
+      <StructuredData
+        data={{
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: translateServerText("홈", locale), item: `${SITE_ORIGIN}${localizePath("/", locale)}` },
+            { "@type": "ListItem", position: 2, name: translateServerText("내 점수로 학과 찾기", locale), item: `${SITE_ORIGIN}${compareBase}` },
+          ],
+        }}
+      />
       <ExploreTabs active="compare" />
       <section
         data-ga-view="admission_compare_view"

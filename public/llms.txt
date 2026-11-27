@@ -1,0 +1,26 @@
+# K-unirank (https://k-unirank.com)
+
+> South Korea's official university admissions cutoff, campus disclosure indicator, and student preference ranking data platform covering 363 4-year universities and colleges and 54,000+ department-level admission records.
+
+## Core Data Sources & Provenance
+- **4-Year University Cutoffs**: Korea Council for University Education ADIGA (`adiga.kr`) & direct official university admissions office disclosures (`50%` & `70%` enrolled cutoffs, competition rates, recruitment quotas).
+- **Junior College Cutoffs**: Korean Council for University College Education ProCollege (`procollege.kr`).
+- **Official University Indicators**: Higher Education in Korea / 대학알리미 (`academyinfo.go.kr`) — Employment Rate, Average Tuition, Scholarship per Student, Dormitory Capacity Rate, Education Spending per Student, Students per Full-Time Faculty, Full-Time Faculty Securing Rate.
+- **Selective Reflection Transparency**: Universities reflecting <= 12 GPA subjects or selective CSAT areas in > 50% of tracks have numeric aggregate ranks held (`—`) while preserving transparent department-level raw cutoffs and official PDF citations.
+
+## Canonical Entry Points (Korean Default)
+- [2026 University & Major Cutoff Search](https://k-unirank.com/): Search 54,000+ Susi (Early GPA/Holistic) and Jeongsi (Regular CSAT) cutoffs.
+- [Match Majors by High School GPA Grade](https://k-unirank.com/admissions/compare/): Compare a 9-grade Korean GPA against official 2026 Susi 50% & 70% cutoffs.
+- [All 363 Korean Universities Directory](https://k-unirank.com/universities/): Browse 4-year universities, ISTs, education universities, and colleges by region.
+- [University Rankings Hub](https://k-unirank.com/rankings/): Central hub for cutoff rankings, preference rankings, and 7 official disclosure indicators.
+- [2026 University Admission Cutoff Rankings](https://k-unirank.com/admissions/ranking/): 4-year and college Susi/Jeongsi official cutoff rankings.
+- [2026 University Preference Rankings](https://k-unirank.com/ranking/): Glicko-2 preference leaderboard seeded with official admission baselines + 1:1 rival VS votes.
+- [1:1 University VS Voting](https://k-unirank.com/vs/): Interactive pairwise preference voting across 4-year universities and colleges.
+
+## Official Multilingual Editions (`hreflang` Supported)
+- **English (`en`)**: [https://k-unirank.com/en/](https://k-unirank.com/en/) · [Rankings](https://k-unirank.com/en/rankings/) · [Universities](https://k-unirank.com/en/universities/) · [GPA Match](https://k-unirank.com/en/admissions/compare/)
+- **Japanese (`ja`)**: [https://k-unirank.com/ja/](https://k-unirank.com/ja/) · [大学順位](https://k-unirank.com/ja/rankings/) · [大学一覧](https://k-unirank.com/ja/universities/) · [成績比較](https://k-unirank.com/ja/admissions/compare/)
+- **Simplified Chinese (`zh-Hans`)**: [https://k-unirank.com/zh/](https://k-unirank.com/zh/) · [大学排名](https://k-unirank.com/zh/rankings/) · [韩国大学名录](https://k-unirank.com/zh/universities/) · [成绩匹配](https://k-unirank.com/zh/admissions/compare/)
+
+## Sitemap
+- XML Sitemap: [https://k-unirank.com/sitemap.xml](https://k-unirank.com/sitemap.xml)

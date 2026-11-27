@@ -2,7 +2,21 @@ import type { MetadataRoute } from "next";
 import { headers } from "next/headers";
 import { productionHost, SITE_ORIGIN } from "@/lib/site-policy.mjs";
 
-// Development-only preview: DO NOT index until SEO/canonical migration is complete.
+const DISALLOWED_PATHS = [
+  "/admin/",
+  "/api/",
+  "/health/",
+  "/swagger-ui/",
+  "/api-docs/",
+  "/mypage/",
+  "/login/",
+  "/accounts/",
+  "/register/",
+  "/favorites/",
+  "/result/",
+  "/sim/",
+];
+
 export default async function robots(): Promise<MetadataRoute.Robots> {
   const production = productionHost(
     (await headers()).get("host"),
@@ -12,21 +26,12 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     ? {
         rules: [
           {
-            userAgent: "*",
+            userAgent: ["*", "Yeti", "Googlebot", "Bingbot", "Baiduspider"],
             allow: "/",
-            disallow: [
-              "/admin/",
-              "/api/",
-              "/health/",
-              "/swagger-ui/",
-              "/api-docs/",
-              "/mypage/",
-              "/login/",
-              "/accounts/",
-              "/register/",
-            ],
+            disallow: DISALLOWED_PATHS,
           },
         ],
+        host: SITE_ORIGIN,
         sitemap: `${SITE_ORIGIN}/sitemap.xml`,
       }
     : { rules: [{ userAgent: "*", disallow: "/" }] };

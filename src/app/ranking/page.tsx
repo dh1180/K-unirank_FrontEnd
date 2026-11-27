@@ -81,6 +81,16 @@ export default async function RankingPage({
           }}
         />
       )}
+      <StructuredData
+        data={{
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: translateServerText("홈", locale), item: `${SITE_ORIGIN}${localizePath("/", locale)}` },
+            { "@type": "ListItem", position: 2, name: translateServerText("대학 순위", locale), item: `${SITE_ORIGIN}${localizePath("/rankings/", locale)}` },
+            { "@type": "ListItem", position: 3, name: translateServerText("대학 선호도 순위", locale), item: `${SITE_ORIGIN}${baseHref}` },
+          ],
+        }}
+      />
       <section
         className="directory-heading"
         data-ga-view="ranking_view"

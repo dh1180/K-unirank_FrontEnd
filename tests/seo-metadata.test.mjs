@@ -78,7 +78,23 @@ test("multilingual SEO metadata emits self-referencing canonical, bidirectional 
   assert.equal(zhUni.openGraph.locale, "zh_CN");
   assert.equal(pagePolicy("k-unirank.com", "/en/universities/1/", false).index, true);
   assert.equal(pagePolicy("k-unirank.com", "/zh/rankings/", false).index, true);
+  assert.equal(pagePolicy("k-unirank.com", "/vs/", false).index, true);
+  assert.equal(pagePolicy("k-unirank.com", "/en/vs/", false).index, true);
+  assert.equal(pagePolicy("k-unirank.com", "/vs/overall/submit/", false).index, false);
+  assert.equal(pagePolicy("k-unirank.com", "/sim/", false).index, false);
   assert.equal(pagePolicy("k-unirank.com", "/ja/mypage/", false).index, false);
+
+  const enVs = pageMetadata("South Korea University VS Vote", "Vote 1-on-1 between Korean universities.", "/vs/", ["VS vote"], "en");
+  assert.equal(enVs.alternates.canonical, "/en/vs/");
+  assert.deepEqual(enVs.alternates.languages, {
+    ko: "/vs/",
+    en: "/en/vs/",
+    ja: "/ja/vs/",
+    "zh-Hans": "/zh/vs/",
+    "x-default": "/vs/",
+  });
+  const llmsTxt = readFileSync(new URL("../public/llms.txt", import.meta.url), "utf8");
+  assert.ok(llmsTxt.includes("https://k-unirank.com/sitemap.xml"));
 });
 
 test("long university and major names keep all descriptions within Naver's limit", () => {

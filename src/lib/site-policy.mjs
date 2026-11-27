@@ -1,6 +1,5 @@
 export const SITE_ORIGIN = "https://k-unirank.com";
-export const SOCIAL_IMAGE =
-  SITE_ORIGIN + "/static/university/K-uniran.c8e568b20f96.png";
+export const SOCIAL_IMAGE = SITE_ORIGIN + "/brand/k-unirank.png";
 export const GA_ID = "G-5WK14ZDHSP";
 export const AD_CLIENT = "ca-pub-3862816878614020";
 export const AD_SLOT = "8829169633";
@@ -26,8 +25,10 @@ function stripLocale(path) {
 }
 export function privatePath(path) {
   const base = stripLocale(path);
-  return /^\/(api|api-docs|swagger-ui|swagger-ui.html|admin|mypage|health|accounts|login|oauth2|register|favorites|ai|vs|result|support)(\/|$)/.test(
-    base,
+  return (
+    /^\/(api|api-docs|swagger-ui|swagger-ui.html|admin|mypage|health|accounts|login|oauth2|register|favorites|ai|result|support|sim)(\/|$)/.test(
+      base,
+    ) || /^\/vs\/.+/.test(base)
   );
 }
 export function legacyPath(path) {

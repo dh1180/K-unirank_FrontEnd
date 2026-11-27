@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const localizedName = translateServerUniversity(data.name, locale);
   if (locale === "en") {
     return pageMetadata(
-      `2026 ${localizedName} Admissions, Cutoffs, Tuition & Rankings`,
+      `2026 ${localizedName} Cutoffs, Tuition & Rankings`,
       `Explore ${localizedName} (${data.name}) 2026 official admission cutoffs, tuition, scholarships, employment rate, campuses, and international admissions.`,
       `/universities/${id}/`,
       [localizedName, `${localizedName} admission`, `${localizedName} tuition`, `${localizedName} ranking`, data.name, "Korea university"],
@@ -109,6 +109,11 @@ export default async function UniversityDetailPage({ params }: Props) {
           name: localizedName,
           ...(locale !== "ko" ? { alternateName: data.name } : {}),
           url: localizedUrl,
+          ...(data.logoPath
+            ? {
+                logo: `${SITE_ORIGIN}/${data.logoPath.replace(/^\/?static\//, "").replace(/^\//, "")}`,
+              }
+            : {}),
           address: data.address || undefined,
           ...(data.homepageUrl?.startsWith("http")
             ? { sameAs: [data.homepageUrl] }

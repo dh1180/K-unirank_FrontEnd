@@ -75,6 +75,10 @@ export function AdmissionsTable({
   locale?: SiteLocale;
 }) {
   const t = (text: string) => translateServerText(text, locale);
+  const tUnit = (unit: string) => {
+    const normalized = unit === "GRADE" ? "등급" : unit === "PERCENTILE" ? "백분위" : unit;
+    return t(normalized);
+  };
   const countUnit = locale === "en" ? "" : locale === "ja" ? "名" : locale === "zh" ? "人" : "명";
   const formatYear = (y: number) =>
     locale === "en" ? `AY ${y}` : locale === "ja" ? `${y}年度` : locale === "zh" ? `${y}学年` : `${y}학년도`;
@@ -194,7 +198,7 @@ export function AdmissionsTable({
                     <div className="table-metric" key={metric.code}>
                       <small>{metricLabel(metric.code, locale)}</small>
                       <b>{metric.value.toFixed(2)}</b>
-                      <span>{t(metric.unit)}</span>
+                      <span>{tUnit(metric.unit)}</span>
                     </div>
                   ))}
                   {!summaryMetrics(row).length && (
@@ -212,7 +216,7 @@ export function AdmissionsTable({
                               <div key={metric.code}>
                                 <dt>{metricLabel(metric.code, locale)}</dt>
                                 <dd>
-                                  {metric.value.toFixed(2)} {t(metric.unit)}
+                                  {metric.value.toFixed(2)} {tUnit(metric.unit)}
                                 </dd>
                               </div>
                             ))}
@@ -234,7 +238,7 @@ export function AdmissionsTable({
                             <div key={metric.code}>
                               <dt>{metricLabel(metric.code, locale)}</dt>
                               <dd>
-                                {metric.value.toFixed(2)} {t(metric.unit)}
+                                {metric.value.toFixed(2)} {tUnit(metric.unit)}
                               </dd>
                             </div>
                           ))}

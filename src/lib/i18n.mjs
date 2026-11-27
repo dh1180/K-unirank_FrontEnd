@@ -18,6 +18,7 @@ const LOCALIZED_SEO_PATH_PATTERNS = [
   /^\/admissions\/compare\/$/,
   /^\/admissions\/university\/\d+\/$/,
   /^\/admissions\/unit\/\d+\/$/,
+  /^\/vs\/$/,
   /^\/privacy\/$/,
   /^\/terms\/$/,
 ];
@@ -217,7 +218,7 @@ export const NAV_COPY = {
 
 export const LANDING_COPY = {
   en: {
-    seoTitle: "South Korea University Rankings, Admissions Cuts & Tuition Data",
+    seoTitle: "2026 South Korea University Rankings & Admission Cutoffs",
     seoDescription:
       "Search 360+ South Korean universities, official 50%/70% admission cutoffs, tuition, employment rates, and student preference rankings.",
     eyebrow: "SOUTH KOREA UNIVERSITY DATA GUIDE",
