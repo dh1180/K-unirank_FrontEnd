@@ -3,7 +3,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { AD_CLIENT, AD_SLOT, AD_SLOT_MULTIPLEX, productionHost } from "@/lib/site-policy.mjs";
 import { requestDisplayAd } from "@/lib/ad-request.mjs";
-import { AdsterraBanner } from "@/components/AdsterraBanner";
+import { MgidWidget } from "@/components/MgidWidget";
 
 type AdVariant = "display" | "multiplex" | "infeed";
 
@@ -52,10 +52,9 @@ function AdSlot({ variant = "display" }: { variant?: AdVariant }) {
 function ActiveAd({ variant = "display" }: { variant?: AdVariant }) {
   const path = usePathname(),
     params = useSearchParams();
-  const [state, setState] = useState<{ enabled: boolean; isCn: boolean; isDesktop: boolean }>({
+  const [state, setState] = useState<{ enabled: boolean; isCn: boolean }>({
     enabled: false,
     isCn: false,
-    isDesktop: false,
   });
   useEffect(() => {
     const update = () => {
@@ -63,7 +62,7 @@ function ActiveAd({ variant = "display" }: { variant?: AdVariant }) {
         productionHost(location.hostname) &&
         document.documentElement.dataset.siteProduction === "true";
       const isCn = document.documentElement.dataset.siteCn === "true";
-      setState({ enabled, isCn, isDesktop: window.innerWidth >= 768 });
+      setState({ enabled, isCn });
     };
     update();
     window.addEventListener("resize", update);
@@ -74,7 +73,7 @@ function ActiveAd({ variant = "display" }: { variant?: AdVariant }) {
   if (state.isCn) {
     return (
       <aside className="display-ad" aria-label="广告">
-        <AdsterraBanner key={`${routeKey}:${state.isDesktop ? "d" : "m"}`} variant={state.isDesktop ? "728x90" : "300x250"} />
+        <MgidWidget key={routeKey} variant="inArticle" />
       </aside>
     );
   }

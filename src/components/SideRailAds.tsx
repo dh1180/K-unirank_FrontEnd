@@ -5,7 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { AD_CLIENT, AD_SLOT_RAIL, productionHost } from "@/lib/site-policy.mjs";
 import { requestDisplayAd } from "@/lib/ad-request.mjs";
 import { localizePath, stripLocalePrefix, type SiteLocale } from "@/lib/i18n.mjs";
-import { AdsterraBanner } from "@/components/AdsterraBanner";
+import { MgidWidget } from "@/components/MgidWidget";
 
 const EXCLUDED_PREFIXES = [
   "/admin",
@@ -130,7 +130,7 @@ function RailAdUnit({ isMainlandChina }: { isMainlandChina: boolean }) {
   if (isCn) {
     return (
       <div className="side-rail-ad-box" aria-label="侧边栏广告">
-        <AdsterraBanner variant="160x600" />
+        <MgidWidget variant="sidebar" />
       </div>
     );
   }
