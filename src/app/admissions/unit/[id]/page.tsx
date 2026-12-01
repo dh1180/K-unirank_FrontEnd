@@ -142,11 +142,7 @@ export default async function AdmissionUnitPage({
               url: `${SITE_ORIGIN}${unitHref}`,
               license: `${SITE_ORIGIN}${localizePath("/terms/", locale)}`,
               creator: { "@type": "Organization", name: "K-unirank", url: SITE_ORIGIN },
-              isPartOf: {
-                "@type": "CollegeOrUniversity",
-                name: uName,
-                url: `${SITE_ORIGIN}${localizePath(`/universities/${row.universityId}/`, locale)}`,
-              },
+              isPartOf: `${SITE_ORIGIN}${localizePath(`/admissions/university/${row.universityId}/`, locale)}`,
             }}
           />
         </>
