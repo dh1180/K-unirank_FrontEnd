@@ -82,22 +82,6 @@ export function AdmissionsTable({
   const countUnit = locale === "en" ? "" : locale === "ja" ? "名" : locale === "zh" ? "人" : "명";
   const formatYear = (y: number) =>
     locale === "en" ? `AY ${y}` : locale === "ja" ? `${y}年度` : locale === "zh" ? `${y}学年` : `${y}학년도`;
-  const sourceLabel = (sourceType: string) => {
-    if (locale === "en") {
-      return sourceType === "ADIGA"
-        ? "ADIGA"
-        : sourceType === "PROCOLLEGE"
-          ? "ProCollege"
-          : "Official";
-    }
-    const ko =
-      sourceType === "ADIGA"
-        ? "어디가"
-        : sourceType === "PROCOLLEGE"
-          ? "전문대학포털"
-          : "대학 입학처";
-    return t(ko);
-  };
   const phaseLabel = (phase: string) => {
     if (phase === "SUSI") {
       return locale === "en" ? "Susi" : locale === "ja" ? "随時" : locale === "zh" ? "随时" : "수시";
@@ -120,7 +104,6 @@ export function AdmissionsTable({
           <col className="col-count" />
           <col className="col-competition" />
           <col className="col-metrics" />
-          <col className="col-source" />
         </colgroup>
         <thead>
           <tr>
@@ -130,7 +113,6 @@ export function AdmissionsTable({
             <th scope="col">{t("모집인원")}</th>
             <th scope="col">{t("경쟁률")}</th>
             <th scope="col">{t("공개 입결 지표")}</th>
-            <th scope="col">{t("출처")}</th>
           </tr>
         </thead>
         <tbody>
@@ -223,8 +205,6 @@ export function AdmissionsTable({
                         </dl>
                       </details>
                     )}
-                </td>
-                <td className="source-cell" data-label={t("출처")}>
                   <details className="mobile-admission-details">
                     <summary>{t("상세 보기")}</summary>
                     <div>
@@ -245,27 +225,6 @@ export function AdmissionsTable({
                       </dl>
                     </div>
                   </details>
-                  {/^https?:\/\//.test(row.sourceUrl) ? (
-                    <a
-                      className="source-link"
-                      data-ga-event="admission_source_click"
-                      data-ga-param-university={row.universityName}
-                      data-ga-param-source={
-                        row.sourceType === "ADIGA"
-                          ? "대입정보포털 어디가"
-                          : row.sourceType === "PROCOLLEGE"
-                            ? "전문대학포털"
-                            : "대학 입학처"
-                      }
-                      href={row.sourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {sourceLabel(row.sourceType)} ↗
-                    </a>
-                  ) : (
-                    <span className="muted">{t("원문 미등록")}</span>
-                  )}
                 </td>
               </tr>
             );

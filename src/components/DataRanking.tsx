@@ -276,15 +276,6 @@ export async function DataRanking({
                           <p>공개된 자료 범위의 판단이며 대학 전체 전형의 전수 검증을 뜻하지 않습니다.</p>
                         </details>
                       )}
-                      {row.sourceUrl && /^https?:\/\//.test(row.sourceUrl) && (
-                        <a
-                          href={row.sourceUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          출처 ↗
-                        </a>
-                      )}
                     </span>
                   </div>
                 );
