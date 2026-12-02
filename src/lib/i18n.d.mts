@@ -42,6 +42,7 @@ export const NAV_COPY: Record<
     footerDisclaimer1: string;
     footerDisclaimer2: string;
     footerBottom: string;
+    footerContactLabel: string;
     privacy: string;
     terms: string;
   }

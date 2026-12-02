@@ -216,6 +216,9 @@ export default async function RootLayout({
                 {copy.footerDisclaimer1}
                 <br />
                 {copy.footerDisclaimer2}
+                <br />
+                {copy.footerContactLabel}:{" "}
+                <a href="mailto:support@k-unirank.com">support@k-unirank.com</a>
               </p>
             </div>
           </div>
