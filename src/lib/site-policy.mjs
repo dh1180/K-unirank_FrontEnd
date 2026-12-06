@@ -26,7 +26,7 @@ function stripLocale(path) {
 export function privatePath(path) {
   const base = stripLocale(path);
   return (
-    /^\/(api|api-docs|swagger-ui|swagger-ui.html|admin|mypage|health|accounts|login|oauth2|register|favorites|ai|result|support|sim)(\/|$)/.test(
+    /^\/(api|api-docs|swagger-ui|swagger-ui.html|admin|mypage|health|accounts|login|oauth2|register|favorites|ai|result|support|sim|portfolio)(\/|$)/.test(
       base,
     ) || /^\/vs\/.+/.test(base)
   );

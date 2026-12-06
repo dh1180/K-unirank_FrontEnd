@@ -4,6 +4,7 @@ import type { AdmissionResult } from "@/lib/types";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { localizePath, type SiteLocale } from "@/lib/i18n.mjs";
 import { translateServerText, translateServerUniversity } from "@/lib/seo-server";
+import { PortfolioAddButton } from "@/components/PortfolioAddButton";
 
 const metricLabels: Record<string, string> = {
   STUDENT_GRADE_70_CUT: "학생부 70% 컷",
@@ -122,6 +123,11 @@ export function AdmissionsTable({
             const selCategory = t(row.selectionCategory);
             const selName = t(row.selectionName);
             const phaseText = phaseLabel(row.phase);
+            const validMetrics = row.metrics.filter(publicMetricValid);
+            const m50 = validMetrics.find((m) => m.code.includes("50_CUT")) ?? null;
+            const m70 =
+              validMetrics.find((m) => m.code.includes("70_CUT") || m.code.includes("AVERAGE")) ?? null;
+            const primaryUnit = tUnit((m70 ?? m50)?.unit ?? (row.phase === "JEONGSI" ? "백분위" : "등급"));
             return (
               <tr key={row.id}>
                 <td className="university-cell" data-label={t("대학")}>
@@ -146,6 +152,7 @@ export function AdmissionsTable({
                     className={`badge ${row.phase === "SUSI" ? "purple" : "neutral"}`}
                   >
                     {phaseText}
+                    {row.recruitmentGroup ? ` · ${t(row.recruitmentGroup)}` : ""}
                   </span>
                   <small>{formatYear(row.admissionYear)}</small>
                 </td>
@@ -225,6 +232,25 @@ export function AdmissionsTable({
                       </dl>
                     </div>
                   </details>
+                  <div className="table-portfolio-action">
+                    <PortfolioAddButton
+                      item={{
+                        resultId: row.id,
+                        unitId: row.recruitmentUnitId,
+                        universityId: row.universityId,
+                        universityName: row.universityName,
+                        unitName: row.recruitmentUnitName,
+                        phase: row.phase === "JEONGSI" ? "JEONGSI" : "SUSI",
+                        group: row.recruitmentGroup ?? "",
+                        selectionName: row.selectionName || row.selectionCategory,
+                        cut50: m50?.value ?? null,
+                        cut70: m70?.value ?? null,
+                        unit: primaryUnit,
+                      }}
+                      addLabel={locale === "en" ? "+ Save" : locale === "ja" ? "+ 保存" : locale === "zh" ? "+ 加入清单" : "+ 원서함"}
+                      savedLabel={locale === "en" ? "✓ Saved" : locale === "ja" ? "✓ 保存済" : locale === "zh" ? "✓ 已加入" : "✓ 담김"}
+                    />
+                  </div>
                 </td>
               </tr>
             );

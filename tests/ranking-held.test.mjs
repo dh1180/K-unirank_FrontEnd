@@ -23,6 +23,7 @@ test("held universities retain values, explain evidence and never receive struct
     if(name==="@/lib/site-policy.mjs")return site;
     if(name==="@/lib/i18n.mjs")return i18n;
     if(name==="@/lib/regions.mjs")return regions;
+    if(name==="@/lib/currency")return {formatForeignReference:()=>null,regularDegreeBadge:()=>null};
     if(name==="@/lib/seo-server")return {getRequestLocale:async()=>"ko",translateServerText:t=>t,translateServerUniversity:t=>t};
     if(name==="@/components/StructuredData")return {StructuredData:({data})=>{structured.push(data);return null;}};
     if(name.startsWith("@/components/"))return new Proxy({},{get:()=>({children})=>children||null});

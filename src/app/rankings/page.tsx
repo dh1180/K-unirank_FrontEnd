@@ -9,6 +9,7 @@ import Link from "next/link";
 import { rankingCatalog } from "@/lib/rankings";
 import { Icon } from "@/components/Icon";
 import { IndicatorIcon } from "@/components/IndicatorIcon";
+import { RankingSwitcherTabs } from "@/components/RankingSwitcherTabs";
 import { Notice } from "@/components/Notice";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -88,6 +89,7 @@ export default async function RankingsHub() {
           <span>기준을 알면 선택이 보여요</span>
         </span>
       </section>
+      <RankingSwitcherTabs activeKey="hub" locale={locale} />
       <div className="section-heading">
         <div>
           <p className="eyebrow">MAIN</p>

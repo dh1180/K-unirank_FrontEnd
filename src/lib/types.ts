@@ -73,7 +73,16 @@ export type GradeComparisonRow = {
   sourceType: string;
   sourceName: string;
   positionLabel: string;
-  positionTone: "ahead" | "behind" | "near";
+  positionTone: "ahead" | "behind" | "near" | "neutral";
+  gap?: number | null;
+  absoluteGap?: number | null;
+  recruitmentGroup?: string;
+  recruitmentCount?: number | null;
+  competitionRate?: number | null;
+  fitTier?: "SAFE" | "FIT" | "REACH" | "UPWARD" | "INFO";
+  fitLabel?: string;
+  singleInquiry?: boolean;
+  selectiveTrack?: boolean;
 };
 
 export type GradeComparisonChart = {
@@ -83,14 +92,18 @@ export type GradeComparisonChart = {
   sampleCount: number;
   referenceBasis: string;
   positionLabel: string;
-  positionTone: "ahead" | "behind" | "near";
+  positionTone: "ahead" | "behind" | "near" | "neutral";
 };
 
 export type GradeComparison = {
   grade: number;
   selectedYear: number | null;
   availableYears: number[];
-  track: "student" | "holistic";
+  mode?: "susi" | "jeongsi";
+  schoolType?: "university" | "college";
+  group?: "all" | "가" | "나" | "다";
+  unit?: string;
+  track: "student" | "holistic" | "csat";
   special: "exclude" | "all";
   scope: "near" | "all";
   chartMin: number;
@@ -119,11 +132,23 @@ export type AdmissionResult = {
   phase: string;
   selectionCategory: string;
   selectionName: string;
+  recruitmentGroup?: string;
   sourceType: string;
   sourceUrl: string;
   recruitmentCount: number | null;
   competitionRate: number | null;
   metrics: AdmissionMetric[];
+};
+
+export type PortfolioBatchItem = {
+  result: AdmissionResult;
+  region: string | null;
+  universityType: string | null;
+  logoPath: string | null;
+  avgTuition: number | null;
+  employmentRate: number | null;
+  dormitoryRate: number | null;
+  scholarshipPerStudent: number | null;
 };
 
 export type AdmissionPage = {

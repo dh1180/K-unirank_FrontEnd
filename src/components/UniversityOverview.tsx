@@ -4,6 +4,7 @@ import { metricLabel } from "@/components/AdmissionsTable";
 import { toQuery } from "@/lib/query.mjs";
 import { localizePath, type SiteLocale } from "@/lib/i18n.mjs";
 import { IndicatorIcon } from "@/components/IndicatorIcon";
+import { formatForeignReference } from "@/lib/currency";
 
 function indicatorValue(value: number, kind: string, locale: SiteLocale = "ko") {
   if (kind === "money") {
@@ -182,6 +183,7 @@ export function UniversityOverview({
           <div className="official-indicator-grid">
             {data.indicators.map((item) => {
               const display = indicatorValue(item.value, item.kind, locale);
+              const fxRef = item.kind === "money" ? formatForeignReference(item.value, locale) : null;
               return (
                 <article className="official-indicator-card" key={item.slug}>
                   <div className="indicator-card-label">
@@ -195,6 +197,7 @@ export function UniversityOverview({
                     {display.value}
                     {display.unit ? <small>{display.unit}</small> : null}
                   </p>
+                  {fxRef ? <p className="indicator-fx-ref">{fxRef}</p> : null}
                   <div className="indicator-card-links">
                     <Link
                       href={`${localizePath(`/universities/indicators/${item.slug}/`, locale)}?year=${item.year}#results`}

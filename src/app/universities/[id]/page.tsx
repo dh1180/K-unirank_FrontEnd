@@ -14,6 +14,8 @@ import {
 import { UniversityOverview } from "@/components/UniversityOverview";
 import { AdmissionCriteriaCard } from "@/components/AdmissionCriteriaCard";
 import { InternationalAdmissionsCard } from "@/components/InternationalAdmissionsCard";
+import { UniversityProfileTabs } from "@/components/UniversityProfileTabs";
+import { regularDegreeBadge } from "@/lib/currency";
 import { Notice } from "@/components/Notice";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { Icon } from "@/components/Icon";
@@ -150,6 +152,9 @@ export default async function UniversityDetailPage({ params }: Props) {
             {translateServerText(data.region ?? "지역 미상", locale)} ·{" "}
             {translateServerText(data.universityType ?? "대학 유형 정보 없음", locale)}
           </p>
+          {regularDegreeBadge(data.universityType, locale) && (
+            <p className="intl-degree-badge">{regularDegreeBadge(data.universityType, locale)}</p>
+          )}
         </div>
         <div className="profile-hero-actions">
           <Link className="button primary admission-cta" data-ga-event="admission_open_from_university" data-ga-param-university={data.name} href={localizePath(`/admissions/university/${id}/`, locale)}>
@@ -171,6 +176,7 @@ export default async function UniversityDetailPage({ params }: Props) {
           {process.env.MEMBER_FRONTEND_ENABLED==="true"&&<FavoriteButton universityId={id}/>}
         </div>
       </section>
+      <UniversityProfileTabs id={id} active="overview" locale={locale} />
       <UniversityLocations university={data} locale={locale} />
       <InternationalAdmissionsCard
         locale={locale}

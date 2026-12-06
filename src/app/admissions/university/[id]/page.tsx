@@ -14,6 +14,8 @@ import {
 import { classifyCampus, getCampusOptions } from "@/lib/campus-filter.mjs";
 import { AdmissionCriteriaCard } from "@/components/AdmissionCriteriaCard";
 import { InternationalAdmissionsCard } from "@/components/InternationalAdmissionsCard";
+import { UniversityProfileTabs } from "@/components/UniversityProfileTabs";
+import { regularDegreeBadge } from "@/lib/currency";
 import { positivePage } from "@/lib/query.mjs";
 import { Notice } from "@/components/Notice";
 import { Pagination } from "@/components/Pagination";
@@ -236,11 +238,15 @@ export default async function UniversityAdmissionsPage({
             <span className="heading-subtitle">{translateServerText("입시결과", locale)}</span>
           </h1>
           <p>{translateServerText("모집단위별 모집인원·경쟁률·입결을 원문 출처와 함께 확인하세요.", locale)}</p>
+          {regularDegreeBadge(university?.universityType, locale) && (
+            <p className="intl-degree-badge">{regularDegreeBadge(university?.universityType, locale)}</p>
+          )}
         </div>
         <Link className="button" href={univHref}>
           {translateServerText("대학 정보 보기 →", locale)}
         </Link>
       </section>
+      <UniversityProfileTabs id={id} active="admissions" locale={locale} />
       <InternationalAdmissionsCard
         locale={locale}
         universityName={title}

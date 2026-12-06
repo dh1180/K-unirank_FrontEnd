@@ -10,6 +10,9 @@ import { UniversityLogo } from "@/components/UniversityLogo";
 import { Notice } from "@/components/Notice";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
+import { RankingSwitcherTabs } from "@/components/RankingSwitcherTabs";
+import { RankingImageExport } from "@/components/RankingImageExport";
+import { formatForeignReference } from "@/lib/currency";
 
 function displayValue(value: number, kind: string): [string, string] {
   if (kind === "money")
@@ -136,6 +139,7 @@ export async function DataRanking({
           </div>
         )}
       </section>
+      <RankingSwitcherTabs activeKey={admissions ? "admissions" : slug} locale={locale} />
       {!data ? (
         <Notice>
           순위 데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.
@@ -207,7 +211,29 @@ export async function DataRanking({
             <p>
               <b>{data.totalCount.toLocaleString("ko-KR")}</b>개 대학
             </p>
-            <span>검색·지역 필터를 적용해도 전체 순위가 유지됩니다.</span>
+            <div className="toolbar-right-actions">
+              <span>검색·지역 필터를 적용해도 전체 순위가 유지됩니다.</span>
+              <RankingImageExport
+                title={
+                  admissions
+                    ? `${data.selectedYear ?? 2026} ${kind === "college" ? "전문대" : "4년제"} ${phase === "JEONGSI" ? "정시" : "수시"} 입결 순위 TOP 20`
+                    : `${data.selectedYear ?? 2026} 대학 ${data.metric.label} 순위 TOP 20`
+                }
+                subtitle={`${data.metric.label} (${data.metric.ascending ? "낮을수록 상위" : "높을수록 상위"}) · 공식 공개 자료 집계`}
+                rows={data.items
+                  .filter((r) => r.rank != null)
+                  .slice(0, 20)
+                  .map((r) => {
+                    const [val, u] = displayValue(r.value, data.metric.kind);
+                    return {
+                      rank: r.rank,
+                      name: r.name,
+                      subLabel: regionLabel(r.region),
+                      valueText: `${val}${u}`,
+                    };
+                  })}
+              />
+            </div>
           </div>
           {data.items.length ? (
             <div className="data-ranking-list">
@@ -265,6 +291,9 @@ export async function DataRanking({
                     <span className="data-ranking-value">
                       <b>{value}</b>
                       <small>{unit}</small>
+                      {data.metric.kind === "money" && formatForeignReference(row.value, locale) && (
+                        <small className="ranking-fx-sub">{formatForeignReference(row.value, locale)}</small>
+                      )}
                     </span>
                     <span className="data-ranking-sample">
                       {admissions ? `${row.sampleCount}건` : `${row.year}년`}

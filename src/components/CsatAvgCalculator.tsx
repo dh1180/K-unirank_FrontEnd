@@ -1,0 +1,84 @@
+"use client";
+
+import { useState } from "react";
+
+export function CsatAvgCalculator({ inputId = "grade" }: { inputId?: string }) {
+  const [open, setOpen] = useState(false);
+  const [kor, setKor] = useState("");
+  const [math, setMath] = useState("");
+  const [inq1, setInq1] = useState("");
+  const [inq2, setInq2] = useState("");
+
+  const nums = () => {
+    const k = Number.parseFloat(kor);
+    const m = Number.parseFloat(math);
+    const i1 = Number.parseFloat(inq1);
+    const i2 = Number.parseFloat(inq2);
+    const parts: number[] = [];
+    if (Number.isFinite(k) && k >= 0 && k <= 100) parts.push(k);
+    if (Number.isFinite(m) && m >= 0 && m <= 100) parts.push(m);
+    const inqs = [i1, i2].filter((v) => Number.isFinite(v) && v >= 0 && v <= 100);
+    if (inqs.length === 2) parts.push((inqs[0] + inqs[1]) / 2);
+    else if (inqs.length === 1) parts.push(inqs[0]);
+    if (!parts.length) return null;
+    return Math.round((parts.reduce((a, b) => a + b, 0) / parts.length) * 100) / 100;
+  };
+
+  const computed = nums();
+
+  return (
+    <div className="csat-calc-wrap">
+      <button
+        type="button"
+        className="csat-calc-toggle"
+        onClick={() => setOpen((p) => !p)}
+      >
+        {open ? "▲ 국·수·탐 자동 평균 닫기" : "🧮 국·수·탐 백분위로 평균 자동 계산하기"}
+      </button>
+      {open && (
+        <div className="csat-calc-panel">
+          <div className="csat-calc-inputs">
+            <label>
+              국어 백분위
+              <input type="number" min="0" max="100" step="1" value={kor} onChange={(e) => setKor(e.target.value)} placeholder="예: 88" />
+            </label>
+            <label>
+              수학 백분위
+              <input type="number" min="0" max="100" step="1" value={math} onChange={(e) => setMath(e.target.value)} placeholder="예: 84" />
+            </label>
+            <label>
+              탐구1 백분위
+              <input type="number" min="0" max="100" step="1" value={inq1} onChange={(e) => setInq1(e.target.value)} placeholder="예: 86" />
+            </label>
+            <label>
+              탐구2 백분위(선택)
+              <input type="number" min="0" max="100" step="1" value={inq2} onChange={(e) => setInq2(e.target.value)} placeholder="예: 82" />
+            </label>
+          </div>
+          <div className="csat-calc-footer">
+            <span>
+              계산된 국·수·탐 평균 백분위:{" "}
+              <b>{computed != null ? `${computed.toFixed(2)}` : "점수를 입력하세요"}</b>
+            </span>
+            <button
+              type="button"
+              className="button primary small"
+              disabled={computed == null}
+              onClick={() => {
+                if (computed == null) return;
+                const el = document.getElementById(inputId) as HTMLInputElement | null;
+                if (el) {
+                  el.value = computed.toFixed(2);
+                  el.focus();
+                }
+                setOpen(false);
+              }}
+            >
+              입력칸에 적용하기
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

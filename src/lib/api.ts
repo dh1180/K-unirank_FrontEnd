@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type {
   AdmissionPage,
   GradeComparison,
+  PortfolioBatchItem,
   RankingResult,
   UniversityPage,
   UniversityDetail,
@@ -197,6 +198,12 @@ export function compareGrades(
   return apiGet<GradeComparison>(
     `/api/v1/admissions/compare?${toQuery(params)}`,
   );
+}
+
+export function batchAdmissions(ids: number[]): Promise<PortfolioBatchItem[] | null> {
+  const clean = [...new Set(ids.filter((n) => Number.isInteger(n) && n > 0))].slice(0, 16);
+  if (!clean.length) return Promise.resolve([]);
+  return apiGet<PortfolioBatchItem[]>(`/api/v1/admissions/batch?ids=${clean.join(",")}`);
 }
 
 export function universityAdmissions(
