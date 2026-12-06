@@ -33,7 +33,6 @@ export const NAV_COPY: Record<
     rankings: string;
     ai: string;
     vs: string;
-    portfolio: string;
     mypage: string;
     login: string;
     admin: string;

@@ -4,29 +4,16 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { NAV_COPY, localizePath, stripLocalePrefix } from "@/lib/i18n.mjs";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { PORTFOLIO_CHANGE_EVENT, readPortfolio } from "@/lib/portfolio-store";
 
 export function Navigation({ ai: _ai, member, locale = "ko" }: { ai: boolean; member: boolean; locale?: "ko" | "en" | "ja" | "zh" }) {
   const pathname = usePathname();
   const copy = NAV_COPY[locale] ?? NAV_COPY.ko;
   const [profile, setProfile] = useState<{ username: string; admin: boolean } | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [portfolioCount, setPortfolioCount] = useState(0);
 
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
-
-  useEffect(() => {
-    const sync = () => setPortfolioCount(readPortfolio().items.length);
-    sync();
-    window.addEventListener(PORTFOLIO_CHANGE_EVENT, sync);
-    window.addEventListener("storage", sync);
-    return () => {
-      window.removeEventListener(PORTFOLIO_CHANGE_EVENT, sync);
-      window.removeEventListener("storage", sync);
-    };
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -96,9 +83,6 @@ export function Navigation({ ai: _ai, member, locale = "ko" }: { ai: boolean; me
     { baseHref: "/vs/", href: localizePath("/vs/", locale), label: copy.vs },
   ];
 
-  const portfolioHref = localizePath("/portfolio/", locale);
-  const portfolioActive = basePathname.startsWith("/portfolio");
-
   return (
     <>
       {menuOpen && (
@@ -129,16 +113,6 @@ export function Navigation({ ai: _ai, member, locale = "ko" }: { ai: boolean; me
         </div>
       </nav>
       <div className="header-actions">
-        <Link
-          href={portfolioHref}
-          className={`header-portfolio-pill ${portfolioActive ? "active" : ""}`}
-          aria-label={copy.portfolio}
-        >
-          <span>{copy.portfolio}</span>
-          <b className={`portfolio-count-badge ${portfolioCount > 0 ? "filled" : ""}`}>
-            {portfolioCount}
-          </b>
-        </Link>
         {member && (
           <div className="header-account" aria-label="내 계정">
             <Link className={pathname.startsWith("/mypage") ? "active" : ""} href="/mypage/">

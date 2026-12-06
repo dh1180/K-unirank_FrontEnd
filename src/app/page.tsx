@@ -181,8 +181,8 @@ export default async function HomePage({
         </div>
         <aside className="grade-card">
           <div className="grade-card-top">
-            <span>SCORE MATCH</span>
-            <span className="badge neutral">정시 · 수시 3초 매칭</span>
+            <span>MY GRADE</span>
+            <span className="badge neutral">4년제 수시</span>
           </div>
           <span className="grade-icon">
             <Icon name="chart" size={23} />
@@ -192,7 +192,7 @@ export default async function HomePage({
             <br />
             학과를 찾아볼까요?
           </h2>
-          <p>정시 백분위·수시 내신을 50%·70% 컷과 즉시 비교해요.</p>
+          <p>내신과 공개된 등급컷을 비교해요.</p>
           <form
             data-ga-submit="home_grade_compare"
             action="/admissions/compare/"
@@ -200,23 +200,23 @@ export default async function HomePage({
           >
             <div className="grade-inputs">
               <label>
-                내 점수 입력
+                내 평균등급
                 <input
                   name="grade"
-                  aria-label="내 점수 입력"
+                  aria-label="내 평균등급"
                   type="number"
-                  min="0"
-                  max="100"
+                  min="1"
+                  max="9"
                   step="0.01"
                   required
-                  placeholder="백분위 85 또는 등급 2.8"
+                  placeholder="예: 3.50"
                 />
               </label>
               <label>
-                기준
-                <select name="mode" aria-label="전형 기준" defaultValue="jeongsi">
-                  <option value="jeongsi">정시 수능(백분위)</option>
-                  <option value="susi">수시 내신(등급)</option>
+                전형
+                <select name="track" aria-label="전형">
+                  <option value="student">학생부교과</option>
+                  <option value="holistic">학생부종합</option>
                 </select>
               </label>
             </div>
@@ -224,20 +224,17 @@ export default async function HomePage({
               내 점수로 학과 찾기 <Icon name="arrow" size={18} />
             </button>
           </form>
-          <div className="grade-presets" aria-label="빠른 점수 선택">
-            {[
-              { label: "백분위 92", href: "/admissions/compare/?mode=jeongsi&grade=92#comparison-results" },
-              { label: "백분위 84", href: "/admissions/compare/?mode=jeongsi&grade=84#comparison-results" },
-              { label: "백분위 75", href: "/admissions/compare/?mode=jeongsi&grade=75#comparison-results" },
-              { label: "내신 2.5", href: "/admissions/compare/?mode=susi&grade=2.5&track=student#comparison-results" },
-              { label: "내신 3.5", href: "/admissions/compare/?mode=susi&grade=3.5&track=student#comparison-results" },
-            ].map((p) => (
-              <Link key={p.label} href={p.href}>
-                {p.label}
+          <div className="grade-presets" aria-label="빠른 등급 선택">
+            {["2.0", "2.5", "3.0", "3.5", "4.0"].map((g) => (
+              <Link
+                key={g}
+                href={`/admissions/compare/?grade=${g}&track=student#comparison-results`}
+              >
+                {`${g}등급`}
               </Link>
             ))}
           </div>
-          <small>정시 가·나·다군 & 수시 6장 원서함 바로 담기 지원</small>
+          <small>9등급제 내신 기준 · 과거 입결과의 단순 비교</small>
         </aside>
       </section>
       <div className="coverage-bar">
