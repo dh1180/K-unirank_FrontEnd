@@ -1,7 +1,6 @@
 import { pageMetadata } from "@/lib/seo.mjs";
 import { DisplayAd } from "@/components/DisplayAd";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { getUniversity, universityOverview, universityCriteria } from "@/lib/api";
@@ -14,14 +13,10 @@ import {
 import { UniversityOverview } from "@/components/UniversityOverview";
 import { AdmissionCriteriaCard } from "@/components/AdmissionCriteriaCard";
 import { InternationalAdmissionsCard } from "@/components/InternationalAdmissionsCard";
-import { UniversityProfileTabs } from "@/components/UniversityProfileTabs";
-import { regularDegreeBadge } from "@/lib/currency";
+import { UniversityHeroCard } from "@/components/UniversityHeroCard";
 import { Notice } from "@/components/Notice";
-import { UniversityLogo } from "@/components/UniversityLogo";
-import { Icon } from "@/components/Icon";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
-import {FavoriteButton} from "@/components/FavoriteButton";
 import { UniversityLocations } from "@/components/UniversityLocations";
 
 type Props = {
@@ -132,51 +127,21 @@ export default async function UniversityDetailPage({ params }: Props) {
           ],
         }}
       />
-      <p className="breadcrumb">
-        <Link href={localizePath("/universities/", locale)}>{translateServerText("대학 찾기", locale)}</Link>
-        <span>/</span>
-        {localizedName}
-      </p>
-      <section className="university-detail-hero">
-        <UniversityLogo
-          id={data.id}
-          name={localizedName}
-          logoPath={data.logoPath}
-          size="large"
-        />
-        <div>
-          <p className="eyebrow">UNIVERSITY PROFILE</p>
-          <h1>{localizedName}</h1>
-          <p>
-            <Icon name="pin" size={16} />
-            {translateServerText(data.region ?? "지역 미상", locale)} ·{" "}
-            {translateServerText(data.universityType ?? "대학 유형 정보 없음", locale)}
-          </p>
-          {regularDegreeBadge(data.universityType, locale) && (
-            <p className="intl-degree-badge">{regularDegreeBadge(data.universityType, locale)}</p>
-          )}
-        </div>
-        <div className="profile-hero-actions">
-          <Link className="button primary admission-cta" data-ga-event="admission_open_from_university" data-ga-param-university={data.name} href={localizePath(`/admissions/university/${id}/`, locale)}>
-            {translateServerText("입시결과 보기", locale)} <Icon name="arrow" size={18} />
-          </Link>
-          {data.homepageUrl?.startsWith("https://") ||
-          data.homepageUrl?.startsWith("http://") ? (
-            <a
-              className="button"
-              data-ga-event="official_site_click"
-              data-ga-param-university={data.name}
-              href={data.homepageUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              대학 공식 홈페이지 ↗
-            </a>
-          ) : null}
-          {process.env.MEMBER_FRONTEND_ENABLED==="true"&&<FavoriteButton universityId={id}/>}
-        </div>
-      </section>
-      <UniversityProfileTabs id={id} active="overview" locale={locale} />
+      <UniversityHeroCard
+        id={data.id}
+        rawUniversityName={data.name}
+        localizedName={localizedName}
+        logoPath={data.logoPath}
+        region={data.region}
+        establishmentType={data.establishmentType}
+        universityType={data.universityType}
+        homepageUrl={data.homepageUrl}
+        admissionsUrl={criteria?.admissionsUrl}
+        activeTab="overview"
+        totalAdmissionsCount={overview?.admissions?.resultCount ?? undefined}
+        locale={locale}
+        memberEnabled={process.env.MEMBER_FRONTEND_ENABLED === "true"}
+      />
       <UniversityLocations university={data} locale={locale} />
       <InternationalAdmissionsCard
         locale={locale}

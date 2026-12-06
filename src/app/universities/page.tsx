@@ -103,42 +103,44 @@ export default async function UniversitiesPage({
           <span>{t("나의 다음 캠퍼스")}</span>
         </div>
       </section>
-      <form
-        action={baseHref}
-        data-ga-submit="university_search"
-        data-ga-search-field="q"
-        data-async-scroll="false"
-        className="directory-search"
-        method="get"
-      >
-        <Icon name="search" size={22} />
-        <input
-          id="university-q"
-          name="q"
-          type="search"
-          aria-label={t("대학명")}
-          defaultValue={q}
-          placeholder={t("어떤 대학이 궁금하세요?")}
-          maxLength={100}
-        />
-        <input type="hidden" name="region" value={region} />
-        <button className="button primary" type="submit">
-          {t("대학 검색")} <Icon name="arrow" size={17} />
-        </button>
-      </form>
-      <div className="region-chips" aria-label={t("지역 필터")}>
-        {regions.map(([value, label]) => (
-          <Link
-            key={value}
-            scroll={false}
-            className={`chip ${value === region ? "active" : ""}`}
-            href={`${baseHref}?${toQuery({ q, region: value })}`}
-            aria-current={value === region ? "true" : undefined}
-          >
-            {t(label)}
-          </Link>
-        ))}
-      </div>
+      <section className="explorer-panel univ-directory-panel" aria-label={t("대학 검색 및 지역 필터")}>
+        <form
+          action={baseHref}
+          data-ga-submit="university_search"
+          data-ga-search-field="q"
+          data-async-scroll="false"
+          className="directory-search"
+          method="get"
+        >
+          <Icon name="search" size={20} />
+          <input
+            id="university-q"
+            name="q"
+            type="search"
+            aria-label={t("대학명")}
+            defaultValue={q}
+            placeholder={t("어떤 대학이 궁금하세요?")}
+            maxLength={100}
+          />
+          <input type="hidden" name="region" value={region} />
+          <button className="button primary" type="submit">
+            {t("대학 검색")} <Icon name="arrow" size={17} />
+          </button>
+        </form>
+        <div className="region-chips" aria-label={t("지역 필터")}>
+          {regions.map(([value, label]) => (
+            <Link
+              key={value}
+              scroll={false}
+              className={`chip ${value === region ? "active" : ""}`}
+              href={`${baseHref}?${toQuery({ q, region: value })}`}
+              aria-current={value === region ? "true" : undefined}
+            >
+              {t(label)}
+            </Link>
+          ))}
+        </div>
+      </section>
       <DisplayAd />
       {data === null ? (
         <Notice>

@@ -321,22 +321,22 @@ export function PortfolioClient({
       )}
 
       <div className="portfolio-top-controls panel">
-        <div className="portfolio-mode-tabs" role="tablist">
+        <div className="compare-mode-seg portfolio-mode-tabs" role="tablist">
           <button
             type="button"
-            className={`compare-mode-tab ${mode === "jeongsi" ? "active" : ""}`}
+            className={`compare-mode-pill ${mode === "jeongsi" ? "active" : ""}`}
             onClick={() => setMode("jeongsi")}
           >
             <strong>정시 가·나·다군 (3장)</strong>
-            <small>수능 백분위 기준</small>
+            <span>수능 백분위 기준</span>
           </button>
           <button
             type="button"
-            className={`compare-mode-tab ${mode === "susi" ? "active" : ""}`}
+            className={`compare-mode-pill ${mode === "susi" ? "active" : ""}`}
             onClick={() => setMode("susi")}
           >
             <strong>수시 포트폴리오 (6장)</strong>
-            <small>내신 등급 기준</small>
+            <span>내신 등급 기준</span>
           </button>
         </div>
 

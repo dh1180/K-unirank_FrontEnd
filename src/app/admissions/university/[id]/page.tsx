@@ -1,7 +1,6 @@
 import { pageMetadata } from "@/lib/seo.mjs";
 import { DisplayAd } from "@/components/DisplayAd";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { universityAdmissions, getUniversity, universityCriteria } from "@/lib/api";
@@ -14,13 +13,11 @@ import {
 import { classifyCampus, getCampusOptions } from "@/lib/campus-filter.mjs";
 import { AdmissionCriteriaCard } from "@/components/AdmissionCriteriaCard";
 import { InternationalAdmissionsCard } from "@/components/InternationalAdmissionsCard";
-import { UniversityProfileTabs } from "@/components/UniversityProfileTabs";
-import { regularDegreeBadge } from "@/lib/currency";
+import { UniversityHeroCard } from "@/components/UniversityHeroCard";
 import { positivePage } from "@/lib/query.mjs";
 import { Notice } from "@/components/Notice";
 import { Pagination } from "@/components/Pagination";
 import { AdmissionsTable } from "@/components/AdmissionsTable";
-import { UniversityLogo } from "@/components/UniversityLogo";
 import { UniversityAdmissionFilters } from "@/components/UniversityAdmissionFilters";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
@@ -169,8 +166,9 @@ export default async function UniversityAdmissionsPage({
   const admHref = localizePath(`/admissions/university/${id}/`, locale);
   const univHref = localizePath(`/universities/${id}/`, locale);
   const homeHref = localizePath("/", locale);
+  const hasHoldNotice = Boolean(criteria?.susiSelectiveHold) || Boolean(criteria?.jeongsiSelectiveHold);
   return (
-    <>
+    <div className="university-profile">
       <StructuredData
         data={{
           "@type": "BreadcrumbList",
@@ -211,49 +209,45 @@ export default async function UniversityAdmissionsPage({
           ],
         }}
       />
-      <p className="breadcrumb">
-        <Link href={homeHref}>{translateServerText("입결 찾기", locale)}</Link>
-        <span>/</span>
-        <Link href={univHref}>{localizedTitle}</Link>
-        <span>/</span>{translateServerText("입시결과", locale)}
-      </p>
-      <section
-        className="university-detail-hero admissions-detail-heading"
-        data-ga-view="admission_view"
-        data-ga-param-university={title}
-        data-ga-param-year={year ?? "all"}
-        data-ga-param-phase={phase || "ALL"}
-        data-ga-param-result-count={data?.totalCount ?? 0}
-      >
-        <UniversityLogo
-          id={Number(id)}
-          name={localizedTitle}
-          logoPath={university?.logoPath}
-          size="large"
-        />
-        <div>
-          <p className="eyebrow">ADMISSION RESULTS</p>
-          <h1>
-            {localizedTitle}
-            <span className="heading-subtitle">{translateServerText("입시결과", locale)}</span>
-          </h1>
-          <p>{translateServerText("모집단위별 모집인원·경쟁률·입결을 원문 출처와 함께 확인하세요.", locale)}</p>
-          {regularDegreeBadge(university?.universityType, locale) && (
-            <p className="intl-degree-badge">{regularDegreeBadge(university?.universityType, locale)}</p>
-          )}
-        </div>
-        <Link className="button" href={univHref}>
-          {translateServerText("대학 정보 보기 →", locale)}
-        </Link>
-      </section>
-      <UniversityProfileTabs id={id} active="admissions" locale={locale} />
+      <UniversityHeroCard
+        id={Number(id)}
+        rawUniversityName={title}
+        localizedName={localizedTitle}
+        logoPath={university?.logoPath}
+        region={university?.region}
+        establishmentType={university?.establishmentType}
+        universityType={university?.universityType}
+        homepageUrl={university?.homepageUrl}
+        admissionsUrl={criteria?.admissionsUrl}
+        activeTab="admissions"
+        totalAdmissionsCount={data?.totalCount}
+        locale={locale}
+        memberEnabled={process.env.MEMBER_FRONTEND_ENABLED === "true"}
+        gaView="admission_view"
+        gaYear={year ?? "all"}
+        gaPhase={phase || "ALL"}
+      />
       <InternationalAdmissionsCard
         locale={locale}
         universityName={title}
         fallbackAdmissionsUrl={criteria?.admissionsUrl ?? university?.homepageUrl}
       />
-      <AdmissionCriteriaCard data={criteria} />
-      <DisplayAd />
+      {hasHoldNotice && criteria && (
+        <div className="panel criteria-hold-banner" role="note">
+          {criteria.susiSelectiveHold ? (
+            <p className="criteria-hold-reason">
+              <span className="criteria-hold-pill">수시 선택 반영 · 순위 보류</span>{" "}
+              {criteria.susiHoldReason || "학생부교과 일부 과목 선택 반영 방식으로 대학 전체 순위에서 보류되었습니다."}
+            </p>
+          ) : null}
+          {criteria.jeongsiSelectiveHold ? (
+            <p className="criteria-hold-reason">
+              <span className="criteria-hold-pill">정시 선택 반영 · 순위 보류</span>{" "}
+              {criteria.jeongsiHoldReason || "수능 일부 영역 선택 반영 방식으로 대학 전체 순위에서 보류되었습니다."}
+            </p>
+          ) : null}
+        </div>
+      )}
       <UniversityAdmissionFilters
         id={id}
         {...filters}
@@ -291,9 +285,11 @@ export default async function UniversityAdmissionsPage({
             params={filters}
             locale={locale}
           />
-          {data.items.length >= 6 && <DisplayAd variant="multiplex" />}
         </>
       )}
-    </>
+      <DisplayAd />
+      <AdmissionCriteriaCard data={criteria} />
+      {data && data.items.length >= 6 && <DisplayAd variant="multiplex" />}
+    </div>
   );
 }

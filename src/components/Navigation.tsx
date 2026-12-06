@@ -74,11 +74,17 @@ export function Navigation({ ai: _ai, member, locale = "ko" }: { ai: boolean; me
     "/universities/indicators/",
   ].some((prefix) => basePathname.startsWith(prefix));
 
+  const universityProfilePath = [
+    "/universities/",
+    "/admissions/university/",
+    "/admissions/unit/",
+  ].some((prefix) => basePathname.startsWith(prefix));
+
   function active(baseHref: string) {
     if (baseHref === "/") return basePathname === "/";
     if (baseHref === "/rankings/") return rankingPath;
     if (baseHref === "/universities/")
-      return !rankingPath && basePathname.startsWith(baseHref);
+      return !rankingPath && universityProfilePath;
     return basePathname.startsWith(baseHref);
   }
 

@@ -1,9 +1,8 @@
 import { pageMetadata } from "@/lib/seo.mjs";
 import { DisplayAd } from "@/components/DisplayAd";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { unitAdmissions } from "@/lib/api";
+import { unitAdmissions, getUniversity, universityCriteria } from "@/lib/api";
 import { positivePage } from "@/lib/query.mjs";
 import { localizePath } from "@/lib/i18n.mjs";
 import {
@@ -13,9 +12,8 @@ import {
 } from "@/lib/seo-server";
 import { Notice } from "@/components/Notice";
 import { Pagination } from "@/components/Pagination";
-import { FavoriteButton } from "@/components/FavoriteButton";
 import { AdmissionsTable } from "@/components/AdmissionsTable";
-import { UniversityLogo } from "@/components/UniversityLogo";
+import { UniversityHeroCard } from "@/components/UniversityHeroCard";
 import { MetricToggle } from "@/components/MetricToggle";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
@@ -93,11 +91,17 @@ export default async function AdmissionUnitPage({
   const row =
     data?.items[0] ??
     (await unitAdmissions(Number(id), 0, undefined, "all"))?.items[0];
+  const [university, criteria] = row
+    ? await Promise.all([
+        getUniversity(row.universityId),
+        universityCriteria(row.universityId),
+      ])
+    : [null, null];
   const uName = row ? translateServerUniversity(row.universityName, locale) : "";
   const mName = row ? translateServerText(row.recruitmentUnitName, locale) : translateServerText("모집단위 입시결과", locale);
   const unitHref = localizePath(`/admissions/unit/${id}/`, locale);
   return (
-    <>
+    <div className="university-profile">
       {row && (
         <>
           <StructuredData
@@ -147,65 +151,54 @@ export default async function AdmissionUnitPage({
           />
         </>
       )}
-      <p className="breadcrumb">
-        <Link href={localizePath("/", locale)}>{translateServerText("입결 찾기", locale)}</Link>
-        <span>/</span>
-        {row && (
-          <Link href={localizePath(`/admissions/university/${row.universityId}/`, locale)}>
-            {uName}
-          </Link>
-        )}
-        <span>/</span>{translateServerText("학과 입시결과", locale)}
-      </p>
-      <section
-        className="university-detail-hero admissions-detail-heading"
-        data-ga-view="admission_view"
-        data-ga-param-university={row?.universityName ?? ""}
-        data-ga-param-year={year ?? "all"}
-      >
-        {row && (
-          <UniversityLogo
-            id={row.universityId}
-            name={uName}
-            size="large"
-          />
-        )}
-        <div>
-          <p className="eyebrow">MAJOR RESULTS</p>
-          <h1>{mName}</h1>
-          <p>
-            {uName} · {translateServerText("전형별 모집인원, 경쟁률과 공개된 입결 지표", locale)}
-          </p>
-        </div>
-      </section>
-      <DisplayAd />
-      <div className="admission-controls">
-        <MetricToggle
-          href={unitHref}
-          params={{ year }}
-          publicOnly={metrics !== "all"}
+      {row ? (
+        <UniversityHeroCard
+          id={row.universityId}
+          rawUniversityName={row.universityName}
+          localizedName={uName}
+          logoPath={university?.logoPath}
+          region={university?.region}
+          establishmentType={university?.establishmentType}
+          universityType={university?.universityType}
+          homepageUrl={university?.homepageUrl}
+          admissionsUrl={criteria?.admissionsUrl}
+          activeTab="unit"
+          unitId={Number(id)}
+          unitTitle={mName}
           locale={locale}
+          memberEnabled={process.env.MEMBER_FRONTEND_ENABLED === "true"}
+          gaView="admission_view"
+          gaYear={year ?? "all"}
         />
-        <form method="get">
-          <input type="hidden" name="metrics" value={metrics} />
-          <label>
-            입결 학년도
-            <input
-              name="year"
-              type="number"
-              min="2000"
-              max="2100"
-              placeholder="전체"
-              aria-label="입결 학년도"
-              defaultValue={year ?? ""}
-            />
-          </label>
-          <button className="button">적용</button>
-        </form>
+      ) : null}
+      <div className="panel unit-filter-panel">
+        <div className="admission-controls">
+          <MetricToggle
+            href={unitHref}
+            params={{ year }}
+            publicOnly={metrics !== "all"}
+            locale={locale}
+          />
+          <form method="get" className="admission-year-filter">
+            <input type="hidden" name="metrics" value={metrics} />
+            <label>
+              {translateServerText("입결 학년도", locale)}
+              <input
+                name="year"
+                type="number"
+                min="2000"
+                max="2100"
+                placeholder={translateServerText("전체", locale)}
+                aria-label="입결 학년도"
+                defaultValue={year ?? ""}
+              />
+            </label>
+            <button className="button" type="submit">
+              {translateServerText("적용", locale)}
+            </button>
+          </form>
+        </div>
       </div>
-      {process.env.MEMBER_FRONTEND_ENABLED === "true" && (
-        <FavoriteButton unitId={Number(id)} />
-      )}
       {!data ? (
         <Notice>입시결과를 불러오지 못했어요.</Notice>
       ) : (
@@ -237,6 +230,7 @@ export default async function AdmissionUnitPage({
           {data.items.length >= 6 && <DisplayAd variant="multiplex" />}
         </>
       )}
-    </>
+      <DisplayAd />
+    </div>
   );
 }

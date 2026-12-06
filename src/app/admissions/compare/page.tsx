@@ -184,39 +184,6 @@ export default async function GradeComparisonPage({
         )}
       </section>
 
-      <div className="compare-mode-switcher">
-        <div className="compare-mode-tabs" role="tablist" aria-label="모집 시기 선택">
-          <Link
-            href={`${compareBase}?${toQuery({ mode: "jeongsi", school_type: schoolType, q, region })}`}
-            className={`compare-mode-tab ${isJeongsi ? "active" : ""}`}
-          >
-            <strong>정시 수능 매칭</strong>
-            <small>백분위 · 가/나/다군</small>
-          </Link>
-          <Link
-            href={`${compareBase}?${toQuery({ mode: "susi", school_type: schoolType, track, q, region })}`}
-            className={`compare-mode-tab ${!isJeongsi ? "active" : ""}`}
-          >
-            <strong>수시 내신 매칭</strong>
-            <small>9등급제 교과·종합</small>
-          </Link>
-        </div>
-        <div className="compare-school-tabs" aria-label="대학 유형 선택">
-          <Link
-            href={`${compareBase}?${toQuery({ mode, school_type: "university", grade: valid ? grade : undefined, q, region })}`}
-            className={`chip ${schoolType === "university" ? "active" : ""}`}
-          >
-            4년제 대학
-          </Link>
-          <Link
-            href={`${compareBase}?${toQuery({ mode, school_type: "college", grade: valid ? grade : undefined, q, region })}`}
-            className={`chip ${schoolType === "college" ? "active" : ""}`}
-          >
-            전문대
-          </Link>
-        </div>
-      </div>
-
       <form
         method="get"
         action={`${compareBase}#comparison-results`}
@@ -224,10 +191,50 @@ export default async function GradeComparisonPage({
         data-ga-search-field="q"
         className="comparison-builder"
       >
+        <div className="compare-builder-head">
+          <div className="compare-mode-seg" role="tablist" aria-label="모집 시기 선택">
+            <Link
+              href={`${compareBase}?${toQuery({ mode: "jeongsi", school_type: schoolType, q, region })}`}
+              className={`compare-mode-pill ${isJeongsi ? "active" : ""}`}
+              aria-current={isJeongsi ? "page" : undefined}
+            >
+              <strong>정시 수능 매칭</strong>
+              <span>백분위 · 가/나/다군</span>
+            </Link>
+            <Link
+              href={`${compareBase}?${toQuery({ mode: "susi", school_type: schoolType, track, q, region })}`}
+              className={`compare-mode-pill ${!isJeongsi ? "active" : ""}`}
+              aria-current={!isJeongsi ? "page" : undefined}
+            >
+              <strong>수시 내신 매칭</strong>
+              <span>9등급제 교과·종합</span>
+            </Link>
+          </div>
+          <div className="compare-school-seg" aria-label="대학 유형 선택">
+            <Link
+              href={`${compareBase}?${toQuery({ mode, school_type: "university", grade: valid ? grade : undefined, q, region })}`}
+              className={`compare-school-pill ${schoolType === "university" ? "active" : ""}`}
+              aria-current={schoolType === "university" ? "true" : undefined}
+            >
+              4년제 대학
+            </Link>
+            <Link
+              href={`${compareBase}?${toQuery({ mode, school_type: "college", grade: valid ? grade : undefined, q, region })}`}
+              className={`compare-school-pill ${schoolType === "college" ? "active" : ""}`}
+              aria-current={schoolType === "college" ? "true" : undefined}
+            >
+              전문대
+            </Link>
+          </div>
+        </div>
+
         <input type="hidden" name="mode" value={mode} />
         <input type="hidden" name="school_type" value={schoolType} />
         {year && <input type="hidden" name="year" value={year} />}
-        <div className="compare-main-fields">
+        {!isJeongsi && schoolType === "college" && (
+          <input type="hidden" name="track" value="student" />
+        )}
+        <div className={`compare-main-fields ${!isJeongsi && schoolType === "college" ? "two-col" : ""}`}>
           <label htmlFor="grade">
             {isJeongsi ? "수능 평균 백분위 (0~100)" : "내신 평균등급 (1.0~9.0)"}
             <input
@@ -260,9 +267,7 @@ export default async function GradeComparisonPage({
                 <option value="holistic">학생부종합</option>
               </select>
             </label>
-          ) : (
-            <input type="hidden" name="track" value="student" />
-          )}
+          ) : null}
           <button className="button primary" type="submit">
             <Icon name="search" size={17} />
             학과 찾아보기
