@@ -172,11 +172,6 @@ export default async function HomePage({
                 {term}
               </Link>
             ))}
-            {process.env.AI_FRONTEND_ENABLED === "true" && (
-              <Link className="ai-search-chip" href="/ai/">
-                ✨ AI 질문으로 찾기
-              </Link>
-            )}
           </div>
         </div>
         <aside className="grade-card">

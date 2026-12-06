@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { NAV_COPY, localizePath, stripLocalePrefix } from "@/lib/i18n.mjs";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
-export function Navigation({ ai: _ai, member, locale = "ko" }: { ai: boolean; member: boolean; locale?: "ko" | "en" | "ja" | "zh" }) {
+export function Navigation({ ai, member, locale = "ko" }: { ai: boolean; member: boolean; locale?: "ko" | "en" | "ja" | "zh" }) {
   const pathname = usePathname();
   const copy = NAV_COPY[locale] ?? NAV_COPY.ko;
   const [profile, setProfile] = useState<{ username: string; admin: boolean } | null>(null);
@@ -80,7 +80,8 @@ export function Navigation({ ai: _ai, member, locale = "ko" }: { ai: boolean; me
     { baseHref: "/admissions/compare/", href: localizePath("/admissions/compare/", locale), label: copy.compare },
     { baseHref: "/universities/", href: localizePath("/universities/", locale), label: copy.universities },
     { baseHref: "/rankings/", href: localizePath("/rankings/", locale), label: copy.rankings },
-    { baseHref: "/vs/", href: localizePath("/vs/", locale), label: copy.vs },
+    ...(ai ? [{ baseHref: "/ai/", href: "/ai/", label: copy.ai }] : []),
+    { baseHref: "/vs/", href: "/vs/", label: copy.vs },
   ];
 
   return (
