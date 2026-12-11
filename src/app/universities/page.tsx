@@ -140,6 +140,19 @@ export default async function UniversitiesPage({
             </Link>
           ))}
         </div>
+        <div className="foundation-entry-strip">
+          <div>
+            <span className="foundation-entry-tag">SPECIAL LIST</span>
+            <strong>{t("대기업 · 의료 · 공기업 재단 대학교 모아보기")}</strong>
+            <p>{t("삼성·두산·포스코·한진·HD현대·LG 등 32개 주요 재단 대학의 취업률·장학금·등록금 비교")}</p>
+          </div>
+          <Link
+            className="button soft-blue"
+            href={localizePath("/universities/foundations/", locale)}
+          >
+            {t("기업 재단 대학 보기")} →
+          </Link>
+        </div>
       </section>
       <DisplayAd />
       {data === null ? (

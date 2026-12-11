@@ -42,6 +42,26 @@ async function buildSitemap(): Promise<MetadataRoute.Sitemap> {
   }> = await response.json();
 
   const entries: MetadataRoute.Sitemap = [];
+  const staticPaths: Array<{ path: string; changeFrequency: "daily" | "weekly"; priority: number }> = [
+    { path: "/universities/foundations/", changeFrequency: "weekly", priority: 0.8 },
+  ];
+  for (const item of staticPaths) {
+    const languages = buildSitemapLanguages(item.path);
+    entries.push({
+      url: SITE_ORIGIN + item.path,
+      changeFrequency: item.changeFrequency,
+      priority: item.priority,
+      alternates: { languages },
+    });
+    for (const lang of ["en", "ja", "zh"] as const) {
+      entries.push({
+        url: `${SITE_ORIGIN}${localizePath(item.path, lang)}`,
+        changeFrequency: item.changeFrequency,
+        priority: 0.7,
+        alternates: { languages },
+      });
+    }
+  }
   for (const item of urls) {
     const lastModified = item.lastModified ? sitemapDate(item.lastModified) : undefined;
     const localized = shouldEmitLocalizedSitemapEntries(item.path);

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { localizePath, type SiteLocale } from "@/lib/i18n.mjs";
 import { translateServerText } from "@/lib/seo-server";
 import { regularDegreeBadge } from "@/lib/currency";
+import { findFoundationByUniversityId } from "@/lib/foundations";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { Icon } from "@/components/Icon";
@@ -95,6 +96,7 @@ export function UniversityHeroCard({
   const cleanAdmissions = safeHttp(admissionsUrl);
   const showAdmissionsBtn = Boolean(cleanAdmissions && cleanAdmissions !== cleanHomepage);
   const degreeBadge = regularDegreeBadge(universityType, locale);
+  const foundation = findFoundationByUniversityId(id);
 
   const metaParts = [
     region ? t(region) : t("지역 미상"),
@@ -159,6 +161,17 @@ export function UniversityHeroCard({
                 metaParts.join(" · ")
               )}
             </p>
+            {foundation && (
+              <Link
+                href={localizePath("/universities/foundations/", locale)}
+                className={`univ-foundation-pill cat-${foundation.category}`}
+              >
+                <span className="univ-foundation-sponsor">{foundation.sponsor}</span>
+                <span>{foundation.foundationName}</span>
+                {foundation.independent && <em>({t("독립 운영")})</em>}
+                <span aria-hidden="true">→</span>
+              </Link>
+            )}
             {degreeBadge && <p className="intl-degree-badge">{degreeBadge}</p>}
           </div>
 
