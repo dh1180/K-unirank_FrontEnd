@@ -5,7 +5,7 @@ import {
   FOUNDATION_UNIVERSITIES,
   type FoundationCategory,
 } from "@/lib/foundations";
-import { dataRanking } from "@/lib/rankings";
+import { universityOverview } from "@/lib/api";
 import {
   getRequestLocale,
   localizedPageMetadata,
@@ -87,12 +87,10 @@ export default async function UniversityFoundationsPage({
 }: {
   searchParams: Promise<Search>;
 }) {
-  const [params, locale, empData, schData, tuiData] = await Promise.all([
+  const [params, locale, overviews] = await Promise.all([
     searchParams,
     getRequestLocale(),
-    dataRanking("employment-rate", { size: 500 }),
-    dataRanking("scholarship-per-student", { size: 500 }),
-    dataRanking("average-tuition", { size: 500 }),
+    Promise.all(FOUNDATION_UNIVERSITIES.map((entry) => universityOverview(entry.universityId))),
   ]);
 
   const rawCat = params.category ?? "all";
@@ -103,18 +101,20 @@ export default async function UniversityFoundationsPage({
   const activeKind: "all" | "4년제" | "전문대" =
     params.kind === "four" ? "4년제" : params.kind === "college" ? "전문대" : "all";
 
-  const empMap = new Map<number, { value: number; logoPath: string | null }>();
-  for (const item of empData?.items ?? []) {
-    empMap.set(item.universityId, { value: item.value, logoPath: item.logoPath });
-  }
-  const schMap = new Map<number, { value: number; logoPath: string | null }>();
-  for (const item of schData?.items ?? []) {
-    schMap.set(item.universityId, { value: item.value, logoPath: item.logoPath });
-  }
-  const tuiMap = new Map<number, { value: number; logoPath: string | null }>();
-  for (const item of tuiData?.items ?? []) {
-    tuiMap.set(item.universityId, { value: item.value, logoPath: item.logoPath });
-  }
+  type MetricMap = Map<string, { value: number; year: number }>;
+  const metricsByUniv = new Map<number, MetricMap>();
+  let latestYear: number | null = null;
+  FOUNDATION_UNIVERSITIES.forEach((entry, idx) => {
+    const ov = overviews[idx];
+    const mMap: MetricMap = new Map();
+    for (const ind of ov?.indicators ?? []) {
+      mMap.set(ind.slug, { value: ind.value, year: ind.year });
+      if (latestYear == null || ind.year > latestYear) {
+        latestYear = ind.year;
+      }
+    }
+    metricsByUniv.set(entry.universityId, mMap);
+  });
 
   const filtered = FOUNDATION_UNIVERSITIES.filter((entry) => {
     if (activeCategory !== "all" && entry.category !== activeCategory) return false;
@@ -233,7 +233,7 @@ export default async function UniversityFoundationsPage({
         </nav>
         <span className="muted foundation-metric-year">
           {t("대학알리미 최신 공시지표 연동")}
-          {empData?.selectedYear ? ` · ${empData.selectedYear}` : ""}
+          {latestYear ? ` · ${latestYear}` : ""}
         </span>
       </div>
 
@@ -241,10 +241,10 @@ export default async function UniversityFoundationsPage({
 
       <div className="foundation-grid">
         {filtered.map((entry) => {
-          const emp = empMap.get(entry.universityId);
-          const sch = schMap.get(entry.universityId);
-          const tui = tuiMap.get(entry.universityId);
-          const logoPath = emp?.logoPath ?? sch?.logoPath ?? tui?.logoPath ?? null;
+          const mMap = metricsByUniv.get(entry.universityId);
+          const emp = mMap?.get("employment-rate");
+          const sch = mMap?.get("scholarship-per-student");
+          const tui = mMap?.get("average-tuition");
           const localizedName = translateServerUniversity(entry.universityName, locale);
           const schFx = sch ? formatForeignReference(sch.value, locale) : null;
           const tuiFx = tui ? formatForeignReference(tui.value, locale) : null;
@@ -268,7 +268,6 @@ export default async function UniversityFoundationsPage({
                 <UniversityLogo
                   id={entry.universityId}
                   name={localizedName}
-                  logoPath={logoPath}
                 />
                 <div className="foundation-card-title">
                   <h2>
