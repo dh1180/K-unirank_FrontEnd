@@ -82,14 +82,53 @@ export function AdmissionsTable({
   const countUnit = locale === "en" ? "" : locale === "ja" ? "名" : locale === "zh" ? "人" : "명";
   const formatYear = (y: number) =>
     locale === "en" ? `AY ${y}` : locale === "ja" ? `${y}年度` : locale === "zh" ? `${y}学年` : `${y}학년도`;
-  const phaseLabel = (phase: string) => {
+  const phaseInfo = (phase: string, rawGroup?: string | null) => {
+    const g = (rawGroup ?? "").trim();
+    if (g.includes("수시1차") || g.includes("수시 1차")) {
+      return {
+        label: locale === "en" ? "Susi 1st" : locale === "ja" ? "随時1次" : locale === "zh" ? "随时1批" : "수시 1차",
+        tone: "purple",
+      };
+    }
+    if (g.includes("수시2차") || g.includes("수시 2차")) {
+      return {
+        label: locale === "en" ? "Susi 2nd" : locale === "ja" ? "随時2次" : locale === "zh" ? "随时2批" : "수시 2차",
+        tone: "susi2",
+      };
+    }
     if (phase === "SUSI") {
-      return locale === "en" ? "Susi" : locale === "ja" ? "随時" : locale === "zh" ? "随时" : "수시";
+      return {
+        label: locale === "en" ? "Susi" : locale === "ja" ? "随時" : locale === "zh" ? "随时" : "수시",
+        tone: "purple",
+      };
     }
     if (phase === "JEONGSI") {
-      return locale === "en" ? "Jeongsi" : locale === "ja" ? "定時" : locale === "zh" ? "定时" : "정시";
+      const gun = g.includes("가군") ? "가군" : g.includes("나군") ? "나군" : g.includes("다군") ? "다군" : "";
+      if (gun) {
+        return {
+          label:
+            locale === "ko"
+              ? `정시 ${gun}`
+              : `${locale === "en" ? "Jeongsi" : locale === "ja" ? "定時" : "定时"} ${t(gun)}`,
+          tone: "neutral",
+        };
+      }
+      return {
+        label: locale === "en" ? "Jeongsi" : locale === "ja" ? "定時" : locale === "zh" ? "定时" : "정시",
+        tone: "neutral",
+      };
     }
-    return phase;
+    return { label: phase, tone: "neutral" };
+  };
+  const dayNightLabel = (rawGroup?: string | null) => {
+    const g = (rawGroup ?? "").trim();
+    if (g.includes("야간")) {
+      return locale === "en" ? "Evening" : locale === "ja" ? "夜間" : locale === "zh" ? "夜间" : "야간";
+    }
+    if (g.includes("주간")) {
+      return locale === "en" ? "Day" : locale === "ja" ? "昼間" : locale === "zh" ? "日间" : "주간";
+    }
+    return "";
   };
   return (
     <div className="table-scroll">
@@ -119,9 +158,11 @@ export function AdmissionsTable({
           {items.map((row) => {
             const univName = translateServerUniversity(row.universityName, locale);
             const majorName = t(row.recruitmentUnitName);
-            const selCategory = t(row.selectionCategory);
-            const selName = t(row.selectionName);
-            const phaseText = phaseLabel(row.phase);
+            const selCategory = row.selectionCategory ? t(row.selectionCategory) : "";
+            const selName = row.selectionName ? t(row.selectionName) : "";
+            const shiftLabel = dayNightLabel(row.recruitmentGroup);
+            const pInfo = phaseInfo(row.phase, row.recruitmentGroup);
+            const subMeta = [selCategory, selName, shiftLabel].filter(Boolean).join(" · ");
             return (
               <tr key={row.id}>
                 <td className="university-cell" data-label={t("대학")}>
@@ -142,10 +183,8 @@ export function AdmissionsTable({
                   </Link>
                 </td>
                 <td className="phase-cell" data-label={t("모집 구분")}>
-                  <span
-                    className={`badge ${row.phase === "SUSI" ? "purple" : "neutral"}`}
-                  >
-                    {phaseText}
+                  <span className={`badge ${pInfo.tone}`}>
+                    {pInfo.label}
                   </span>
                   <small>{formatYear(row.admissionYear)}</small>
                 </td>
@@ -159,9 +198,7 @@ export function AdmissionsTable({
                   >
                     {majorName}
                   </Link>
-                  <small>
-                    {selCategory} · {selName}
-                  </small>
+                  {subMeta && <small>{subMeta}</small>}
                 </td>
                 <td className="count-cell" data-label={t("모집인원")}>
                   <span className="stat-value">
@@ -209,7 +246,7 @@ export function AdmissionsTable({
                     <summary>{t("상세 보기")}</summary>
                     <div>
                       <p>
-                        {formatYear(row.admissionYear)} · {selCategory} · {selName}
+                        {[formatYear(row.admissionYear), pInfo.label, subMeta].filter(Boolean).join(" · ")}
                       </p>
                       <dl>
                         {row.metrics

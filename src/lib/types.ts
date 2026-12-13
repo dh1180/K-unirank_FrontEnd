@@ -119,6 +119,7 @@ export type AdmissionResult = {
   phase: string;
   selectionCategory: string;
   selectionName: string;
+  recruitmentGroup?: string | null;
   sourceType: string;
   sourceUrl: string;
   recruitmentCount: number | null;
