@@ -4,6 +4,7 @@ import { DisplayAd } from "@/components/DisplayAd";
 import Link from "next/link";
 import { searchAdmissions, listUniversities } from "@/lib/api";
 import { positivePage, toQuery } from "@/lib/query.mjs";
+import { HomeGradeForm } from "@/components/HomeGradeForm";
 import { Icon } from "@/components/Icon";
 import { AdmissionsTable } from "@/components/AdmissionsTable";
 import { Pagination } from "@/components/Pagination";
@@ -130,26 +131,25 @@ export default async function HomePage({
         }}
       />
       <ExploreTabs active="admissions" />
-      <section className="discovery-hero">
-        <div className="discovery-copy">
-          <p className="eyebrow">
+      <section className="campus-hero">
+        <div className="campus-intro">
+          <p className="campus-year">
             <span className="status-dot" />
-            대학 선택을 위한 데이터 가이드
+            {data?.selectedYear ?? "최신"}학년도 공개 입시결과
           </p>
           <h1>
             궁금한 대학부터,
             <br />
             <em>나에게 맞는 학과까지.</em>
           </h1>
-          <p className="hero-description">
-            대학·학과별 입결을 찾고, 내 점수와 비교해 보세요.
-            <br />
-            공개된 입시 결과와 원문 출처를 한곳에 모았어요.
+          <p className="campus-stats">
+            <span><b>{universities?.totalCount.toLocaleString("ko-KR") ?? "—"}</b>개 대학 정보</span>
+            <span><b>{totals?.totalCount.toLocaleString("ko-KR") ?? "—"}</b>건의 입시결과</span>
           </p>
           <form
             data-ga-submit="home_admission_search"
             data-ga-search-field="q"
-            className="hero-search"
+            className="campus-search"
             action="/#explore"
             method="get"
           >
@@ -159,13 +159,14 @@ export default async function HomePage({
               name="q"
               aria-label="대학·학과·전형 검색"
               placeholder="대학명, 학과명, 전형명으로 검색"
+              key={q}
               defaultValue={q}
             />
             <button type="submit">
-              입결 검색 <Icon name="arrow" size={17} />
+              입결 검색
             </button>
           </form>
-          <div className="suggestions">
+          <div className="campus-terms">
             <span>이렇게 찾아보세요</span>
             {["컴퓨터", "간호", "기계", "경영"].map((term) => (
               <Link key={term} href={`/?q=${encodeURIComponent(term)}#explore`}>
@@ -174,91 +175,26 @@ export default async function HomePage({
             ))}
           </div>
         </div>
-        <aside className="grade-card">
-          <div className="grade-card-top">
-            <span>MY GRADE</span>
-            <span className="badge neutral">4년제 수시</span>
-          </div>
-          <span className="grade-icon">
-            <Icon name="chart" size={23} />
-          </span>
-          <h2>
-            내 점수에 가까운
-            <br />
-            학과를 찾아볼까요?
-          </h2>
-          <p>내신과 공개된 등급컷을 비교해요.</p>
-          <form
-            data-ga-submit="home_grade_compare"
-            action="/admissions/compare/"
-            method="get"
-          >
-            <div className="grade-inputs">
-              <label>
-                내 평균등급
-                <input
-                  name="grade"
-                  aria-label="내 평균등급"
-                  type="number"
-                  min="1"
-                  max="9"
-                  step="0.01"
-                  required
-                  placeholder="예: 3.50"
-                />
-              </label>
-              <label>
-                전형
-                <select name="track" aria-label="전형">
-                  <option value="student">학생부교과</option>
-                  <option value="holistic">학생부종합</option>
-                </select>
-              </label>
-            </div>
-            <button className="button dark" type="submit">
-              내 점수로 학과 찾기 <Icon name="arrow" size={18} />
-            </button>
-          </form>
-          <div className="grade-presets" aria-label="빠른 등급 선택">
-            {["2.0", "2.5", "3.0", "3.5", "4.0"].map((g) => (
-              <Link
-                key={g}
-                href={`/admissions/compare/?grade=${g}&track=student#comparison-results`}
-              >
-                {`${g}등급`}
-              </Link>
-            ))}
-          </div>
-          <small>9등급제 내신 기준 · 과거 입결과의 단순 비교</small>
-        </aside>
       </section>
-      <div className="coverage-bar">
-        <span>
-          <span className="status-dot" />
-          {data?.selectedYear ?? "최신"}학년도 공개 입시결과
-        </span>
-        <span>
-          <b>{universities?.totalCount.toLocaleString("ko-KR") ?? "—"}</b>개
-          대학 정보
-        </span>
-        <span>
-          <b>{totals?.totalCount.toLocaleString("ko-KR") ?? "—"}</b>건의
-          입시결과
-        </span>
-        <small>어디가 · 전문대학포털 · 대학 입학처</small>
-      </div>
-      <section className="quick-bento-grid" aria-label="주요 기능 바로가기">
-        <Link href="/admissions/compare/" className="quick-bento-card tone-indigo">
+      <aside className="campus-match">
+        <div className="match-copy">
+          <span className="match-icon"><Icon name="chart" size={23} /></span>
+          <div>
+            <h2>내 점수와 입결 비교</h2>
+            <p>4년제 수시 · 9등급제 내신 기준</p>
+            <small>과거 입결과의 단순 비교</small>
+          </div>
+        </div>
+        <HomeGradeForm />
+      </aside>
+      <section className="quick-bento-grid campus-links" aria-label="주요 기능 바로가기">
+        <Link href="/universities/" className="quick-bento-card tone-indigo">
           <span className="quick-bento-icon" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="12" r="9" />
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
-            </svg>
+            <Icon name="book" />
           </span>
           <div>
-            <strong>내 점수로 학과 찾기</strong>
-            <p>내신 등급과 50%·70% 컷을 시각화로 바로 비교</p>
+            <strong>대학 둘러보기</strong>
+            <p>대학 정보와 학과별 입결</p>
           </div>
         </Link>
         <Link href="/ai/" className="quick-bento-card tone-violet">
@@ -269,7 +205,7 @@ export default async function HomePage({
           </span>
           <div>
             <strong>AI 입결 질문</strong>
-            <p>대학군·학과·모집요강까지 자연어로 빠르게 탐색</p>
+            <p>모집요강과 입결 질문하기</p>
           </div>
         </Link>
         <Link href="/rankings/" className="quick-bento-card tone-emerald">
@@ -280,7 +216,7 @@ export default async function HomePage({
           </span>
           <div>
             <strong>대학 입결·공시 순위</strong>
-            <p>입결·선호도·취업률·등록금 7종 지표 비교</p>
+            <p>취업률·등록금 등 지표 비교</p>
           </div>
         </Link>
         <Link href="/vs/" className="quick-bento-card tone-sky">
@@ -291,7 +227,7 @@ export default async function HomePage({
           </span>
           <div>
             <strong>대학 VS 투표</strong>
-            <p>두 대학 중 선호 선택하고 나만의 TOP10 만들기</p>
+            <p>나만의 TOP 10 만들기</p>
           </div>
         </Link>
       </section>
@@ -306,7 +242,7 @@ export default async function HomePage({
           <div>
             <p className="eyebrow">01 / EXPLORE</p>
             <h2>대학·학과 입결 찾기</h2>
-            <p>궁금한 대학과 학과를 검색하고, 조건을 좁혀보세요.</p>
+            <p>어디가 · 전문대학포털 · 대학 입학처</p>
           </div>
           <Link className="text-link" href="/universities/">
             대학 둘러보기 <Icon name="arrow" size={17} />
@@ -325,6 +261,7 @@ export default async function HomePage({
               name="q"
               aria-label="입결 검색어"
               placeholder="대학, 학과, 전형 검색"
+              key={q}
               defaultValue={q}
             />
             {Object.entries({ kind, phase, track, metrics }).map(

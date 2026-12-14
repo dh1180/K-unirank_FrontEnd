@@ -11,7 +11,8 @@ import {
   pagePolicy,
 } from "@/lib/site-policy.mjs";
 import "./globals.css";
-import { Navigation } from "@/components/Navigation";
+import "./campus.css";
+import { Navigation, MobileDock } from "@/components/Navigation";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { SideRailAds } from "@/components/SideRailAds";
 import { AsyncNavigationEnhancer } from "@/components/AsyncNavigationEnhancer";
@@ -43,7 +44,7 @@ const pretendard = localFont({
 });
 
 export const dynamic = "force-dynamic";
-export const viewport: Viewport = { themeColor: "#3182F6" };
+export const viewport: Viewport = { themeColor: "#2455ED" };
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
@@ -175,7 +176,7 @@ export default async function RootLayout({
         <header className="site-header">
           <div className="shell header-inner">
             <Link className="brand" href={locale === "ko" ? "/" : `/${locale}/`} aria-label="K-unirank">
-              <span className="brand-mark">K</span>K-unirank
+              <span className="brand-mark" aria-hidden="true" />K-unirank
             </Link>
             <Navigation
               ai={process.env.AI_FRONTEND_ENABLED === "true"}
@@ -188,12 +189,13 @@ export default async function RootLayout({
           <main className="main-content">{children}</main>
           <SideRailAds locale={locale} isMainlandChina={isMainlandChina} />
         </div>
+        <MobileDock locale={locale} />
         <ScrollToTopButton />
         <footer className="footer">
           <div className="shell footer-inner">
             <div>
               <Link className="brand" href={locale === "ko" ? "/" : `/${locale}/`}>
-                <span className="brand-mark small">K</span>K-unirank
+                <span className="brand-mark small" aria-hidden="true" />K-unirank
               </Link>
               <p>{copy.footerTagline}</p>
               <div className="footer-lang-wrap">
