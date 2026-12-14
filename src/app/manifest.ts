@@ -13,17 +13,17 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "ko",
     icons: [
       {
-        src: "/brand/k-unirank.png",
+        src: "/brand/k-unirank.png?v=3",
         sizes: "512x512",
         type: "image/png",
       },
       {
-        src: "/brand/k-unirank.svg",
+        src: "/brand/k-unirank.svg?v=3",
         sizes: "any",
         type: "image/svg+xml",
       },
       {
-        src: "/apple-touch-icon.png",
+        src: "/apple-touch-icon.png?v=3",
         sizes: "180x180",
         type: "image/png",
       },

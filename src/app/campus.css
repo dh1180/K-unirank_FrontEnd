@@ -21,7 +21,7 @@ h1, h2, h3 { letter-spacing: -.04em; }
   width: 34px;
   height: 34px;
   border-radius: 0;
-  background: url('/brand/k-unirank.svg?v=2') center / contain no-repeat;
+  background: url('/brand/k-unirank.svg?v=3') center / contain no-repeat;
   box-shadow: none;
 }
 .brand .brand-mark.small { width: 28px; height: 28px; }

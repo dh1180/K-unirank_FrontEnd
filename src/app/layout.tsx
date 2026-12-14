@@ -81,12 +81,12 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     icons: {
       icon: [
-        { url: "/brand/k-unirank.svg", type: "image/svg+xml" },
-        { url: "/favicon.ico", sizes: "any" },
-        { url: "/brand/k-unirank.png", type: "image/png", sizes: "512x512" },
+        { url: "/brand/k-unirank.svg?v=3", type: "image/svg+xml" },
+        { url: "/favicon.ico?v=3", type: "image/x-icon", sizes: "16x16 32x32 48x48 64x64 256x256" },
+        { url: "/brand/k-unirank.png?v=3", type: "image/png", sizes: "512x512" },
       ],
-      shortcut: "/favicon.ico",
-      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+      shortcut: "/favicon.ico?v=3",
+      apple: [{ url: "/apple-touch-icon.png?v=3", sizes: "180x180", type: "image/png" }],
     },
     openGraph: pageMetadata("2026 대학 입결 검색 · 수시 등급컷·정시 백분위", "2026 전국 363개 대학·학과별 공개 입시결과와 대학 순위를 비교하세요.", path).openGraph,
     twitter: pageMetadata("2026 대학 입결 검색 · 수시 등급컷·정시 백분위", "2026 전국 363개 대학·학과별 공개 입시결과와 대학 순위를 비교하세요.", path).twitter,
