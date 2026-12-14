@@ -16,6 +16,7 @@ export function AnalyticsEvents() {
   const lastView = useRef("");
   useEffect(() => {
     if (!productionHost(location.hostname)) return;
+    if (navigator.webdriver || /HeadlessChrome/i.test(navigator.userAgent || "")) return;
     const key = path + "?" + query;
     if (lastView.current === key) return;
     const previous = lastView.current;
@@ -59,6 +60,7 @@ export function AnalyticsEvents() {
   }, [path, query]);
   useEffect(() => {
     if (!productionHost(location.hostname)) return;
+    if (navigator.webdriver || /HeadlessChrome/i.test(navigator.userAgent || "")) return;
     function parameters(element: HTMLElement) {
       return Object.fromEntries(
         Object.entries(element.dataset)
