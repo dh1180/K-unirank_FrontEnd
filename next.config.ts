@@ -38,11 +38,6 @@ const nextConfig: NextConfig = {
         destination: "https://k-unirank.com/:path*",
         permanent: true,
       },
-      {
-        source: "/favicon.ico",
-        destination: "/brand/k-unirank.png",
-        permanent: true,
-      },
       { source: "/admissions", destination: "/", permanent: true },
       { source: "/ranking/overall", destination: "/ranking/", permanent: true },
       { source: "/vs/overall", destination: "/vs/", permanent: true },
