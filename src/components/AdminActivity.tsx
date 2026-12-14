@@ -21,7 +21,7 @@ const n = (v: number) => v.toLocaleString("ko-KR");
 export function AdminActivity({days}: {days: AdminOverview["activity"]}) {
   const [metric, setMetric] = useState<Metric>("votes");
   const [date, setDate] = useState("");
-  const rows = days.map(day => {
+  const rows = [...days].sort((a,b) => a.day.localeCompare(b.day)).map(day => {
     const primary = Number(day[metric] ?? 0);
     const skipped = metric === "votes" ? Number(day.skips ?? 0) : 0;
     return {day: day.day, primary, skipped, total: primary + skipped};
@@ -34,7 +34,7 @@ export function AdminActivity({days}: {days: AdminOverview["activity"]}) {
     : preferences[metric] + " " + n(r.primary) + unit;
   return <section className="panel ops-activity">
     <div className="admin-section-heading">
-      <h2>최근 7일 활동</h2>
+      <h2>최근 7일 {preferences[metric]}</h2>
       <div className="ops-mode" role="group" aria-label="활동 지표">
         {(Object.keys(preferences) as Metric[]).map(key =>
           <button key={key} aria-pressed={metric === key} onClick={() => setMetric(key)}>{preferences[key]}</button>)}

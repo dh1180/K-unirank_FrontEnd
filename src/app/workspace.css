@@ -413,3 +413,32 @@
   .ops-board .admin-top-schools li { grid-template-columns: 25px minmax(0,1fr) auto; }
   .ops-board .admin-top-schools .university-logo { display: none; }
 }
+
+/* Member history and side-by-side comparisons */
+.member-space .space-title h1 { font-size: clamp(22px, 3vw, 28px); }
+.member-space .help { color: var(--muted); margin-top: 10px; line-height: 1.6; }
+.space-totals, .space-picker > [role=group] { display: flex; gap: 9px; flex-wrap: wrap; margin: 20px 0; }
+.space-totals span, .space-picker label, .history-pick, .history-skip {
+  padding: 10px 14px; font-size: 14px; font-weight: 650; border-radius: 11px; background: #f1f5fa; color: #425979;
+}
+.space-totals span { flex: 1; }
+.space-totals b { color: var(--blue); font-size: 21px; margin-left: 8px; }
+.history-pick, .space-picker label:has(:checked) { color: var(--blue); background: var(--pale); }
+.history-pick, .history-skip { width: fit-content; }
+.space-picker label { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; }
+.space-picker input { width: 19px; height: 19px; margin: 0; accent-color: var(--blue); }
+.space-picker label:has(:disabled) { opacity: .62; cursor: default; }
+.space-picker strong { font-size: 14px; margin-right: auto; }
+.member-space .favorite-comparison-grid { margin: 20px 0; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); }
+.member-space .favorite-comparison-grid article { padding: 19px; border: var(--edge); border-radius: 16px; min-width: 0; }
+.member-space .favorite-comparison-grid h3 { margin: 12px 0 0; }
+.space-cut { margin-top: 14px; background: #f3f7ff; border-radius: 12px; padding: 13px; font-size: 14px; }
+.space-cut dl { margin: 0; }
+.space-cut dl div { display: flex; gap: 7px; justify-content: space-between; margin-top: 8px; }
+.space-cut dd { color: var(--blue); font-weight: 750; margin: 0; }
+@media (max-width: 520px) {
+  .space-totals { gap: 6px; }
+  .space-totals span { padding: 12px 6px; font-size: 12px; text-align: center; }
+  .space-totals b { display: block; margin: 4px 0 0; font-size: 18px; }
+  .space-picker .space-actions > :last-child { width: 100%; }
+}
