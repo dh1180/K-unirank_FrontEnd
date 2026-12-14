@@ -158,7 +158,7 @@ export default async function HomePage({
             <input
               name="q"
               aria-label="대학·학과·전형 검색"
-              placeholder="대학명, 학과명, 전형명으로 검색"
+              placeholder="대학·학과·전형 검색"
               key={q}
               defaultValue={q}
             />
@@ -181,8 +181,8 @@ export default async function HomePage({
           <span className="match-icon"><Icon name="chart" size={23} /></span>
           <div>
             <h2>내 점수와 입결 비교</h2>
-            <p>4년제 수시 · 9등급제 내신 기준</p>
-            <small>과거 입결과의 단순 비교</small>
+            <p>4년제 수시 · 9등급제 내신</p>
+            <small>과거 입결 비교</small>
           </div>
         </div>
         <HomeGradeForm />
