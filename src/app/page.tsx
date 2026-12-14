@@ -4,6 +4,7 @@ import { DisplayAd } from "@/components/DisplayAd";
 import Link from "next/link";
 import { searchAdmissions, listUniversities } from "@/lib/api";
 import { positivePage, toQuery } from "@/lib/query.mjs";
+import { HomeGradeForm } from "@/components/HomeGradeForm";
 import { Icon } from "@/components/Icon";
 import { AdmissionsTable } from "@/components/AdmissionsTable";
 import { Pagination } from "@/components/Pagination";
@@ -184,47 +185,7 @@ export default async function HomePage({
             <small>과거 입결과의 단순 비교</small>
           </div>
         </div>
-        <form
-          data-ga-submit="home_grade_compare"
-          action="/admissions/compare/#comparison-results"
-          method="get"
-        >
-          <div className="match-fields">
-            <label>
-              내 평균등급
-              <input
-                name="grade"
-                aria-label="내 평균등급"
-                type="number"
-                min="1"
-                max="9"
-                step="0.01"
-                required
-                placeholder="예: 3.50"
-              />
-            </label>
-            <label>
-              전형
-              <select name="track" aria-label="전형">
-                <option value="student">학생부교과</option>
-                <option value="holistic">학생부종합</option>
-              </select>
-            </label>
-          </div>
-          <button className="button dark" type="submit">
-            내 점수로 학과 찾기 <Icon name="arrow" size={18} />
-          </button>
-          <div className="match-presets" aria-label="빠른 등급 선택">
-            {["2.0", "2.5", "3.0", "3.5", "4.0"].map((g) => (
-              <Link
-                key={g}
-                href={`/admissions/compare/?grade=${g}&track=student#comparison-results`}
-              >
-                {`${g}등급`}
-              </Link>
-            ))}
-          </div>
-        </form>
+        <HomeGradeForm />
       </aside>
       <section className="quick-bento-grid campus-links" aria-label="주요 기능 바로가기">
         <Link href="/universities/" className="quick-bento-card tone-indigo">
