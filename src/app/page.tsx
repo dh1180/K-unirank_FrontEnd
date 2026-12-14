@@ -187,50 +187,6 @@ export default async function HomePage({
         </div>
         <HomeGradeForm />
       </aside>
-      <section className="quick-bento-grid campus-links" aria-label="주요 기능 바로가기">
-        <Link href="/universities/" className="quick-bento-card tone-indigo">
-          <span className="quick-bento-icon" aria-hidden="true">
-            <Icon name="book" />
-          </span>
-          <div>
-            <strong>대학 둘러보기</strong>
-            <p>대학 정보와 학과별 입결</p>
-          </div>
-        </Link>
-        <Link href="/ai/" className="quick-bento-card tone-violet">
-          <span className="quick-bento-icon" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" />
-            </svg>
-          </span>
-          <div>
-            <strong>AI 입결 질문</strong>
-            <p>모집요강과 입결 질문하기</p>
-          </div>
-        </Link>
-        <Link href="/rankings/" className="quick-bento-card tone-emerald">
-          <span className="quick-bento-icon" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4 20h16M7 20v-7M12 20V8M17 20v-11" />
-            </svg>
-          </span>
-          <div>
-            <strong>대학 입결·공시 순위</strong>
-            <p>취업률·등록금 등 지표 비교</p>
-          </div>
-        </Link>
-        <Link href="/vs/" className="quick-bento-card tone-sky">
-          <span className="quick-bento-icon" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M8 7h12m0 0l-4-4m4 4l-4 4M16 17H4m0 0l4 4m-4-4l4-4" />
-            </svg>
-          </span>
-          <div>
-            <strong>대학 VS 투표</strong>
-            <p>나만의 TOP 10 만들기</p>
-          </div>
-        </Link>
-      </section>
       <DisplayAd />
       <section
         className="explorer"
