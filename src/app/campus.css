@@ -51,14 +51,14 @@ h1, h2, h3 { letter-spacing: -.04em; }
   .header-inner { gap: 8px; }
 }
 .main-content { padding-top: 26px; }
-.campus-dock { display: none; }
+.campus-dock, .main-content .section-tabs { display: none; }
 
 /* The right half of the skyline is kept clear of the search controls. */
 .campus-hero {
   border-radius: 24px;
   padding: 37px 4.5% 32px;
   background:
-    linear-gradient(90deg, #eaf3ff 0%, #eaf3ff 36%, #eaf3ff00 64%),
+    linear-gradient(90deg, #eaf3ff 0%, #eaf3ff 41%, #eaf3ff00 64%),
     url('/brand/campus.svg') right bottom / 59% auto no-repeat,
     linear-gradient(155deg, #eaf3ff 20%, #aad9ff 82%);
   box-shadow: inset 0 0 0 1px #325fb50b;
@@ -239,6 +239,7 @@ h1, h2, h3 { letter-spacing: -.04em; }
   color: var(--brand-dark);
   background: #dfeaff;
 }
+.explorer-search input[name="q"], .directory-search input[name="q"] { background: transparent; box-shadow: none; }
 .explorer-search:focus-within, .directory-search:focus-within { border-color: var(--brand); }
 .admissions-table thead th { color: #455974; background: #edf3fb; }
 .admissions-table, .compare-result-score, .rank-rating, .podium-card { font-variant-numeric: tabular-nums; }
@@ -296,7 +297,7 @@ h1, h2, h3 { letter-spacing: -.04em; }
     padding: 22px 18px 16px;
     border-radius: 18px;
     background:
-      linear-gradient(0deg, #eaf3ff 16%, #eaf3ff00 42%),
+      linear-gradient(180deg, #eaf3ff00 125px, #eaf3ff 190px),
       linear-gradient(90deg, #eaf3ff 26%, #eaf3ff00 72%),
       url('/brand/campus.svg') right top / auto 190px no-repeat,
       linear-gradient(125deg, #eaf3ff 20%, #aedaff);
@@ -322,7 +323,7 @@ h1, h2, h3 { letter-spacing: -.04em; }
   .match-icon { display: grid; width: 38px; height: 38px; border-radius: 12px; }
   .match-copy { gap: 10px; }
   .match-copy h2 { font-size: 17px; }
-  .match-copy p, .match-copy small { display: inline; font-size: 12px; }
+  .match-copy p, .match-copy small { display: inline; font-size: 12px; letter-spacing: -.02em; }
   .match-copy small::before { content: " · "; }
   .campus-match form { grid-template-columns: minmax(0, 1fr); }
   .match-presets { grid-row: 2; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
@@ -342,7 +343,6 @@ h1, h2, h3 { letter-spacing: -.04em; }
   .header-account a { padding-inline: 5px; }
   .header-account a[href="/login/"] { padding-inline: 10px; }
   .header-account a[href="/mypage/"]:has(~ a[href="/login/"]) { display: none; }
-  .section-tabs { display: none; }
   html { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
   body:has(.campus-dock) { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
   .scroll-top-fab { bottom: calc(80px + env(safe-area-inset-bottom)); }
@@ -379,9 +379,9 @@ h1, h2, h3 { letter-spacing: -.04em; }
 @media (max-width: 540px) {
   .campus-hero {
     background:
-      linear-gradient(0deg, #eaf3ff 20%, #eaf3ff00 46%),
-      linear-gradient(90deg, #eaf3ff 41%, #eaf3ff00 76%),
-      url('/brand/campus.svg') right -19px top 15px / 59% auto no-repeat,
+      linear-gradient(180deg, #eaf3ff00 88px, #eaf3ff 134px),
+      linear-gradient(90deg, #eaf3ff 47%, #eaf3ff00 77%),
+      url('/brand/campus.svg') right -24px top 8px / auto clamp(126px, 34vw, 154px) no-repeat,
       linear-gradient(140deg, #eaf3ff 20%, #aedaff);
   }
   .campus-terms span { display: none; }
@@ -396,6 +396,7 @@ h1, h2, h3 { letter-spacing: -.04em; }
   .match-icon { display: none; }
   .match-presets a { font-size: 11px; }
   .campus-search > svg { display: none; }
+  .campus-hero { background-position: center, center, right -32px top 6px, center; }
   .campus-links .quick-bento-card { padding-inline: 7px; gap: 5px; }
   .campus-links .quick-bento-icon { width: 26px; height: 28px; }
   .campus-links .quick-bento-card strong { font-size: 12px; }
