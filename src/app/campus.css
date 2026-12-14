@@ -198,11 +198,6 @@ h1, h2, h3 { letter-spacing: -.04em; }
   font-weight: 620;
   font-size: 13px;
 }
-.campus-links .quick-bento-card { align-items: center; border-radius: 16px; border-color: var(--line); }
-.campus-links .quick-bento-card:hover { border-color: #9cb8fd; transform: translateY(-2px); }
-.campus-links .quick-bento-card strong { font-size: 15px; }
-.campus-links .quick-bento-card p { font-size: 12px; letter-spacing: -.02em; }
-.campus-links .tone-sky .quick-bento-icon { color: #c75119; background: #fff0e6; }
 
 /* Search, comparison, directory and rankings */
 .side-rail-column { padding-top: 26px; }
@@ -329,10 +324,6 @@ h1, h2, h3 { letter-spacing: -.04em; }
   .match-presets { grid-row: 2; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
   .match-presets a { padding: 9px 0; font-size: 12px; text-align: center; }
   .match-fields :is(input, select) { height: 42px; }
-  .campus-links .quick-bento-card { flex-direction: row; padding: 13px 10px; gap: 7px; border-radius: 14px; }
-  .campus-links .quick-bento-icon { width: 32px; height: 32px; border-radius: 10px; }
-  .campus-links .quick-bento-card strong { font-size: 13px; letter-spacing: -.03em; margin: 0; }
-  .campus-links .quick-bento-card p { display: none; }
   .admissions-table tbody tr { border-color: var(--line); box-shadow: var(--card-shadow); }
   .admissions-table .metrics-cell { background: #eef4ff; }
   .comparison-intro { gap: 12px; flex-wrap: wrap; }
@@ -397,11 +388,7 @@ h1, h2, h3 { letter-spacing: -.04em; }
   .match-presets a { font-size: 11px; }
   .campus-search > svg { display: none; }
   .campus-hero { background-position: center, center, right -32px top 6px, center; }
-  .campus-links .quick-bento-card { padding-inline: 7px; gap: 5px; }
-  .campus-links .quick-bento-icon { width: 26px; height: 28px; }
-  .campus-links .quick-bento-card strong { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .campus-links a, .vote-panel .vs-choice, .campus-dock a { transition: none; }
-  .campus-links .quick-bento-card:hover { transform: none; }
+  .vote-panel .vs-choice, .campus-dock a { transition: none; }
 }
