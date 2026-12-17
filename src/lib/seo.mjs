@@ -6,7 +6,7 @@ import {
   stripLocalePrefix,
 } from "./i18n.mjs";
 
-const OG_IMAGE_URL = `${SITE_ORIGIN}/og-k-unirank.png?v=20261202`;
+const OG_IMAGE_URL = `${SITE_ORIGIN}/og-k-unirank.png?v=20261218`;
 
 export function buildHreflangAlternates(path) {
   const basePath = stripLocalePrefix(path);
