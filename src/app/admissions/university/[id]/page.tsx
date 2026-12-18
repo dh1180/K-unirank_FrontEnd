@@ -11,6 +11,7 @@ import {
   translateServerUniversity,
 } from "@/lib/seo-server";
 import { classifyCampus, getCampusOptions } from "@/lib/campus-filter.mjs";
+import { paginateCampus } from "@/lib/campus-pagination.mjs";
 import { AdmissionCriteriaCard } from "@/components/AdmissionCriteriaCard";
 import { InternationalAdmissionsCard } from "@/components/InternationalAdmissionsCard";
 import { UniversityHeroCard } from "@/components/UniversityHeroCard";
@@ -125,33 +126,13 @@ export default async function UniversityAdmissionsPage({
     { q, phase, track },
   );
   if (campus && data && university?.name) {
-    // Load up to 400 rows (pages 0..19) when campus filter is active, then filter & paginate cleanly.
-    const extraPages = Math.min(10, Math.max(0, Math.ceil(data.totalCount / 20) - 1));
-    let combined = [...data.items];
-    if (extraPages > 0) {
-      const rest = await Promise.all(
-        Array.from({ length: extraPages }, (_, idx) =>
-          universityAdmissions(Number(id), idx + 1, year, metrics, { q, phase, track }),
-        ),
-      );
-      for (const r of rest) {
-        if (r?.items) combined = combined.concat(r.items);
-      }
-    }
-    const filtered = combined.filter(
-      (item) => classifyCampus(university.name, item.recruitmentUnitName) === campus,
-    );
-    const size = 20;
-    const start = page * size;
-    data = {
-      ...data,
-      items: filtered.slice(start, start + size),
+    const universityName = university.name;
+    data = await paginateCampus(
+      data,
+      (nextPage) => universityAdmissions(Number(id), nextPage, year, metrics, { q, phase, track }),
+      (item) => classifyCampus(universityName, item.recruitmentUnitName) === campus,
       page,
-      size,
-      totalCount: filtered.length,
-      totalPages: Math.max(1, Math.ceil(filtered.length / size)),
-      hasNext: start + size < filtered.length,
-    };
+    );
   }
   const yearSet = new Set<number>([2026]);
   for (const item of data?.items ?? []) {
