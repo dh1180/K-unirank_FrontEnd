@@ -5,14 +5,14 @@ import { LANDING_COPY, LOCALE_META, localizePath } from "@/lib/i18n.mjs";
 import { translateUniversityName } from "@/lib/i18n-universities.mjs";
 import { translateText } from "@/lib/i18n-phrases.mjs";
 import { pageMetadata } from "@/lib/seo.mjs";
-import { positivePage, toQuery } from "@/lib/query.mjs";
+import { positivePage } from "@/lib/query.mjs";
 import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 import { Icon } from "@/components/Icon";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { StructuredData } from "@/components/StructuredData";
 import { DisplayAd } from "@/components/DisplayAd";
 import { AdmissionsTable } from "@/components/AdmissionsTable";
-import { MetricToggle } from "@/components/MetricToggle";
+import { AdmissionTools } from "@/components/AdmissionTools";
 import { Pagination } from "@/components/Pagination";
 import { Notice } from "@/components/Notice";
 
@@ -73,45 +73,15 @@ export async function LocalizedLanding({
   const kind = first(params.kind);
   const phase = first(params.phase);
   const track = first(params.track);
-  const metrics = first(params.metrics) === "all" ? "all" : "available";
+  const metrics = first(params.metrics) === "all" ? "all" : "public";
   const page = positivePage(first(params.page));
   const filters = { q, kind, phase, track, metrics };
   const basePath = `/${lang}/`;
-  const queryHref = (path: string, p: Record<string, string>) => {
-    const qs = toQuery(p);
-    return qs ? `${path}?${qs}` : path;
-  };
-
   const [data, totals, universities] = await Promise.all([
     searchAdmissions({ ...filters, page, size: 20 }),
     searchAdmissions({ metrics: "all", size: 1 }),
     listUniversities("", 0),
   ]);
-
-  function chips(
-    label: string,
-    key: keyof typeof filters,
-    options: [string, string][],
-  ) {
-    return (
-      <div className="filter-chip-row">
-        <span>{label}</span>
-        <div>
-          {options.map(([value, text]) => (
-            <Link
-              key={value || "all"}
-              scroll={false}
-              className={`chip ${filters[key] === value ? "active" : ""}`}
-              href={queryHref(basePath, { ...filters, [key]: value, page: "" })}
-              aria-current={filters[key] === value ? "true" : undefined}
-            >
-              {text}
-            </Link>
-          ))}
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="intl-landing">
@@ -153,57 +123,24 @@ export async function LocalizedLanding({
           })),
         }}
       />
-      <section className="discovery-hero intl-hero">
-        <div className="discovery-copy">
-          <p className="eyebrow">
-            <span className="status-dot" />
-            {copy.eyebrow}
+      <section className="ku-hero ku-international" aria-labelledby="ku-title">
+        <div className="ku-intro">
+          <p className="ku-edition">
+            <strong>{data?.selectedYear}</strong>
+            <span>{universities?.totalCount.toLocaleString("en-US") ?? "—"} {copy.statsUnis}</span>
+            <span>{totals?.totalCount.toLocaleString("en-US") ?? "—"} {copy.statsResults}</span>
           </p>
-          <h1>
-            {copy.heroTitle}
-            <br />
-            <em>{copy.heroEm}</em>
-          </h1>
-          <p className="hero-description">{copy.heroDesc}</p>
-          <form className="hero-search" action={`${basePath}#explore`} method="get">
-            <Icon name="search" />
-            <input
-              name="q"
-              aria-label={copy.searchButton}
-              placeholder={copy.searchPlaceholder}
-              defaultValue={q}
-            />
-            <button type="submit">
-              {copy.searchButton} <Icon name="arrow" size={17} />
-            </button>
+          <h1 id="ku-title">{copy.heroTitle} <em>{copy.heroEm}</em></h1>
+          <form role="search" className="ku-search" action={basePath + "#explore"} method="get"
+            data-ga-submit="home_admission_search" data-ga-search-field="q">
+            {Object.entries({ kind, phase, track, metrics }).map(([name, value]) =>
+              <input key={name} type="hidden" name={name} value={value} />
+            )}
+            <Icon name="search" size={23} />
+            <input type="search" name="q" aria-label={copy.searchButton} placeholder={copy.searchPlaceholder}
+              key={q} defaultValue={q} />
+            <button type="submit">{translateText("검색", lang)}</button>
           </form>
-        </div>
-        <aside className="grade-card intl-stats-card">
-          <div className="intl-stat-item">
-            <span>{copy.statsUnis}</span>
-            <strong>{universities?.totalCount.toLocaleString("en-US") ?? "360+"}</strong>
-          </div>
-          <div className="intl-stat-item">
-            <span>{copy.statsResults}</span>
-            <strong>{totals?.totalCount.toLocaleString("en-US") ?? "54,000+"}</strong>
-          </div>
-          <small>{copy.statsSource}</small>
-        </aside>
-      </section>
-
-      <DisplayAd />
-
-      <section className="intl-section">
-        <h2>{copy.quickTitle}</h2>
-        <div className="quick-bento-grid">
-          {copy.quickLinks.map((item) => (
-            <Link key={item.href} href={localizePath(item.href, lang)} className="quick-bento-card">
-              <div>
-                <strong>{item.title}</strong>
-                <p>{item.desc}</p>
-              </div>
-            </Link>
-          ))}
         </div>
       </section>
 
@@ -213,82 +150,11 @@ export async function LocalizedLanding({
         data-ga-view="admission_overview_view"
         data-ga-param-year={data?.selectedYear ?? ""}
       >
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">01 / EXPLORE</p>
-            <h2>{translateText("대학·학과 입결 찾기", lang)}</h2>
-            <p>{translateText("궁금한 대학과 학과를 검색하고, 조건을 좁혀보세요.", lang)}</p>
-          </div>
-          <Link className="text-link" href={localizePath("/universities/", lang)}>
-            {translateText("대학 둘러보기", lang)} <Icon name="arrow" size={17} />
-          </Link>
-        </div>
-        <div className="explorer-panel">
-          <form
-            data-ga-submit="home_admission_search"
-            data-ga-search-field="q"
-            data-async-scroll="false"
-            className="explorer-search"
-            action={`${basePath}#explore`}
-          >
-            <Icon name="search" />
-            <input
-              name="q"
-              aria-label={translateText("입결 검색어", lang)}
-              placeholder={translateText("대학, 학과, 전형 검색", lang)}
-              defaultValue={q}
-            />
-            {Object.entries({ kind, phase, track, metrics }).map(
-              ([key, value]) => (
-                <input key={key} type="hidden" name={key} value={value} />
-              ),
-            )}
-            <button className="button primary">{translateText("검색", lang)}</button>
-          </form>
-          <div className="filter-groups">
-            {chips(translateText("대학 유형", lang), "kind", [
-              ["", translateText("전체", lang)],
-              ["four", translateText("4년제", lang)],
-              ["college", translateText("전문대", lang)],
-            ])}
-            {chips(translateText("모집 구분", lang), "phase", [
-              ["", translateText("전체", lang)],
-              ["SUSI", translateText("수시", lang)],
-              ["JEONGSI", translateText("정시", lang)],
-            ])}
-            {chips(translateText("전형 유형", lang), "track", [
-              ["", translateText("전체", lang)],
-              ["student", translateText("학생부교과", lang)],
-              ["holistic", translateText("학생부종합", lang)],
-              ["csat", translateText("수능", lang)],
-              ["essay", translateText("논술", lang)],
-              ["practical", translateText("실기", lang)],
-            ])}
-          </div>
-        </div>
-        <div className="admission-controls">
-          <MetricToggle
-            href={basePath}
-            params={filters}
-            publicOnly={metrics !== "all"}
-            locale={lang}
-          />
-        </div>
-        <div className="result-toolbar" id="results">
-          <p>
-            <b>{data?.totalCount.toLocaleString("en-US") ?? "—"}</b>{" "}
-            <span>
-              {metrics === "all"
-                ? translateText("전체 입시결과", lang)
-                : translateText("입결 지표 공개", lang)}
-            </span>
-          </p>
-          <Link scroll={false} href={basePath}>{translateText("조건 초기화 ↻", lang)}</Link>
-        </div>
+        <AdmissionTools filters={filters} total={data?.totalCount} path={basePath} locale={lang} />
         {data ? (
           data.items.length ? (
             <>
-              <AdmissionsTable items={data.items} locale={lang} />
+              <AdmissionsTable items={data.items} locale={lang} showAll={metrics === "all"} />
               <Pagination
                 href={basePath}
                 params={filters}
@@ -321,6 +187,8 @@ export async function LocalizedLanding({
 
       <section className="intl-section">
         <h2>{copy.guideHeading}</h2>
+        <p className="ku-guide-text">{copy.heroDesc}</p>
+        <p className="ku-guide-text">{copy.statsSource}</p>
         <div className="intl-guide-grid">
           {copy.guideCards.map((card) => (
             <article key={card.title} className="panel intl-guide-card">
@@ -334,7 +202,6 @@ export async function LocalizedLanding({
       <section className="discover-universities">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">02 / UNIVERSITIES</p>
             <h2>{copy.featuredTitle}</h2>
           </div>
           <Link className="text-link" href={localizePath("/universities/", lang)}>
@@ -348,13 +215,14 @@ export async function LocalizedLanding({
               className="home-school"
               href={localizePath(`/universities/${u.id}/`, lang)}
             >
-              <UniversityLogo id={u.id} name={translateUniversityName(u.name, lang)} logoPath={u.logoPath} eager />
+              <UniversityLogo id={u.id} name={translateUniversityName(u.name, lang)} logoPath={u.logoPath} />
               <strong>{translateUniversityName(u.name, lang)}</strong>
               <small>{translateText(u.region ?? "", lang)}</small>
             </Link>
           ))}
         </div>
       </section>
+      <DisplayAd />
     </div>
   );
 }

@@ -152,7 +152,6 @@ export default async function RankingPage({
           </Link>
         </div>
       </div>
-      <DisplayAd />
       <div className="ranking-notice">
         <span className="status-dot" />
         정시 백분위·수시 교과·이공계특성화 입결 기반 다중 시드에 동일 티어 라이벌 VS 투표 전적을 반영한 Glicko-2 순위입니다.
@@ -174,16 +173,13 @@ export default async function RankingPage({
                 href={localizePath(`/universities/${item.university_id}/`, locale)}
                 key={item.university_id}
               >
-                <span className="podium-rank">
-                  0{item.rank}{" "}
-                  <span>{item.rank === 1 ? "TOP CHOICE" : "MOST LOVED"}</span>
-                </span>
+                <span className="podium-rank">{item.rank}</span>
                 <UniversityLogo
                   id={item.university_id}
-                  name={item.name}
+                  name={translateServerUniversity(item.name, locale)}
                   size="large"
                 />
-                <h2>{item.name}</h2>
+                <h2>{translateServerUniversity(item.name, locale)}</h2>
                 <p>
                   <b>
                     {item.rating.toLocaleString("ko-KR", {
@@ -198,6 +194,7 @@ export default async function RankingPage({
               </Link>
             ))}
           </div>
+          <DisplayAd />
           <section className="ranking-panel">
             <div className="ranking-table-heading">
               <h2>

@@ -5,6 +5,7 @@ import { DisplayAd } from "@/components/DisplayAd";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import { listUniversities, universityRegions } from "@/lib/api";
 import { positivePage, toQuery } from "@/lib/query.mjs";
@@ -98,10 +99,12 @@ export default async function UniversitiesPage({
           <h1>{t("전국 대학 찾기")}</h1>
           <p>{t("궁금한 대학의 정보와 학과별 입시결과를 한눈에.")}</p>
         </div>
-        <div className="heading-stamp">
-          <Icon name="book" size={30} />
-          <span>{t("나의 다음 캠퍼스")}</span>
-        </div>
+        <Link
+          className="button soft-blue directory-foundations"
+          href={localizePath("/universities/foundations/", locale)}
+        >
+          {t("기업 재단 대학 보기")} <Icon name="arrow" size={16} />
+        </Link>
       </section>
       <section className="explorer-panel univ-directory-panel" aria-label={t("대학 검색 및 지역 필터")}>
         <form
@@ -140,21 +143,7 @@ export default async function UniversitiesPage({
             </Link>
           ))}
         </div>
-        <div className="foundation-entry-strip">
-          <div>
-            <span className="foundation-entry-tag">SPECIAL LIST</span>
-            <strong>{t("대기업 · 의료 · 공기업 재단 대학교 모아보기")}</strong>
-            <p>{t("삼성·두산·포스코·한진·HD현대·LG 등 32개 주요 재단 대학의 취업률·장학금·등록금 비교")}</p>
-          </div>
-          <Link
-            className="button soft-blue"
-            href={localizePath("/universities/foundations/", locale)}
-          >
-            {t("기업 재단 대학 보기")} →
-          </Link>
-        </div>
       </section>
-      <DisplayAd />
       {/^경찰대(학)?$/.test(q) && (
         <Notice>경찰대학은 별도 전형을 운영합니다. 2026학년도 최종 합격자는 일반 44명, 농어촌 3명, 한마음무궁화 3명입니다.{" "}
           <a className="text-link" href="https://www.police.ac.kr/" target="_blank" rel="noreferrer">경찰대학 입학 안내 ↗</a>
@@ -189,34 +178,36 @@ export default async function UniversitiesPage({
             </div>
           ) : (
             <div className="school-grid">
-              {data.items.map((item) => {
+              {data.items.map((item, index) => {
                 const uName = translateServerUniversity(item.name, locale);
                 return (
-                  <Link
-                    className="school-card"
-                    data-ga-event="university_open"
-                    data-ga-param-university={item.name}
-                    data-ga-param-region={item.region ?? ""}
-                    key={item.id}
-                    href={localizePath(`/universities/${item.id}/`, locale)}
-                  >
-                    <UniversityLogo
-                      id={item.id}
-                      name={uName}
-                      logoPath={item.logoPath}
-                    />
-                    <div className="school-card-content">
-                      <h2>{uName}</h2>
-                      <p>
-                        <Icon name="pin" size={14} />
-                        {t(item.region ?? "지역 정보 없음")}
-                      </p>
-                      <span>{t("대학 정보 · 입시결과")}</span>
-                    </div>
-                    <span className="school-arrow">
-                      <Icon name="arrow" size={18} />
-                    </span>
-                  </Link>
+                  <Fragment key={item.id}>
+                    <Link
+                      className="school-card"
+                      data-ga-event="university_open"
+                      data-ga-param-university={item.name}
+                      data-ga-param-region={item.region ?? ""}
+                      title={t("대학 정보 · 입시결과")}
+                      href={localizePath(`/universities/${item.id}/`, locale)}
+                    >
+                      <UniversityLogo
+                        id={item.id}
+                        name={uName}
+                        logoPath={item.logoPath}
+                      />
+                      <div className="school-card-content">
+                        <h2>{uName}</h2>
+                        <p>
+                          <Icon name="pin" size={14} />
+                          {t(item.region ?? "지역 정보 없음")}
+                        </p>
+                      </div>
+                      <span className="school-arrow">
+                        <Icon name="arrow" size={18} />
+                      </span>
+                    </Link>
+                    {index === 11 && data.items.length > 12 && <DisplayAd />}
+                  </Fragment>
                 );
               })}
             </div>
@@ -228,7 +219,7 @@ export default async function UniversitiesPage({
             params={{ q, region }}
             locale={locale}
           />
-          {data.items.length >= 12 && <DisplayAd />}
+          <DisplayAd />
         </>
       )}
     </>

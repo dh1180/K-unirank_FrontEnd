@@ -4,12 +4,11 @@ import { DisplayAd } from "@/components/DisplayAd";
 import Link from "next/link";
 import { searchAdmissions, listUniversities } from "@/lib/api";
 import { positivePage, toQuery } from "@/lib/query.mjs";
-import { HomeGradeForm } from "@/components/HomeGradeForm";
 import { Icon } from "@/components/Icon";
 import { AdmissionsTable } from "@/components/AdmissionsTable";
 import { Pagination } from "@/components/Pagination";
 import { UniversityLogo } from "@/components/UniversityLogo";
-import { MetricToggle } from "@/components/MetricToggle";
+import { AdmissionTools } from "@/components/AdmissionTools";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 
@@ -48,30 +47,6 @@ export default async function HomePage({
         metrics==="public" ? searchAdmissions({...filters,metrics:"all",page:0,size:1}) : null,
         q.trim() ? listUniversities(q,0) : null,
       ]) : [null,null];
-  function chips(
-    label: string,
-    key: "kind" | "phase" | "track",
-    options: [string, string][],
-  ) {
-    return (
-      <div className="filter-chip-row">
-        <span>{label}</span>
-        <div>
-          {options.map(([value, text]) => (
-            <Link
-              key={value}
-              scroll={false}
-              className={`chip ${filters[key] === value ? "active" : ""}`}
-              href={`/?${toQuery({ ...filters, [key]: value })}`}
-              aria-current={filters[key] === value ? "true" : undefined}
-            >
-              {text}
-            </Link>
-          ))}
-        </div>
-      </div>
-    );
-  }
   return (
     <>
       <StructuredData
@@ -136,139 +111,39 @@ export default async function HomePage({
         }}
       />
       <ExploreTabs active="admissions" />
-      <section className="campus-hero">
-        <div className="campus-intro">
-          <p className="campus-year">
-            <span className="status-dot" />
-            {data?.selectedYear ?? "최신"}학년도 공개 입시결과
+      <section className="ku-hero" aria-labelledby="ku-title">
+        <div className="ku-intro">
+          <p className="ku-edition">
+            <strong>{data?.selectedYear ? data.selectedYear + "학년도" : "입시결과"}</strong>
+            <span>전국 {universities?.totalCount.toLocaleString("ko-KR") ?? "—"}개 대학</span>
+            <span>입결 {totals?.totalCount.toLocaleString("ko-KR") ?? "—"}건</span>
           </p>
-          <h1>
-            궁금한 대학부터,
-            <br />
-            <em>나에게 맞는 학과까지.</em>
-          </h1>
-          <p className="campus-stats">
-            <span><b>{universities?.totalCount.toLocaleString("ko-KR") ?? "—"}</b>개 대학 정보</span>
-            <span><b>{totals?.totalCount.toLocaleString("ko-KR") ?? "—"}</b>건의 입시결과</span>
-          </p>
-          <form
-            data-ga-submit="home_admission_search"
-            data-ga-search-field="q"
-            className="campus-search"
-            action="/#explore"
-            method="get"
-          >
-            <input type="hidden" name="metrics" value={metrics} />
-            <Icon name="search" />
-            <input
-              name="q"
-              aria-label="대학·학과·전형 검색"
-              placeholder="대학·학과·전형 검색"
-              key={q}
-              defaultValue={q}
-            />
-            <button type="submit">
-              입결 검색
-            </button>
+          <h1 id="ku-title">대학·학과 <em>입결 찾기</em></h1>
+          <form role="search" data-ga-submit="home_admission_search" data-ga-search-field="q"
+            className="ku-search" action="/#explore" method="get">
+            {Object.entries({ kind, phase, track, metrics }).map(([name, value]) =>
+              <input key={name} type="hidden" name={name} value={value} />
+            )}
+            <Icon name="search" size={23} />
+            <input type="search" name="q" aria-label="대학·학과·전형 검색" maxLength={100}
+              placeholder="대학명, 학과명, 전형을 검색해 보세요" key={q} defaultValue={q} />
+            <button type="submit">검색</button>
           </form>
-          <div className="campus-terms">
-            <span>이렇게 찾아보세요</span>
-            {["컴퓨터", "간호", "기계", "경영"].map((term) => (
-              <Link key={term} href={`/?q=${encodeURIComponent(term)}#explore`}>
-                {term}
-              </Link>
+          <div className="ku-terms">
+            <span>추천 검색어</span>
+            {["컴퓨터공학", "간호학", "경영학", "기계공학", "의예과"].map((term) => (
+              <Link key={term} href={"/?" + toQuery({ ...filters, q: term }) + "#explore"}>{term}</Link>
             ))}
           </div>
         </div>
       </section>
-      <aside className="campus-match">
-        <div className="match-copy">
-          <span className="match-icon"><Icon name="chart" size={23} /></span>
-          <div>
-            <h2>내 점수와 입결 비교</h2>
-            <p>4년제 수시 · 9등급제 내신</p>
-            <small>과거 입결 비교</small>
-          </div>
-        </div>
-        <HomeGradeForm />
-      </aside>
-      <DisplayAd />
       <section
         className="explorer"
         id="explore"
         data-ga-view="admission_overview_view"
         data-ga-param-year={data?.selectedYear ?? ""}
       >
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">01 / EXPLORE</p>
-            <h2>대학·학과 입결 찾기</h2>
-            <p>어디가 · 전문대학포털 · 대학 입학처</p>
-          </div>
-          <Link className="text-link" href="/universities/">
-            대학 둘러보기 <Icon name="arrow" size={17} />
-          </Link>
-        </div>
-        <div className="explorer-panel">
-          <form
-            data-ga-submit="home_admission_search"
-            data-ga-search-field="q"
-            data-async-scroll="false"
-            className="explorer-search"
-            action="/#explore"
-          >
-            <Icon name="search" />
-            <input
-              name="q"
-              aria-label="입결 검색어"
-              placeholder="대학, 학과, 전형 검색"
-              key={q}
-              defaultValue={q}
-            />
-            {Object.entries({ kind, phase, track, metrics }).map(
-              ([key, value]) => (
-                <input key={key} type="hidden" name={key} value={value} />
-              ),
-            )}
-            <button className="button primary">검색</button>
-          </form>
-          <div className="filter-groups">
-            {chips("대학 유형", "kind", [
-              ["", "전체"],
-              ["four", "4년제"],
-              ["college", "전문대"],
-            ])}
-            {chips("모집 구분", "phase", [
-              ["", "전체"],
-              ["SUSI", "수시"],
-              ["JEONGSI", "정시"],
-            ])}
-            {chips("전형 유형", "track", [
-              ["", "전체"],
-              ["student", "학생부교과"],
-              ["holistic", "학생부종합"],
-              ["csat", "수능"],
-              ["essay", "논술"],
-              ["practical", "실기"],
-            ])}
-          </div>
-        </div>
-        <div className="admission-controls">
-          <MetricToggle
-            href="/"
-            params={filters}
-            publicOnly={metrics !== "all"}
-          />
-        </div>
-        <div className="result-toolbar" id="results">
-          <p>
-            <b>{data?.totalCount.toLocaleString("ko-KR") ?? "—"}</b>건{" "}
-            <span>
-              {metrics === "all" ? "전체 입시결과" : "입결 지표 공개"}
-            </span>
-          </p>
-          <Link scroll={false} href="/">조건 초기화 ↻</Link>
-        </div>
+        <AdmissionTools filters={filters} total={data?.totalCount} />
         {data ? (
           data.items.length ? (
             <>
@@ -303,13 +178,12 @@ export default async function HomePage({
           </div>
         )}
       </section>
-      {data && data.items.length >= 8 && <DisplayAd variant="multiplex" />}
+      <DisplayAd />
       <section className="discover-universities">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">02 / UNIVERSITIES</p>
-            <h2>궁금한 대학, 더 자세히</h2>
-            <p>대학 정보부터 학과별 입시결과까지 한 번에 확인하세요.</p>
+            <h2>대학 둘러보기</h2>
+            <p>대학별 학과와 공시 지표, 입시결과를 확인하세요.</p>
           </div>
           <Link className="text-link" href="/universities/">
             전체 대학 보기 <Icon name="arrow" size={17} />
@@ -322,13 +196,14 @@ export default async function HomePage({
               className="home-school"
               href={`/universities/${u.id}/`}
             >
-              <UniversityLogo id={u.id} name={u.name} logoPath={u.logoPath} eager />
+              <UniversityLogo id={u.id} name={u.name} logoPath={u.logoPath} />
               <strong>{u.name}</strong>
               <small>{u.region}</small>
             </Link>
           ))}
         </div>
       </section>
+      {data && data.items.length >= 8 && <DisplayAd variant="multiplex" />}
     </>
   );
 }

@@ -12,6 +12,11 @@ import {
 } from "@/lib/site-policy.mjs";
 import "./globals.css";
 import "./campus.css";
+import "./styles/admissions.css";
+import "./styles/directory.css";
+import "./styles/ranking.css";
+import "./styles/gradeai.css";
+import "./styles/accounts.css";
 import { Navigation, MobileDock } from "@/components/Navigation";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { SideRailAds } from "@/components/SideRailAds";
@@ -44,7 +49,7 @@ const pretendard = localFont({
 });
 
 export const dynamic = "force-dynamic";
-export const viewport: Viewport = { themeColor: "#2455ED" };
+export const viewport: Viewport = { themeColor: "#2455D6" };
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
@@ -173,6 +178,9 @@ export default async function RootLayout({
             }).replaceAll("<", "\\u003c"),
           }}
         />
+        <a className="ku-skip" href="#main">
+          {{ ko: "본문 바로가기", en: "Skip to content", ja: "本文へ", zh: "跳至正文" }[locale]}
+        </a>
         <header className="site-header">
           <div className="shell header-inner">
             <Link className="brand" href={locale === "ko" ? "/" : `/${locale}/`} aria-label="K-unirank">
@@ -186,7 +194,7 @@ export default async function RootLayout({
           </div>
         </header>
         <div className="page-frame">
-          <main className="main-content">{children}</main>
+          <main id="main" className="main-content">{children}</main>
           <SideRailAds locale={locale} isMainlandChina={isMainlandChina} />
         </div>
         <MobileDock locale={locale} />

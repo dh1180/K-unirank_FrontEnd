@@ -214,7 +214,6 @@ export async function DataRanking({
               </Link>
             ))}
           </div>
-          <DisplayAd />
           <div className="result-toolbar" id="results">
             <p>
               <b>{data.totalCount.toLocaleString("ko-KR")}</b>개 대학
@@ -265,26 +264,16 @@ export async function DataRanking({
                     >
                       <UniversityLogo
                         id={row.universityId}
-                        name={row.name}
+                        name={translateServerUniversity(row.name, locale)}
                         logoPath={row.logoPath}
                       />
                       <span>
                         <strong>
-                          {row.name}
+                          {translateServerUniversity(row.name, locale)}
                           {admissions && phase === "JEONGSI" && row.singleInquiry && (
                             <span
                               title="정시 일반학과 과반이 탐구 1과목만 반영"
-                              style={{
-                                marginLeft: "6px",
-                                padding: "2px 6px",
-                                borderRadius: "999px",
-                                fontSize: "11px",
-                                fontWeight: 600,
-                                background: "#eef2ff",
-                                color: "#3b5bdb",
-                                verticalAlign: "middle",
-                                whiteSpace: "nowrap",
-                              }}
+                              className="ranking-category-badge"
                             >
                               탐구 1과목
                             </span>
@@ -303,15 +292,15 @@ export async function DataRanking({
                     </span>
                     <span className="data-ranking-sample">
                       {admissions ? `${row.sampleCount}건` : `${row.year}년`}
-                      {row.rankAssessment?.held && (
-                        <details className="ranking-review">
-                          <summary>보류 근거 보기</summary>
-                          <p>{row.year}학년도 {phase === "SUSI" ? "수시 교과" : "정시 수능"} 공개 모집단위·전형 {row.rankAssessment.totalCount}개 중 선택 반영이 확인된 {row.rankAssessment.selectiveCount}개가 과반입니다. 의예·간호 등 일부 모집단위와 관계없이 대학 순위를 보류합니다.</p>
-                          <ul>{row.rankAssessment.evidence.map(rule => <li key={rule.id}>{rule.scope}: {rule.reason} <a href={rule.sourceUrl} target="_blank" rel="noopener noreferrer">공식 근거 ↗</a></li>)}</ul>
-                          <p>공개된 자료 범위의 판단이며 대학 전체 전형의 전수 검증을 뜻하지 않습니다.</p>
-                        </details>
-                      )}
                     </span>
+                    {row.rankAssessment?.held && (
+                      <details className="ranking-review">
+                        <summary>보류 근거 보기</summary>
+                        <p>{row.year}학년도 {phase === "SUSI" ? "수시 교과" : "정시 수능"} 공개 모집단위·전형 {row.rankAssessment.totalCount}개 중 선택 반영이 확인된 {row.rankAssessment.selectiveCount}개가 과반입니다. 의예·간호 등 일부 모집단위와 관계없이 대학 순위를 보류합니다.</p>
+                        <ul>{row.rankAssessment.evidence.map(rule => <li key={rule.id}>{rule.scope}: {rule.reason} <a href={rule.sourceUrl} target="_blank" rel="noopener noreferrer">공식 근거 ↗</a></li>)}</ul>
+                        <p>공개된 자료 범위의 판단이며 대학 전체 전형의 전수 검증을 뜻하지 않습니다.</p>
+                      </details>
+                    )}
                   </div>
                 );
               })}
@@ -328,7 +317,7 @@ export async function DataRanking({
             params={params}
             locale={locale}
           />
-          {data.items.length >= 12 && <DisplayAd />}
+          <DisplayAd />
           <div className="method-note">
             <strong>이 순위의 기준</strong>
             <p>
@@ -341,6 +330,7 @@ export async function DataRanking({
             {admissions && <p>공식 자료로 확인된 일부 영역·우수 과목 선택 반영이 공개 모집단위·전형 조합의 50%를 초과하면 해당 학년도·모집 구분의 대학 순위를 —로 표시합니다. 보류 대학도 입결과 상세 정보를 유지하며 숫자 순위 뒤에 이름순으로 표시합니다. 미확인 사례는 임의로 보류하지 않습니다.{phase === "JEONGSI" ? " 또한 정시 일반학과 공개 표본 중 과반이 탐구 1과목만 반영하는 대학에는 '탐구 1과목' 배지를 자동 표시합니다." : ""}</p>}
             <Link href={rankingsHref}>다른 순위 둘러보기 →</Link>
           </div>
+          {data.items.length >= 12 && <DisplayAd />}
         </>
       )}
     </>

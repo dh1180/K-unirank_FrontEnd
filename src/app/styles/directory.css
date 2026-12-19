@@ -1,0 +1,130 @@
+/* University directory */
+.directory-heading[data-ga-view="university_list_view"],
+.foundations-page .directory-heading {
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 22px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.directory-heading[data-ga-view] h1 { margin: 0 0 6px; font-size: clamp(26px,3vw,34px); }
+.directory-heading[data-ga-view] p:not(.eyebrow) { font-size: 15px; color: var(--ku-muted); }
+.directory-heading .directory-foundations { color: var(--ku-blue); background: var(--ku-tint); }
+.univ-directory-panel.explorer-panel { padding: clamp(14px,2vw,22px); border-radius: var(--ku-radius); }
+.univ-directory-panel .directory-search {
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 6px 6px 6px 14px;
+  background: #f7f9fd;
+  border: 1px solid var(--ku-line);
+  border-radius: 12px;
+}
+.univ-directory-panel .directory-search:focus-within { border-color: var(--ku-blue); box-shadow: 0 0 0 3px var(--ku-tint); }
+.univ-directory-panel .directory-search input[name="q"] { flex: 1 1 0; min-width: 0; font-size: 16px; }
+.univ-directory-panel .directory-search .button { width: auto; min-height: 42px; border-radius: 8px; }
+.univ-directory-panel .region-chips { flex-wrap: wrap; gap: 6px; padding: 0; overflow: visible; }
+.univ-directory-panel .region-chips .chip { padding: 7px 12px; font-size: 13px; }
+.school-grid { grid-template-columns: repeat(auto-fill,minmax(min(260px,100%),1fr)); gap: 12px; }
+.school-grid > .display-ad { grid-column: 1 / -1; min-width: 0; }
+.school-grid .school-card {
+  flex-flow: row nowrap;
+  align-items: center;
+  gap: 12px;
+  min-height: 90px;
+  padding: 16px;
+  border: 1px solid var(--ku-line);
+  border-radius: 13px;
+  box-shadow: none;
+  transition: border-color .15s, background-color .15s;
+}
+.school-grid .school-card:is(:hover,:focus-visible) {
+  background: #f8faff;
+  border-color: #a8c2fb;
+  transform: none;
+}
+.school-grid .school-card .university-logo { width: 46px; height: 46px; flex: 0 0 46px; padding: 4px; border: 0; box-shadow: none; }
+.school-grid .school-card h2 { margin-bottom: 3px; font-size: 16px; color: var(--ku-ink); overflow-wrap: anywhere; }
+.school-grid .school-card p { margin: 0; color: var(--ku-muted); font-size: 13px; }
+.school-grid .school-arrow { position: static; display: flex; color: #7d8da6; }
+.school-grid .school-card:is(:hover,:focus-visible) :is(h2,.school-arrow) { color: var(--ku-blue); }
+
+/* School, admission and major detail */
+.university-profile .univ-hero-shell,
+.university-profile .intl-admissions-card,
+.foundations-page .foundation-card {
+  background: white;
+  border: 1px solid var(--ku-line);
+  border-radius: var(--ku-radius);
+  box-shadow: none;
+}
+.univ-hero-shell .logo-large { border-radius: 12px; border: 0; box-shadow: none; padding: 4px; }
+.univ-hero-copy .eyebrow { display: none; }
+.univ-hero-copy h1 { color: var(--ku-ink); overflow-wrap: anywhere; }
+.univ-hero-shell .univ-hero-meta { color: var(--ku-muted); font-size: 14px; overflow-wrap: anywhere; }
+.univ-hero-shell .univ-hero-parent-link, .univ-hero-meta > svg { color: var(--ku-blue); }
+.univ-hero-copy .univ-foundation-pill { border-radius: 7px; max-width: 100%; overflow-wrap: anywhere; }
+.univ-hero-actions .button { min-height: 40px; border-radius: 9px; white-space: normal; }
+.univ-hero-actions .soft-primary { background: var(--ku-tint); color: var(--ku-blue); }
+.univ-hero-shell .univ-hero-tabs { background: #fafcff; border-top-color: var(--ku-line); }
+.univ-hero-shell .univ-hero-tab { color: var(--ku-muted); }
+.univ-hero-shell .univ-hero-tab.active { color: var(--ku-blue); border-bottom-color: currentColor; }
+.univ-hero-shell .univ-hero-tab.active .univ-tab-count { background: var(--ku-tint); color: var(--ku-blue); }
+.univ-hero-shell .univ-hero-tab:focus-visible { outline-offset: -3px; }
+.university-profile .panel :is(.criteria-head,.intl-admissions-head) h2 { margin: 0 0 5px; }
+.university-profile :is(.university-info-strip,.criteria-item,.intl-box,.criteria-pdf-strip),
+.foundations-page .foundation-metrics { background: #f5f8fc; border-radius: 10px; }
+.university-profile :is(.campus-location,.official-indicator-card,.criteria-pdf-chip) {
+  border: 1px solid var(--ku-line);
+  border-radius: 10px;
+  box-shadow: none;
+  transform: none;
+}
+.university-profile .campus-location.is-current { border-color: #c5d8ff; background: #f6f9ff; }
+.university-profile .campus-location.is-linked-school:hover,
+.university-profile .official-indicator-card:hover,
+.foundations-page .foundation-card:hover { transform: none; box-shadow: none; border-color: #b3cbff; }
+.university-profile .campus-location-link:focus-visible { outline-color: var(--ku-blue); }
+.university-profile .admission-overview-counts { background: var(--ku-tint); color: var(--ku-ink); font-variant-numeric: tabular-nums; }
+.admission-overview-counts > div { border-color: #d2e1fc; }
+.university-profile .overview-range-meter > span,
+.university-profile .admission-cta { background: var(--ku-blue); box-shadow: none; }
+.university-profile .admission-cta:hover { background: #1846bb; box-shadow: none; }
+.university-profile .official-indicator-grid { grid-template-columns: repeat(auto-fit,minmax(min(240px,100%),1fr)); gap: 12px; }
+.university-profile .official-indicator-card { display: flex; flex-direction: column; padding: 16px; }
+.official-indicator-card .indicator-card-label { display: flex; flex-wrap: wrap; }
+.official-indicator-card .indicator-title-wrap { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.official-indicator-card .indicator-card-value { margin: 12px 0; font-size: 25px; color: var(--ku-ink); }
+.official-indicator-card .indicator-card-links { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--ku-line); font-size: 12px; }
+.official-indicator-card .indicator-card-links a:first-child { color: var(--ku-blue); font-weight: 650; }
+.university-profile .unit-filter-panel .admission-controls { padding: 0; border: 0; flex-wrap: wrap; }
+.university-profile .admission-year-filter { flex-wrap: wrap; }
+.foundations-page .directory-heading > div:first-child { flex: 1 1 360px; }
+.foundations-page .foundation-card-top { flex-wrap: wrap; }
+.foundations-page .foundation-summary { flex: 1; line-height: 1.7; }
+.foundations-page .foundation-metrics { overflow-wrap: anywhere; }
+.foundation-card .foundation-metrics dt { color: var(--ku-muted); font-size: 12px; }
+
+@media (max-width: 900px) {
+  .univ-hero-shell .univ-hero-main { flex-wrap: wrap; gap: 14px; }
+  .univ-hero-shell .univ-hero-actions { flex: 1 0 100%; justify-content: flex-start; }
+  .univ-hero-actions:empty { display: none; }
+}
+@media (max-width: 600px) {
+  .univ-directory-panel .directory-search .button { padding-inline: 12px; }
+  .univ-directory-panel .directory-search .button svg { display: none; }
+  .univ-directory-panel .region-chips .chip { flex: 1 0 auto; justify-content: center; padding-inline: 10px; }
+  .school-grid { gap: 8px; }
+  .school-grid .school-card { min-height: 78px; padding: 12px 14px; }
+  .univ-hero-shell .univ-hero-tabs { gap: 0 16px; flex-wrap: wrap; align-items: stretch; }
+  .univ-hero-shell .univ-hero-tab { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .univ-hero-actions .button { flex-grow: 1; padding-inline: 9px; }
+  .university-profile .admission-overview-counts span { font-size: 12px; }
+  .university-profile .overview-cut-ranges li strong { white-space: normal; }
+  .university-profile .overview-cut-ranges p, .university-profile .overview-footnote { font-size: 12px; }
+  .foundations-page .foundation-metrics { grid-template-columns: 1fr; }
+  .foundation-metrics > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .foundation-card .foundation-metrics dd { margin: 0; text-align: right; }
+  .foundation-card .foundation-card-links .button { white-space: normal; }
+}

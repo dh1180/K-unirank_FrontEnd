@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { type FormEvent, useEffect, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import type { GradeComparison, UniversityOverview } from "@/lib/types";
 
 type Conditions = {
@@ -70,6 +70,7 @@ export function AdmissionEvidenceResults({data,reply}:{data:GradeComparison;repl
   </>;
 }
 export default function AiAdmissionsPage() {
+  const questionField=useRef<HTMLTextAreaElement>(null);
   const [question,setQuestion]=useState("");
   const [response,setResponse]=useState<AiReply|null>(null);
   const [pending,setPending]=useState(false);
@@ -96,28 +97,32 @@ export default function AiAdmissionsPage() {
     } catch(ex) {setError(ex instanceof Error?ex.message:"질문을 처리하지 못했습니다.");}
     finally {setPending(false);}
   }
-  function reset() {setResponse(null);setHistory([]);setQuestion("");setError("");setNeedsLogin(false);}
+  function reset() {setResponse(null);setHistory([]);setQuestion("");setError("");setNeedsLogin(false);questionField.current?.focus();}
   const f=response?.filters;
   return <>
-    <section className="page-header"><h1>AI 입결 검색</h1><p>대학·학과의 공개 입결을 찾고, 내신과 비교하거나 공식 모집요강을 확인해 보세요.</p></section>
-    <section className="panel">
-      <div className="ai-examples" aria-label="질문 예시">{[
-        "중앙대 컴퓨터공학과 교과 입결 알려줘","건동홍 2.3등급으로 갈만한 학과 찾아줘","경희대 중앙대 경영 교과 비교해줘","지거국 3.0등급 간호학과 찾아줘"
-      ].map(example=><button type="button" key={example} disabled={pending} onClick={()=>{reset();setQuestion(example);}}>{example}</button>)}</div>
+    <section className="page-header ai-heading"><h1>AI 입결 검색</h1><p>대학·학과의 공개 입결을 찾고, 내신과 비교하거나 공식 모집요강을 확인해 보세요.</p></section>
+    <section className="panel ai-composer">
       {response && <div className="ai-conversation-context"><p>이전 조건을 이어서 검색합니다. 대학·학과·학년도 등을 바꾸거나 새 질문을 시작할 수 있어요.</p><button type="button" className="button" disabled={pending} onClick={reset}>새 질문</button></div>}
       {history.length>0 && <ol className="ai-question-history" aria-label="이번 대화의 질문">{history.map((text,i)=><li key={i}>{text}</li>)}</ol>}
       {f && <p className="ai-filter-summary">{f.university??"전체 대학"} · {f.major??"전체 학과"} · {response.mode==="documents"?"공식 모집요강":f.track==="holistic"?"학생부종합":"학생부교과"}{f.region?` · ${f.region}`:""}{f.grade!=null?` · 내신 ${f.grade}등급`:" · 등급 없이 조회"}{response.context?.year?` · ${response.context.year}학년도`:""}</p>}
       <form className="ai-form" onSubmit={submit}>
         <label htmlFor="ai-question">{response?"이어서 질문하기":"입결 질문"}</label>
-        <textarea id="ai-question" required minLength={2} maxLength={500} value={question} onChange={event=>setQuestion(event.target.value)}
-          placeholder={response?"예: 학종으로 바꿔줘 / 서울만 보여줘 / 2027 수능최저는?":"예: 중앙대 컴공 입결 알려줘 / 내신 3.2 수도권 간호 교과 찾아줘"}/>
+        <textarea id="ai-question" ref={questionField} readOnly={pending} aria-describedby="ai-length" required minLength={2} maxLength={500} value={question} onChange={event=>setQuestion(event.target.value)}
+          placeholder={response?"서울에 있는 학과만 보여줘":"내신 3.2등급과 가까운 수도권 간호학과 교과 입결을 찾아줘"}/>
+        <span id="ai-length">{question.length} / 500</span>
         <button type="submit" className="button primary" disabled={pending||question.trim().length<2}>{pending?"근거를 확인하는 중…":"입결 찾아보기"}</button>
       </form>
       <p role="status" className="help">{pending?"검색 중입니다. 잠시 기다려 주세요.":""}</p>
       {pending && <div className="ai-loading-skeleton" aria-hidden="true"><div /><div /></div>}
       {error && <p role="alert" className="notice">{error} <Link href={needsLogin?"/login/?next=%2Fai%2F":"/admissions/compare/"}>{needsLogin?"다시 로그인 →":"내 점수로 직접 찾기 →"}</Link></p>}
+      {!response && !pending && <div className="ai-suggestions">
+        <h2>질문 예시</h2>
+        <div className="ai-examples" aria-label="질문 예시">{[
+          "중앙대 컴퓨터공학과 교과 입결 알려줘","건동홍 2.3등급으로 갈만한 학과 찾아줘","경희대 중앙대 경영 교과 비교해줘","지거국 3.0등급 간호학과 찾아줘"
+        ].map(example=><button type="button" key={example} disabled={pending} onClick={()=>{reset();setQuestion(example);}}>{example}</button>)}</div>
+      </div>}
     </section>
-    {response && <section className="panel results" aria-label="검색 결과">
+    {response && <section className="panel results ai-reply" aria-label="검색 결과">
       <h2>{response.mode==="documents"?"공식 모집요강 근거":response.mode==="schools"?"대학별 비교":"입결 검색 결과"}</h2>
       <p>{response.summary}</p>
       {response.filters.notes?.map(note=><p className="help" key={note}>{note}</p>)}

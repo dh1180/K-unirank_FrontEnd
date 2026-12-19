@@ -139,7 +139,6 @@ export default async function GradeComparisonPage({
         className="comparison-intro"
       >
         <div>
-          <p className="eyebrow">FIND YOUR FIT</p>
           <h1>내 점수로 학과 찾기</h1>
           <p>공개된 입결과 내 등급을 나란히 비교해 보세요.</p>
         </div>
@@ -167,9 +166,11 @@ export default async function GradeComparisonPage({
         {year && <input type="hidden" name="year" value={year} />}
         <div className="compare-main-fields">
           <label htmlFor="grade">
-            내신 평균등급
+            <span>내신 평균등급 <small>{locale === "en" ? "9-point scale" : locale === "ja" ? "9等級制" : locale === "zh" ? "9等级制" : "9등급제"}</small></span>
             <input
+              key={grade}
               id="grade"
+              inputMode="decimal"
               name="grade"
               type="number"
               min="1"
@@ -197,7 +198,8 @@ export default async function GradeComparisonPage({
           {["1.5", "2.0", "2.5", "3.0", "3.5", "4.0", "5.0"].map((g) => (
             <Link
               key={g}
-              className={grade === g || grade === `${g}0` ? "active" : ""}
+              className={Number(grade) === Number(g) ? "active" : ""}
+              aria-current={Number(grade) === Number(g) ? "true" : undefined}
               href={`${compareBase}?${toQuery({grade:g,year,track,special,scope,chart_min:chartMin,q,region,university})}#comparison-results`}
             >
               {`${g}등급`}
