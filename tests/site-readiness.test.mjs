@@ -11,8 +11,15 @@ const require=createRequire(import.meta.url);
 const compile=path=>ts.transpileModule(readFileSync(new URL(path,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
 test('confirmed missing detail is 404 while upstream failure remains recoverable',async()=>{
  let mode=404;
+ const official={};
+ const source='../src/lib/official-results.ts';
+ const compiled=ts.transpileModule(readFileSync(new URL(source,import.meta.url),'utf8'),{
+  compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}
+ });
+ vm.runInNewContext(compiled.outputText,{exports:official,require:createRequire(new URL(source,import.meta.url))});
  const exports={};
  vm.runInNewContext(compile('../src/lib/api.ts'),{exports,require:name=>{
+  if(name==='./official-results')return official;
   if(name==='server-only')return {};
   if(name==='next/navigation')return {notFound:()=>{throw Object.assign(new Error('not found'),{code:'NOT_FOUND'});}};
   if(name==='@/lib/query.mjs')return query;

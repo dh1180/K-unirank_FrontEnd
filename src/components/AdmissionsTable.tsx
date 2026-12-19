@@ -194,6 +194,20 @@ export function AdmissionsTable({
             const majorPath = row.officialSupplement
               ? localizePath(`/admissions/university/${row.universityId}/`,locale) + query + "&q=" + encodeURIComponent(row.recruitmentUnitName) + "#results"
               : localizePath(`/admissions/unit/${row.recruitmentUnitId}/`,locale) + query;
+            const year26 = row.admissionYear === 2026;
+            const ok = year26 && row.universityId === 309;
+            const arts = ok && ["실용음악과", "실용댄스과"].includes(row.recruitmentUnitName)
+              && row.selectionCategory === "일반전형";
+            const sw = year26 && row.universityId === 179 && row.phase === "JEONGSI";
+            const shared = sw && ["다군 농어촌전형", "다군 기회균등전형"].includes(row.selectionName)
+              && row.applicantCount != null;
+            const closingQuota = sw && row.selectionName === "나군 일반전형"
+              ? ({ "건축학과": 2, "미디어콘텐츠학부": 1 } as Record<string, number>)[row.recruitmentUnitName]
+              : year26 && row.universityId === 34 && row.phase === "JEONGSI" && row.selectionName === "일반전형"
+                ? ({ "민속예술무용학과": 1, "스마트유통물류학과": 2 } as Record<string, number>)[row.recruitmentUnitName]
+                : undefined;
+            const ratioLink = sw ? "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10880541.html"
+              : closingQuota ? "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10170861.html" : null;
             const univName = translateServerUniversity(row.universityName, locale);
             const majorName = t(row.recruitmentUnitName);
             const selCategory = row.selectionCategory ? t(row.selectionCategory) : "";
@@ -252,6 +266,16 @@ export function AdmissionsTable({
                     {row.competitionRate?.toFixed(2) ?? "—"}
                     {row.competitionRate != null && <small>: 1</small>}
                   </span>
+                  {row.applicantCount != null && !row.officialSupplement && (sw || ok || row.universityId === 69 || closingQuota != null) && (
+                    <small style={{display:"block"}}>{t("지원인원")} {row.applicantCount.toLocaleString()}</small>
+                  )}
+                  {shared && <small style={{display:"block"}}>{{ko:"공동 모집 · 학과별 경쟁률 미발표",en:"Shared quota · no major-specific rate",ja:"共同募集・学科別倍率非公表",zh:"共享名额 · 未公布专业竞争率"}[locale]}</small>}
+                  {ratioLink && (row.competitionRate != null || shared) && (
+                    <small style={{display:"block"}}><a href={ratioLink} target="_blank" rel="noopener noreferrer">
+                      {{ko:"접수 마감 기준",en:"At closing",ja:"締切時点",zh:"报名截止时"}[locale]}
+                      {closingQuota && closingQuota !== row.recruitmentCount ? " · " + closingQuota + countUnit : ""} ↗
+                    </a></small>
+                  )}
                 </td>
                 <td className="metrics-cell" data-label={t("공개 입결 지표")}>
                   {summary.map((metric) => (
@@ -261,6 +285,13 @@ export function AdmissionsTable({
                       <span>{tUnit(metric.unit)}</span>
                     </div>
                   ))}
+                  {arts && summary.length > 0 && (
+                    <small className="muted" style={{display:"block",marginTop:6}}>
+                      <a href="https://www.ok.ac.kr/DATA/contents/main/20260814.pdf#page=26" target="_blank" rel="noopener noreferrer">
+                        {{ko:"실기 100% 선발 · 학생부 1~2학년 참고 등급",en:"Performance only · grades from years 1–2 for reference",ja:"実技100%・1～2年の成績は参考値",zh:"实技占100% · 高一高二成绩仅供参考"}[locale]} ↗
+                      </a>
+                    </small>
+                  )}
                   {!summary.length && (
                     <span className="muted">{held ? {ko:"점수 확인 중",en:"Score under review",ja:"点数確認中",zh:"分数核实中"}[locale] : t("입결 지표 미공개")}</span>
                   )}
