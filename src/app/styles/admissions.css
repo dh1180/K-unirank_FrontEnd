@@ -164,7 +164,7 @@
   .ku-records .ku-measures { grid-template-columns: repeat(auto-fit, minmax(min(112px, 100%), 1fr)); gap: 10px; align-items: stretch; }
   .ku-records .ku-measures .table-metric { flex-direction: column; min-width: 0; margin: 0; padding: 0; border: 0; gap: 4px; }
   .ku-records .ku-measures .table-metric > div { white-space: normal; }
-  .ku-records .ku-measures .table-metric small { font-size: 12px; }
+  .ku-records .ku-measures .table-metric small { font-size: 12px; text-wrap: balance; }
   .ku-records .mobile-admission-details { display: block; }
   .ku-records .mobile-admission-details dl { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .ku-records .mobile-admission-details summary { display: flex; justify-content: center; align-items: center; padding-top: 8px; border-top: 1px solid #dae5f5; margin: 8px 0 0; }
@@ -178,6 +178,11 @@
 @media (min-width: 761px) and (max-width: 1024px) {
   .ku-records .admissions-table tbody { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
   .ku-intro { width: 58%; }
+  .ku-grade { grid-template-columns: minmax(142px, 1fr) minmax(0, 2.5fr); gap: 6px 14px; padding: 18px; }
+  .ku-grade .button { padding-inline: 12px; }
+  .ku-search input::placeholder { font-size: 14px; }
+  .ku-search { gap: 9px; }
+  .ku-search button { padding-inline: 18px; }
   .ku-hero { background-size: 55% auto, cover; }
   .ku-terms { font-size: 12px; }
   .ku-terms span { display: none; }
@@ -237,11 +242,13 @@
 @media (max-width: 430px) {
   .ku-terms { gap: 0; justify-content: space-between; }
   .ku-terms a:last-child { display: none; }
-  .ku-search input::placeholder { font-size: 12px; }
+  .ku-search input::placeholder { font-size: 13px; }
   .ku-hero { background-position: center, center, right -58px top 1px, center; }
 }
 @media (max-width: 370px) {
   .ku-hero { padding-inline: 12px; }
+  .ku-search input::placeholder { font-size: 12px; }
+  .ku-international .ku-search button { padding-inline: 10px; }
   .ku-search > svg, .ku-compare summary svg:first-child { display: none; }
   .ku-phases a { min-width: 44px; padding-inline: 6px; font-size: 13px; }
   .ku-compare summary { padding-inline: 7px; }

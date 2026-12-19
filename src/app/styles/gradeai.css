@@ -118,6 +118,8 @@
 :is(.compare-result-row, .ai-reply) .grade-pos-pin { box-shadow: none; }
 :is(.compare-result-row, .ai-reply) .grade-pos-legend-keys { flex-wrap: wrap; }
 
+.panel.ai-gate .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.panel.ai-gate > p { line-height: 1.7; }
 .panel.ai-gate {
   background: white;
   border: 1px solid var(--ku-line);
@@ -189,5 +191,8 @@
   .compare-result-list .compare-result-row { grid-template-columns: auto minmax(0, 1fr); padding: 16px 13px; }
   .compare-result-list .compare-result-score { grid-column: 1 / -1; grid-row: auto; }
   .compare-result-list .grade-pos-legend > span { white-space: normal; }
+  .panel.ai-gate { padding: 26px 20px; }
+  .panel.ai-gate > p { font-size: 14px; }
+  .panel.ai-gate .actions .button { flex: 1 1 100%; }
   .ai-composer .ai-conversation-context { flex-wrap: wrap; }
 }

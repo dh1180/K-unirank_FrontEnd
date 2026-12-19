@@ -1,4 +1,11 @@
 /* Rankings directory */
+.ranking-switcher-tabs + .section-heading .eyebrow,
+.ranking-hub-primary + .section-heading .eyebrow,
+.vote-header .eyebrow { display: none; }
+.ranking-switcher-tabs + .section-heading,
+.ranking-hub-primary + .section-heading { margin-bottom: 16px; }
+.ranking-switcher-tabs + .section-heading h2,
+.ranking-hub-primary + .section-heading h2 { font-size: 22px; margin: 0; }
 .ranking-switcher-tabs {
   flex-wrap: wrap;
   gap: 4px;
@@ -134,7 +141,9 @@
 .ranking-personal .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* Head-to-head vote */
-.vote-header { text-align: center; margin: 0 auto 26px; }
+.main-content .vote-header { background: transparent; border: 0; padding: 0; box-shadow: none; text-align: center; margin: 0 auto 24px; }
+.main-content .vote-header h1 { margin: 0; font-size: clamp(25px,3vw,34px); }
+.main-content .vote-header p:not(.eyebrow) { font-size: 14px; line-height: 1.65; color: var(--muted); }
 .vote-header p { margin: 6px auto 0; }
 .vote-panel .vote-card { --team: var(--ku-blue); --team-tint: var(--ku-tint); }
 .vote-panel .vote-card:last-of-type { --team: #087563; --team-tint: #ecf8f4; }
@@ -180,8 +189,17 @@
   .ranking-controls { padding: 14px; gap: 10px 8px; }
   .ranking-controls label { flex: 1 1 0; min-width: 0; font-size: 12px; }
   .ranking-controls select, .ranking-controls input { min-width: 0; width: 100%; padding-inline: 6px; }
-  .ranking-controls .ranking-search { flex: 1 1 100%; min-width: 0; }
-  .ranking-controls .button { width: 100%; }
+  .ranking-controls .ranking-search { flex: 1 1 60%; min-width: 0; }
+  .ranking-controls .button { width: auto; flex: 0 0 23%; min-width: 66px; padding-inline: 10px; }
+  .ranking-controls:has(label:nth-of-type(4)) label:not(.ranking-search) { flex-basis: 27%; }
+  .ranking-controls:not(:has(label:nth-of-type(4))) label:first-child { flex-basis: 30%; }
+  .ranking-controls:not(:has(label:nth-of-type(4))) .ranking-search { flex-basis: 37%; }
+  .ranking-controls + .region-chips { margin-block: 12px 0; gap: 5px; }
+  .ranking-controls + .region-chips .chip { flex-grow: 1; min-height: 32px; text-align: center; font-size: 12px; padding-inline: 8px; }
+  .main-content .ranking-switcher-tabs { margin-bottom: 16px; }
+  .main-content .vote-header { margin: 10px auto 16px; }
+  .main-content .vote-header p:not(.eyebrow) { font-size: 13px; }
+  .ranking-switcher-tabs + .section-heading h2, .ranking-hub-primary + .section-heading h2 { font-size: 19px; }
   .ranking-controls + .region-chips + .result-toolbar { flex-wrap: wrap; }
   .ranking-controls ~ .result-toolbar .toolbar-right-actions { font-size: 12px; }
   .ranking-panel, .panel.ranking-personal { padding-inline: 12px; }
@@ -232,4 +250,6 @@
   .vote-panel .vote-reference { padding: 7px; }
   .podium-card p span { display: block; text-align: right; }
   .ranking-switcher-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ranking-controls:not(:has(label:nth-of-type(4))) label:first-child { flex-basis: 100%; }
+  .ranking-controls:not(:has(label:nth-of-type(4))) .ranking-search { flex-basis: 60%; }
 }
