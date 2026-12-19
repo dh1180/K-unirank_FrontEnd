@@ -6,9 +6,8 @@
 /* Reserve the quick links column even before the sidebar hydrates, so the
    search banner, ad and results share the same width from first paint. */
 @media (min-width: 1280px) {
-  .page-frame:has(.ku-hero),
-  body:has(.ku-hero) :is(.site-header, .footer) .shell { max-width: 1556px; }
   .page-frame:has(.ku-hero) {
+    max-width: 1556px;
     width: 100%;
     padding-inline: 24px;
     display: grid;

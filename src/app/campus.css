@@ -30,9 +30,12 @@ html { scroll-padding-top: 82px; }
 .shell, .page-frame, .site-header .shell, .footer .shell { max-width: 1208px; }
 .main-content { padding-block: 26px 64px; min-width: 0; }
 .main-content .section-tabs, .campus-dock { display: none; }
+/* Keep navigation aligned on routes with or without a sidebar. */
+@media (min-width: 1280px) {
+  .site-header .shell, .footer .shell { max-width: 1556px; }
+}
 @media (min-width: 1360px) {
-  .page-frame:has(.side-rail-column),
-  body:has(.side-rail-column) :is(.site-header, .footer) .shell { max-width: 1532px; }
+  .page-frame:has(.side-rail-column) { max-width: 1532px; }
   .page-frame:has(.side-rail-column) > .main-content { max-width: 1160px; }
   .side-rail-column { padding-top: 26px; gap: 18px; }
   .side-rail-card { padding: 18px; box-shadow: none; }
