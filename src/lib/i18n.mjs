@@ -253,7 +253,7 @@ export const LANDING_COPY = {
     quickTitle: "Explore K-unirank Tools",
     quickLinks: [
       { href: "/", title: "Admissions Search", desc: "Browse 54,000+ department-level official cutoffs & competition rates." },
-      { href: "/rankings/", title: "University Rankings", desc: "Compare admissions rank, preference rank, tuition, employment & dorm rates." },
+      { href: "/admissions/ranking/", title: "University Rankings", desc: "Compare admissions rank, preference rank, tuition, employment & dorm rates." },
       { href: "/universities/", title: "University Directory", desc: "Check all campuses, addresses, official websites & public indicators." },
       { href: "/vs/", title: "University VS Voting", desc: "Vote between two Korean universities and build your personal TOP 10." },
     ],
@@ -292,7 +292,7 @@ export const LANDING_COPY = {
     quickTitle: "主要メニュー",
     quickLinks: [
       { href: "/", title: "入試結果検索", desc: "54,000件以上の学科別公式カット・競争率・募集人員を検索。" },
-      { href: "/rankings/", title: "大学ランキング", desc: "入試順位・選好度・就職率・学費・寮収容率など7指標を比較。" },
+      { href: "/admissions/ranking/", title: "大学ランキング", desc: "入試順位・選好度・就職率・学費・寮収容率など7指標を比較。" },
       { href: "/universities/", title: "韓国大学一覧", desc: "全キャンパス所在地・公式サイト・大学アリミ公示指標を確認。" },
       { href: "/vs/", title: "大学VS投票", desc: "2校を比較投票して自分だけの韓国大学TOP10を作成。" },
     ],
@@ -331,7 +331,7 @@ export const LANDING_COPY = {
     quickTitle: "核心功能入口",
     quickLinks: [
       { href: "/", title: "专业录取线查询", desc: "按大学、专业、批次查询5.4万+条公开录取线与报录比。" },
-      { href: "/rankings/", title: "韩国大学综合排名", desc: "对比录取排名、偏好度排名及就业率·学费等7项官方公示指标。" },
+      { href: "/admissions/ranking/", title: "韩国大学综合排名", desc: "对比录取排名、偏好度排名及就业率·学费等7项官方公示指标。" },
       { href: "/universities/", title: "韩国大学名录", desc: "查看各大学校区地址、官网入口与官方公示数据。" },
       { href: "/vs/", title: "韩国大学VS投票", desc: "二选一趣味对比投票，生成你的专属韩国大学TOP10。" },
     ],

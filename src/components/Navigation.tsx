@@ -59,7 +59,7 @@ export function Navigation({ ai, member, locale = "ko" }: { ai: boolean; member:
     { baseHref: "/", href: localizePath("/", locale), label: copy.admissions },
     { baseHref: "/admissions/compare/", href: localizePath("/admissions/compare/", locale), label: copy.compare },
     { baseHref: "/universities/", href: localizePath("/universities/", locale), label: copy.universities },
-    { baseHref: "/rankings/", href: localizePath("/rankings/", locale), label: copy.rankings },
+    { baseHref: "/admissions/ranking/", href: localizePath("/admissions/ranking/", locale), label: copy.rankings },
     ...(ai ? [{ baseHref: "/ai/", href: "/ai/", label: copy.ai }] : []),
     { baseHref: "/vs/", href: localizePath("/vs/", locale), label: copy.vs },
   ];
@@ -132,7 +132,6 @@ export function Navigation({ ai, member, locale = "ko" }: { ai: boolean; member:
 function activeRoute(pathname: string) {
   const basePathname = stripLocalePrefix(pathname);
   const rankingPath = [
-    "/rankings/",
     "/ranking/",
     "/admissions/ranking/",
     "/universities/indicators/",
@@ -146,7 +145,7 @@ function activeRoute(pathname: string) {
 
   return function active(baseHref: string) {
     if (baseHref === "/") return basePathname === "/";
-    if (baseHref === "/rankings/") return rankingPath;
+    if (baseHref === "/admissions/ranking/") return rankingPath;
     if (baseHref === "/universities/")
       return !rankingPath && universityProfilePath;
     return basePathname.startsWith(baseHref);
@@ -157,7 +156,7 @@ const dockItems = [
   ["admissions", "/", "M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"],
   ["compare", "/admissions/compare/", "M3 20h18M5 16v-5m7 5V4m7 12V8"],
   ["universities", "/universities/", "M2 9l10-6 10 6H2zm4 3v6m6-6v6m6-6v6M3 21h18"],
-  ["rankings", "/rankings/", "M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 6 5 6m9-6h4q0 6-5 6m-4 3v6m-4 1h8"],
+  ["rankings", "/admissions/ranking/", "M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 6 5 6m9-6h4q0 6-5 6m-4 3v6m-4 1h8"],
   ["vs", "/vs/", "M4 7h16l-4-4m4 14H4l4 4"],
 ] as const;
 

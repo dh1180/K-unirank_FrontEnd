@@ -144,6 +144,8 @@ export async function LocalizedLanding({
         </div>
       </section>
 
+      <DisplayAd variant="horizontal" locale={lang} />
+
       <section
         className="explorer"
         id="explore"
@@ -182,8 +184,6 @@ export async function LocalizedLanding({
           </Notice>
         )}
       </section>
-
-      <DisplayAd />
 
       <section className="intl-section">
         <h2>{copy.guideHeading}</h2>

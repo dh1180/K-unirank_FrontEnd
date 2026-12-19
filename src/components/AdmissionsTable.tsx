@@ -267,7 +267,7 @@ export function AdmissionsTable({
                     {majorName}
                   </Link>
                   {subMeta && <small>{subMeta}</small>}
-                  {source && <small><a href={source} rel="noopener noreferrer" target="_blank">
+                  {detailed && source && <small><a href={source} rel="noopener noreferrer" target="_blank">
                     {{ko:"출처",en:"Source",ja:"出典",zh:"来源"}[locale]} ↗
                   </a></small>}
                 </td>

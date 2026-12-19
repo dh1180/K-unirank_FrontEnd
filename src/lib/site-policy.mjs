@@ -59,7 +59,6 @@ export function viewEvent(path) {
   const base = stripLocale(path);
   if (base === "/") return "admission_overview_view";
   if (base === "/admissions/compare/") return "admission_compare_view";
-  if (base === "/rankings/") return "ranking_hub_view";
   if (base.startsWith("/ranking/")) return "ranking_view";
   if (base === "/admissions/ranking/") return "admission_ranking_view";
   if (base.startsWith("/universities/indicators/"))

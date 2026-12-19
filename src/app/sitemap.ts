@@ -9,7 +9,7 @@ let cachedAt = 0;
 let inflightSitemap: Promise<MetadataRoute.Sitemap> | null = null;
 
 function shouldEmitLocalizedSitemapEntries(path: string): boolean {
-  // Emit en/ja/zh entries for home, hub/ranking/indicator pages, and university profile & admissions pages
+  // Emit en/ja/zh entries for home, ranking/indicator pages, and university profile & admissions pages
   // (keeps total sitemap well under the 50,000 URL limit while covering all high-intent international queries).
   if (!isLocalizedSeoPath(path)) return false;
   if (path.startsWith("/admissions/unit/")) return false;
@@ -63,6 +63,7 @@ async function buildSitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
   for (const item of urls) {
+    if (item.path === "/rankings/" || item.path === "/rankings") continue;
     const lastModified = item.lastModified ? sitemapDate(item.lastModified) : undefined;
     const localized = shouldEmitLocalizedSitemapEntries(item.path);
     const languages = localized ? buildSitemapLanguages(item.path) : undefined;

@@ -76,7 +76,7 @@ test("legacy URL compatibility covers existing accounts, votes, results and asse
   ])
     assert.equal(legacyPath(path), false);
   assert.equal(viewEvent("/admissions/compare/"), "admission_compare_view");
-  assert.equal(viewEvent("/rankings/"), "ranking_hub_view");
+  assert.equal(viewEvent("/zh/admissions/ranking/"), "admission_ranking_view");
 });
 test("ad requests wait for layout and never duplicate on resize or StrictMode", () => {
   let width = 0;

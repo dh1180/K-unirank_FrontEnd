@@ -87,17 +87,6 @@ export function AnalyticsEvents() {
       );
       if (!link) return;
       const target = new URL(link.href, location.href);
-      if (location.pathname === "/rankings/") {
-        const ranking =
-          target.pathname === "/admissions/ranking/"
-            ? "admissions"
-            : target.pathname === "/ranking/"
-              ? "preference"
-              : target.pathname.includes("/indicators/")
-                ? target.pathname.split("/")[3]
-                : null;
-        if (ranking) window.gtag?.("event", "ranking_hub_open", { ranking });
-      }
       if (
         location.pathname === "/universities/" &&
         /^\/universities\/\d+\/$/.test(target.pathname)

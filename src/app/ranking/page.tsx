@@ -6,7 +6,6 @@ import Link from "next/link";
 import { ranking } from "@/lib/api";
 import { Notice } from "@/components/Notice";
 import { UniversityLogo } from "@/components/UniversityLogo";
-import { Icon } from "@/components/Icon";
 import { RankingSwitcherTabs } from "@/components/RankingSwitcherTabs";
 import { RankingImageExport } from "@/components/RankingImageExport";
 import { StructuredData } from "@/components/StructuredData";
@@ -88,28 +87,19 @@ export default async function RankingPage({
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: translateServerText("홈", locale), item: `${SITE_ORIGIN}${localizePath("/", locale)}` },
-            { "@type": "ListItem", position: 2, name: translateServerText("대학 순위", locale), item: `${SITE_ORIGIN}${localizePath("/rankings/", locale)}` },
+            { "@type": "ListItem", position: 2, name: translateServerText("대학 순위", locale), item: `${SITE_ORIGIN}${localizePath("/admissions/ranking/", locale)}` },
             { "@type": "ListItem", position: 3, name: translateServerText("대학 선호도 순위", locale), item: `${SITE_ORIGIN}${baseHref}` },
           ],
         }}
       />
       <section
-        className="directory-heading"
+        className="rank-page-header"
         data-ga-view="ranking_view"
         data-ga-param-board="overall"
         data-ga-param-kind={kind}
       >
-        <div>
-          <p className="eyebrow">COMMUNITY RANKING</p>
-          <h1>대학 선호도 순위</h1>
-          <p>여러분의 선택으로 만들어지는, 또 하나의 대학 이야기.</p>
-        </div>
-        <span className="heading-stamp">
-          <Icon name="chart" size={32} />
-          <span>함께 만드는 순위</span>
-        </span>
+        <RankingSwitcherTabs activeKey="preference" locale={locale} />
       </section>
-      <RankingSwitcherTabs activeKey="preference" locale={locale} />
       <div className="ranking-filter-bar">
         <nav className="ranking-kind-tabs" aria-label="대학 유형 선택">
           <Link

@@ -131,6 +131,7 @@ export default async function HomePage({
           </form>
         </div>
       </section>
+      <DisplayAd variant="horizontal" />
       <section
         className="explorer"
         id="explore"
@@ -172,7 +173,6 @@ export default async function HomePage({
           </div>
         )}
       </section>
-      <DisplayAd />
       <section className="discover-universities">
         <div className="section-heading">
           <div>
