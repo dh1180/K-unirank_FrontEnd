@@ -86,6 +86,10 @@ export default async function GradeComparisonPage({
   const track = raw.track === "holistic" ? "holistic" : "student";
   const special = raw.special === "all" ? "all" : "exclude",
     scope = raw.scope === "all" ? "all" : "near";
+  const specialLabels = {
+    exclude: translateServerText("특별전형 제외", locale),
+    all: translateServerText("특별전형 포함", locale),
+  };
   const chartMin = ["1", "2", "3", "5"].includes(raw.chart_min ?? "")
     ? raw.chart_min!
     : "2";
@@ -211,6 +215,7 @@ export default async function GradeComparisonPage({
             검색 조건 더 설정하기{" "}
             <span>
               {scope === "all" ? "전체 등급" : "내 등급 ±0.5"}
+              {" · "}{specialLabels[special]}
               {q ? ` · ${q}` : ""}
               {region ? ` · ${region}` : ""}
               {university ? ` · ${university}` : ""}
@@ -226,9 +231,9 @@ export default async function GradeComparisonPage({
             </label>
             <label htmlFor="special">
               전형 범위
-              <select id="special" name="special" defaultValue={special}>
-                <option value="exclude">일반 지원 중심</option>
-                <option value="all">특별전형 포함</option>
+              <select id="special" name="special" defaultValue={special} aria-describedby="special-help">
+                <option value="exclude">{specialLabels.exclude}</option>
+                <option value="all">{specialLabels.all}</option>
               </select>
             </label>
             <label htmlFor="q">
@@ -266,6 +271,14 @@ export default async function GradeComparisonPage({
               </select>
             </label>
           </div>
+          <div className="compare-filter-actions">
+            <span id="special-help">
+              {translateServerText("특별전형에는 특성화고·농어촌·지역인재·학교장추천 등이 포함돼요.", locale)}
+            </span>
+            <button className="button primary" type="submit">
+              {translateServerText("필터 적용", locale)}
+            </button>
+          </div>
         </details>
       </form>
       <DisplayAd />
@@ -296,8 +309,9 @@ export default async function GradeComparisonPage({
                   {data.selectedYear}학년도 ·{" "}
                   {track === "student" ? "학생부교과" : "학생부종합"} ·{" "}
                   {scope === "all" ? "전체 등급" : "내 등급 ±0.5"}
+                  {" · "}{specialLabels[special]}
                   {region ? ` · ${region}` : ""}
-              {university ? ` · ${university}` : ""}
+                  {university ? ` · ${university}` : ""}
                 </p>
               </div>
               <span className="comparison-reference">
