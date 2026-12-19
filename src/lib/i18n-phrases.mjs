@@ -301,6 +301,13 @@ export const FULL_UI_PHRASES = {
   "입결 지표 공개 결과": { en: "Published Cutoff Results", ja: "入試指標公開結果", zh: "已公开分数线结果" },
   "입결 지표 미공개": { en: "Cutoffs Unpublished", ja: "入試指標非公開", zh: "未公开分数线" },
   "입결 지표 있는 결과만 보기": { en: "Show only results with cutoffs", ja: "入試指標ありの結果のみ表示", zh: "仅显示有分数线的结果" },
+  "특별전형 제외": { en: "Exclude special tracks", ja: "特別選考を除く", zh: "排除特别招生" },
+  "필터 적용": { en: "Apply filters", ja: "絞り込む", zh: "应用筛选" },
+  "특별전형에는 특성화고·농어촌·지역인재·학교장추천 등이 포함돼요.": {
+    en: "Special tracks include vocational school, rural, regional and principal-recommended admissions.",
+    ja: "特別選考には特性化高校・農漁村・地域人材・学校長推薦などの出願資格がある選考が含まれます。",
+    zh: "特别招生包括特性化高中、农渔村、地区人才、校长推荐等有特定报考资格的招生。",
+  },
   "특별전형 포함": { en: "Include special tracks", ja: "特別選考を含む", zh: "包含特别招生" },
   "일반 지원 중심": { en: "General tracks focus", ja: "一般選考中心", zh: "以普通招生为主" },
   "전형": { en: "Track", ja: "選考", zh: "招生类型" },

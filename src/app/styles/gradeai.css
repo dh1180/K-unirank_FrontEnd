@@ -62,6 +62,22 @@
   color: var(--ku-blue);
 }
 .comparison-builder .compare-extra { border-color: var(--ku-line); }
+.compare-filter-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ku-muted);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.compare-filter-actions .button { flex: none; min-height: 44px; padding-inline: 20px; }
+@media (max-width: 560px) {
+  .compare-filter-actions { flex-direction: column; align-items: stretch; }
+}
 .comparison-builder summary > span { font-size: 13px; overflow-wrap: anywhere; color: var(--ku-muted); }
 .comparison-results .comparison-result-heading { flex-wrap: wrap; overflow-wrap: anywhere; }
 .comparison-results .compare-fit-summary {

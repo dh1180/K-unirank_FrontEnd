@@ -57,6 +57,7 @@ html { scroll-padding-top: 82px; }
 .header-account a[href="/login/"] { background: var(--ink); color: white; padding-inline: 18px; }
 .header-account a[href="/login/"]:hover { background: var(--brand); }
 .site-header nav a { color: #394966; }
+.site-header nav a:focus-visible { outline: 2px solid var(--ku-blue); outline-offset: -2px; }
 .site-header nav a:hover, .site-header nav.is-open a.active, .header-account a.active { background: var(--soft); color: var(--brand); }
 @media (min-width: 761px) {
   .site-header nav { gap: clamp(3px, .65vw, 12px); align-self: stretch; }

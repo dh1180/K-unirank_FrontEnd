@@ -5,7 +5,6 @@ import { DisplayAd } from "@/components/DisplayAd";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 import type { Metadata } from "next";
-import { Fragment } from "react";
 import Link from "next/link";
 import { listUniversities, universityRegions } from "@/lib/api";
 import { positivePage, toQuery } from "@/lib/query.mjs";
@@ -178,36 +177,34 @@ export default async function UniversitiesPage({
             </div>
           ) : (
             <div className="school-grid">
-              {data.items.map((item, index) => {
+              {data.items.map((item) => {
                 const uName = translateServerUniversity(item.name, locale);
                 return (
-                  <Fragment key={item.id}>
-                    <Link
-                      className="school-card"
-                      data-ga-event="university_open"
-                      data-ga-param-university={item.name}
-                      data-ga-param-region={item.region ?? ""}
-                      title={t("대학 정보 · 입시결과")}
-                      href={localizePath(`/universities/${item.id}/`, locale)}
-                    >
-                      <UniversityLogo
-                        id={item.id}
-                        name={uName}
-                        logoPath={item.logoPath}
-                      />
-                      <div className="school-card-content">
-                        <h2>{uName}</h2>
-                        <p>
-                          <Icon name="pin" size={14} />
-                          {t(item.region ?? "지역 정보 없음")}
-                        </p>
-                      </div>
-                      <span className="school-arrow">
-                        <Icon name="arrow" size={18} />
-                      </span>
-                    </Link>
-                    {index === 11 && data.items.length > 12 && <DisplayAd />}
-                  </Fragment>
+                  <Link
+                    key={item.id}
+                    className="school-card"
+                    data-ga-event="university_open"
+                    data-ga-param-university={item.name}
+                    data-ga-param-region={item.region ?? ""}
+                    title={t("대학 정보 · 입시결과")}
+                    href={localizePath(`/universities/${item.id}/`, locale)}
+                  >
+                    <UniversityLogo
+                      id={item.id}
+                      name={uName}
+                      logoPath={item.logoPath}
+                    />
+                    <div className="school-card-content">
+                      <h2>{uName}</h2>
+                      <p>
+                        <Icon name="pin" size={14} />
+                        {t(item.region ?? "지역 정보 없음")}
+                      </p>
+                    </div>
+                    <span className="school-arrow">
+                      <Icon name="arrow" size={18} />
+                    </span>
+                  </Link>
                 );
               })}
             </div>

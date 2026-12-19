@@ -27,7 +27,6 @@
 .univ-directory-panel .region-chips { flex-wrap: wrap; gap: 6px; padding: 0; overflow: visible; }
 .univ-directory-panel .region-chips .chip { padding: 7px 12px; font-size: 13px; }
 .school-grid { grid-template-columns: repeat(auto-fill,minmax(min(260px,100%),1fr)); gap: 12px; }
-.school-grid > .display-ad { grid-column: 1 / -1; min-width: 0; }
 .school-grid .school-card {
   flex-flow: row nowrap;
   align-items: center;
