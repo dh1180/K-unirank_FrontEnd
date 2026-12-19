@@ -8,9 +8,11 @@
   border-radius: 22px;
   box-shadow: inset 0 0 0 1px #2455d60c;
 }
+@media (min-width: 1025px) {
+  .ku-hero:not(.ku-international) { background-size: auto 100%, cover; }
+}
 .ku-intro { max-width: 545px; width: 53%; }
-.ku-edition, .ku-terms { display: flex; align-items: center; gap: 10px; margin: 0; }
-.ku-edition { color: #465e7d; font-size: 14px; font-weight: 550; letter-spacing: -.02em; }
+.ku-edition { display: flex; align-items: center; gap: 10px; margin: 0; color: #465e7d; font-size: 14px; font-weight: 550; letter-spacing: -.02em; }
 .ku-edition strong { color: var(--brand-dark); font-weight: 760; }
 .ku-edition strong + span { border-left: 1px solid #b1c7e3; padding-left: 10px; line-height: 1.05; }
 .ku-edition span + span::before { content: ""; display: inline-block; width: 3px; height: 3px; background: #6c88a9; margin: 0 10px 3px 0; border-radius: 100%; }
@@ -49,10 +51,6 @@
 .ku-search input::placeholder { color: #6b7e98; opacity: 1; }
 .ku-search button { flex: none; padding: 0 25px; min-height: 44px; border: 0; border-radius: 10px; background: var(--brand); font-weight: 700; color: white; font-size: 16px; }
 .ku-search button:hover { background: var(--brand-dark); }
-.ku-terms { margin-top: 11px; gap: clamp(10px, 1.1vw, 16px); font-size: 13px; color: #445b7b; }
-.ku-terms span { font-weight: 710; }
-.ku-terms a { display: inline-flex; align-items: center; min-height: 30px; color: #385981; font-weight: 540; }
-.ku-terms a:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 4px; }
 .ku-guide-text { font-size: 14px; color: var(--muted); line-height: 1.6; margin: 0 0 12px; }
 .intl-landing .intl-section { margin-top: 38px; }
 
@@ -184,8 +182,6 @@
   .ku-search { gap: 9px; }
   .ku-search button { padding-inline: 18px; }
   .ku-hero { background-size: 55% auto, cover; }
-  .ku-terms { font-size: 12px; }
-  .ku-terms span { display: none; }
   .ku-international .ku-selects { flex: 1; }
 }
 
@@ -206,8 +202,6 @@
   .ku-search input[type=search] { height: 41px; font-size: 16px; }
   .ku-search input::placeholder { font-size: 13px; letter-spacing: -.035em; }
   .ku-search button { padding-inline: 15px; min-height: 41px; border-radius: 9px; font-size: 14px; }
-  .ku-terms { gap: 14px; margin-top: 7px; font-size: 12px; flex-wrap: wrap; }
-  .ku-terms span { display: none; }
   .ku-international .ku-intro h1 { font-size: clamp(18px,4.5vw,25px); max-width: 73%; margin: 8px 0 14px; }
   .ku-hero + .explorer { margin-top: 16px; }
   .ku-phases { gap: 2px; }
@@ -240,8 +234,6 @@
   .home-school small { font-size: 12px; }
 }
 @media (max-width: 430px) {
-  .ku-terms { gap: 0; justify-content: space-between; }
-  .ku-terms a:last-child { display: none; }
   .ku-search input::placeholder { font-size: 13px; }
   .ku-hero { background-position: center, center, right -58px top 1px, center; }
 }

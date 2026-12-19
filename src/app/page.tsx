@@ -129,12 +129,6 @@ export default async function HomePage({
               placeholder="대학명, 학과명, 전형 검색" key={q} defaultValue={q} />
             <button type="submit">검색</button>
           </form>
-          <div className="ku-terms">
-            <span>추천 검색어</span>
-            {["컴퓨터공학", "간호학", "경영학", "기계공학", "의예과"].map((term) => (
-              <Link key={term} href={"/?" + toQuery({ ...filters, q: term }) + "#explore"}>{term}</Link>
-            ))}
-          </div>
         </div>
       </section>
       <section
