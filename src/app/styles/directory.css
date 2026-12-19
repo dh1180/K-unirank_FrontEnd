@@ -81,10 +81,10 @@
 }
 .univ-hero-shell .univ-hero-tab.active .univ-tab-count { background: var(--ku-tint); color: var(--ku-blue); }
 .univ-hero-shell .univ-hero-tab:focus-visible { outline-offset: -3px; }
-.university-profile .panel :is(.criteria-head,.intl-admissions-head) h2 { margin: 0 0 5px; }
-.university-profile :is(.university-info-strip,.criteria-item,.intl-box,.criteria-pdf-strip),
+.university-profile .panel .intl-admissions-head h2 { margin: 0 0 5px; }
+.university-profile :is(.university-info-strip,.criteria-item,.intl-box),
 .foundations-page .foundation-metrics { background: #f5f8fc; border-radius: 10px; }
-.university-profile :is(.campus-location,.official-indicator-card,.criteria-pdf-chip) {
+.university-profile :is(.campus-location,.official-indicator-card) {
   border: 1px solid var(--ku-line);
   border-radius: 10px;
   box-shadow: none;
@@ -184,4 +184,65 @@
   .foundation-metrics > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .foundation-card .foundation-metrics dd { margin: 0; text-align: right; }
   .foundation-card .foundation-card-links .button { white-space: normal; }
+}
+
+/* One compact row of direct links. Older documents expand in place. */
+.guide-panel {
+  margin-block: 20px;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+}
+.guide-links {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: center;
+  column-gap: 20px;
+}
+.guide-links h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 730;
+  line-height: 36px;
+  letter-spacing: -.025em;
+}
+.guide-main, .guide-more > div { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.guide-links:has(details) .guide-main { padding-right: 84px; }
+.guide-links a, .guide-more summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 640;
+  color: var(--muted);
+  line-height: 1.45;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.guide-main a { padding-inline: 10px; background: #f3f5f8; color: var(--ink); }
+.guide-main a[title] { background: var(--soft); color: var(--brand-dark); }
+.guide-links a span { font-size: 12px; }
+.guide-links :is(a,summary):hover { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.guide-more { grid-column: 1 / -1; }
+.guide-more summary { list-style: none; position: absolute; top: 0; right: 0; gap: 9px; padding-inline: 5px; }
+.guide-more summary::-webkit-details-marker { display: none; }
+.guide-more summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+.guide-more[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.guide-more > div { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 8px; gap: 0 20px; }
+.guide-more a { overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
+.guide-links + .criteria-hold-strip { margin-top: 10px; }
+
+@media (max-width: 760px) {
+  .guide-panel { padding: 8px 12px 10px; margin-block: 14px; }
+  .guide-links { grid-template-columns: minmax(0,1fr); row-gap: 0; }
+  .guide-links h2 { padding-right: 76px; font-size: 14px; line-height: 38px; }
+  .guide-links:has(details) .guide-main { padding-right: 0; }
+  .guide-main { gap: 5px; padding-top: 3px; }
+  .guide-main a { flex: 1 0 auto; padding-inline: 5px; justify-content: center; font-size: 12px; min-height: 38px; gap: 3px; }
+  .guide-more summary { min-height: 38px; }
+  .guide-more > div { display: grid; grid-template-columns: minmax(0,1fr); }
+  .guide-more a { justify-content: space-between; min-height: 40px; }
 }

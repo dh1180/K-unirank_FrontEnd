@@ -277,7 +277,7 @@ export default async function UniversityAdmissionsPage({
         </>
       )}
       <DisplayAd />
-      <AdmissionCriteriaCard data={criteria} />
+      <AdmissionCriteriaCard data={criteria} locale={locale} showHold={false} />
       {data && data.items.length >= 6 && <DisplayAd variant="multiplex" />}
     </div>
   );

@@ -1,108 +1,97 @@
-import Link from "next/link";
-import type { UniversityCriteria } from "@/lib/api";
+import type { OfficialPdf, UniversityCriteria } from "@/lib/api";
+import type { SiteLocale } from "@/lib/i18n.mjs";
 
-function safeHttp(url?: string | null): string | null {
-  if (!url) return null;
-  return url.startsWith("https://") || url.startsWith("http://") ? url : null;
-}
+const copy = {
+  ko: { title: "모집요강", materials: "입시 자료", early: "수시 PDF", regular: "정시 PDF", guide: "모집요강 안내", results: "공식 입시결과", ref: "어디가", more: "더보기" },
+  en: { title: "Admissions guides", materials: "Admissions", early: "Early PDF", regular: "Regular PDF", guide: "Guide", results: "Official results", ref: "Adiga", more: "More" },
+  ja: { title: "募集要項", materials: "入試資料", early: "随時 PDF", regular: "定時 PDF", guide: "募集要項案内", results: "公式入試結果", ref: "Adiga", more: "その他" },
+  zh: { title: "招生简章", materials: "招生资料", early: "提前 PDF", regular: "常规 PDF", guide: "招生简章说明", results: "官方录取结果", ref: "Adiga", more: "更多" },
+};
 
-export function AdmissionCriteriaCard({ data }: { data: UniversityCriteria | null }) {
-  if (!data || !data.available) return null;
-  const admissionsUrl = safeHttp(data.admissionsUrl);
-  const guidePageUrl = safeHttp(data.guidePageUrl);
-  const resultsPageUrl = safeHttp(data.resultsPageUrl);
-  const adigaUrl = safeHttp(data.sourceUrl);
-  const pdfs = (data.officialPdfs ?? []).filter((p) => Boolean(safeHttp(p.url)));
-  const hasHoldNotice = Boolean(data.susiSelectiveHold) || Boolean(data.jeongsiSelectiveHold);
-
-  if (!admissionsUrl && !guidePageUrl && !resultsPageUrl && !adigaUrl && pdfs.length === 0 && !hasHoldNotice) {
+function safeHttp(url?: string | null) {
+  if (!url || !/^https?:\/\//i.test(url.trim())) return null;
+  try {
+    return new URL(url).href;
+  } catch {
     return null;
   }
+}
 
-  const aiQuery = data.university
-    ? `${data.university} 2027 수능최저 반영비율 알려줘`
-    : "2027 모집요강 수능최저 알려줘";
+// Publication year and admissions results year can differ. Only shorten
+// titles when both the guide's year and the application round are clear.
+function guideInfo(pdf: OfficialPdf) {
+  const title = (pdf.title || "").replace(/[\s._-]/g, "");
+  if (!title.includes("모집요강") || /시행계획|입시결과|편입|외국인|재외국민|전공심화|특별전형|추가모집/.test(title)) return null;
+  const year = Number(title.match(/20\d{2}(?=학년)/)?.[0] ?? pdf.year);
+  if (!(year >= 2000 && year < 2100)) return null;
+  const early = title.includes("수시"), regular = title.includes("정시");
+  if (early && regular) return null;
+  const phase = early ? "SUSI" : regular ? "JEONGSI" : pdf.phase?.toUpperCase();
+  return phase === "SUSI" || phase === "JEONGSI" ? { year, phase } : null;
+}
+
+type Resource = { url: string; label: string; title?: string };
+
+function resourceLink({ url, label, title }: Resource) {
+  return (
+    <a key={url} href={url} title={title} target="_blank" rel="noopener noreferrer">
+      {label}<span aria-hidden="true">↗</span>
+    </a>
+  );
+}
+
+export function AdmissionCriteriaCard({ data, locale = "ko", showHold = true }: {
+  data: UniversityCriteria | null;
+  locale?: SiteLocale;
+  showHold?: boolean;
+}) {
+  if (!data?.available) return null;
+  const t = copy[locale];
+  const hasHoldNotice = showHold && (data.susiSelectiveHold || data.jeongsiSelectiveHold);
+  // The university header already links to the admissions office.
+  const seen = new Set([safeHttp(data.admissionsUrl)]);
+  const docs = (data.officialPdfs ?? []).flatMap(pdf => {
+    const url = safeHttp(pdf.url);
+    if (!url || seen.has(url)) return [];
+    seen.add(url);
+    return [{ url, title: pdf.title || "PDF", info: guideInfo(pdf) }];
+  });
+  const year = Math.max(0, ...docs.map(doc => doc.info?.year ?? 0));
+  const primary: Resource[] = [];
+  const more: Resource[] = [];
+  for (const phase of ["SUSI", "JEONGSI"]) {
+    const doc = docs.find(d => d.info?.year === year && d.info.phase === phase);
+    if (doc) primary.push({ url: doc.url, title: doc.title, label: phase === "SUSI" ? t.early : t.regular });
+  }
+  for (const doc of docs) {
+    if (!primary.some(link => link.url === doc.url)) more.push({ url: doc.url, label: doc.title });
+  }
+  function add(target: Resource[], href: string | null | undefined, label: string) {
+    const url = safeHttp(href);
+    if (!url || seen.has(url)) return;
+    seen.add(url);
+    target.push({ url, label });
+  }
+  const bothGuides = primary.length === 2;
+  add(primary, data.resultsPageUrl, t.results);
+  add(bothGuides ? more : primary, data.guidePageUrl, t.guide);
+  add(primary.length || more.length ? more : primary, data.sourceUrl, t.ref);
+  if (!primary.length && !more.length && !hasHoldNotice) return null;
 
   return (
-    <section className="panel criteria-card" aria-label="대학 공식 모집요강 및 입학처 자료">
-      <div className="criteria-head">
-        <div>
-          <p className="eyebrow">OFFICIAL ADMISSIONS · {data.year ?? 2026}</p>
-          <h2>공식 입학처 · 모집요강 자료</h2>
-        </div>
-        <div className="criteria-actions">
-          {admissionsUrl ? (
-            <a
-              className="button primary"
-              href={admissionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              대학 입학처 공식 홈페이지 ↗
-            </a>
+    <section className="guide-panel">
+      {primary.length || more.length ? (
+        <div className="guide-links" data-no-translate="true">
+          <h2>{year ? year + " " + t.title : t.materials}</h2>
+          {primary.length ? <div className="guide-main">{primary.map(resourceLink)}</div> : null}
+          {more.length ? (
+            <details className="guide-more">
+              <summary>{t.more}</summary>
+              <div>{more.map(resourceLink)}</div>
+            </details>
           ) : null}
-          {guidePageUrl && guidePageUrl !== admissionsUrl ? (
-            <a
-              className="button"
-              href={guidePageUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              모집요강 안내 ↗
-            </a>
-          ) : null}
-          {resultsPageUrl && resultsPageUrl !== admissionsUrl && resultsPageUrl !== guidePageUrl ? (
-            <a
-              className="button"
-              href={resultsPageUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              공식 입시결과 ↗
-            </a>
-          ) : null}
-          {process.env.AI_FRONTEND_ENABLED === "true" ? (
-            <Link
-              className="button"
-              href={`/ai/?q=${encodeURIComponent(aiQuery)}`}
-            >
-              AI 입결에 모집요강 물어보기 →
-            </Link>
-          ) : null}
-          {adigaUrl ? (
-            <a
-              className="text-link"
-              href={adigaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              어디가 참고 자료 ↗
-            </a>
-          ) : null}
-        </div>
-      </div>
-
-      {pdfs.length > 0 ? (
-        <div className="criteria-pdf-strip" aria-label="공식 모집요강 PDF 다운로드">
-          <span className="criteria-pdf-label">대학 공식 모집요강 PDF</span>
-          <div className="criteria-pdf-list">
-            {pdfs.map((pdf) => (
-              <a
-                key={pdf.url}
-                className="criteria-pdf-chip"
-                href={pdf.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {pdf.year ? <span className="criteria-pdf-year">{pdf.year}</span> : null}
-                <span>{pdf.title}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            ))}
-          </div>
         </div>
       ) : null}
-
       {hasHoldNotice ? (
         <div className="criteria-hold-strip" role="note">
           {data.susiSelectiveHold ? (

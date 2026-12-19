@@ -1,7 +1,8 @@
 import Script from "next/script";
 import { Suspense } from "react";
 import { headers } from "next/headers";
-import { productionHost, GA_ID, AD_CLIENT } from "@/lib/site-policy.mjs";
+import { productionHost, GA_ID } from "@/lib/site-policy.mjs";
+import { DisplayAdScript } from "@/components/DisplayAdScript";
 import { AnalyticsEvents } from "@/components/AnalyticsEvents";
 
 const BOT_UA_RE =
@@ -35,12 +36,7 @@ export async function SiteServices({ isMainlandChina = false }: { isMainlandChin
           strategy="afterInteractive"
         />
       ) : (
-        <Script
-          id="kunirank-adsense-loader"
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT}`}
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
+        <DisplayAdScript />
       )}
       {!skipAnalytics && (
         <Suspense fallback={null}>
