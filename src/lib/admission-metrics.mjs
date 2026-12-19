@@ -18,3 +18,12 @@ export function summaryMetrics(row) {
   const chosen=fallback.flatMap(code=>metrics.filter(m=>m.code===code));
   return (chosen.length?chosen:metrics).slice(0,2);
 }
+
+// A single valid grade of 1 is common. Only quarantine this specific all-ones
+// score vector when neither admissions volume nor competition is reported.
+export function heldScore(row) {
+  return row.admissionYear === 2026 && [36,39].includes(row.universityId)
+    && row.phase === "JEONGSI" && !(row.recruitmentCount > 0) && !(row.competitionRate > 0)
+    && row.metrics.every(m=>m.value===1)
+    && [50,70].every(cut=>row.metrics.some(m=>m.code==="CSAT_CONVERTED_SCORE_"+cut+"_CUT"));
+}

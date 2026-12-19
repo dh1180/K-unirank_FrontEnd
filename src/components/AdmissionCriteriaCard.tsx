@@ -15,7 +15,7 @@ export function AdmissionCriteriaCard({ data }: { data: UniversityCriteria | nul
   const pdfs = (data.officialPdfs ?? []).filter((p) => Boolean(safeHttp(p.url)));
   const hasHoldNotice = Boolean(data.susiSelectiveHold) || Boolean(data.jeongsiSelectiveHold);
 
-  if (!admissionsUrl && !guidePageUrl && !resultsPageUrl && pdfs.length === 0 && !hasHoldNotice) {
+  if (!admissionsUrl && !guidePageUrl && !resultsPageUrl && !adigaUrl && pdfs.length === 0 && !hasHoldNotice) {
     return null;
   }
 

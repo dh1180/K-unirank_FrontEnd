@@ -43,6 +43,11 @@ export default async function HomePage({
     searchAdmissions({ metrics: "all", size: 1 }),
     listUniversities("", 0),
   ]);
+  const [unfiltered,matchingSchools] = data?.totalCount===0
+    ? await Promise.all([
+        metrics==="public" ? searchAdmissions({...filters,metrics:"all",page:0,size:1}) : null,
+        q.trim() ? listUniversities(q,0) : null,
+      ]) : [null,null];
   function chips(
     label: string,
     key: "kind" | "phase" | "track",
@@ -267,7 +272,7 @@ export default async function HomePage({
         {data ? (
           data.items.length ? (
             <>
-              <AdmissionsTable items={data.items} />
+              <AdmissionsTable items={data.items} showAll={metrics==="all"} />
               <Pagination
                 href="/"
                 page={page}
@@ -279,7 +284,14 @@ export default async function HomePage({
             <div className="empty-state">
               <Icon name="search" size={32} />
               <h3>조건에 맞는 입결이 없어요</h3>
-              <p>검색어를 줄이거나 필터를 변경해 보세요.</p>
+              {unfiltered && unfiltered.totalCount>0 ?
+                <Link className="text-link" href={`/?${toQuery({...filters,metrics:"all"})}#explore`}>
+                  성적 미공개 전형 포함 {unfiltered.totalCount.toLocaleString("ko-KR")}건 보기 →
+                </Link> : <p>검색어를 줄이거나 필터를 변경해 보세요.</p>}
+              {matchingSchools?.items.slice(0,4).map(school=>
+                <p key={school.id}><Link className="text-link" href={`/admissions/university/${school.id}/?metrics=all`}>
+                  {school.name} 입결·입학처 확인 →
+                </Link></p>)} 
               <Link className="button" href="/#explore">
                 전체 결과 보기
               </Link>
@@ -321,4 +333,4 @@ export default async function HomePage({
   );
 }
 
-export const metadata = pageMetadata("2026 대학 입결 검색 · 수시 등급컷·정시 백분위", "2026 전국 363개 대학·학과별 수시·정시 입결 50%·70% 컷, 경쟁률과 원문 출처를 확인하세요.", "/", ["2026 대학 입결", "대학 입결 순위", "수시 등급컷", "정시 백분위", "내신 등급 대학 찾기", "K-unirank"]);
+export const metadata = pageMetadata("2026 대학 입결 검색 · 수시 등급컷·정시 백분위", "2026 전국 대학·학과별 수시·정시 입결 50%·70% 컷, 경쟁률과 원문 출처를 확인하세요.", "/", ["2026 대학 입결", "대학 입결 순위", "수시 등급컷", "정시 백분위", "내신 등급 대학 찾기", "K-unirank"]);

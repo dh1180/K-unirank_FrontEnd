@@ -407,5 +407,5 @@ export async function downloadRankingInfographicPng(opts: {
   ctx.textAlign = "right";
   ctx.fillText("출처: k-unirank.com", W - padX, footY);
 
-  triggerDownload(canvas, "k-unirank-top20-ranking.png");
+  triggerDownload(canvas, "k-unirank-ranking.png");
 }

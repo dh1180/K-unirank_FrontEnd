@@ -7,7 +7,7 @@ import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { compareGrades } from "@/lib/api";
-import { gradeIsValid, positivePage } from "@/lib/query.mjs";
+import { gradeIsValid, positivePage, toQuery } from "@/lib/query.mjs";
 import { Notice } from "@/components/Notice";
 import { Pagination } from "@/components/Pagination";
 import { UniversityLogo } from "@/components/UniversityLogo";
@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
       },
       en: {
         title: "2026 Match Korean Universities & Majors by GPA Grade",
-        description: "Enter your 9-scale Korean high school GPA to compare against 2026 official Susi 50% and 70% admission cutoffs across 363 universities.",
+        description: "Enter your 9-scale Korean high school GPA to compare against 2026 official Susi 50% and 70% admission cutoffs across universities.",
         keywords: ["Korean GPA university match", "Susi admission cutoff calculator", "Korean university grade comparison"],
       },
       ja: {
@@ -198,7 +198,7 @@ export default async function GradeComparisonPage({
             <Link
               key={g}
               className={grade === g || grade === `${g}0` ? "active" : ""}
-              href={`${compareBase}?grade=${g}&track=${track}#comparison-results`}
+              href={`${compareBase}?${toQuery({grade:g,year,track,special,scope,chart_min:chartMin,q,region,university})}#comparison-results`}
             >
               {`${g}등급`}
             </Link>
@@ -313,6 +313,7 @@ export default async function GradeComparisonPage({
               return (
                 <div className="compare-fit-summary" aria-label="현재 페이지 분포 요약">
                   <div className="compare-fit-counts">
+                    <strong>{locale === "en" ? "This page" : locale === "ja" ? "このページ" : locale === "zh" ? "本页" : "현재 페이지"} · {total}{locale === "ko" ? "건" : ""}</strong>
                     <span className="fit-chip tone-ahead">컷보다 앞섬 <b>{ahead}</b>건</span>
                     <span className="fit-chip tone-near">컷과 비슷 <b>{near}</b>건</span>
                     <span className="fit-chip tone-behind">컷보다 뒤 <b>{behind}</b>건</span>

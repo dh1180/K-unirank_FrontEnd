@@ -45,8 +45,11 @@ export async function DataRanking({
     q = typeof search.q === "string" ? search.q.slice(0, 100) : "",
     region =
       typeof search.region === "string" ? search.region.slice(0, 100) : "";
-  const kind = search.kind === "college" ? "college" : "four",
-    phase = search.phase === "JEONGSI" ? "JEONGSI" : "SUSI";
+  // Previously shared sidebar links used school_type and admission_category.
+  const kind = (search.kind ?? search.school_type) === "college" ? "college" : "four";
+  const phase = String(search.phase ?? search.admission_category).toUpperCase() === "JEONGSI"
+    ? "JEONGSI"
+    : "SUSI";
   const year =
     search.year && /^\d{4}$/.test(search.year) ? search.year : undefined;
   const params = { year, q, region, ...(admissions ? { kind, phase } : {}) };
@@ -54,6 +57,11 @@ export async function DataRanking({
     dataRanking(slug, { ...params, page, size: 40 }),
     getRequestLocale(),
   ]);
+  const exportItems = data?.items.filter((row) => row.rank != null).slice(0, 20) ?? [];
+  const showTop20 = !region && !q && page === 0 && exportItems.length === 20;
+  const exportScope = showTop20
+    ? "TOP 20"
+    : `${region || q ? "필터 결과" : "현재 페이지"} ${exportItems.length}개교`;
   const localizedPath = localizePath(path, locale);
   const rankingsHref = localizePath("/rankings/", locale);
   return (
@@ -214,24 +222,22 @@ export async function DataRanking({
             <div className="toolbar-right-actions">
               <span>검색·지역 필터를 적용해도 전체 순위가 유지됩니다.</span>
               <RankingImageExport
+                buttonLabel={`순위 이미지 저장 (${exportScope})`}
                 title={
                   admissions
-                    ? `${data.selectedYear ?? 2026} ${kind === "college" ? "전문대" : "4년제"} ${phase === "JEONGSI" ? "정시" : "수시"} 입결 순위 TOP 20`
-                    : `${data.selectedYear ?? 2026} 대학 ${data.metric.label} 순위 TOP 20`
+                    ? `${data.selectedYear ?? 2026} ${kind === "college" ? "전문대" : "4년제"} ${phase === "JEONGSI" ? "정시" : "수시"} 입결 순위${showTop20 ? " TOP 20" : ""}`
+                    : `${data.selectedYear ?? 2026} 대학 ${data.metric.label} 순위${showTop20 ? " TOP 20" : ""}`
                 }
-                subtitle={`${data.metric.label} (${data.metric.ascending ? "낮을수록 상위" : "높을수록 상위"}) · 공식 공개 자료 집계`}
-                rows={data.items
-                  .filter((r) => r.rank != null)
-                  .slice(0, 20)
-                  .map((r) => {
-                    const [val, u] = displayValue(r.value, data.metric.kind);
-                    return {
-                      rank: r.rank,
-                      name: r.name,
-                      subLabel: regionLabel(r.region),
-                      valueText: `${val}${u}`,
-                    };
-                  })}
+                subtitle={`${showTop20 ? "" : `${exportScope} · 전체 순위 기준 · `}${data.metric.label} (${data.metric.ascending ? "낮을수록 상위" : "높을수록 상위"}) · 공식 공개 자료 집계`}
+                rows={exportItems.map((r) => {
+                  const [val, u] = displayValue(r.value, data.metric.kind);
+                  return {
+                    rank: r.rank,
+                    name: r.name,
+                    subLabel: regionLabel(r.region),
+                    valueText: `${val}${u}`,
+                  };
+                })}
               />
             </div>
           </div>

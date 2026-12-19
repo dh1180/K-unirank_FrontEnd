@@ -2,6 +2,7 @@ import { pageMetadata } from "@/lib/seo.mjs";
 import { DisplayAd } from "@/components/DisplayAd";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { UniversityContext } from "@/components/ResultHelp";
 import { notFound } from "next/navigation";
 import { getUniversity, universityOverview, universityCriteria } from "@/lib/api";
 import { localizePath, normalizeLocale } from "@/lib/i18n.mjs";
@@ -86,7 +87,7 @@ export default async function UniversityDetailPage({ params }: Props) {
   ]);
   if (!data)
     return (
-      <Notice>대학 정보를 불러올 수 없거나 존재하지 않는 대학이야.</Notice>
+      <Notice>대학 정보를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.</Notice>
     );
   const localizedName = translateServerUniversity(data.name, locale);
   const localizedUrl = `${SITE_ORIGIN}${localizePath(`/universities/${id}/`, locale)}`;
@@ -142,6 +143,7 @@ export default async function UniversityDetailPage({ params }: Props) {
         locale={locale}
         memberEnabled={process.env.MEMBER_FRONTEND_ENABLED === "true"}
       />
+      <UniversityContext id={id} locale={locale} />
       <UniversityLocations university={data} locale={locale} />
       <InternationalAdmissionsCard
         locale={locale}

@@ -10,6 +10,7 @@ import {
   translateServerText,
   translateServerUniversity,
 } from "@/lib/seo-server";
+import { ResultHelp } from "@/components/ResultHelp";
 import { Notice } from "@/components/Notice";
 import { Pagination } from "@/components/Pagination";
 import { AdmissionsTable } from "@/components/AdmissionsTable";
@@ -214,11 +215,9 @@ export default async function AdmissionUnitPage({
             </p>
           </div>
           {data.items.length ? (
-            <AdmissionsTable items={data.items} detailed locale={locale} />
+            <AdmissionsTable items={data.items} showAll={metrics==="all"} detailed locale={locale} />
           ) : (
-            <Notice>
-              {translateServerText("조건에 맞는 결과가 없어요. 입결 지표 필터를 해제해 보세요.", locale)}
-            </Notice>
+            <ResultHelp locale={locale} href={metrics==="public" ? unitHref+"?metrics=all"+(year?"&year="+year:"")+"#results" : undefined} />
           )}
           <Pagination
             href={unitHref}

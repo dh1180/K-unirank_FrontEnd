@@ -1,4 +1,6 @@
 import "server-only";
+import { cache } from "react";
+import { appendOfficial, currentDirectory, currentQuery, formerNames, selectOfficial, supplementIds } from "./official-results";
 import { notFound } from "next/navigation";
 import type {
   AdmissionPage,
@@ -64,41 +66,31 @@ export async function apiGet<T>(path: string, missingIs404 = false): Promise<T |
   }
 }
 
+// Retire each university's supplemental table when the API has its own 2026 rows.
+// Check the unfiltered dataset, never a keyword result or a later page.
+const needsSupplement = cache(async (id:number) => {
+  if(!supplementIds.includes(id))return false;
+  const existing = await apiGet<AdmissionPage>(
+    `/api/v1/admissions/universities/${id}?page=0&size=1&year=2026&metrics=all`
+  );
+  return existing?.totalCount===0;
+});
+
 export async function searchAdmissions(
   params: Record<string, string | number | undefined>,
 ): Promise<AdmissionPage | null> {
   const nextParams = { ...params };
-  if (typeof nextParams.q === "string" && hasNonKoreanQuery(nextParams.q)) {
-    nextParams.q = translateSearchQueryToKorean(nextParams.q);
+  if (typeof nextParams.q === "string") {
+    const q = currentQuery(nextParams.q.trim());
+    nextParams.q = hasNonKoreanQuery(q) ? translateSearchQueryToKorean(q) : q;
   }
-  const direct = await apiGet<AdmissionPage>(`/api/v1/admissions/results?${toQuery(nextParams)}`);
-  if (direct && direct.items.length === 0 && typeof nextParams.q === "string") {
-    const tokens = nextParams.q.trim().split(/\s+/).filter(Boolean);
-    if (tokens.length >= 2) {
-      const [first, ...rest] = tokens;
-      const expanded = await apiGet<AdmissionPage>(
-        `/api/v1/admissions/results?${toQuery({ ...nextParams, q: first, page: 0, size: 100 })}`,
-      );
-      if (expanded && expanded.items.length > 0) {
-        const needles = rest.map((t) => t.toLowerCase());
-        const filtered = expanded.items.filter((item) => {
-          const hay = `${item.universityName} ${item.recruitmentUnitName} ${item.selectionName} ${item.selectionCategory}`.toLowerCase();
-          return needles.every((n) => hay.includes(n));
-        });
-        const size = Number(nextParams.size ?? 20) || 20;
-        const page = Math.max(0, Number(nextParams.page ?? 0) || 0);
-        return {
-          ...expanded,
-          items: filtered.slice(page * size, (page + 1) * size),
-          page,
-          size,
-          totalCount: filtered.length,
-          totalPages: Math.max(1, Math.ceil(filtered.length / size)),
-        };
-      }
-    }
-  }
-  return direct;
+  const [direct, enabled] = await Promise.all([
+    apiGet<AdmissionPage>(`/api/v1/admissions/results?${toQuery(nextParams)}`),
+    Promise.all(supplementIds.map(id=>needsSupplement(id))),
+  ]);
+  if (!direct || (direct.selectedYear && direct.selectedYear !== 2026))return direct;
+  const rows = selectOfficial(supplementIds.filter((_,i)=>enabled[i]),nextParams);
+  return appendOfficial(direct, rows, Number(params.page??0), Number(params.size??60));
 }
 
 export function getUniversity(id: number): Promise<UniversityDetail | null> {
@@ -106,10 +98,17 @@ export function getUniversity(id: number): Promise<UniversityDetail | null> {
 }
 export function universityRegions():Promise<string[]|null> { return apiGet<string[]>("/api/v1/universities/regions"); }
 
-export function universityOverview(
+export async function universityOverview(
   id: number,
 ): Promise<UniversityOverview | null> {
-  return apiGet<UniversityOverview>(`/api/v1/universities/${id}/overview`);
+  const [overview, enabled]=await Promise.all([
+    apiGet<UniversityOverview>(`/api/v1/universities/${id}/overview`), needsSupplement(id)
+  ]);
+  if(!overview || !enabled || overview.admissions?.resultCount)return overview;
+  const rows=selectOfficial([id],{});
+  const susiCount=rows.filter(r=>r.phase==="SUSI").length;
+  return {...overview,admissions:{year:2026,resultCount:rows.length,susiCount,
+    jeongsiCount:rows.length-susiCount,ranges:[]}};
 }
 
 export type OfficialPdf = {
@@ -149,46 +148,27 @@ export async function listUniversities(
   page: number,
   region?: string,
 ): Promise<UniversityPage | null> {
-  if (hasNonKoreanQuery(q)) {
-    const matchedNames = matchKoreanUniversityNames(q);
-    if (matchedNames.length > 0) {
-      const first = await apiGet<UniversityPage>(
-        `/api/v1/universities?${toQuery({ page: 0, region, size: 100 })}`,
-      );
-      if (!first) return null;
-      let allItems = [...first.items];
-      if (first.totalPages > 1) {
-        const rest = await Promise.all(
-          Array.from({ length: first.totalPages - 1 }, (_, i) =>
-            apiGet<UniversityPage>(
-              `/api/v1/universities?${toQuery({ page: i + 1, region, size: 100 })}`,
-            ),
-          ),
-        );
-        for (const p of rest) {
-          if (p?.items) allItems = allItems.concat(p.items);
-        }
-      }
-      const rank = new Map(matchedNames.map((name, idx) => [name, idx]));
-      const filtered = allItems
-        .filter((item) => rank.has(item.name))
-        .sort((a, b) => (rank.get(a.name) ?? 9999) - (rank.get(b.name) ?? 9999));
-      const size = 20;
-      const safePage = Math.max(0, page);
-      const start = safePage * size;
-      return {
-        ...first,
-        items: filtered.slice(start, start + size),
-        page: safePage,
-        size,
-        totalCount: filtered.length,
-        totalPages: Math.max(1, Math.ceil(filtered.length / size)),
-      };
-    }
-  }
-  return apiGet<UniversityPage>(
-    `/api/v1/universities?${toQuery({ q, page, region, size: 20 })}`,
+  // Sort the complete directory before slicing. An incomplete page set must not
+  // silently shrink the directory or suppress the successor of an old school.
+  const fetchPage=(index:number)=>apiGet<UniversityPage>(
+    `/api/v1/universities?${toQuery({page:index,size:100})}`
   );
+  const first=await fetchPage(0);
+  if (!first)return null;
+  const rest=await Promise.all(Array.from({length:Math.max(0,first.totalPages-1)},(_,i)=>fetchPage(i+1)));
+  if(rest.some(part=>!part || part.totalCount!==first.totalCount))return null;
+  const rows=[...first.items,...rest.flatMap(part=>part?.items??[])];
+  if(rows.length!==first.totalCount || new Set(rows.map(r=>r.id)).size!==rows.length)return null;
+  const raw=q.trim().toLowerCase();
+  const aliases=new Set(Object.keys(formerNames).filter(n=>n.includes(raw)).map(n=>formerNames[n]));
+  const intl=new Set(hasNonKoreanQuery(q)?matchKoreanUniversityNames(q):[]);
+  const items=currentDirectory(rows).filter(item=>
+    (!region || item.region===region) && (!raw || item.name.toLowerCase().includes(raw)
+      || aliases.has(item.name) || intl.has(item.name))
+  );
+  const size=20, totalCount=items.length, start=page*size;
+  return {items:items.slice(start,start+size),page,size,totalCount,
+    totalPages:Math.ceil(totalCount/size),hasNext:start+size<totalCount};
 }
 
 export function compareGrades(
@@ -199,7 +179,7 @@ export function compareGrades(
   );
 }
 
-export function universityAdmissions(
+export async function universityAdmissions(
   id: number,
   page: number,
   year?: number,

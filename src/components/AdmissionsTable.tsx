@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { summaryMetrics, publicMetricValid } from "@/lib/admission-metrics.mjs";
+import { addKbcMinimum } from "@/lib/official-results";
+import { summaryMetrics, heldScore, publicMetricValid } from "@/lib/admission-metrics.mjs";
 import type { AdmissionResult } from "@/lib/types";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { localizePath, type SiteLocale } from "@/lib/i18n.mjs";
@@ -52,7 +53,26 @@ for (const [subject, entry] of Object.entries(subjectLabelsLocalized)) {
       `CSAT_${subject}_${entry.isGrade ? "GRADE" : "PERCENTILE"}_${cut}_CUT`
     ] = `${entry.ko} ${cut}% 컷`;
 }
+const officialLabels: Record<string,string[]> = {
+ "STUDENT_GRADE_MEAN": ["학생부 평균등급", "Mean school grade", "学生簿平均等級", "学生档案平均等级"],
+ "CSAT_CONVERTED_SCORE_80_CUT": ["수능 환산점수 80% 컷", "CSAT converted score · 80% cutoff", "修能換算点 80%カット", "韩国高考换算分 80%线"],
+ "GUIDE_FIRST": ["최초등급", "Initial grade", "初回等級", "初次等级"],
+ "GUIDE_LOW": ["최저등급", "Lowest grade", "最低等級", "最低等级"],
+ "GUIDE_AVERAGE": ["평균등급", "Average grade", "平均等級", "平均等级"],
+ "GUIDE_CSAT_AVG": ["수능 평균등급", "Mean CSAT grade", "修能平均等級", "韩国高考平均等级"],
+ "GUIDE_CSAT_LOW": ["수능 최저등급", "Lowest CSAT grade", "修能最低等級", "韩国高考最低等级"],
+ "GRAD_AVERAGE": ["대졸자 평균", "Graduate average", "大卒平均", "大学毕业生平均"],
+ "GRAD_FIRST": ["대졸자 최초", "Graduate initial", "大卒初回", "大学毕业生初次"],
+ "GRAD_LOW": ["대졸자 최저", "Graduate minimum", "大卒最低", "大学毕业生最低"],
+ "FINAL_TOP2_PERCENTILE": ["최종합격자 상위 2영역 평균", "Final admit · best 2 mean", "最終合格者 上位2領域平均", "最终录取者前两项平均"],
+ "FINAL_TOP2_GRADE": ["수능 상위 2영역 평균", "CSAT best 2 mean", "修能上位2領域平均", "韩国高考前两项平均"],
+ "FINAL_SCHOOL": ["최종합격자 학생부", "Final admit · school grade", "最終合格者 学生簿", "最终录取者学生档案"],
+ "FINAL_TOTAL": ["최종합격자 환산총점", "Final admit · total", "最終合格者 換算総点", "最终录取者换算总分"],
+ "FINAL_CSAT_POINTS": ["수능 환산", "CSAT points", "修能換算", "高考换算分"],
+ "FINAL_SCHOOL_POINTS": ["학생부 환산", "School points", "学生簿換算", "学生档案换算分"]
+};
 export function metricLabel(code: string, locale: SiteLocale = "ko") {
+  if (officialLabels[code]) return officialLabels[code][{ko:0,en:1,ja:2,zh:3}[locale]];
   if (locale !== "ko") {
     const m = code.match(/^CSAT_(KOREAN|MATH|INQUIRY1|INQUIRY2|INQUIRY|ENGLISH|KOREAN_HISTORY)_(GRADE|PERCENTILE)_(50|70)_CUT$/);
     if (m) {
@@ -72,10 +92,12 @@ export function metricLabel(code: string, locale: SiteLocale = "ko") {
 export function AdmissionsTable({
   items,
   detailed = false,
+  showAll = false,
   locale = "ko",
 }: {
   items: AdmissionResult[];
   detailed?: boolean;
+  showAll?: boolean;
   locale?: SiteLocale;
 }) {
   const t = (text: string) => translateServerText(text, locale);
@@ -159,7 +181,17 @@ export function AdmissionsTable({
           </tr>
         </thead>
         <tbody>
-          {items.map((row) => {
+          {items.map((raw) => {
+            const row = addKbcMinimum(raw);
+            const held = heldScore(row);
+            const visible = held ? [] : row.metrics.filter(publicMetricValid);
+            const summary = held ? [] : summaryMetrics(row);
+            const mode = showAll || !visible.length ? "&metrics=all" : "";
+            const query = "?year=" + row.admissionYear + mode;
+            const source = /^https?:\/\/[^\s/@]+(?:\/[^\s]*)?$/i.test(row.sourceUrl) ? row.sourceUrl : null;
+            const majorPath = row.officialSupplement
+              ? localizePath(`/admissions/university/${row.universityId}/`,locale) + query + "&q=" + encodeURIComponent(row.recruitmentUnitName) + "#results"
+              : localizePath(`/admissions/unit/${row.recruitmentUnitId}/`,locale) + query;
             const univName = translateServerUniversity(row.universityName, locale);
             const majorName = t(row.recruitmentUnitName);
             const selCategory = row.selectionCategory ? t(row.selectionCategory) : "";
@@ -176,7 +208,7 @@ export function AdmissionsTable({
                     data-ga-param-university={row.universityName}
                     data-ga-param-phase={row.phase}
                     data-ga-param-year={row.admissionYear}
-                    href={localizePath(`/admissions/university/${row.universityId}/`, locale)}
+                    href={localizePath(`/admissions/university/${row.universityId}/`, locale) + query}
                   >
                     <UniversityLogo
                       id={row.universityId}
@@ -198,44 +230,53 @@ export function AdmissionsTable({
                     data-ga-event="admission_unit_open"
                     data-ga-param-university={row.universityName}
                     data-ga-param-unit={row.recruitmentUnitName}
-                    href={localizePath(`/admissions/unit/${row.recruitmentUnitId}/`, locale)}
+                    href={majorPath}
                   >
                     {majorName}
                   </Link>
                   {subMeta && <small>{subMeta}</small>}
+                  {source && <small><a href={source} rel="noopener noreferrer" target="_blank">
+                    {{ko:"출처",en:"Source",ja:"出典",zh:"来源"}[locale]} ↗
+                  </a></small>}
                 </td>
                 <td className="count-cell" data-label={t("모집인원")}>
                   <span className="stat-value">
                     {row.recruitmentCount?.toLocaleString(locale === "ko" ? "ko-KR" : "en-US") ?? "—"}
-                    {countUnit ? <small>{countUnit}</small> : null}
+                    {countUnit && row.recruitmentCount != null ? <small>{countUnit}</small> : null}
                   </span>
                 </td>
                 <td className="numeric competition-cell" data-label={t("경쟁률")}>
                   <span className="stat-value">
                     {row.competitionRate?.toFixed(2) ?? "—"}
-                    <small>: 1</small>
+                    {row.competitionRate != null && <small>: 1</small>}
                   </span>
                 </td>
                 <td className="metrics-cell" data-label={t("공개 입결 지표")}>
-                  {summaryMetrics(row).map((metric) => (
+                  {summary.map((metric) => (
                     <div className="table-metric" key={metric.code}>
                       <small>{metricLabel(metric.code, locale)}</small>
                       <b>{metric.value.toFixed(2)}</b>
                       <span>{tUnit(metric.unit)}</span>
                     </div>
                   ))}
-                  {!summaryMetrics(row).length && (
-                    <span className="muted">{t("입결 지표 미공개")}</span>
+                  {!summary.length && (
+                    <span className="muted">{held ? {ko:"점수 확인 중",en:"Score under review",ja:"点数確認中",zh:"分数核实中"}[locale] : t("입결 지표 미공개")}</span>
                   )}
-                  {detailed &&
-                    row.metrics.filter(publicMetricValid)
-                      .length > 2 && (
+                  {row.officialSupplement && (
+                    <small style={{ display:"block", marginTop:4 }}>
+                      {[
+                        row.applicantCount != null && t("지원인원")+" "+row.applicantCount,
+                        row.finalRank != null && t("최종등수")+" "+row.finalRank,
+                        row.reserveRank != null && t("예비순위")+" "+row.reserveRank
+                      ].filter(Boolean).join(" · ")}
+                    </small>
+                  )}
+                  {(detailed || row.officialSupplement) &&
+                    visible.length > summary.length && (
                       <details className="all-metrics">
                         <summary>{t("전체 입결 지표 보기")}</summary>
                         <dl>
-                          {row.metrics
-                            .filter(publicMetricValid)
-                            .map((metric) => (
+                          {visible.map((metric) => (
                               <div key={metric.code}>
                                 <dt>{metricLabel(metric.code, locale)}</dt>
                                 <dd>
@@ -253,9 +294,7 @@ export function AdmissionsTable({
                         {[formatYear(row.admissionYear), pInfo.label, subMeta].filter(Boolean).join(" · ")}
                       </p>
                       <dl>
-                        {row.metrics
-                          .filter(publicMetricValid)
-                          .map((metric) => (
+                        {visible.map((metric) => (
                             <div key={metric.code}>
                               <dt>{metricLabel(metric.code, locale)}</dt>
                               <dd>

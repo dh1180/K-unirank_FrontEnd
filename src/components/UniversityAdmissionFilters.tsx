@@ -1,3 +1,4 @@
+import { localizePath, type SiteLocale } from "@/lib/i18n.mjs";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { toQuery } from "@/lib/query.mjs";
@@ -5,6 +6,7 @@ import { MetricToggle } from "@/components/MetricToggle";
 
 export function UniversityAdmissionFilters({
   id,
+  locale = "ko",
   q,
   phase,
   track,
@@ -15,6 +17,7 @@ export function UniversityAdmissionFilters({
   campusOptions = [],
 }: {
   id: string;
+  locale?: SiteLocale;
   q: string;
   phase: string;
   track: string;
@@ -24,8 +27,8 @@ export function UniversityAdmissionFilters({
   campus?: string;
   campusOptions?: Array<{ id: string; label: string }>;
 }) {
-  const href = `/admissions/university/${id}/`;
-  const filters = { q, phase, track, year, metrics, campus };
+  const href = localizePath(`/admissions/university/${id}/`,locale);
+  const filters = { q, phase, track, year: year ?? "all", metrics, campus };
   function chips(
     label: string,
     key: "phase" | "track" | "campus",
@@ -72,7 +75,7 @@ export function UniversityAdmissionFilters({
             placeholder="학과, 모집단위, 전형 검색"
             defaultValue={q}
           />
-          {Object.entries({ phase, track, year, metrics, campus }).map(
+          {Object.entries({ phase, track, year: year ?? "all", metrics, campus }).map(
             ([key, value]) => (
               <input key={key} type="hidden" name={key} value={value ?? ""} />
             ),
@@ -122,7 +125,7 @@ export function UniversityAdmissionFilters({
                     {y}학년도
                   </option>
                 ))}
-                {availableYears.length > 1 && (
+                {(availableYears.length > 1 || !year) && (
                   <option value="all">전체 학년도</option>
                 )}
               </select>
@@ -133,8 +136,9 @@ export function UniversityAdmissionFilters({
       </div>
       <div className="admission-controls">
         <MetricToggle
+          locale={locale}
           href={href}
-          params={{ q, phase, track, year }}
+          params={{ q, phase, track, year: year ?? "all", campus }}
           publicOnly={metrics !== "all"}
         />
         <Link className="reset-link" scroll={false} href={href}>

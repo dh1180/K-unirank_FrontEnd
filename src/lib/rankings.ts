@@ -50,6 +50,8 @@ export type RankSearch = {
   region?: string;
   kind?: string;
   phase?: string;
+  school_type?: string;
+  admission_category?: string;
   page?: string;
 };
 export function rankingCatalog() {

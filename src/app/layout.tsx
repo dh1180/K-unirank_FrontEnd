@@ -63,7 +63,7 @@ export async function generateMetadata(): Promise<Metadata> {
       template: "%s | K-unirank",
     },
     description:
-      "2026 전국 363개 대학 수시·정시 입결, 학과별 50%·70% 컷, 대학 순위와 내신 매칭을 비교하세요.",
+      "2026 전국 대학 수시·정시 입결, 학과별 50%·70% 컷, 대학 순위와 내신 매칭을 비교하세요.",
     keywords: [
       "2026 대학 입결",
       "대학 입결 순위",
@@ -88,8 +88,8 @@ export async function generateMetadata(): Promise<Metadata> {
       shortcut: "/favicon.ico?v=3",
       apple: [{ url: "/apple-touch-icon.png?v=3", sizes: "180x180", type: "image/png" }],
     },
-    openGraph: pageMetadata("2026 대학 입결 검색 · 수시 등급컷·정시 백분위", "2026 전국 363개 대학·학과별 공개 입시결과와 대학 순위를 비교하세요.", path).openGraph,
-    twitter: pageMetadata("2026 대학 입결 검색 · 수시 등급컷·정시 백분위", "2026 전국 363개 대학·학과별 공개 입시결과와 대학 순위를 비교하세요.", path).twitter,
+    openGraph: pageMetadata("2026 대학 입결 검색 · 수시 등급컷·정시 백분위", "2026 전국 대학·학과별 공개 입시결과와 대학 순위를 비교하세요.", path).openGraph,
+    twitter: pageMetadata("2026 대학 입결 검색 · 수시 등급컷·정시 백분위", "2026 전국 대학·학과별 공개 입시결과와 대학 순위를 비교하세요.", path).twitter,
     other: { "google-adsense-account": AD_CLIENT },
     robots: {
       index: policy.index,

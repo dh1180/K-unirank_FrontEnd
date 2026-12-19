@@ -17,23 +17,23 @@ export async function generateMetadata(): Promise<Metadata> {
   return localizedPageMetadata(
     {
       ko: {
-        title: "전국 363개 대학 찾기 · 지역별 4년제·전문대 입결·정보",
-        description: "전국 363개 4년제·전문대를 이름과 지역으로 검색하고 2026 입결, 모집요강, 공시 지표를 확인하세요.",
+        title: "전국 대학 찾기 · 지역별 4년제·전문대 입결·정보",
+        description: "전국 4년제·전문대를 이름과 지역으로 검색하고 2026 입결, 모집요강, 공시 지표를 확인하세요.",
         keywords: ["전국 대학 목록", "지역별 대학 찾기", "4년제 대학", "전문대 목록", "대학 입학처"],
       },
       en: {
-        title: "363 South Korean Universities Directory · Rankings & Cutoffs",
-        description: "Browse all 363 South Korean 4-year universities and colleges by name and region with 2026 admission cutoffs, tuition, and official links.",
+        title: "South Korean Universities Directory · Rankings & Cutoffs",
+        description: "Browse South Korean 4-year universities and colleges by name and region with 2026 admission cutoffs, tuition, and official links.",
         keywords: ["South Korea universities list", "Korean university directory", "study in Korea universities", "Korea colleges"],
       },
       ja: {
-        title: "韓国363大学一覧・地域別4年制・専門大学の入試結果・情報",
-        description: "韓国全国363校の4年制・専門大学を大学名・地域別に検索し、2026年入試結果・募集要項・学費・就職率を確認できます。",
+        title: "韓国の大学一覧・地域別4年制・専門大学の入試結果・情報",
+        description: "韓国全国の4年制・専門大学を大学名・地域別に検索し、2026年入試結果・募集要項・学費・就職率を確認できます。",
         keywords: ["韓国大学一覧", "韓国 4年制大学", "韓国 専門大学", "韓国留学 大学検索"],
       },
       zh: {
-        title: "韩国363所大学名录 · 按地区查询四年制与专科录取线",
-        description: "按名称与地区检索韩国363所四年制大学及专科院校，查询2026年官方录取分数线、招生简章、学费与就业率。",
+        title: "韩国大学名录 · 按地区查询四年制与专科录取线",
+        description: "按名称与地区检索韩国四年制大学及专科院校，查询2026年官方录取分数线、招生简章、学费与就业率。",
         keywords: ["韩国大学名录", "韩国大学列表", "韩国四年制大学", "韩国留学高校查询"],
       },
     },
@@ -67,7 +67,7 @@ export default async function UniversitiesPage({
               "@type": "ItemList",
               itemListElement: data.items.map((row, index) => ({
                 "@type": "ListItem",
-                position: index + 1,
+                position: data.page * data.size + index + 1,
                 item: {
                   "@type": "CollegeOrUniversity",
                   name: translateServerUniversity(row.name, locale),
@@ -155,6 +155,12 @@ export default async function UniversitiesPage({
         </div>
       </section>
       <DisplayAd />
+      {/^경찰대(학)?$/.test(q) && (
+        <Notice>경찰대학은 별도 전형을 운영합니다. 2026학년도 최종 합격자는 일반 44명, 농어촌 3명, 한마음무궁화 3명입니다.{" "}
+          <a className="text-link" href="https://www.police.ac.kr/" target="_blank" rel="noreferrer">경찰대학 입학 안내 ↗</a>
+        </Notice>
+      )}
+      {/^강원관광(대|대학교)?$/.test(q) && <Notice>강원관광대학교는 2024년 폐교했습니다.</Notice>}
       {data === null ? (
         <Notice>
           {t("대학 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.")}

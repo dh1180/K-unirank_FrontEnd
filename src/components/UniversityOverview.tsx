@@ -58,8 +58,10 @@ export function UniversityOverview({
           </p>
         ) : !admissions.resultCount ? (
           <p className="overview-empty">
-            현재 입결 지표가 공개된 전형 결과가 없습니다. 대학 입학처의 최신
-            모집요강과 입시결과를 확인해 주세요.
+            {{ko:"공개 성적 지표가 없습니다.",en:"No published scores.",ja:"公開された成績はありません。",zh:"暂无公开成绩。"}[locale]}{" "}
+            <Link className="text-link" href={href+"?metrics=all#results"}>
+              {{ko:"모집인원·경쟁률도 확인하기",en:"Check quotas and competition",ja:"募集人員・倍率を確認",zh:"查看招生人数与竞争率"}[locale]} →
+            </Link>
           </p>
         ) : (
           <>
