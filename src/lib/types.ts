@@ -122,6 +122,10 @@ export type AdmissionResult = {
   recruitmentGroup?: string | null;
   sourceType: string;
   sourceUrl: string;
+  officialSupplement?: boolean;
+  applicantCount?: number | null;
+  reserveRank?: number | null;
+  finalRank?: number | null;
   recruitmentCount: number | null;
   competitionRate: number | null;
   metrics: AdmissionMetric[];

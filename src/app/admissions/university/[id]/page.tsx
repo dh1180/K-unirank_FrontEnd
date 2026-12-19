@@ -15,7 +15,8 @@ import { paginateCampus } from "@/lib/campus-pagination.mjs";
 import { AdmissionCriteriaCard } from "@/components/AdmissionCriteriaCard";
 import { InternationalAdmissionsCard } from "@/components/InternationalAdmissionsCard";
 import { UniversityHeroCard } from "@/components/UniversityHeroCard";
-import { positivePage } from "@/lib/query.mjs";
+import { ResultHelp, UniversityContext } from "@/components/ResultHelp";
+import { positivePage, toQuery } from "@/lib/query.mjs";
 import { Notice } from "@/components/Notice";
 import { Pagination } from "@/components/Pagination";
 import { AdmissionsTable } from "@/components/AdmissionsTable";
@@ -134,6 +135,8 @@ export default async function UniversityAdmissionsPage({
       page,
     );
   }
+  const unscored = data?.totalCount===0 && metrics==="public" && !campus
+    ? await universityAdmissions(Number(id),0,year,"all",{q,phase,track}) : null;
   const yearSet = new Set<number>([2026]);
   for (const item of data?.items ?? []) {
     if (typeof item.admissionYear === "number" && item.admissionYear >= 2000) {
@@ -208,6 +211,7 @@ export default async function UniversityAdmissionsPage({
         gaYear={year ?? "all"}
         gaPhase={phase || "ALL"}
       />
+      <UniversityContext id={Number(id)} locale={locale} year={year} />
       <InternationalAdmissionsCard
         locale={locale}
         universityName={title}
@@ -230,6 +234,7 @@ export default async function UniversityAdmissionsPage({
         </div>
       )}
       <UniversityAdmissionFilters
+        locale={locale}
         id={id}
         {...filters}
         availableYears={availableYears}
@@ -253,17 +258,20 @@ export default async function UniversityAdmissionsPage({
             <span>{translateServerText("모집인원·경쟁률은 해당 전형의 공개값입니다.", locale)}</span>
           </div>
           {data.items.length ? (
-            <AdmissionsTable items={data.items} detailed locale={locale} />
+            <AdmissionsTable items={data.items} showAll={metrics==="all"} detailed locale={locale} />
           ) : (
-            <Notice>
-              {translateServerText("조건에 맞는 결과가 없어요. 검색어·전형·학년도 조건을 변경하거나 입결 지표 필터를 해제해 보세요.", locale)}
-            </Notice>
+            <ResultHelp locale={locale}
+              source={criteria?.resultsPageUrl || criteria?.admissionsUrl}
+              count={unscored?.totalCount}
+              href={metrics==="public" && (campus || unscored?.totalCount)
+                ? admHref+"?"+toQuery({...filters,year:year??"all",metrics:"all"})+"#results" : undefined}
+            />
           )}
           <Pagination
             href={admHref}
             page={page}
             hasNext={data.hasNext}
-            params={filters}
+            params={{...filters,year:year??"all"}}
             locale={locale}
           />
         </>
