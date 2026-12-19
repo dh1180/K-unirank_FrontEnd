@@ -8,16 +8,14 @@
   line-height: 1.3;
   margin-bottom: 13px;
 }
-.rank-title > a { font-size: clamp(16px, 1.7vw, 21px); color: var(--ku-muted); font-weight: 650; }
-.rank-title > a:hover { color: var(--ku-blue); }
-.rank-title > span { font-size: 23px; font-weight: 400; color: #adb9cd; }
-.rank-title h1 { margin: 0; font-size: clamp(26px,3vw,34px); line-height: 1.3; overflow-wrap: anywhere; }
+.rank-title > a { font-size: clamp(15px, 1.35vw, 18px); color: var(--muted); font-weight: 560; }
+.rank-title > a:hover { color: var(--brand); }
+.rank-title > span { font-size: 19px; font-weight: 400; color: #adb9cd; }
+.rank-title h1 { margin: 0; font-size: var(--title-size); font-weight: var(--title-weight); line-height: 1.3; overflow-wrap: anywhere; }
 .rank-title small {
   display: inline-block;
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: #e8efff;
-  color: var(--ku-blue);
+  margin-left: auto;
+  color: var(--muted);
   font-weight: 680;
   font-size: 13px;
 }
@@ -27,10 +25,10 @@
   column-gap: clamp(14px, 2.5cqi, 34px);
 }
 .rank-sections {
-  border-bottom: 1px solid #d8e1ed;
-  font-weight: 630;
+  border-bottom: 1px solid var(--line);
+  font-weight: 560;
   font-size: 15px;
-  color: var(--ku-muted);
+  color: var(--muted);
 }
 .rank-sections a, .rank-more-menu summary {
   display: flex;
@@ -43,11 +41,11 @@
   justify-content: center;
   cursor: pointer;
 }
-.rank-sections a:hover, .rank-more-menu summary:hover { color: var(--ku-blue); }
+.rank-sections a:hover, .rank-more-menu summary:hover { color: var(--brand); }
 .rank-sections a[aria-current], .rank-more-menu .selected {
-  font-weight: 760;
-  color: var(--ku-blue);
-  box-shadow: inset 0 -3px var(--ku-blue);
+  font-weight: 730;
+  color: var(--brand);
+  box-shadow: inset 0 -2px var(--brand);
 }
 .rank-more-menu { display: none; position: relative; }
 .rank-more-menu summary::-webkit-details-marker { display: none; }
@@ -57,13 +55,13 @@
   right: 0;
   width: min(246px, 84vw);
   padding: 6px;
-  border: 1px solid var(--ku-line);
+  border: 1px solid var(--line);
   border-radius: 12px;
   background: white;
   box-shadow: 0 8px 24px #1424421a;
 }
 .rank-more-menu a { justify-content: flex-start; border-radius: 8px; padding: 8px 12px; min-height: 40px; }
-.rank-more-menu a:is([aria-current], :hover) { background: var(--ku-tint); box-shadow: none; }
+.rank-more-menu a:is([aria-current], :hover) { background: var(--soft); box-shadow: none; }
 @container (max-width: 950px) {
   .rank-indicators { display: none; }
   .rank-more-menu { display: block; }
@@ -71,8 +69,7 @@
 }
 @container (max-width: 530px) {
   .rank-title { gap: 8px; margin-bottom: 6px; }
-  .rank-title small { padding: 3px 6px; font-size: 11px; }
-  .rank-title h1 { font-size: 24px; }
+  .rank-title small { font-size: 12px; }
   .rank-sections { font-size: 14px; justify-content: space-between; gap: 8px; }
   .rank-sections > * { flex: 1 1 auto; min-width: 0; }
   .rank-more-menu summary { height: 100%; }
@@ -92,7 +89,7 @@
   gap: 2px;
   border: none;
   border-radius: 11px;
-  background: #e9eef6;
+  background: var(--fill);
 }
 .rank-filters label { flex: 1; margin: 0; cursor: pointer; }
 .rank-filters label span {
@@ -103,27 +100,26 @@
   white-space: nowrap;
   padding: 5px 14px;
   border-radius: 8px;
-  color: #55647a;
+  color: var(--muted);
   font-size: 14px;
-  font-weight: 660;
+  font-weight: 650;
 }
-.rank-filters label:hover span { color: var(--ku-blue); }
-.rank-filters input:checked + span { color: var(--ku-blue); background: white; box-shadow: 0 1px 4px #203e6b21; }
-.rank-filters fieldset:first-child input:checked + span { background: var(--ku-ink); color: white; }
-.rank-filters input:focus-visible + span { outline: 2px solid var(--ku-blue); outline-offset: 2px; }
-.rank-queries { flex: 1 1 375px; justify-content: flex-end; }
+.rank-filters label:hover span { color: var(--brand); }
+.rank-filters input:checked + span { background: var(--ink); color: white; }
+.rank-filters input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
+.rank-queries { flex: 1 1 375px; justify-content: flex-end; flex-wrap: wrap; }
 .rank-filters select, .rank-query {
-  background: white;
-  border: 1px solid #d5dfec;
+  background: var(--fill);
+  border: 1px solid transparent;
   border-radius: 10px;
   height: 44px;
-  color: var(--ku-ink);
+  color: var(--ink);
   font-size: 14px;
-  font-weight: 580;
+  font-weight: 560;
 }
 .rank-filters select { width: auto; min-width: 100px; max-width: 150px; padding: 0 12px; cursor: pointer; }
 .rank-query { min-width: 140px; flex: 1 1 230px; max-width: 320px; gap: 0; }
-.rank-query:focus-within { border-color: var(--ku-blue); box-shadow: 0 0 0 3px #2455d618; }
+.rank-query:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px #2455d618; }
 .rank-query input[type="search"] {
   background: transparent;
   flex: 1;
@@ -137,24 +133,24 @@
   font-weight: 480;
   box-shadow: none;
 }
-.rank-query button, .rank-guide button { display: grid; place-items: center; width: 42px; height: 40px; color: var(--ku-blue); background: transparent; border: none; border-radius: 8px; }
-.rank-query button:hover, .rank-guide button:hover { background: var(--ku-tint); }
+.rank-query button, .rank-guide button { display: grid; place-items: center; width: 42px; height: 40px; color: var(--muted); background: transparent; border: none; border-radius: 8px; }
+.rank-query button:hover, .rank-guide button:hover { background: var(--soft); }
 .rank-summary, .rank-count, .rank-tools, .rank-tools button, .rank-guide header {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-.rank-summary { justify-content: space-between; margin: 24px 0 12px; flex-wrap: wrap; }
+.rank-summary { justify-content: space-between; margin: 16px 0 6px; flex-wrap: wrap; }
 .rank-count { font-size: 15px; font-weight: 650; flex-wrap: wrap; }
-.rank-count b { color: var(--ku-blue); margin-right: 2px; font-size: 20px; }
-.rank-count a { color: var(--ku-blue); font-weight: 600; font-size: 13px; }
+.rank-count b { color: var(--ink); margin-right: 2px; font-size: inherit; font-weight: 730; }
+.rank-count a { color: var(--brand); font-weight: 600; font-size: 13px; }
 .rank-caption { padding-left: 12px; border-left: 1px solid #d1dce9; }
-.rank-caption, .rank-filter-note { color: var(--ku-muted); font-weight: 500; font-size: 13px; }
+.rank-caption, .rank-filter-note { color: var(--muted); font-weight: 500; font-size: 13px; }
 .rank-filter-note { margin: 0 0 12px; }
 .rank-tools { gap: 8px; }
 .rank-tools button { gap: 6px; min-height: 38px; padding: 7px 12px; font-size: 13px; font-weight: 630; border-radius: 9px; }
-.rank-help { background: transparent; border: none; color: var(--ku-muted); cursor: pointer; }
-.rank-help:hover { color: var(--ku-blue); background: var(--ku-tint); }
+.rank-tools :is(.rank-help, .ranking-export-btn) { background: transparent; border: 0; box-shadow: none; color: var(--muted); font-weight: 560; cursor: pointer; }
+.rank-tools :is(.rank-help, .ranking-export-btn):hover { color: var(--brand); background: var(--soft); }
 .rank-guide {
   width: min(520px, 92vw);
   max-height: 78dvh;
@@ -162,231 +158,296 @@
   padding: 20px 24px;
   line-height: 1.75;
   background: white;
-  color: var(--ku-muted);
+  color: var(--muted);
   font-size: 14px;
   border: none;
-  border-radius: 18px;
+  border-radius: var(--radius);
   box-shadow: 0 16px 60px #14244226;
 }
 .rank-guide::backdrop { background: #091d3f5c; }
 .rank-guide header { justify-content: space-between; margin-bottom: 12px; }
 .rank-guide h2 { font-size: 21px; margin: 0; }
-.rank-guide button { font-size: 24px; color: var(--ku-muted); }
-.rank-guide strong { color: var(--ku-blue); }
+.rank-guide button { font-size: 24px; color: var(--muted); }
+.rank-guide strong { color: var(--brand); }
 .rank-guide p { margin: 10px 0; }
 
-/* One table for both admissions and disclosures. */
+/* Both score and disclosure tables use the score + destination as one tap target.
+   Keep the five header columns for full-width assessment notes. */
 .rank-sheet {
-  overflow: hidden;
-  background: white;
-  border-radius: 15px;
-  border: 1px solid var(--ku-line);
+  --visit-width: clamp(134px, 14vw, 192px);
+  --rank-width: 64px;
+  container: ranking / inline-size;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid var(--line);
 }
 .rank-sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.rank-sheet :is(th, td) { padding: 15px 8px; text-align: left; overflow-wrap: anywhere; }
-.rank-sheet thead th { font-weight: 640; font-size: 13px; padding-block: 14px; color: var(--ku-muted); background: #f1f5fa; }
-.rank-sheet tbody > tr { border-top: 1px solid #e7edf4; }
-.rank-sheet tbody > tr:hover { background: #f8faff; }
-.rank-sheet .rank-order { text-align: center; width: 8%; white-space: nowrap; overflow-wrap: normal; }
-.rank-sheet .rank-area { width: 14%; text-align: center; }
-.rank-sheet .rank-score { width: 23%; text-align: right; }
-.rank-sheet .rank-visit { text-align: center; width: 19%; }
-.rank-order b {
-  display: inline-grid;
-  place-items: center;
-  width: 32px;
-  min-width: 3ch;
-  height: 32px;
-  border-radius: 50%;
-  font-size: 16px;
-  line-height: 1;
-  color: var(--ku-ink);
+.rank-sheet :is(th, td) { text-align: left; padding: 0; overflow-wrap: anywhere; }
+.rank-sheet thead th {
+  background: var(--fill);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 560;
+  padding-block: 12px;
+  text-wrap: balance;
 }
-.rank-order b[data-rank="1"] { color: #8c5600; background: #fff1c7; box-shadow: inset 0 0 0 1px #f0d998; }
-.rank-order b[data-rank="2"] { color: #455675; background: #edf1f7; box-shadow: inset 0 0 0 1px #dce3ed; }
-.rank-order b[data-rank="3"] { color: #924b26; background: #ffebde; box-shadow: inset 0 0 0 1px #f1d3bd; }
-.rank-school { display: flex; align-items: center; gap: 14px; font-size: 16px; line-height: 1.4; }
-.rank-school .university-logo { flex: 0 0 48px; width: 48px; height: 48px; margin: 0; border: 0; border-radius: 0; padding: 2px; background: none; box-shadow: none; }
+.rank-sheet thead th:first-child { border-radius: 10px 0 0 10px; }
+.rank-sheet thead th:last-child { border-radius: 0 10px 10px 0; }
+.rank-sheet tbody tr + tr:not(.rank-note) { border-top: 1px solid var(--line); }
+.rank-sheet tbody tr:focus-within { background: var(--fill); }
+@media (hover: hover) {
+  .rank-sheet tbody tr:not(.rank-note):hover, .ranking-row:hover { background: #f8faff; }
+}
+.rank-sheet .rank-order { width: var(--rank-width); text-align: center; white-space: nowrap; overflow-wrap: normal; }
+.rank-order b, .ranking-row .rank-number, .podium-card .podium-rank {
+  display: inline-block;
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--muted);
+  text-align: center;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  min-width: 3ch;
+  font-variant-numeric: tabular-nums;
+}
+.rank-order b:is([data-rank="1"], [data-rank="2"], [data-rank="3"]),
+.ranking-row .rank-number.top, .podium-card .podium-rank {
+  color: var(--brand);
+  font-weight: 730;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.rank-school {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 13px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.rank-school .university-logo, .ranking-row .university-logo {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 1px;
+  background: none;
+  box-shadow: none;
+}
 .rank-school > span:last-child { flex: 1; min-width: 0; }
-.rank-school strong { font-weight: 720; color: var(--ku-ink); }
-.rank-score strong { white-space: nowrap; overflow-wrap: normal; }
-.rank-school:hover strong { color: var(--ku-blue); }
+.rank-school strong { font-weight: 650; color: var(--ink); letter-spacing: -.023em; }
+.rank-school:hover strong, .rank-result a:hover .rank-visit { color: var(--brand); }
 .rank-mobile-info { display: none; }
-.rank-sheet tbody .rank-area { color: var(--ku-muted); }
-.rank-badge { display: inline-block; border-radius: 5px; padding: 3px 6px; background: #eef4ff; color: #2455b6; font-size: 11px; margin-left: 6px; font-weight: 610; }
-.rank-score strong { color: var(--ku-blue); font-size: 20px; letter-spacing: -.02em; }
-.rank-score span, .rank-score small { font-size: 13px; color: var(--ku-muted); }
-.rank-score small { display: block; }
-.rank-scale { display: block; width: min(106px, 100%); height: 4px; border-radius: 2px; margin: 7px 0 0 auto; background: #e8eef7; }
-.rank-scale > span { display: block; height: 100%; background: #7296ed; border-radius: inherit; }
-.rank-visit a { display: inline-flex; gap: 6px; justify-content: center; align-items: center; font-size: 13px; min-height: 38px; padding: 6px 10px; font-weight: 640; color: var(--ku-blue); border-radius: 8px; }
-.rank-visit a:hover { background: var(--ku-tint); }
-.rank-sheet a:focus-visible { outline-offset: 0; }
-.rank-warning { color: #926125; font-size: 12px; display: block; margin-top: 3px; }
-.rank-held :is(.rank-score strong, .rank-order b) { color: var(--ku-muted); }
-.rank-sheet tbody .rank-note { border: 0; }
-.rank-note td { padding: 0 16px 12px 8%; }
+.rank-badge, .ranking-row .ranking-category-badge {
+  display: inline-block;
+  border-radius: 5px;
+  padding: 2px 5px;
+  border: 0;
+  background: var(--soft);
+  color: var(--brand-dark);
+  font-size: 11px;
+  font-weight: 560;
+}
+.rank-badge { margin-left: 6px; }
+.rank-sheet .rank-area { width: 14%; text-align: center; color: var(--muted); }
+.rank-sheet thead .rank-score { width: 21%; text-align: right; }
+.rank-sheet .rank-visit { width: var(--visit-width); text-align: center; }
+.rank-result a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--visit-width);
+  align-items: center;
+  min-height: 60px;
+}
+.rank-result .rank-score { text-align: right; }
+.rank-score strong {
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 730;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  letter-spacing: -.025em;
+}
+.rank-score span, .rank-score small { font-size: 13px; color: var(--muted); }
+.rank-score small { display: block; font-size: 12px; }
+.rank-result .rank-visit { display: flex; justify-content: center; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); font-weight: 560; }
+.rank-sheet a:focus-visible { outline-offset: -2px; border-radius: 6px; }
+.rank-warning { color: #905713; font-size: 12px; font-weight: 560; display: block; margin-top: 4px; }
+.rank-held :is(.rank-score strong, .rank-order b) { color: var(--muted); }
+.rank-sheet .rank-note td { padding: 0 0 12px var(--rank-width); }
 .rank-note .ranking-review { font-size: 13px; max-width: none; }
-.rank-note .ranking-review[open] { background: #fffaef; padding: 14px; border-radius: 10px; }
-.ranking-review a { color: var(--ku-blue); text-decoration: underline; }
+.rank-note summary { padding-block: 8px; }
+.rank-note .ranking-review[open] { background: #fffaef; padding: 6px 16px; border-radius: 10px; }
+.ranking-review a { color: var(--brand); text-decoration: underline; }
 @media (max-width: 980px) {
   .rank-filters { gap: 10px; }
   .rank-filters label span { min-width: 65px; padding-inline: 10px; }
   .rank-caption { display: none; }
-  .rank-visit a { padding-inline: 2px; }
 }
 @media (max-width: 760px) {
-  .rank-page-header { margin-bottom: 14px; }
+  .rank-page-header { margin-bottom: 16px; }
   .rank-choices, .rank-queries { width: 100%; gap: 8px; }
   .rank-choices fieldset { flex: 1; }
-  .rank-filters label span { font-size: 14px; min-width: 0; padding-inline: 5px; }
-  .rank-queries { flex-basis: 100%; flex-wrap: wrap; }
+  .rank-filters label span { min-width: 0; padding-inline: 3px; }
+  .rank-queries { flex-basis: 100%; }
   .rank-query { max-width: none; flex: 1 1 46%; }
-  .rank-filters select { min-width: 0; max-width: 100%; flex: 1 0 auto; padding-inline: 8px; font-size: 14px; }
+  .rank-filters select { min-width: 0; max-width: 100%; flex: 1 0 auto; padding-inline: 8px; }
   .rank-query input[type="search"] { font-size: 16px; padding-left: 10px; }
   .rank-query input::placeholder { font-size: 14px; }
-  .rank-summary { margin: 14px 0 9px; gap: 4px; }
-  .rank-count, .rank-count a { font-size: 12px; gap: 6px; }
-  .rank-count b { font-size: 17px; }
-  .rank-tools { gap: 2px; }
-  .rank-tools button { padding: 7px; min-height: 40px; font-size: 12px; gap: 4px; }
-  .rank-tools svg { width: 14px; height: 14px; }
-  .rank-sheet { border-radius: 12px; container: ranking / inline-size; }
-  .rank-sheet :is(th, td) { padding: 11px 2px; }
-  .rank-sheet thead th { font-size: 12px; padding-block: 11px; word-break: keep-all; text-wrap: balance; }
-  .rank-sheet .rank-order { width: 40px; }
-  .rank-order b { width: 28px; height: 28px; font-size: 14px; }
-  /* Keep five real cells to match the full-width review row. Only the
-     contents of the region column move under the university name. */
+  .rank-summary { margin: 10px 0 4px; gap: 4px; }
+  .rank-count, .rank-count a { font-size: 13px; gap: 6px; }
+  .rank-tools { gap: 2px; margin-left: auto; }
+  .rank-tools button { padding: 6px; min-height: 40px; font-size: 12px; gap: 4px; }
+  .rank-tools svg { width: 15px; height: 15px; }
+  .rank-sheet { --visit-width: 24px; --rank-width: 38px; }
+  .rank-sheet thead th { font-size: 12px; padding-block: 10px; word-break: keep-all; }
+  .rank-order b { font-size: 14px; }
+  /* Hide only the region text. Removing a cell would leave a phantom column on pages with held rows. */
   .rank-sheet .rank-area { width: 1px; padding: 0; }
-  .rank-area > span, .rank-visit span { display: none; }
-  /* A mixed % clamp falls back to auto in fixed-layout mobile tables. */
-  .rank-sheet .rank-score { width: clamp(90px, 24vw, 146px); }
-  .rank-sheet .rank-visit { width: 36px; padding: 0; }
-  .rank-visit a { width: 100%; min-height: 48px; }
-  .rank-visit svg { width: 16px; }
-  .rank-school { min-height: 44px; gap: 7px; font-size: 14px; letter-spacing: -.025em; }
+  .rank-area > span { display: none; }
+  .rank-visit > span {
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .rank-result .rank-visit { justify-content: flex-end; color: #8b96a8; }
+  /* Fixed-layout tables need a length rather than a mixed percentage clamp. */
+  .rank-sheet thead .rank-score { width: clamp(94px, 25vw, 146px); }
+  .rank-school { gap: 9px; font-size: 15px; }
   .rank-school strong { display: block; }
-  .rank-school .university-logo { width: 32px; height: 32px; flex-basis: 32px; padding: 0; }
-  .rank-mobile-info { display: block; margin-top: 3px; font-size: 11px; font-weight: 510; color: var(--ku-muted); }
+  .rank-school .university-logo { width: 34px; height: 34px; flex-basis: 34px; padding: 0; }
+  .rank-mobile-info { display: block; margin-top: 2px; font-size: 12px; font-weight: 450; color: var(--muted); }
   .rank-badge { display: table; margin: 3px 0 0; }
   .rank-score strong { font-size: 17px; }
-  .rank-score span, .rank-score small { font-size: 11px; }
-  .rank-scale { width: min(76px, 100%); margin-top: 5px; }
-  .rank-note td { padding: 0 12px 10px; }
+  .rank-score span, .rank-score small { font-size: 12px; }
+  .rank-sheet .rank-note td { padding: 0 0 10px var(--rank-width); }
 }
 @media (max-width: 390px) {
   .rank-tools .rank-help svg { display: none; }
-  .rank-filters label span { font-size: 13px; padding-inline: 2px; }
+  .rank-filters label span { font-size: 13px; }
 }
-/* Size to the actual space available, including split-screen browsers. */
 @container ranking (max-width: 350px) {
-  .rank-sheet .rank-order { width: 36px; }
+  .rank-sheet table { --rank-width: 34px; --visit-width: 20px; }
   .rank-school .university-logo { flex-basis: 26px; width: 26px; height: 26px; }
-  .rank-school { gap: 5px; }
-  .rank-sheet .rank-visit { width: 32px; }
-  .rank-sheet .rank-score { width: 88px; }
+  .rank-school { gap: 6px; font-size: 14px; }
+  .rank-sheet thead .rank-score { width: 90px; }
   .rank-score strong { font-size: 16px; }
 }
 @container ranking (max-width: 320px) {
-  .rank-school { font-size: 13.5px; }
-  .rank-sheet .rank-score { width: 84px; }
-  .rank-sheet thead th { font-size: 11px; }
+  .rank-sheet thead .rank-score { width: 84px; }
+  .rank-sheet thead th, .rank-score span { font-size: 11px; }
 }
 @container ranking (max-width: 305px) {
   .rank-school .university-logo { display: none; }
-  .rank-school { font-size: 13px; }
-  .rank-sheet .rank-score { width: 80px; }
-  .rank-sheet .rank-visit { width: 30px; }
+  .rank-sheet thead .rank-score { width: 82px; }
 }
 
-.vote-header .eyebrow { display: none; }
-.podium-grid .podium-card:hover {
-  border-color: var(--ku-blue);
-  transform: none;
-  box-shadow: none;
-}
-.ranking-panel {
-  border: 1px solid var(--ku-line);
-  border-radius: var(--ku-radius);
-  box-shadow: none;
-}
-.ranking-row a { min-width: 0; overflow-wrap: anywhere; }
-.ranking-row a { color: var(--ku-ink); font-size: 16px; line-height: 1.45; }
-.ranking-row a:hover { color: var(--ku-blue); }
-.ranking-row small, .ranking-notice, .ranking-table-heading > span {
-  color: var(--ku-muted);
-  font-size: 12px;
-  line-height: 1.55;
-}
-.ranking-row small { margin-top: 4px; }
-.ranking-row .rank-rating { color: var(--ku-blue); font-size: 19px; white-space: nowrap; flex: none; }
-
-/* Voting leaderboard and personal scores */
-.ranking-kind-tabs, .vs-kind-tabs { border: 0; box-shadow: none; padding: 4px; background: #eef2f7; border-radius: 12px; gap: 4px; }
-:is(.ranking-kind-tabs, .vs-kind-tabs) .chip { min-height: 38px; box-shadow: none; border: none; border-radius: 9px; }
-:is(.ranking-kind-tabs, .vs-kind-tabs) .chip.active { background: white; color: var(--ku-blue); }
-.ranking-notice { margin-bottom: 16px; }
-.podium-grid { gap: 14px; margin-bottom: 22px; grid-template-columns: repeat(3, minmax(0,1fr)); }
-.podium-grid .podium-card {
-  position: relative;
-  border-radius: var(--ku-radius);
-  background: white;
-  border-color: var(--ku-line);
-  box-shadow: none;
-  padding: 24px;
-  overflow-wrap: anywhere;
-}
-.podium-grid .podium-1 { background: var(--ku-tint); border-color: #bed3fc; }
-.podium-card .logo-large { width: 72px; height: 72px; flex: none; padding: 9px; }
-.podium-card h2 { margin: 15px 0 8px; font-size: 18px; }
-.podium-card p { margin: auto 0 4px; }
-.podium-card b { font-size: 21px; color: var(--ku-blue); }
-.podium-card > small { font-size: 12px; }
-.ranking-table-heading { gap: 8px; flex-wrap: wrap; padding-block: 18px; }
-.ranking-table-heading h1 { margin: 0; font-size: 22px; }
-.ranking-row { padding: 15px 0; gap: 16px; }
-.ranking-row { font-variant-numeric: tabular-nums; border-color: var(--ku-line); }
-.ranking-row:hover { background: #f8faff; }
-.ranking-row .rank-number, .podium-card .podium-rank {
+/* Preference and VS use identical school selectors. */
+.ranking-filter-bar { margin: 0; gap: 8px; }
+.ranking-filter-bar .button { font-size: 14px; min-height: 44px; }
+.ranking-kind-tabs, .vs-kind-tabs { border: 0; box-shadow: none; padding: 3px; background: var(--fill); border-radius: 11px; gap: 2px; }
+:is(.ranking-kind-tabs, .vs-kind-tabs) .chip {
   display: grid;
   place-items: center;
-  place-content: center;
-  justify-self: center;
-  line-height: 1;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-  width: 32px;
-  height: 32px;
-  font-size: 16px;
-  border: none;
+  min-height: 38px;
+  color: var(--muted);
   box-shadow: none;
-  border-radius: 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  padding: 5px 18px;
+  font-size: 14px;
+  font-weight: 650;
 }
-.ranking-row .rank-number.top, .podium-card .podium-rank {
-  color: var(--ku-blue);
-  background: var(--ku-tint);
+:is(.ranking-kind-tabs, .vs-kind-tabs) .chip.active { background: var(--ink); color: white; }
+.podium-grid {
+  gap: 0;
+  margin: 0 0 20px;
+  background: var(--fill);
+  border-radius: var(--radius);
+  padding: 20px 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.ranking-row .rank-number.rank-1, .podium-1 .podium-rank { color: white; background: var(--ku-blue); }
-.podium-rank { position: absolute; inset: 16px auto auto 16px; margin: 0; }
+.podium-grid .podium-card {
+  position: relative;
+  padding: 4px 16px;
+  border: none;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.podium-grid .podium-card + .podium-card { border-left: 1px solid var(--line); }
+.podium-grid .podium-card:hover { transform: none; }
+.podium-card:hover h2, .ranking-row a:hover { color: var(--brand); }
+.podium-card .podium-rank { position: absolute; inset: 4px auto auto 14px; width: auto; margin: 0; font-size: 21px; }
+.podium-card .logo-large { flex: none; width: 60px; height: 60px; border: 0; border-radius: 0; padding: 0; background: transparent; box-shadow: none; }
+.podium-card h2 { margin: 13px 0 6px; font-size: 17px; font-weight: 650; }
+.podium-card p { margin: auto 0 6px; white-space: nowrap; }
+.podium-card p b { color: var(--ink); font-size: 21px; font-weight: 730; }
+.podium-card > small, .ranking-row small { color: var(--muted); font-size: 12px; font-weight: 450; line-height: 1.5; }
+.ranking-list.ranking-panel { padding: 0; border: 0; box-shadow: none; }
+.ranking-row { border-color: var(--line); gap: 16px; padding: 14px 0; font-variant-numeric: tabular-nums; position: relative; }
+.ranking-row a { color: var(--ink); font-size: 16px; font-weight: 650; line-height: 1.4; min-width: 0; overflow-wrap: anywhere; }
+.ranking-panel .ranking-row-title a::after { content: ""; position: absolute; inset: 0; }
+.ranking-row .rank-number { width: 48px; }
+.ranking-row small { margin-top: 2px; }
+.ranking-row .rank-rating { color: var(--ink); font-size: 18px; font-weight: 730; white-space: nowrap; flex: none; }
+.ranking-row .rank-rating small, .podium-card p span { display: inline; font-size: 12px; color: var(--muted); font-weight: 450; }
 .ranking-personal { max-width: 840px; margin-inline: auto; }
-.ranking-personal .ranking-list { margin-block: 20px; border-block: 1px solid var(--ku-line); }
+.ranking-personal .ranking-list { margin-block: 20px; border-block: 1px solid var(--line); }
 .ranking-personal .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .ranking-kind-tabs { flex: 1; }
+  .vs-kind-tabs { width: 100%; }
+  :is(.ranking-kind-tabs, .vs-kind-tabs) .chip { flex: 1 1 0; white-space: normal; overflow-wrap: anywhere; padding-inline: 4px; font-size: 13px; }
+  .ranking-filter-bar .button { padding-inline: 12px; font-size: 13px; }
+  .podium-grid { grid-template-columns: 1fr; background: none; margin: 0; padding: 0; }
+  .podium-grid .podium-card, .ranking-list.ranking-panel .ranking-row {
+    display: grid;
+    grid-template-columns: 30px 34px minmax(0, 1fr) auto;
+    gap: 2px 9px;
+    padding: 13px 0;
+    text-align: left;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .podium-grid .podium-card + .podium-card { border-left: 0; }
+  .podium-card .podium-rank, .podium-card .logo-large, .podium-card p { position: static; grid-row: 1 / 3; }
+  .podium-card .logo-large, .ranking-row .university-logo { width: 34px; height: 34px; flex-basis: 34px; }
+  .podium-card p { grid-column: 4; margin: 0; }
+  .podium-card p b, .ranking-row .rank-rating { font-size: 16px; }
+  .podium-card h2, .podium-card > small { grid-column: 3; margin: 0; min-height: 0; }
+  .podium-card h2, .ranking-row a { display: block; min-width: 0; max-width: 100%; font-size: 15px; }
+  .ranking-row .rank-number, .podium-card .podium-rank { width: 30px; font-size: 14px; }
+  .ranking-row-title { gap: 3px 6px; }
+  .ranking-row { gap: 8px; }
+  .panel.ranking-personal { padding-inline: 10px; }
+}
+@media (max-width: 380px) {
+  .podium-grid .podium-card, .ranking-list.ranking-panel .ranking-row { grid-template-columns: 30px 26px minmax(0, 1fr) auto; column-gap: 5px; }
+  .podium-card .logo-large, .ranking-row .university-logo { width: 26px; height: 26px; flex-basis: 26px; }
+  .podium-card h2, .ranking-row a { font-size: 14px; }
+  .podium-card p b, .ranking-row .rank-rating { font-size: 15px; }
+  .ranking-row { gap: 5px; }
+}
 
 /* Head-to-head vote */
+.vote-header .eyebrow { display: none; }
+.main-content .vote-panel { max-width: 840px; margin: 0 auto; padding: 0; border: 0; background: transparent; box-shadow: none; }
 .main-content .vote-header { background: transparent; border: 0; padding: 0; box-shadow: none; text-align: center; margin: 0 auto 24px; }
-.main-content .vote-header h1 { margin: 0; font-size: clamp(25px,3vw,34px); }
+.main-content .vote-header h1 { margin: 0; font-size: var(--title-size); font-weight: var(--title-weight); }
 .main-content .vote-header p:not(.eyebrow) { font-size: 14px; line-height: 1.65; color: var(--muted); }
 .vote-header p { margin: 6px auto 0; }
-.vote-panel .vote-card { --team: var(--ku-blue); --team-tint: var(--ku-tint); }
+.vote-panel .vote-card { --team: var(--brand); --team-tint: var(--soft); }
 .vote-panel .vote-card:last-of-type { --team: #087563; --team-tint: #ecf8f4; }
 .vote-panel .vote-card .vs-choice {
   flex: 1;
-  background: white;
-  border: 1px solid var(--ku-line);
-  border-radius: var(--ku-radius);
+  background: var(--fill);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
   box-shadow: none;
 }
 .vote-panel .vote-card .vs-choice:hover:not(:disabled),
@@ -397,60 +458,36 @@
   transform: none;
   box-shadow: none;
 }
-.vote-panel .vote-card .logo-large { box-shadow: none; border-color: var(--ku-line); border-radius: 50%; }
+.vote-panel .vote-card .logo-large { box-shadow: none; border: 0; border-radius: 50%; padding: 8px; }
+.vote-panel .vote-card .vs-choice strong { margin: 0; font-weight: 730; }
+.vote-panel .vote-card .vs-choice .muted { margin-bottom: auto; font-weight: 450; }
+.vote-panel .vote-card .vs-select { width: min(100%, 210px); min-height: 42px; font-weight: 650; }
 .vote-panel .vote-card .vs-select, .vote-panel .vs-choice:hover:not(:disabled) .vs-select {
   background: var(--team);
   border-radius: 10px;
   color: white;
   box-shadow: none;
 }
-.vote-panel .vs-school-badge { color: var(--team); background: var(--team-tint); border: none; }
-.vote-panel .vs-versus-badge { background: var(--ku-ink); color: white; box-shadow: none; }
-.vote-panel .vote-reference-toggle { color: var(--team); border-radius: 10px; border-color: var(--ku-line); background: white; min-height: 38px; }
+.vote-panel .vs-school-badge { color: var(--muted); background: none; border: 0; padding: 0; font-size: 12px; font-weight: 560; }
+.vote-panel .vs-versus-badge { background: white; color: var(--muted); border: 0; box-shadow: none; font-weight: 730; }
+.vote-panel .vote-reference-toggle { color: var(--team); border-radius: 10px; border: 0; background: white; min-height: 42px; font-size: 13px; }
 .vote-panel .vote-reference-toggle:is(:hover, [aria-expanded="true"]) { background: var(--team-tint); }
 .vote-card .vote-reference-overlay { bottom: 56px; max-height: calc(100% - 60px); overflow-y: auto; border-radius: 12px; }
 .vote-panel .vote-card .vote-reference { border: 1px solid var(--team); border-radius: 12px; box-shadow: none; overflow-wrap: anywhere; }
 .vote-reference-head strong, .vote-reference-cta { color: var(--team); }
 .vote-reference-footer, .vote-reference-cut dl > div { flex-wrap: wrap; }
 .vote-reference-cta, .vote-panel .actions .button { white-space: normal; }
-.vote-panel .actions .button { background: white; color: var(--ku-ink); border-color: var(--ku-line); }
-.vote-panel .actions .button:hover, .vote-session-pill, .vs-vote-feedback { background: var(--ku-tint); color: var(--ku-blue); border-color: var(--ku-line); }
-.vote-session-pill b { color: var(--ku-blue); }
-.vs-feedback-badge { background: var(--ku-blue); }
+.vote-panel .actions .button { background: white; color: var(--ink); border-color: var(--line); }
+.vote-panel .actions .button:hover, .vs-vote-feedback { background: var(--soft); color: var(--brand); border-color: var(--line); }
+.vote-session-pill { background: transparent; color: var(--muted); padding: 0; font-weight: 450; }
+.vote-session-pill b { color: var(--brand); font-weight: 650; }
+.vote-panel .actions { border-top: 1px solid var(--line); }
+.vs-feedback-badge { background: var(--brand); }
 
 @media (max-width: 760px) {
-  .main-content .vote-header { margin: 10px auto 16px; }
-  .main-content .vote-header p:not(.eyebrow) { font-size: 13px; }
-  .ranking-panel, .panel.ranking-personal { padding-inline: 12px; }
-  .ranking-row { gap: 7px; padding-block: 12px; }
-  .ranking-row .rank-number { min-width: 3ch; white-space: nowrap; overflow-wrap: normal; }
-  .ranking-row-title { gap: 3px 6px; }
-  .ranking-row-title a { max-width: 100%; }
-  .ranking-row a { font-size: 14px; }
-  .ranking-row .university-logo { width: 36px; height: 36px; flex-basis: 36px; padding: 4px; }
-  .ranking-row .rank-rating { font-size: 16px; }
-  .ranking-row small { font-size: 11px; }
-  .ranking-filter-bar .toolbar-right-actions { width: 100%; }
-  .ranking-filter-bar .toolbar-right-actions > * { flex: 1 1 auto; justify-content: center; }
-  .podium-grid { grid-template-columns: 1fr; gap: 8px; }
-  .podium-grid .podium-card {
-    display: grid;
-    grid-template-columns: 26px 40px minmax(0, 1fr) auto;
-    gap: 2px 8px;
-    padding: 14px 12px;
-    text-align: left;
-  }
-  .podium-card .podium-rank, .podium-card .logo-large, .podium-card p { position: static; grid-row: 1 / 3; }
-  .podium-card .logo-large { width: 40px; height: 40px; padding: 5px; }
-  .podium-card p { grid-column: 4; margin: 0; }
-  .podium-card b { font-size: 15px; }
-  .podium-card h2, .podium-card > small { grid-column: 3; margin: 0; min-height: 0; }
-  .podium-card h2 { display: block; min-width: 0; font-size: 14px; }
-  .podium-card p b { white-space: nowrap; }
-  .podium-card > small { font-size: 11px; }
-  .ranking-row .rank-number, .podium-card .podium-rank { width: 26px; height: 26px; font-size: 14px; border-radius: 8px; }
-  .ranking-kind-tabs, .vs-kind-tabs { width: 100%; }
-  :is(.ranking-kind-tabs, .vs-kind-tabs) .chip { flex: 1 1 0; white-space: normal; overflow-wrap: anywhere; padding-inline: 4px; text-align: center; }
+  .main-content .vote-header { margin: 0 auto 16px; }
+  .main-content .vote-header p:not(.eyebrow) { font-size: 13px; text-wrap: balance; }
+  .vote-panel .vs-toolbar { justify-content: center; }
   .vote-panel .actions .button { min-width: 0; padding: 10px 6px; font-size: 13px; }
   .vote-panel .actions .notice { grid-column: 1 / -1; }
   .vote-panel .vote-card .vs-choice { padding-inline: 8px; }
@@ -462,10 +499,5 @@
 }
 
 @media (max-width: 380px) {
-  .ranking-panel, .panel.ranking-personal { padding-inline: 8px; }
-  .ranking-row .university-logo { width: 28px; height: 28px; flex-basis: 28px; padding: 2px; }
-  .ranking-row .rank-rating { font-size: 14px; }
-  .ranking-row { gap: 5px; }
   .vote-panel .vote-reference { padding: 7px; }
-  .podium-card p span { display: block; text-align: right; }
 }

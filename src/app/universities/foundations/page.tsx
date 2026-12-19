@@ -18,7 +18,6 @@ import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 import { StructuredData } from "@/components/StructuredData";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { DisplayAd } from "@/components/DisplayAd";
-import { Icon } from "@/components/Icon";
 
 export async function generateMetadata(): Promise<Metadata> {
   return localizedPageMetadata(
@@ -179,17 +178,12 @@ export default async function UniversityFoundationsPage({
 
       <section className="directory-heading" data-ga-view="foundations_view">
         <div>
-          <p className="eyebrow">CORPORATE &amp; MEDICAL FOUNDATIONS</p>
           <h1>{t("기업 · 의료 재단 대학교 리스트")}</h1>
           <p>
             {t(
               "삼성·두산·포스코·한진·HD현대·LG 등 대기업 재단과 대형 병원·공기업 출연 대학의 공식 취업률·장학금·등록금을 한눈에 비교해 보세요.",
             )}
           </p>
-        </div>
-        <div className="heading-stamp">
-          <Icon name="book" size={30} />
-          <span>{`${FOUNDATION_UNIVERSITIES.length}개 주요 재단 대학`}</span>
         </div>
       </section>
 
@@ -213,6 +207,7 @@ export default async function UniversityFoundationsPage({
             scroll={false}
             href={buildHref(activeCategory, "all")}
             className={`chip ${kindKey === "all" ? "active" : ""}`}
+            aria-current={kindKey === "all" ? "true" : undefined}
           >
             {t("전체")} ({filtered.length})
           </Link>
@@ -220,6 +215,7 @@ export default async function UniversityFoundationsPage({
             scroll={false}
             href={buildHref(activeCategory, "four")}
             className={`chip ${kindKey === "four" ? "active" : ""}`}
+            aria-current={kindKey === "four" ? "true" : undefined}
           >
             {t("4년제 대학")}
           </Link>
@@ -227,6 +223,7 @@ export default async function UniversityFoundationsPage({
             scroll={false}
             href={buildHref(activeCategory, "college")}
             className={`chip ${kindKey === "college" ? "active" : ""}`}
+            aria-current={kindKey === "college" ? "true" : undefined}
           >
             {t("전문대")}
           </Link>

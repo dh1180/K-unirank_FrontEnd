@@ -33,6 +33,8 @@ test("held universities retain values, explain evidence and never receive struct
   }});
   const html=renderToStaticMarkup(await exports.DataRanking({slug:"admissions",search:{phase:"JEONGSI"}}));
   assert.match(html, /<table/);
+  assert.doesNotMatch(html, /rank-scale/);
+  assert.equal((html.match(/<td class="rank-result" colspan="2"><a /gi) || []).length, 2);
   assert.equal((html.match(/scope="col"/g) || []).length, 5);
   assert.match(html, /colSpan="5"/i);
   // Hiding an entire region cell on phones leaves a phantom column

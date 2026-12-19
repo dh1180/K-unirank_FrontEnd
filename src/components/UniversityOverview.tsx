@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DisplayAd } from "@/components/DisplayAd";
 import type { UniversityOverview as Overview } from "@/lib/types";
 import { metricLabel } from "@/components/AdmissionsTable";
 import { toQuery } from "@/lib/query.mjs";
@@ -44,10 +45,7 @@ export function UniversityOverview({
     <>
       <section className="panel overview-section admission-overview">
         <div className="overview-heading">
-          <div>
-            <p className="eyebrow">ADMISSION SNAPSHOT</p>
-            <h2>공개 입결 요약</h2>
-          </div>
+          <h2>공개 입결 요약</h2>
           {admissions?.year && (
             <span>{admissions.year}학년도 · 최신 공개 입결</span>
           )}
@@ -95,14 +93,7 @@ export function UniversityOverview({
                   <span>등급·백분위별로 구분</span>
                 </div>
                 <ul className="overview-cut-ranges">
-                  {admissions.ranges.map((range) => {
-                    const isPercentile = range.unit.includes("백분위");
-                    const scaleMin = isPercentile ? 0 : 1;
-                    const scaleMax = isPercentile ? 100 : 9;
-                    const toPct = (v: number) => Math.min(100, Math.max(0, ((v - scaleMin) / (scaleMax - scaleMin)) * 100));
-                    const leftPct = Math.min(toPct(range.min), toPct(range.max));
-                    const widthPct = Math.max(4, Math.abs(toPct(range.max) - toPct(range.min)));
-                    return (
+                  {admissions.ranges.map((range) => (
                     <li key={`${range.phase}-${range.category}-${range.code}`}>
                       <div className="overview-range-meta">
                         <span className={`badge ${range.phase === "SUSI" ? "purple" : "neutral"}`}>
@@ -117,9 +108,6 @@ export function UniversityOverview({
                           {metricLabel(range.code)} · 공개 결과{" "}
                           {range.sampleCount}건
                         </p>
-                        <div className="overview-range-meter" aria-hidden="true">
-                          <span style={{ left: `${leftPct}%`, width: `${widthPct}%` }} />
-                        </div>
                       </div>
                       <strong>
                         {range.min.toFixed(2)}
@@ -145,13 +133,15 @@ export function UniversityOverview({
                         전형별 입결 →
                       </Link>
                     </li>
-                    );
-                  })}
+                  ))}
                 </ul>
                 <p className="overview-footnote">
-                  학과·전형별 공개값의 최솟값과 최댓값입니다. 대학 전체의
-                  합격선이나 합격 가능성을 뜻하지 않으며, 원문 출처는 개별
-                  입결에서 확인할 수 있습니다.
+                  {{
+                    ko: "학과·전형별 공개값의 최솟값과 최댓값입니다. 대학 전체의 합격선이나 합격 가능성을 뜻하지 않습니다.",
+                    en: "Ranges show the lowest and highest published figures by major and track. They do not predict admission or indicate a university-wide cutoff.",
+                    ja: "学科・選考ごとの公表値の最小値と最大値です。大学全体の合格ラインや合格可能性を示すものではありません。",
+                    zh: "范围为各专业及招生类型公开数据的最低值和最高值，不代表全校录取线或录取概率。",
+                  }[locale]}
                 </p>
               </>
             ) : (
@@ -169,12 +159,10 @@ export function UniversityOverview({
           </>
         )}
       </section>
+      <DisplayAd />
       <section className="panel overview-section">
         <div className="overview-heading">
-          <div>
-            <p className="eyebrow">OFFICIAL DATA</p>
-            <h2>공식 공시 지표</h2>
-          </div>
+          <h2>공식 공시 지표</h2>
           <span>대학알리미 · 지표별 최신 공개 자료</span>
         </div>
         {!data ? (

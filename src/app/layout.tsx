@@ -49,7 +49,7 @@ const pretendard = localFont({
 });
 
 export const dynamic = "force-dynamic";
-export const viewport: Viewport = { themeColor: "#2455D6" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();

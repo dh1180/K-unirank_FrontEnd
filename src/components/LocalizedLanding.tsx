@@ -144,7 +144,6 @@ export async function LocalizedLanding({
         </div>
       </section>
 
-      <DisplayAd variant="horizontal" />
 
       <section
         className="explorer"
@@ -156,7 +155,7 @@ export async function LocalizedLanding({
         {data ? (
           data.items.length ? (
             <>
-              <AdmissionsTable items={data.items} locale={lang} showAll={metrics === "all"} />
+              <AdmissionsTable banner={<DisplayAd variant="horizontal" />} items={data.items} locale={lang} showAll={metrics === "all"} />
               <Pagination
                 href={basePath}
                 params={filters}
