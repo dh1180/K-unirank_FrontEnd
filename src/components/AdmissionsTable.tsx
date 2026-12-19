@@ -59,6 +59,8 @@ const officialLabels: Record<string,string[]> = {
  "GUIDE_FIRST": ["최초등급", "Initial grade", "初回等級", "初次等级"],
  "GUIDE_LOW": ["최저등급", "Lowest grade", "最低等級", "最低等级"],
  "GUIDE_AVERAGE": ["평균등급", "Average grade", "平均等級", "平均等级"],
+ "KBC_ENROLLED_CSAT_AVG": ["등록자 수능 평균등급", "Enrolled students · Mean CSAT grade", "登録者の修能平均等級", "注册者韩国高考平均等级"],
+ "KBC_ENROLLED_CSAT_LOW": ["등록자 수능 최저등급", "Enrolled students · Lowest CSAT grade", "登録者の修能最低等級", "注册者韩国高考最低等级"],
  "GUIDE_CSAT_AVG": ["수능 평균등급", "Mean CSAT grade", "修能平均等級", "韩国高考平均等级"],
  "GUIDE_CSAT_LOW": ["수능 최저등급", "Lowest CSAT grade", "修能最低等級", "韩国高考最低等级"],
  "GRAD_AVERAGE": ["대졸자 평균", "Graduate average", "大卒平均", "大学毕业生平均"],

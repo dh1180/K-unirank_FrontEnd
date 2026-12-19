@@ -66,12 +66,13 @@ export async function apiGet<T>(path: string, missingIs404 = false): Promise<T |
   }
 }
 
-// Retire each university's supplemental table when the API has its own 2026 rows.
-// Check the unfiltered dataset, never a keyword result or a later page.
+// KBC already has rolling admissions. Only its 2026 regular table is supplemental.
+// Retire each table based on the entire publication scope, never a search result.
 const needsSupplement = cache(async (id:number) => {
   if(!supplementIds.includes(id))return false;
+  const phase = id===33 ? "&phase=JEONGSI" : "";
   const existing = await apiGet<AdmissionPage>(
-    `/api/v1/admissions/universities/${id}?page=0&size=1&year=2026&metrics=all`
+    `/api/v1/admissions/universities/${id}?page=0&size=1&year=2026&metrics=all${phase}`
   );
   return existing?.totalCount===0;
 });
@@ -104,7 +105,15 @@ export async function universityOverview(
   const [overview, enabled]=await Promise.all([
     apiGet<UniversityOverview>(`/api/v1/universities/${id}/overview`), needsSupplement(id)
   ]);
-  if(!overview || !enabled || overview.admissions?.resultCount)return overview;
+  if(!overview || !enabled)return overview;
+  const existing = overview.admissions;
+  if(existing?.year && existing.year!==2026)return overview;
+  if(id===33 && existing?.resultCount){
+    if(existing.jeongsiCount!==0)return overview;
+    const extra=selectOfficial([id],{phase:"JEONGSI"}).length;
+    return {...overview,admissions:{...existing,resultCount:existing.resultCount+extra,jeongsiCount:extra}};
+  }
+  if(existing?.resultCount)return overview;
   const rows=selectOfficial([id],{});
   const susiCount=rows.filter(r=>r.phase==="SUSI").length;
   return {...overview,admissions:{year:2026,resultCount:rows.length,susiCount,
@@ -195,7 +204,7 @@ export async function universityAdmissions(
       `/api/v1/admissions/universities/${id}?${toQuery({ ...nextFilters, page, size: 20, year, metrics })}`, true
     ), needsSupplement(id)
   ]);
-  if(!direct || !enabled)return direct;
+  if(!direct || !enabled || (direct.selectedYear && direct.selectedYear!==2026))return direct;
   const rows=selectOfficial([id],{...nextFilters,year,metrics});
   return appendOfficial(direct,rows,page,20);
 }

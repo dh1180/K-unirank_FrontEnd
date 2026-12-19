@@ -6,8 +6,8 @@ import kbc from "./official/kbc.json";
 
 // Publication year: 2026 results. A guide's cover year can be one year later.
 // These rows are never fed into averages, rank calculations or personal recommendations.
-export const supplementIds = [10, 121, 239];
-const names: Record<number,string> = {10:"강동대학교",121:"동양미래대학교",239:"오산대학교"};
+export const supplementIds = [10, 121, 239, 33];
+const names: Record<number,string> = {10:"강동대학교",33:"경북전문대학교",121:"동양미래대학교",239:"오산대학교"};
 const kbSource = "https://ipsi.kbc.ac.kr/ipsi/CMS/Contents/Contents.do?mCode=MN032";
 type N = number | null;
 type Metric = [string, N, string];
@@ -68,7 +68,18 @@ const gangdongRows = (gangdong as [string,string,string,N,N,N,N,N,N,N,N,string][
   }
 );
 
-const catalog: AdmissionResult[] = [...gangdongRows,...dongyangRows,...osanRows];
+// KBC, 2026 정시모집 일반전형. The official table reports enrolled students'
+// CSAT grades and the final wait-list number. It has no recruitment quota.
+const kbcRegular = ([
+  ["간호학과(4년)",2.69,5.0,6.5,58],
+  ["물리치료학과(3년)",7.5,5.8,5.8,13],
+] as const).map(([dept,rate,average,lowest,reserveRank],i)=>({
+  ...build(33,i,dept,"정시","일반전형",null,rate,kbSource,
+    [grade("KBC_ENROLLED_CSAT_AVG",average),grade("KBC_ENROLLED_CSAT_LOW",lowest)]),
+  selectionCategory:"수능",reserveRank
+}));
+
+const catalog: AdmissionResult[] = [...gangdongRows,...dongyangRows,...osanRows,...kbcRegular];
 type Filters={q?:string|number; phase?:string|number; track?:string|number; kind?:string|number;
   metrics?:string|number; year?:string|number; page?:string|number; size?:string|number};
 export function selectOfficial(ids:number[],params:Filters) {
