@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { summaryMetrics, heldScore, publicMetricValid } from "@/lib/admission-metrics.mjs";
+import { summaryMetrics, heldScore, publicMetricValid, confirmedShift } from "@/lib/admission-metrics.mjs";
 import type { AdmissionResult } from "@/lib/types";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { localizePath, type SiteLocale } from "@/lib/i18n.mjs";
@@ -160,11 +160,11 @@ export function AdmissionsTable({
     return { label: phase, tone: "neutral" };
   };
   const dayNightLabel = (rawGroup?: string | null) => {
-    const g = (rawGroup ?? "").trim();
-    if (g.includes("야간")) {
+    const g = confirmedShift(rawGroup);
+    if (g === "야간") {
       return locale === "en" ? "Evening" : locale === "ja" ? "夜間" : locale === "zh" ? "夜间" : "야간";
     }
-    if (g.includes("주간")) {
+    if (g === "주간") {
       return locale === "en" ? "Day" : locale === "ja" ? "昼間" : locale === "zh" ? "日间" : "주간";
     }
     return "";
@@ -221,6 +221,13 @@ export function AdmissionsTable({
             const selCategory = row.selectionCategory ? t(row.selectionCategory) : "";
             const selName = row.selectionName ? t(row.selectionName) : "";
             const shiftLabel = dayNightLabel(row.recruitmentGroup);
+            const labelFor = (code:string) => {
+              if (year26 && row.universityId === 33 && row.phase === "SUSI") {
+                if (code === "STUDENT_GRADE_MEAN") return {ko:"등록자 학생부 평균",en:"Enrolled · mean school grade",ja:"登録者・内申平均",zh:"报到生内申平均"}[locale];
+                if (code === "STUDENT_GRADE_MIN") return {ko:"등록자 학생부 최저",en:"Enrolled · lowest school grade",ja:"登録者・内申最低",zh:"报到生内申最低"}[locale];
+              }
+              return metricLabel(code,locale);
+            };
             const pInfo = phaseInfo(row.phase, row.recruitmentGroup);
             const campus = row.recruitmentGroup?.match(/(파주캠퍼스|광주캠퍼스|캠퍼스 확인 중|주야간 확인 중)/)?.[0];
             const subMeta = [campus && t(campus), selCategory, selName, shiftLabel].filter(Boolean).join(" · ");
@@ -292,7 +299,7 @@ export function AdmissionsTable({
                 <td className="metrics-cell" data-label={t("공개 입결 지표")}>
                   {summary.map((metric) => (
                     <div className="table-metric" key={metric.code}>
-                      <small>{metricLabel(metric.code, locale)}</small>
+                      <small>{labelFor(metric.code)}</small>
                       <b>{metric.value.toFixed(2)}</b>
                       <span>{tUnit(metric.unit)}</span>
                     </div>
@@ -323,7 +330,7 @@ export function AdmissionsTable({
                         <dl>
                           {visible.map((metric) => (
                               <div key={metric.code}>
-                                <dt>{metricLabel(metric.code, locale)}</dt>
+                                <dt>{labelFor(metric.code)}</dt>
                                 <dd>
                                   {metric.value.toFixed(2)} {tUnit(metric.unit)}
                                 </dd>
@@ -341,7 +348,7 @@ export function AdmissionsTable({
                       <dl>
                         {visible.map((metric) => (
                             <div key={metric.code}>
-                              <dt>{metricLabel(metric.code, locale)}</dt>
+                              <dt>{labelFor(metric.code)}</dt>
                               <dd>
                                 {metric.value.toFixed(2)} {tUnit(metric.unit)}
                               </dd>
