@@ -190,10 +190,14 @@ export async function universityAdmissions(
   if (nextFilters.q && hasNonKoreanQuery(nextFilters.q)) {
     nextFilters.q = translateSearchQueryToKorean(nextFilters.q);
   }
-  return apiGet<AdmissionPage>(
-    `/api/v1/admissions/universities/${id}?${toQuery({ ...nextFilters, page, size: 20, year, metrics })}`,
-    true,
-  );
+  const [direct,enabled]=await Promise.all([
+    apiGet<AdmissionPage>(
+      `/api/v1/admissions/universities/${id}?${toQuery({ ...nextFilters, page, size: 20, year, metrics })}`, true
+    ), needsSupplement(id)
+  ]);
+  if(!direct || !enabled)return direct;
+  const rows=selectOfficial([id],{...nextFilters,year,metrics});
+  return appendOfficial(direct,rows,page,20);
 }
 
 export function unitAdmissions(

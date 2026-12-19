@@ -69,3 +69,35 @@ test("current names are kept once, in Korean order, with former search aliases",
   assert.deepEqual(api.currentDirectory(schools).map(s=>s.name),["가톨릭대학교","재능대학교","홍익대학교"]);
   assert.equal(api.currentQuery("인천재능대 간호"),"재능대학교 간호");
 });
+
+test("school detail and search both consume the same edition, without doubling API rows",async()=>{
+  const {toQuery}=await import("../src/lib/query.mjs");
+  const code=ts.transpileModule(readFileSync(new URL("../src/lib/api.ts",import.meta.url),"utf8"),{
+    compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}
+  }).outputText;
+  function client(count){
+    const exports={};
+    const modules={
+      "react":{cache:fn=>fn},
+      "server-only":{},
+      "next/navigation":{},
+      "@/lib/query.mjs":{toQuery},
+      "@/lib/i18n-search.mjs":{hasNonKoreanQuery:()=>false},
+      "./official-results":api,
+    };
+    const fakeFetch=async()=>({ok:true,status:200,json:async()=>({
+      items:[],selectedYear:2026,totalCount:count,totalPages:0,page:0,size:20,hasNext:false
+    })});
+    new Function("exports","require","process","fetch",code)(exports,k=>modules[k],{env:{API_INTERNAL_URL:"https://example.invalid"}},fakeFetch);
+    return exports;
+  }
+  for (const [id,q,total] of [[10,"강동대",316],[121,"동양미래",166],[239,"오산대",149]]) {
+    const empty=client(0);
+    const school=await empty.universityAdmissions(id,0,2026,"all");
+    const search=await empty.searchAdmissions({q,metrics:"all",size:20});
+    assert.equal(school.totalCount,total);
+    assert.equal(school.items.length,20);
+    assert.deepEqual(search.items,school.items);
+    assert.equal((await client(2).universityAdmissions(id,0,2026,"all")).totalCount,2);
+  }
+});
