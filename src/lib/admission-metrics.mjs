@@ -1,4 +1,5 @@
 export function publicMetricValid({code,unit,value}) {
+  if (code==="ADMISSION_FINAL_RANK" || code==="ADMISSION_RESERVE_RANK") return false;
   if (!Number.isFinite(value) || code.includes('REFERENCE_MEAN')) return false;
   if ((code.includes('PERCENTILE') || unit==='백분위') && (value<=0 || value>100)) return false;
   if ((code.includes('GRADE') || unit==='등급') && !code.includes('STDDEV') && (value<1 || value>9)) return false;
@@ -20,10 +21,12 @@ export function summaryMetrics(row) {
 }
 
 // A single valid grade of 1 is common. Only quarantine this specific all-ones
-// score vector when neither admissions volume nor competition is reported.
+// score vector for missing volumes or explicit non-disclosure by the university.
 export function heldScore(row) {
   return row.admissionYear === 2026 && [36,39].includes(row.universityId)
-    && row.phase === "JEONGSI" && !(row.recruitmentCount > 0) && !(row.competitionRate > 0)
+    && row.phase === "JEONGSI" && !(row.competitionRate > 0)
+    && (!(row.recruitmentCount > 0) || (row.universityId===39 &&
+        ['기회균형선발전형','농어촌학생전형','특성화고교졸업자전형'].includes(row.selectionName)))
     && row.metrics.every(m=>m.value===1)
     && [50,70].every(cut=>row.metrics.some(m=>m.code==="CSAT_CONVERTED_SCORE_"+cut+"_CUT"));
 }

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { addKbcMinimum } from "@/lib/official-results";
 import { summaryMetrics, heldScore, publicMetricValid } from "@/lib/admission-metrics.mjs";
 import type { AdmissionResult } from "@/lib/types";
 import { UniversityLogo } from "@/components/UniversityLogo";
@@ -54,6 +53,16 @@ for (const [subject, entry] of Object.entries(subjectLabelsLocalized)) {
     ] = `${entry.ko} ${cut}% 컷`;
 }
 const officialLabels: Record<string,string[]> = {
+  INITIAL_SCHOOL_AVERAGE: ["최초합격 내신 평균","Initial offers · school mean","当初合格・内申平均","初次录取内申平均"],
+  INITIAL_CSAT_AVERAGE: ["최초합격 수능 평균","Initial offers · CSAT mean","当初合格・修能平均","初次录取高考平均"],
+  INITIAL_GRADE_HIGH: ["최초합격 최고등급","Initial offers · best grade","当初合格・最高等級","初次录取最高等级"],
+  INITIAL_GRADE_LOW: ["최초합격 최저등급","Initial offers · lowest grade","当初合格・最低等級","初次录取最低等级"],
+  INITIAL_GRADE_AVG: ["최초합격 평균등급","Initial offers · mean grade","当初合格・平均等級","初次录取平均等级"],
+  ADMITTED_GRADE_LOW: ["최종합격 최저등급","Final offers · lowest grade","最終合格・最低等級","最终录取最低等级"],
+  ADMITTED_SCHOOL_HIGH: ["합격자 학생부 최고","Admits · best school grade","合格者・内申最高","录取内申最高"],
+  GUIDE_HIGH: ["최고등급","Best grade","最高等級","最高等级"],
+  TTC_MEAN: ["입학처 발표 평균","Published mean","公表平均","公布平均"],
+  TTC_LOW: ["입학처 발표 최저","Published minimum","公表最低","公布最低"],
  "STUDENT_GRADE_MEAN": ["학생부 평균등급", "Mean school grade", "学生簿平均等級", "学生档案平均等级"],
  "CSAT_CONVERTED_SCORE_80_CUT": ["수능 환산점수 80% 컷", "CSAT converted score · 80% cutoff", "修能換算点 80%カット", "韩国高考换算分 80%线"],
  "OFFICE_CSAT_POINTS_AVG": ["입학처 수능 평균점수", "Mean CSAT points · Admissions office", "入試課発表の修能平均点", "招生办公布的高考平均分"],
@@ -185,17 +194,14 @@ export function AdmissionsTable({
           </tr>
         </thead>
         <tbody>
-          {items.map((raw) => {
-            const row = addKbcMinimum(raw);
+          {items.map((row) => {
             const held = heldScore(row);
             const visible = held ? [] : row.metrics.filter(publicMetricValid);
             const summary = held ? [] : summaryMetrics(row);
             const mode = showAll || !visible.length ? "&metrics=all" : "";
             const query = "?year=" + row.admissionYear + mode;
             const source = /^https?:\/\/[^\s/@]+(?:\/[^\s]*)?$/i.test(row.sourceUrl) ? row.sourceUrl : null;
-            const majorPath = row.officialSupplement
-              ? localizePath(`/admissions/university/${row.universityId}/`,locale) + query + "&q=" + encodeURIComponent(row.recruitmentUnitName) + "#results"
-              : localizePath(`/admissions/unit/${row.recruitmentUnitId}/`,locale) + query;
+            const majorPath = localizePath(`/admissions/unit/${row.recruitmentUnitId}/`,locale) + query;
             const year26 = row.admissionYear === 2026;
             const ok = year26 && row.universityId === 309;
             const arts = ok && ["실용음악과", "실용댄스과"].includes(row.recruitmentUnitName)
@@ -216,7 +222,8 @@ export function AdmissionsTable({
             const selName = row.selectionName ? t(row.selectionName) : "";
             const shiftLabel = dayNightLabel(row.recruitmentGroup);
             const pInfo = phaseInfo(row.phase, row.recruitmentGroup);
-            const subMeta = [selCategory, selName, shiftLabel].filter(Boolean).join(" · ");
+            const campus = row.recruitmentGroup?.match(/(파주캠퍼스|광주캠퍼스|캠퍼스 확인 중|주야간 확인 중)/)?.[0];
+            const subMeta = [campus && t(campus), selCategory, selName, shiftLabel].filter(Boolean).join(" · ");
             return (
               <tr key={row.id}>
                 <td className="university-cell" data-label={t("대학")}>
@@ -261,6 +268,9 @@ export function AdmissionsTable({
                   <span className="stat-value">
                     {row.recruitmentCount?.toLocaleString(locale === "ko" ? "ko-KR" : "en-US") ?? "—"}
                     {countUnit && row.recruitmentCount != null ? <small>{countUnit}</small> : null}
+                    {year26 && row.universityId === 317 && row.recruitmentCount != null && (
+                      <small> {{ko:"내외", en:"approx.", ja:"前後", zh:"左右"}[locale]}</small>
+                    )}
                   </span>
                 </td>
                 <td className="numeric competition-cell" data-label={t("경쟁률")}>
@@ -268,7 +278,7 @@ export function AdmissionsTable({
                     {row.competitionRate?.toFixed(2) ?? "—"}
                     {row.competitionRate != null && <small>: 1</small>}
                   </span>
-                  {row.applicantCount != null && !row.officialSupplement && (sw || ok || row.universityId === 69 || closingQuota != null) && (
+                  {row.applicantCount != null && (row.sourceType === "UNIVERSITY" || sw || ok || row.universityId === 69 || closingQuota != null) && (
                     <small style={{display:"block"}}>{t("지원인원")} {row.applicantCount.toLocaleString()}</small>
                   )}
                   {shared && <small style={{display:"block"}}>{{ko:"공동 모집 · 학과별 경쟁률 미발표",en:"Shared quota · no major-specific rate",ja:"共同募集・学科別倍率非公表",zh:"共享名额 · 未公布专业竞争率"}[locale]}</small>}
@@ -295,18 +305,18 @@ export function AdmissionsTable({
                     </small>
                   )}
                   {!summary.length && (
-                    <span className="muted">{held ? {ko:"점수 확인 중",en:"Score under review",ja:"点数確認中",zh:"分数核实中"}[locale] : t("입결 지표 미공개")}</span>
+                    <span className="muted">{(held || (year26 && row.id === 175922)) ? {ko:"점수 확인 중",en:"Score under review",ja:"点数確認中",zh:"分数核实中"}[locale] : row.universityId === 39 && year26 && row.phase === "JEONGSI" ? t("입결 지표 미공개") : {ko:"공개 점수 없음",en:"No score listed",ja:"点数掲載なし",zh:"暂无公布分数"}[locale]}</span>
                   )}
-                  {row.officialSupplement && (
+                  {(row.finalRank != null || row.reserveRank != null) && (
                     <small style={{ display:"block", marginTop:4 }}>
                       {[
-                        row.applicantCount != null && t("지원인원")+" "+row.applicantCount,
+
                         row.finalRank != null && t("최종등수")+" "+row.finalRank,
                         row.reserveRank != null && t("예비순위")+" "+row.reserveRank
                       ].filter(Boolean).join(" · ")}
                     </small>
                   )}
-                  {(detailed || row.officialSupplement || ok) &&
+                  {(detailed || row.sourceType === "UNIVERSITY" || ok) &&
                     visible.length > summary.length && (
                       <details className="all-metrics">
                         <summary>{t("전체 입결 지표 보기")}</summary>
