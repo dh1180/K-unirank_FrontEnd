@@ -28,7 +28,7 @@ test("Naver ownership file keeps its downloaded filename and exact contents", ()
 });
 
 test("public entry pages have distinct descriptions rather than the layout fallback", () => {
-  const pages = ["page.tsx", "universities/page.tsx", "rankings/page.tsx", "ranking/page.tsx", "admissions/ranking/page.tsx", "admissions/compare/page.tsx"];
+  const pages = ["page.tsx", "universities/page.tsx", "ranking/page.tsx", "admissions/ranking/page.tsx", "admissions/compare/page.tsx"];
   const descriptions = pages.map(path => {
     const source = readFileSync(new URL(`../src/app/${path}`, import.meta.url), "utf8");
     const staticMatch = source.match(/export const metadata = pageMetadata\("[^"]+", "([^"]+)"/);
@@ -39,6 +39,31 @@ test("public entry pages have distinct descriptions rather than the layout fallb
     return match[1];
   });
   assert.equal(new Set(descriptions).size, pages.length);
+});
+
+test("the retired ranking hub forwards locales and filter queries to admissions", async () => {
+  const ts = (await import("typescript")).default;
+  const vm = await import("node:vm");
+  const localeTools = await import("../src/lib/i18n.mjs");
+  const source = readFileSync(new URL("../src/app/rankings/page.tsx", import.meta.url), "utf8");
+  const code = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  }).outputText;
+  for (const locale of ["ko", "en", "ja", "zh"]) {
+    let destination;
+    const exports = {};
+    vm.runInNewContext(code, { exports, URLSearchParams, require: name => {
+      if (name === "next/navigation") return { permanentRedirect: href => { destination = href; } };
+      if (name === "@/lib/seo-server") return { getRequestLocale: async () => locale };
+      if (name === "@/lib/i18n.mjs") return localeTools;
+      throw Error(name);
+    }});
+    const base = localeTools.localizePath("/admissions/ranking/", locale);
+    await exports.default({ searchParams: Promise.resolve({}) });
+    assert.equal(destination, base);
+    await exports.default({ searchParams: Promise.resolve({ phase: "JEONGSI", q: "A & B" }) });
+    assert.equal(destination, base + "?phase=JEONGSI&q=A+%26+B");
+  }
 });
 
 test("multilingual SEO metadata emits self-referencing canonical, bidirectional hreflang, and locale-specific OG tags", () => {
@@ -77,7 +102,7 @@ test("multilingual SEO metadata emits self-referencing canonical, bidirectional 
   assert.equal(zhUni.alternates.canonical, "/zh/universities/1/");
   assert.equal(zhUni.openGraph.locale, "zh_CN");
   assert.equal(pagePolicy("k-unirank.com", "/en/universities/1/", false).index, true);
-  assert.equal(pagePolicy("k-unirank.com", "/zh/rankings/", false).index, true);
+  assert.equal(pagePolicy("k-unirank.com", "/zh/admissions/ranking/", false).index, true);
   assert.equal(pagePolicy("k-unirank.com", "/vs/", false).index, true);
   assert.equal(pagePolicy("k-unirank.com", "/en/vs/", false).index, true);
   assert.equal(pagePolicy("k-unirank.com", "/vs/overall/submit/", false).index, false);

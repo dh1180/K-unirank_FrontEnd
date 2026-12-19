@@ -30,6 +30,10 @@ test("held universities retain values, explain evidence and never receive struct
     return require(name);
   }});
   const html=renderToStaticMarkup(await exports.DataRanking({slug:"admissions",search:{phase:"JEONGSI"}}));
+  assert.match(html, /<table/);
+  assert.match(html, /<th scope="row"/);
+  assert.match(html, /\/admissions\/university\/1\/\?year=2026&amp;phase=JEONGSI/);
+  assert.doesNotMatch(html, /기존 대학 단위 입결 집계값/);
   assert.match(html,/순위 산정 보류/);assert.match(html,/—/);assert.match(html,/보류 근거 보기/);assert.match(html,/3개 중/);assert.match(html,/91\.00/);
   assert.match(html,/www.adiga.kr/);assert.doesNotMatch(html,/NaN|null위|undefined/);
   assert.equal(structured[0].mainEntity.itemListElement.length,1);

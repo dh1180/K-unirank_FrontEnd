@@ -9,7 +9,7 @@ export async function ExploreTabs({ active }: { active: "admissions" | "compare"
     { key: "admissions", href: localizePath("/", locale), label: copy.admissions },
     { key: "compare", href: localizePath("/admissions/compare/", locale), label: copy.compare },
     { key: "universities", href: localizePath("/universities/", locale), label: copy.universities },
-    { key: "rankings", href: localizePath("/rankings/", locale), label: copy.rankings },
+    { key: "rankings", href: localizePath("/admissions/ranking/", locale), label: copy.rankings },
   ] as const;
   return (
     <nav className="section-tabs" aria-label={copy.admissions}>

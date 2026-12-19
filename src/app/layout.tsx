@@ -215,7 +215,7 @@ export default async function RootLayout({
                 <Link href={localizePath("/", locale)}>{copy.admissions}</Link>
                 <Link href={localizePath("/admissions/compare/", locale)}>{copy.compare}</Link>
                 <Link href={localizePath("/universities/", locale)}>{copy.universities}</Link>
-                <Link href={localizePath("/rankings/", locale)}>{copy.rankings}</Link>
+                <Link href={localizePath("/admissions/ranking/", locale)}>{copy.rankings}</Link>
                 {process.env.AI_FRONTEND_ENABLED==="true"&&<Link href="/ai/">{copy.ai}</Link>}
                 <Link href={localizePath("/vs/", locale)}>{copy.vs}</Link>
                 {process.env.MEMBER_FRONTEND_ENABLED==="true"&&<Link href="/mypage/">{copy.mypage}</Link>}

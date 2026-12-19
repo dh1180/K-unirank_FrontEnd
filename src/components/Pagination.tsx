@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTransition, type MouseEvent } from "react";
+import { useEffect, useRef, useTransition, type MouseEvent } from "react";
 import { toQuery } from "@/lib/query.mjs";
 import type { SiteLocale } from "@/lib/i18n.d.mts";
 
@@ -37,6 +37,19 @@ export function Pagination({
   const router = useRouter();
   const [pending, startTransition] = useTransition();
 
+  const requestedPage = useRef<number | null>(null);
+
+  // Wait for the new rows. Never animate through the entire previous list.
+  useEffect(() => {
+    if (pending || requestedPage.current === null) return;
+    const arrived = page === requestedPage.current;
+    requestedPage.current = null;
+    if (!arrived) return;
+    const target = document.getElementById(anchor);
+    if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  }, [anchor, page, pending]);
+
   const prev =
     page > 0
       ? `${href}?${toQuery({ ...params, page: page - 1 })}#${anchor}`
@@ -56,15 +69,10 @@ export function Pagination({
       return;
     }
     event.preventDefault();
+    requestedPage.current = targetUrl === next ? page + 1 : page - 1;
     startTransition(() => {
       router.push(targetUrl, { scroll: false });
     });
-    const el = document.getElementById(anchor);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
   }
 
   return (

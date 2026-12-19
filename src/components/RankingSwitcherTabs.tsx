@@ -44,34 +44,70 @@ const TABS: RankingTabItem[] = [
     label: { ko: "1인당 교육비", en: "Edu Spend", ja: "教育費", zh: "生均教育费" },
   },
   {
-    key: "hub",
-    href: "/rankings/",
-    label: { ko: "전체 기준", en: "All Metrics", ja: "全指標一覧", zh: "全部榜单" },
+    key: "students-per-faculty",
+    href: "/universities/indicators/students-per-faculty/",
+    label: { ko: "교원당 학생 수", en: "Students per Faculty", ja: "教員あたり学生数", zh: "生师比" },
+  },
+  {
+    key: "faculty-securing-rate",
+    href: "/universities/indicators/faculty-securing-rate/",
+    label: { ko: "전임교원 확보율", en: "Faculty Ratio", ja: "専任教員確保率", zh: "专任教师比例" },
   },
 ];
+
+const COPY = {
+  ko: ["대학 순위", "순위 기준", "공시 지표"],
+  en: ["Rankings", "Ranking criteria", "Indicators"],
+  ja: ["大学順位", "ランキング基準", "公示指標"],
+  zh: ["大学排名", "排名标准", "公开指标"],
+};
 
 export function RankingSwitcherTabs({
   activeKey,
   locale = "ko",
+  edition,
 }: {
   activeKey: string;
   locale?: SiteLocale;
+  edition?: string;
 }) {
+  const [parent, label, more] = COPY[locale];
+  const current = TABS.find(tab => tab.key === activeKey);
+  const primary = TABS.slice(0, 2);
+  const indicators = TABS.slice(2);
+  const indicator = indicators.find(tab => tab.key === activeKey);
+  const tabLink = (tab: RankingTabItem) => (
+    <Link
+      key={tab.key}
+      href={localizePath(tab.href, locale)}
+      data-ga-event="ranking_hub_open"
+      data-ga-param-ranking={tab.key}
+      aria-current={tab.key === activeKey ? "page" : undefined}
+    >
+      {tab.label[locale]}
+    </Link>
+  );
   return (
-    <nav className="unified-subtabs ranking-switcher-tabs" aria-label="순위 기준 빠른 전환">
-      {TABS.map((tab) => {
-        const isActive = tab.key === activeKey;
-        return (
-          <Link
-            key={tab.key}
-            href={localizePath(tab.href, locale)}
-            className={`unified-subtab ${isActive ? "active" : ""}`}
-            aria-current={isActive ? "page" : undefined}
-          >
-            {tab.label[locale] ?? tab.label.ko}
-          </Link>
-        );
-      })}
-    </nav>
+    <>
+      <div className="rank-title">
+        <Link href={localizePath("/admissions/ranking/", locale)}>{parent}</Link>
+        <span aria-hidden="true">/</span>
+        <h1>{current?.label[locale] ?? more}</h1>
+        {edition && <small>{edition}</small>}
+      </div>
+      <nav className="rank-sections" aria-label={label}>
+        {primary.map(tabLink)}
+        <div className="rank-indicators">{indicators.map(tabLink)}</div>
+        <details className="rank-more-menu" key={activeKey}>
+          <summary className={indicator ? "selected" : undefined}>
+            {indicator?.label[locale] ?? more}
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </summary>
+          <div>{indicators.map(tabLink)}</div>
+        </details>
+      </nav>
+    </>
   );
 }

@@ -29,7 +29,7 @@ export function ScrollToTopButton() {
       type="button"
       className="scroll-top-fab"
       aria-label={label}
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}
     >
       <svg
         width="18"

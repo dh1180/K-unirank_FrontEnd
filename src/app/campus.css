@@ -26,7 +26,7 @@ h1, h2, h3 { letter-spacing: -.04em; }
 .ku-skip { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 20px; background: white; color: var(--brand); transform: translateY(-150%); }
 .ku-skip:focus { transform: none; }
 html { scroll-padding-top: 82px; }
-#results, #explore { scroll-margin-top: 0; }
+#results, #explore, #comparison-results { scroll-margin-top: 0; }
 .shell, .page-frame, .site-header .shell, .footer .shell { max-width: 1208px; }
 .main-content { padding-block: 26px 64px; min-width: 0; }
 .main-content .section-tabs, .campus-dock { display: none; }
@@ -57,7 +57,7 @@ html { scroll-padding-top: 82px; }
 .header-account a[href="/login/"] { background: var(--ink); color: white; padding-inline: 18px; }
 .header-account a[href="/login/"]:hover { background: var(--brand); }
 .site-header nav a { color: #394966; }
-.site-header nav a:focus-visible { outline: 2px solid var(--ku-blue); outline-offset: -2px; }
+.site-header .brand:focus-visible, .site-header nav a:focus-visible { outline: 2px solid var(--ku-blue); outline-offset: -2px; }
 .site-header nav a:hover, .site-header nav.is-open a.active, .header-account a.active { background: var(--soft); color: var(--brand); }
 @media (min-width: 761px) {
   .site-header nav { gap: clamp(3px, .65vw, 12px); align-self: stretch; }
