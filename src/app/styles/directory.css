@@ -147,6 +147,16 @@
   .univ-directory-panel .directory-search .button svg { display: none; }
   .univ-directory-panel .region-chips .chip { flex: 1 0 auto; justify-content: center; padding-inline: 10px; }
   .school-grid { gap: 8px; }
+  .school-grid .school-card { gap: 10px; }
+  .school-grid .school-card h2 { font-size: 15px; }
+  .univ-hero-shell .univ-hero-main { gap: 10px; padding: 16px 14px 14px; }
+  .univ-hero-shell .logo-large {
+    --school-logo: clamp(40px, 12vw, 54px);
+    width: var(--school-logo);
+    height: var(--school-logo);
+    flex-basis: var(--school-logo);
+  }
+  .univ-hero-copy h1 { font-size: clamp(18px, 5.3vw, 23px); line-height: 1.32; }
   .school-grid .school-card { min-height: 78px; padding: 12px 14px; }
   .univ-hero-shell .univ-hero-tabs {
     display: grid;

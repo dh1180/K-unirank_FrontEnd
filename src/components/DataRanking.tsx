@@ -239,7 +239,7 @@ export async function DataRanking({
                   <tr>
                     <th scope="col" className="rank-order">{t("순위")}</th>
                     <th scope="col">{t("대학명")}</th>
-                    <th scope="col" className="rank-area">{copy.area}</th>
+                    <th scope="col" className="rank-area"><span>{copy.area}</span></th>
                     <th scope="col" className="rank-score">{metric}</th>
                     <th scope="col" className="rank-visit"><span>{admissions ? copy.entry : copy.school}</span></th>
                   </tr>
@@ -279,7 +279,7 @@ export async function DataRanking({
                               </span>
                             </Link>
                           </th>
-                          <td className="rank-area">{area}</td>
+                          <td className="rank-area"><span>{area}</span></td>
                           <td className="rank-score">
                             <strong>{value}</strong> <span>{t(unit)}</span>
                             {fx && <small>{fx}</small>}

@@ -189,7 +189,7 @@
 .rank-sheet thead th { font-weight: 640; font-size: 13px; padding-block: 14px; color: var(--ku-muted); background: #f1f5fa; }
 .rank-sheet tbody > tr { border-top: 1px solid #e7edf4; }
 .rank-sheet tbody > tr:hover { background: #f8faff; }
-.rank-sheet .rank-order { text-align: center; width: 8%; }
+.rank-sheet .rank-order { text-align: center; width: 8%; white-space: nowrap; overflow-wrap: normal; }
 .rank-sheet .rank-area { width: 14%; text-align: center; }
 .rank-sheet .rank-score { width: 23%; text-align: right; }
 .rank-sheet .rank-visit { text-align: center; width: 19%; }
@@ -197,6 +197,7 @@
   display: inline-grid;
   place-items: center;
   width: 32px;
+  min-width: 3ch;
   height: 32px;
   border-radius: 50%;
   font-size: 16px;
@@ -208,7 +209,9 @@
 .rank-order b[data-rank="3"] { color: #924b26; background: #ffebde; box-shadow: inset 0 0 0 1px #f1d3bd; }
 .rank-school { display: flex; align-items: center; gap: 14px; font-size: 16px; line-height: 1.4; }
 .rank-school .university-logo { flex: 0 0 48px; width: 48px; height: 48px; margin: 0; border: 0; border-radius: 0; padding: 2px; background: none; box-shadow: none; }
+.rank-school > span:last-child { flex: 1; min-width: 0; }
 .rank-school strong { font-weight: 720; color: var(--ku-ink); }
+.rank-score strong { white-space: nowrap; overflow-wrap: normal; }
 .rank-school:hover strong { color: var(--ku-blue); }
 .rank-mobile-info { display: none; }
 .rank-sheet tbody .rank-area { color: var(--ku-muted); }
@@ -248,35 +251,55 @@
   .rank-count, .rank-count a { font-size: 12px; gap: 6px; }
   .rank-count b { font-size: 17px; }
   .rank-tools { gap: 2px; }
-  .rank-tools button { padding: 7px; font-size: 12px; gap: 4px; }
+  .rank-tools button { padding: 7px; min-height: 40px; font-size: 12px; gap: 4px; }
   .rank-tools svg { width: 14px; height: 14px; }
-  .rank-sheet { border-radius: 12px; }
-  .rank-sheet :is(th, td) { padding: 14px 3px; }
-  .rank-sheet thead th { font-size: 12px; padding-block: 11px; }
-  .rank-sheet .rank-order { width: 42px; }
-  .rank-order b { width: 26px; height: 26px; font-size: 14px; }
-  .rank-sheet .rank-area, .rank-visit span { display: none; }
-  .rank-sheet .rank-score { width: clamp(94px, 27%, 155px); }
-  .rank-sheet .rank-visit { width: 37px; padding-inline: 0; }
-  .rank-visit a { width: 100%; min-height: 42px; }
-  .rank-visit svg { width: 15px; }
-  .rank-school { gap: 8px; font-size: 14px; }
-  .rank-school .university-logo { width: 34px; height: 34px; flex-basis: 34px; padding: 0; }
+  .rank-sheet { border-radius: 12px; container: ranking / inline-size; }
+  .rank-sheet :is(th, td) { padding: 11px 2px; }
+  .rank-sheet thead th { font-size: 12px; padding-block: 11px; word-break: keep-all; text-wrap: balance; }
+  .rank-sheet .rank-order { width: 40px; }
+  .rank-order b { width: 28px; height: 28px; font-size: 14px; }
+  /* Keep five real cells to match the full-width review row. Only the
+     contents of the region column move under the university name. */
+  .rank-sheet .rank-area { width: 1px; padding: 0; }
+  .rank-area > span, .rank-visit span { display: none; }
+  /* A mixed % clamp falls back to auto in fixed-layout mobile tables. */
+  .rank-sheet .rank-score { width: clamp(90px, 24vw, 146px); }
+  .rank-sheet .rank-visit { width: 36px; padding: 0; }
+  .rank-visit a { width: 100%; min-height: 48px; }
+  .rank-visit svg { width: 16px; }
+  .rank-school { min-height: 44px; gap: 7px; font-size: 14px; letter-spacing: -.025em; }
+  .rank-school strong { display: block; }
+  .rank-school .university-logo { width: 32px; height: 32px; flex-basis: 32px; padding: 0; }
   .rank-mobile-info { display: block; margin-top: 3px; font-size: 11px; font-weight: 510; color: var(--ku-muted); }
   .rank-badge { display: table; margin: 3px 0 0; }
   .rank-score strong { font-size: 17px; }
   .rank-score span, .rank-score small { font-size: 11px; }
-  .rank-scale { width: 76px; }
+  .rank-scale { width: min(76px, 100%); margin-top: 5px; }
   .rank-note td { padding: 0 12px 10px; }
 }
 @media (max-width: 390px) {
   .rank-tools .rank-help svg { display: none; }
   .rank-filters label span { font-size: 13px; padding-inline: 2px; }
-  .rank-sheet .rank-order { width: 35px; }
-  .rank-school .university-logo { flex-basis: 28px; width: 28px; height: 28px; }
-  .rank-school { gap: 6px; }
-  .rank-sheet .rank-visit { width: 30px; }
+}
+/* Size to the actual space available, including split-screen browsers. */
+@container ranking (max-width: 350px) {
+  .rank-sheet .rank-order { width: 36px; }
+  .rank-school .university-logo { flex-basis: 26px; width: 26px; height: 26px; }
+  .rank-school { gap: 5px; }
+  .rank-sheet .rank-visit { width: 32px; }
+  .rank-sheet .rank-score { width: 88px; }
   .rank-score strong { font-size: 16px; }
+}
+@container ranking (max-width: 320px) {
+  .rank-school { font-size: 13.5px; }
+  .rank-sheet .rank-score { width: 84px; }
+  .rank-sheet thead th { font-size: 11px; }
+}
+@container ranking (max-width: 305px) {
+  .rank-school .university-logo { display: none; }
+  .rank-school { font-size: 13px; }
+  .rank-sheet .rank-score { width: 80px; }
+  .rank-sheet .rank-visit { width: 30px; }
 }
 
 .vote-header .eyebrow { display: none; }
@@ -299,7 +322,7 @@
   line-height: 1.55;
 }
 .ranking-row small { margin-top: 4px; }
-.ranking-row .rank-rating { color: var(--ku-blue); font-size: 19px; }
+.ranking-row .rank-rating { color: var(--ku-blue); font-size: 19px; white-space: nowrap; flex: none; }
 
 /* Voting leaderboard and personal scores */
 .ranking-kind-tabs, .vs-kind-tabs { border: 0; box-shadow: none; padding: 4px; background: #eef2f7; border-radius: 12px; gap: 4px; }
@@ -399,7 +422,10 @@
   .main-content .vote-header { margin: 10px auto 16px; }
   .main-content .vote-header p:not(.eyebrow) { font-size: 13px; }
   .ranking-panel, .panel.ranking-personal { padding-inline: 12px; }
-  .ranking-row { gap: 8px; padding-block: 14px; }
+  .ranking-row { gap: 7px; padding-block: 12px; }
+  .ranking-row .rank-number { min-width: 3ch; white-space: nowrap; overflow-wrap: normal; }
+  .ranking-row-title { gap: 3px 6px; }
+  .ranking-row-title a { max-width: 100%; }
   .ranking-row a { font-size: 14px; }
   .ranking-row .university-logo { width: 36px; height: 36px; flex-basis: 36px; padding: 4px; }
   .ranking-row .rank-rating { font-size: 16px; }
@@ -419,14 +445,16 @@
   .podium-card p { grid-column: 4; margin: 0; }
   .podium-card b { font-size: 15px; }
   .podium-card h2, .podium-card > small { grid-column: 3; margin: 0; min-height: 0; }
-  .podium-card h2 { font-size: 14px; }
+  .podium-card h2 { display: block; min-width: 0; font-size: 14px; }
+  .podium-card p b { white-space: nowrap; }
   .podium-card > small { font-size: 11px; }
   .ranking-row .rank-number, .podium-card .podium-rank { width: 26px; height: 26px; font-size: 14px; border-radius: 8px; }
   .ranking-kind-tabs, .vs-kind-tabs { width: 100%; }
   :is(.ranking-kind-tabs, .vs-kind-tabs) .chip { flex: 1 1 0; white-space: normal; overflow-wrap: anywhere; padding-inline: 4px; text-align: center; }
   .vote-panel .actions .button { min-width: 0; padding: 10px 6px; font-size: 13px; }
   .vote-panel .actions .notice { grid-column: 1 / -1; }
-  .vote-panel .vote-card .vs-choice { padding-inline: 12px; }
+  .vote-panel .vote-card .vs-choice { padding-inline: 8px; }
+  .vote-panel .vote-card .vs-choice strong { max-width: 100%; font-size: clamp(14px, 3.7vw, 17px); }
   .vote-panel .vote-card .vs-select { padding-inline: 8px; min-width: min(88px, 100%); }
   .vote-panel .vs-school-badge { white-space: normal; }
   .vote-reference-cut dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -434,6 +462,10 @@
 }
 
 @media (max-width: 380px) {
+  .ranking-panel, .panel.ranking-personal { padding-inline: 8px; }
+  .ranking-row .university-logo { width: 28px; height: 28px; flex-basis: 28px; padding: 2px; }
+  .ranking-row .rank-rating { font-size: 14px; }
+  .ranking-row { gap: 5px; }
   .vote-panel .vote-reference { padding: 7px; }
   .podium-card p span { display: block; text-align: right; }
 }

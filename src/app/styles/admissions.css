@@ -232,6 +232,9 @@ html[data-ad-loader-failed] :is(.display-ad, .side-rail-ad-box):has(> ins.adsbyg
   .ku-records .admissions-table .university-cell { grid-area: 1 / 1 / 2 / -1; padding: 0 82px 0 0; border-bottom: 0 !important; }
   .ku-records .admissions-table .phase-cell { grid-area: 1 / 2; justify-self: end; max-width: 82px; text-align: right; }
   .ku-records .admissions-table .phase-cell > small { display: none; }
+  .ku-records:lang(ko) .admissions-table .university-cell { padding-right: 68px; }
+  .ku-records:lang(ko) .admissions-table .phase-cell { max-width: 62px; }
+  .ku-records:lang(ko) .phase-cell .badge { max-width: 100%; padding-inline: 6px; }
   .ku-records .admissions-table .table-university { min-width: 0; gap: 7px; font-size: 14px; }
   .ku-records .table-university .logo-small { width: 28px; height: 28px; flex-basis: 28px; padding: 1px; }
   .ku-records .admissions-table .major-cell { grid-row: 2; display: flex; gap: 4px 8px; flex-wrap: wrap; align-items: baseline; }

@@ -207,6 +207,8 @@
   .comparison-builder .compare-grade-presets a { padding: 10px 3px; }
   .comparison-builder .compare-extra > summary > span { display: block; margin: 4px 0 0; }
   .compare-result-list .compare-result-row { grid-template-columns: auto minmax(0, 1fr); padding: 16px 13px; }
+  .compare-result-list .compare-university-name { font-size: 13px; line-height: 1.45; }
+  .compare-university-list li > a { font-size: 13px; }
   .compare-result-list .compare-result-score { grid-column: 1 / -1; grid-row: auto; }
   .compare-result-list .grade-pos-legend > span { white-space: normal; }
   .panel.ai-gate { padding: 26px 20px; }

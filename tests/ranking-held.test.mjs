@@ -35,6 +35,10 @@ test("held universities retain values, explain evidence and never receive struct
   assert.match(html, /<table/);
   assert.equal((html.match(/scope="col"/g) || []).length, 5);
   assert.match(html, /colSpan="5"/i);
+  // Hiding an entire region cell on phones leaves a phantom column
+  // when the five-column evidence row is present.
+  assert.equal((html.match(/<td class="rank-area"><span>서울<\/span><\/td>/g) || []).length, 2);
+  assert.equal((html.match(/rank-mobile-info">서울<\/small>/g) || []).length, 2);
   assert.match(html, /2026학년도/);
   assert.doesNotMatch(html, /표본|3건|rank-sample/);
   assert.match(html, /<th scope="row"/);
@@ -46,12 +50,14 @@ test("held universities retain values, explain evidence and never receive struct
   assert.equal(structured[0].mainEntity.itemListElement[0].position,1);
   assert.match(structured[0].mainEntity.itemListElement[0].item.name,/대학A/);
 
-  const indicator = {...row, rank:1, year:2025};
+  const indicator = {...row, name:"서울과학기술대학교", rank:121, year:2025};
   Object.assign(data, {
     metric: {label:"취업률",kind:"percent",description:"졸업생 취업 현황",ascending:false},
     selectedYear:2025, availableYears:[2024,2025], items:[indicator], totalCount:1,
   });
   const official=renderToStaticMarkup(await exports.DataRanking({slug:"employment-rate",search:{year:"2025"}}));
+  assert.match(official, /data-rank="121" aria-label="121위">121</);
+  assert.match(official, /<strong>서울과학기술대학교<\/strong>/);
   assert.equal((official.match(/scope="col"/g) || []).length, 5);
   assert.match(official, /type="hidden" name="year" value="2025"/);
   assert.match(official, /rank-mobile-info">서울<\/small>/);
