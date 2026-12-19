@@ -137,7 +137,7 @@ export async function LocalizedLanding({
               <input key={name} type="hidden" name={name} value={value} />
             )}
             <Icon name="search" size={23} />
-            <input type="search" name="q" aria-label={copy.searchButton} placeholder={copy.searchPlaceholder}
+            <input type="search" name="q" aria-label={copy.searchButton} placeholder={{ en: "University or major", ja: "大学・学科を検索", zh: "搜索大学或专业" }[lang]}
               key={q} defaultValue={q} />
             <button type="submit">{translateText("검색", lang)}</button>
           </form>

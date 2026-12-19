@@ -1,6 +1,5 @@
 /* University directory */
-.directory-heading[data-ga-view="university_list_view"],
-.foundations-page .directory-heading {
+.main-content .directory-heading[data-ga-view] {
   flex-wrap: wrap;
   gap: 16px;
   margin: 0 0 22px;
@@ -9,6 +8,7 @@
   border: 0;
   box-shadow: none;
 }
+.directory-heading[data-ga-view] .eyebrow, .directory-heading[data-ga-view] .heading-stamp { display: none; }
 .directory-heading[data-ga-view] h1 { margin: 0 0 6px; font-size: clamp(26px,3vw,34px); }
 .directory-heading[data-ga-view] p:not(.eyebrow) { font-size: 15px; color: var(--ku-muted); }
 .directory-heading .directory-foundations { color: var(--ku-blue); background: var(--ku-tint); }
@@ -65,6 +65,7 @@
 .univ-hero-shell .univ-hero-meta { color: var(--ku-muted); font-size: 14px; overflow-wrap: anywhere; }
 .univ-hero-shell .univ-hero-parent-link, .univ-hero-meta > svg { color: var(--ku-blue); }
 .univ-hero-copy .univ-foundation-pill { border-radius: 7px; max-width: 100%; overflow-wrap: anywhere; }
+.univ-hero-actions .favorite-actions { margin: 0; }
 .univ-hero-actions .button { min-height: 40px; border-radius: 9px; white-space: normal; }
 .univ-hero-actions .soft-primary { background: var(--ku-tint); color: var(--ku-blue); }
 .univ-hero-shell .univ-hero-tabs { background: #fafcff; border-top-color: var(--ku-line); }
@@ -100,6 +101,23 @@
 .official-indicator-card .indicator-card-links a:first-child { color: var(--ku-blue); font-weight: 650; }
 .university-profile .unit-filter-panel .admission-controls { padding: 0; border: 0; flex-wrap: wrap; }
 .university-profile .admission-year-filter { flex-wrap: wrap; }
+.foundations-page > .unified-subtabs {
+  flex-wrap: wrap;
+  overflow-x: visible;
+  border-color: var(--line);
+  gap: 5px;
+  border-radius: 13px;
+}
+.foundations-page > .unified-subtabs .unified-subtab {
+  flex: 1 0 auto;
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 11px 10px;
+  line-height: 1.4;
+}
+.foundations-page > .unified-subtabs .unified-subtab.active { background: var(--brand); box-shadow: none; }
 .foundations-page .directory-heading > div:first-child { flex: 1 1 360px; }
 .foundations-page .foundation-card-top { flex-wrap: wrap; }
 .foundations-page .foundation-summary { flex: 1; line-height: 1.7; }
@@ -112,13 +130,21 @@
   .univ-hero-actions:empty { display: none; }
 }
 @media (max-width: 600px) {
+  .main-content .directory-heading[data-ga-view] { margin-bottom: 16px; gap: 12px; }
+  .directory-heading[data-ga-view] p:not(.eyebrow) { font-size: 14px; line-height: 1.55; margin-bottom: 0; }
+  .foundations-page > .unified-subtabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; margin-bottom: 14px; }
+  .foundations-page > .unified-subtabs .unified-subtab { display: grid; place-items: center; padding: 10px 3px; font-size: 13px; }
+  .foundations-page > .unified-subtabs .unified-subtab:first-child:nth-last-child(odd) { grid-column: 1/-1; }
   .univ-directory-panel .directory-search .button { padding-inline: 12px; }
   .univ-directory-panel .directory-search .button svg { display: none; }
   .univ-directory-panel .region-chips .chip { flex: 1 0 auto; justify-content: center; padding-inline: 10px; }
   .school-grid { gap: 8px; }
   .school-grid .school-card { min-height: 78px; padding: 12px 14px; }
-  .univ-hero-shell .univ-hero-tabs { gap: 0 16px; flex-wrap: wrap; align-items: stretch; }
-  .univ-hero-shell .univ-hero-tab { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .univ-hero-shell .univ-hero-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 8px; padding-inline: 10px; align-items: stretch; }
+  .univ-hero-shell .univ-hero-tab { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; justify-content: center; text-align: center; font-size: 13px; line-height: 1.45; gap: 3px; text-wrap: balance; }
+  .univ-hero-actions .favorite-actions { flex: 1 1 100%; }
+  .univ-hero-actions .favorite-actions .button { flex: 1; }
+  .univ-hero-actions > .button { flex: 1 1 40%; }
   .univ-hero-actions .button { flex-grow: 1; padding-inline: 9px; }
   .university-profile .admission-overview-counts span { font-size: 12px; }
   .university-profile .overview-cut-ranges li strong { white-space: normal; }

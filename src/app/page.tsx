@@ -126,7 +126,7 @@ export default async function HomePage({
             )}
             <Icon name="search" size={23} />
             <input type="search" name="q" aria-label="대학·학과·전형 검색" maxLength={100}
-              placeholder="대학명, 학과명, 전형을 검색해 보세요" key={q} defaultValue={q} />
+              placeholder="대학명, 학과명, 전형 검색" key={q} defaultValue={q} />
             <button type="submit">검색</button>
           </form>
           <div className="ku-terms">
