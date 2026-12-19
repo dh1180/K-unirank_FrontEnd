@@ -5,13 +5,18 @@
 @media (min-width: 761px) {
   .page-frame:has(.ku-hero) { width: 92%; max-width: 1184px; padding-inline: 0; }
 }
-@media (min-width: 1360px) and (max-width: 1571px) {
-  .page-frame:has(.main-content > .ku-hero):has(.side-rail-column) {
+@media (1360px <= width < 1572px) {
+  .page-frame:has(.main-content > .ku-hero) {
     --ku-rail-span: 324px;
     --ku-hero-height: 252.1px;
     max-width: 1184px;
   }
-  .page-frame:has(.side-rail-column) .main-content > .ku-hero { width: calc(100% + var(--ku-rail-span)); }
+  /* The rail may hydrate after the ad. Reserve its column before the
+     first measurement so an ad never requests the entire hero width. */
+  @media (scripting: enabled) {
+    .page-frame:has(.main-content > .ku-hero) > .main-content { width: calc(100% - var(--ku-rail-span)); }
+    .main-content > .ku-hero { width: calc(100% + var(--ku-rail-span)); }
+  }
   .page-frame:has(.main-content > .ku-hero) .side-rail-column { margin-top: calc(var(--ku-hero-height) + 22px); }
   body:has(.main-content > .ku-hero) :is(.site-header, .footer) .shell { max-width: 1232px; }
 }
@@ -114,7 +119,14 @@
     margin-block: 22px 26px;
   }
 }
-.ku-search-banner .display-ad { min-height: 0; margin: 22px 0 26px; overflow: visible; }
+/* An already filled iframe may keep its old pixel width on resize.
+   Keep it scrollable inside its own slot without cropping or reloading it. */
+.ku-search-banner .display-ad {
+  min-height: 0;
+  margin: 22px 0 26px;
+  overflow: auto;
+  overscroll-behavior-inline: contain;
+}
 /* Blocked scripts never send "unfilled". A late fill immediately restores
    normal layout without resizing the ad itself or requesting it again. */
 html[data-ad-loader-failed] :is(.display-ad, .side-rail-ad-box):has(> ins.adsbygoogle:not([data-ad-status])),
