@@ -69,6 +69,7 @@
 .ku-phases a:hover { color: var(--brand); }
 .ku-phases a[aria-current] { background: white; color: var(--brand); box-shadow: 0 1px 4px #1027511a; font-weight: 760; }
 .ku-selects { gap: 9px; }
+.ku-selects noscript { grid-column: 1/-1; }
 .ku-select { display: block; position: relative; min-width: 0; }
 .ku-select select { appearance: none; width: 100%; height: 44px; padding: 0 38px 0 15px; background: white; color: #324361; border: 1px solid #d6e0ef; border-radius: 11px; cursor: pointer; }
 .ku-select select:hover { border-color: #97b1de; }
@@ -165,6 +166,7 @@
   .ku-records .ku-measures .table-metric > div { white-space: normal; }
   .ku-records .ku-measures .table-metric small { font-size: 12px; }
   .ku-records .mobile-admission-details { display: block; }
+  .ku-records .mobile-admission-details dl { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .ku-records .mobile-admission-details summary { display: flex; justify-content: center; align-items: center; padding-top: 8px; border-top: 1px solid #dae5f5; margin: 8px 0 0; }
   .ku-records .mobile-admission-details summary::after { content: "+"; }
   .ku-records .mobile-admission-details[open] summary::after { content: "−"; }

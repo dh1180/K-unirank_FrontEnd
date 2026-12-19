@@ -26,7 +26,7 @@ h1, h2, h3 { letter-spacing: -.04em; }
 .ku-skip { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 20px; background: white; color: var(--brand); transform: translateY(-150%); }
 .ku-skip:focus { transform: none; }
 html { scroll-padding-top: 82px; }
-[id="results"], #explore { scroll-margin-top: 0; }
+#results, #explore { scroll-margin-top: 0; }
 .shell, .page-frame, .site-header .shell, .footer .shell { max-width: 1208px; }
 .main-content { padding-block: 26px 64px; min-width: 0; }
 .main-content .section-tabs, .campus-dock { display: none; }
