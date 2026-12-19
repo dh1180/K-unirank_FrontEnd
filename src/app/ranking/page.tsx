@@ -59,15 +59,6 @@ export default async function RankingPage({
   const data = await ranking("overall", 500, kind);
   const baseHref = localizePath("/ranking/", locale);
 
-  const copy = {
-    ko: { kinds: ["4년제", "전문대", "전체"], vote: "투표 참여", save: "이미지 저장", total: "개 대학", method: "산정 기준", about: "정시 백분위, 수시 교과, 이공계특성화 대학의 입결로 초기 점수를 정하고, 비슷한 점수대 대학 간 투표 결과를 Glicko-2 방식으로 반영합니다." },
-    en: { kinds: ["4-year", "College", "All"], vote: "Vote", save: "Save image", total: " schools", method: "Method", about: "Starting scores use admissions percentiles, school grades and specialized science and technology admissions. Glicko-2 updates the scores using votes between similarly rated schools." },
-    ja: { kinds: ["4年制", "専門大", "すべて"], vote: "投票する", save: "画像保存", total: "校", method: "算出基準", about: "定時・随時入試や科学技術系大学の入試結果を初期値とし、同水準の大学間の投票結果をGlicko-2で反映しています。" },
-    zh: { kinds: ["四年制", "专科", "全部"], vote: "参与投票", save: "保存图片", total: "所大学", method: "排名依据", about: "根据定期招生百分位、随时招生校内成绩和理工特色大学的录取结果设置初始分，使用 Glicko-2 算法计入水平相近的大学之间的投票结果。" },
-  }[locale];
-  const score = (rating: number) => rating.toLocaleString("ko-KR", {
-    minimumFractionDigits: 2, maximumFractionDigits: 2,
-  });
   return (
     <>
       {data && (
@@ -110,22 +101,50 @@ export default async function RankingPage({
         <RankingSwitcherTabs activeKey="preference" locale={locale} />
       </section>
       <div className="ranking-filter-bar">
-        <nav className="ranking-kind-tabs" aria-label={translateServerText("대학 유형", locale)}>
-          {(["four", "college", "all"] as const).map((key, index) => (
-            <Link
-              key={key}
-              scroll={false}
-              className={kind === key ? "chip active" : "chip"}
-              aria-current={kind === key ? "page" : undefined}
-              href={key === "four" ? baseHref : `${baseHref}?kind=${key}`}
-            >
-              {copy.kinds[index]}
-            </Link>
-          ))}
+        <nav className="ranking-kind-tabs" aria-label="대학 유형 선택">
+          <Link
+            scroll={false}
+            className={`chip ${kind === "four" ? "active" : ""}`}
+            href={baseHref}
+          >
+            4년제 대학
+          </Link>
+          <Link
+            scroll={false}
+            className={`chip ${kind === "college" ? "active" : ""}`}
+            href={`${baseHref}?kind=college`}
+          >
+            전문대
+          </Link>
+          <Link
+            scroll={false}
+            className={`chip ${kind === "all" ? "active" : ""}`}
+            href={`${baseHref}?kind=all`}
+          >
+            전체 대학
+          </Link>
         </nav>
-        <Link className="button primary" href={localizePath("/vs/", locale)}>
-          {copy.vote} →
-        </Link>
+        <div className="toolbar-right-actions">
+          {data && data.ranking.length > 0 && (
+            <RankingImageExport
+              title={`2026 ${kind === "college" ? "전문대" : kind === "all" ? "전체 대학" : "4년제 대학"} 선호도 순위 TOP 20`}
+              subtitle="공식 입결 다중 시드 + 1:1 VS 투표 Glicko-2 Rating"
+              rows={data.ranking.slice(0, 20).map((item) => ({
+                rank: item.rank,
+                name: item.name,
+                subLabel: item.category_badge ?? "",
+                valueText: `${item.rating.toFixed(1)}점`,
+              }))}
+            />
+          )}
+          <Link className="button primary" href={localizePath("/vs/", locale)}>
+            VS 투표 참여하기 →
+          </Link>
+        </div>
+      </div>
+      <div className="ranking-notice">
+        <span className="status-dot" />
+        정시 백분위·수시 교과·이공계특성화 입결 기반 다중 시드에 동일 티어 라이벌 VS 투표 전적을 반영한 Glicko-2 순위입니다.
       </div>
       {!data ? (
         <Notice>잠시 순위를 불러오지 못했어요.</Notice>
@@ -133,32 +152,6 @@ export default async function RankingPage({
         <Notice>아직 표시할 순위가 없어요.</Notice>
       ) : (
         <>
-          <div className="rank-summary">
-            <div className="rank-count">
-              <span><b>{data.ranking.length.toLocaleString("ko-KR")}</b>{copy.total}</span>
-            </div>
-            <div className="rank-tools">
-              <button className="rank-help" type="button" popoverTarget="preference-guide">{copy.method}</button>
-              <RankingImageExport
-                buttonLabel={copy.save}
-                title={`2026 ${kind === "college" ? "전문대" : kind === "all" ? "전체 대학" : "4년제 대학"} 선호도 순위 TOP 20`}
-                subtitle="공식 입결 다중 시드 + 1:1 VS 투표 Glicko-2 Rating"
-                rows={data.ranking.slice(0, 20).map((item) => ({
-                  rank: item.rank,
-                  name: item.name,
-                  subLabel: item.category_badge ?? "",
-                  valueText: `${item.rating.toFixed(1)}점`,
-                }))}
-              />
-            </div>
-          </div>
-          <section className="rank-guide" id="preference-guide" popover="auto" aria-labelledby="preference-guide-title">
-            <header>
-              <h2 id="preference-guide-title">{copy.method}</h2>
-              <button type="button" popoverTarget="preference-guide" popoverTargetAction="hide" aria-label={translateServerText("닫기", locale)}>×</button>
-            </header>
-            <p>{copy.about}</p>
-          </section>
           <div className="podium-grid">
             {data.ranking.slice(0, 3).map((item) => (
               <Link
@@ -178,25 +171,42 @@ export default async function RankingPage({
                 />
                 <h2>{translateServerUniversity(item.name, locale)}</h2>
                 <p>
-                  <b>{score(item.rating)}</b>{" "}
-                  <span>{translateServerText("점", locale)}</span>
+                  <b>
+                    {item.rating.toLocaleString("ko-KR", {
+                      maximumFractionDigits: 2,
+                    })}
+                  </b>{" "}
+                  <span>점</span>
                 </p>
                 <small>
-                  {item.category_badge && item.category_badge !== "4년제" && translateServerText(item.category_badge, locale) + " · "}
-                  {translateServerText(
-                    `${item.match_count.toLocaleString("ko-KR")}전 · ${item.win_count.toLocaleString("ko-KR")}승 · ${item.loss_count.toLocaleString("ko-KR")}패`,
-                    locale,
-                  )}
+                  {translateServerText(`${item.match_count.toLocaleString("ko-KR")}번의 선택이 모였어요`, locale)}
                 </small>
               </Link>
             ))}
           </div>
           <DisplayAd />
-          {data.ranking.length > 3 && (
-            <ol start={4} className="ranking-list ranking-panel">
-              {data.ranking.slice(3).map((item) => (
+          <section className="ranking-panel">
+            <div className="ranking-table-heading">
+              <h2>
+                {translateServerText(
+                  kind === "four"
+                    ? `4년제 선호도 순위 (${data.ranking.length.toLocaleString("ko-KR")}개 대학)`
+                    : kind === "college"
+                      ? `전문대 선호도 순위 (${data.ranking.length.toLocaleString("ko-KR")}개 대학)`
+                      : `전체 선호도 순위 (${data.ranking.length.toLocaleString("ko-KR")}개 대학)`,
+                  locale,
+                )}
+              </h2>
+              <span>{translateServerText("공식 입결 다중 시드 + Glicko-2 Rating", locale)}</span>
+            </div>
+            <ol className="ranking-list">
+              {data.ranking.map((item) => (
                 <li className="ranking-row" key={item.university_id}>
-                  <span className="rank-number">{item.rank}</span>
+                  <span
+                    className={`rank-number ${item.rank <= 3 ? `top rank-${item.rank}` : ""}`}
+                  >
+                    {item.rank}
+                  </span>
                   <UniversityLogo id={item.university_id} name={translateServerUniversity(item.name, locale)} />
                   <div>
                     <div className="ranking-row-title">
@@ -223,12 +233,13 @@ export default async function RankingPage({
                     </small>
                   </div>
                   <span className="rank-rating">
-                    {score(item.rating)} <small>{translateServerText("점", locale)}</small>
+                    {item.rating.toFixed(2)}
+                    <small>Rating</small>
                   </span>
                 </li>
               ))}
             </ol>
-          )}
+          </section>
           {data.ranking.length >= 12 && <DisplayAd />}
         </>
       )}

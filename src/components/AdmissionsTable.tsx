@@ -1,4 +1,3 @@
-import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 import { summaryMetrics, heldScore, publicMetricValid, confirmedShift } from "@/lib/admission-metrics.mjs";
 import type { AdmissionResult } from "@/lib/types";
@@ -103,19 +102,13 @@ export function metricLabel(code: string, locale: SiteLocale = "ko") {
   return locale === "ko" ? ko : translateServerText(ko, locale);
 }
 
-// The landing page has room for one banner after the first two tablet rows.
-// The same table and header stay in place, even for an unfilled ad.
-const FIRST_RESULTS = 4;
-
 export function AdmissionsTable({
   items,
-  banner,
   detailed = false,
   showAll = false,
   locale = "ko",
 }: {
   items: AdmissionResult[];
-  banner?: ReactNode;
   detailed?: boolean;
   showAll?: boolean;
   locale?: SiteLocale;
@@ -201,7 +194,7 @@ export function AdmissionsTable({
           </tr>
         </thead>
         <tbody>
-          {items.map((row, index) => {
+          {items.map((row) => {
             const held = heldScore(row);
             const visible = held ? [] : row.metrics.filter(publicMetricValid);
             const summary = held ? [] : summaryMetrics(row);
@@ -236,8 +229,8 @@ export function AdmissionsTable({
             };
             const pInfo = phaseInfo(row.phase, row.recruitmentGroup);
             const campus = row.recruitmentGroup?.match(/(파주캠퍼스|광주캠퍼스|캠퍼스 확인 중|주야간 확인 중)/)?.[0];
-            const subMeta = [campus && t(campus), selCategory !== selName && selCategory, selName, shiftLabel].filter(Boolean).join(" · ");
-            const result = (
+            const subMeta = [campus && t(campus), selCategory, selName, shiftLabel].filter(Boolean).join(" · ");
+            return (
               <tr key={row.id}>
                 <td className="university-cell" data-label={t("대학")}>
                   <Link
@@ -346,12 +339,7 @@ export function AdmissionsTable({
                       </details>
                     )}
                   <details className="mobile-admission-details">
-                    <summary>
-                      <span>{t("상세 보기")}</span>
-                      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </summary>
+                    <summary>{t("상세 보기")}</summary>
                     <div>
                       <p>
                         {[formatYear(row.admissionYear), pInfo.label, subMeta].filter(Boolean).join(" · ")}
@@ -370,15 +358,6 @@ export function AdmissionsTable({
                   </details>
                 </td>
               </tr>
-            );
-            if (!banner || index !== FIRST_RESULTS) return result;
-            return (
-              <Fragment key="feed-break">
-                <tr className="ku-ad-row" role="presentation">
-                  <td colSpan={6} role="presentation">{banner}</td>
-                </tr>
-                {result}
-              </Fragment>
             );
           })}
         </tbody>

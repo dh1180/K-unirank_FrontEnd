@@ -2,7 +2,6 @@ import { localizePath, type SiteLocale } from "@/lib/i18n.mjs";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { toQuery } from "@/lib/query.mjs";
-import { translateServerText } from "@/lib/seo-server";
 import { MetricToggle } from "@/components/MetricToggle";
 
 export function UniversityAdmissionFilters({
@@ -28,7 +27,6 @@ export function UniversityAdmissionFilters({
   campus?: string;
   campusOptions?: Array<{ id: string; label: string }>;
 }) {
-  const t = (text: string) => translateServerText(text, locale);
   const href = localizePath(`/admissions/university/${id}/`,locale);
   const filters = { q, phase, track, year: year ?? "all", metrics, campus };
   function chips(
@@ -38,7 +36,7 @@ export function UniversityAdmissionFilters({
   ) {
     return (
       <div className="filter-chip-row">
-        <span>{t(label)}</span>
+        <span>{label}</span>
         <div>
           {options.map(([value, text]) => (
             <Link
@@ -48,7 +46,7 @@ export function UniversityAdmissionFilters({
               href={`${href}?${toQuery({ ...filters, [key]: value })}`}
               aria-current={filters[key] === value ? "true" : undefined}
             >
-              {t(text)}
+              {text}
             </Link>
           ))}
         </div>
@@ -59,7 +57,7 @@ export function UniversityAdmissionFilters({
     <section
       className="university-admission-search"
       id="admission-search"
-      aria-label={t("대학별 입결 검색")}
+      aria-label="대학별 입결 검색"
     >
       <div className="explorer-panel">
         <form
@@ -73,10 +71,8 @@ export function UniversityAdmissionFilters({
           <Icon name="search" />
           <input
             name="q"
-            type="search"
-            key={q}
-            aria-label={t("학과·전형 검색")}
-            placeholder={t("학과, 모집단위, 전형 검색")}
+            aria-label="학과·전형 검색"
+            placeholder="학과, 모집단위, 전형 검색"
             defaultValue={q}
           />
           {Object.entries({ phase, track, year: year ?? "all", metrics, campus }).map(
@@ -84,7 +80,7 @@ export function UniversityAdmissionFilters({
               <input key={key} type="hidden" name={key} value={value ?? ""} />
             ),
           )}
-          <button className="button primary">{t("검색")}</button>
+          <button className="button primary">검색</button>
         </form>
         <div className="filter-groups">
           {campusOptions.length > 0 &&
@@ -111,7 +107,7 @@ export function UniversityAdmissionFilters({
             action={`${href}#admission-search`}
             method="get"
           >
-            <label htmlFor="admission-year">{t("입결 학년도")}</label>
+            <label htmlFor="admission-year">입결 학년도</label>
             <div>
               {Object.entries({ q, phase, track, metrics, campus }).map(
                 ([key, value]) => (
@@ -121,20 +117,19 @@ export function UniversityAdmissionFilters({
               <select
                 id="admission-year"
                 name="year"
-                aria-label={t("입결 학년도")}
-                key={year ?? "all"}
+                aria-label="입결 학년도"
                 defaultValue={year ? String(year) : "all"}
               >
                 {availableYears.map((y) => (
                   <option key={y} value={String(y)}>
-                    {locale === "ko" ? `${y}학년도` : y}
+                    {y}학년도
                   </option>
                 ))}
                 {(availableYears.length > 1 || !year) && (
-                  <option value="all">{t("전체 학년도")}</option>
+                  <option value="all">전체 학년도</option>
                 )}
               </select>
-              <button className="button">{t("적용")}</button>
+              <button className="button">적용</button>
             </div>
           </form>
         </div>
@@ -147,7 +142,7 @@ export function UniversityAdmissionFilters({
           publicOnly={metrics !== "all"}
         />
         <Link className="reset-link" scroll={false} href={href}>
-          {t("조건 초기화 ↻")}
+          조건 초기화 ↻
         </Link>
       </div>
     </section>
