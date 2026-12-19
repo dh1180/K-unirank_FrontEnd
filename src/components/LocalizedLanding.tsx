@@ -144,7 +144,7 @@ export async function LocalizedLanding({
         </div>
       </section>
 
-      <DisplayAd variant="horizontal" locale={lang} />
+      <DisplayAd variant="horizontal" />
 
       <section
         className="explorer"

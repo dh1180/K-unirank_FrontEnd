@@ -58,8 +58,8 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
   const path = `/universities/indicators/${slug}/`;
   if (locale === "en") {
     return pageMetadata(
-      `2026 South Korea University ${entry.en} Rankings`,
-      `Compare official Higher Education in Korea ${entry.en.toLowerCase()} across 360+ Korean 4-year universities and colleges by year and region.`,
+      `South Korea University ${entry.en} Rankings`,
+      `Compare official Higher Education in Korea ${entry.en.toLowerCase()} across 360+ Korean 4-year universities and colleges by region.`,
       path,
       [`Korea university ${entry.en.toLowerCase()}`, `South Korea ${entry.en.toLowerCase()} ranking`, "Korea university rankings"],
       "en",
@@ -67,27 +67,27 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
   }
   if (locale === "ja") {
     return pageMetadata(
-      `2026 韓国大学 ${entry.ja}ランキング・大学アリミ公式指標`,
-      `韓国大学アリミ公式の${entry.ja}データを全国4年制・専門大学、年度・地域別に一目で比較できます。`,
+      `韓国大学 ${entry.ja}ランキング・大学アリミ公式指標`,
+      `韓国大学アリミ公式の${entry.ja}データを全国4年制・専門大学、地域別に一目で比較できます。`,
       path,
-      [`韓国大学 ${entry.ja} ランキング`, `2026 韓国大学 ${entry.ja}`, "韓国大学ランキング"],
+      [`韓国大学 ${entry.ja} ランキング`, `韓国大学 ${entry.ja}`, "韓国大学ランキング"],
       "ja",
     );
   }
   if (locale === "zh") {
     return pageMetadata(
-      `2026 韩国大学${entry.zh}排名 · 官方公示指标`,
-      `对比韩国大学信息公示网官方${entry.zh}数据，按四年制·专科、年份与地区查看韩国360余所高校排名。`,
+      `韩国大学${entry.zh}排名 · 官方公示指标`,
+      `对比韩国大学信息公示网官方${entry.zh}数据，按四年制·专科、地区查看韩国360余所高校排名。`,
       path,
-      [`韩国大学${entry.zh}排名`, `2026韩国高校${entry.zh}`, "韩国大学排名"],
+      [`韩国大学${entry.zh}排名`, `韩国高校${entry.zh}`, "韩国大学排名"],
       "zh",
     );
   }
   return pageMetadata(
-    `2026 대학 ${entry.ko} 순위 · 대학알리미 공식 지표`,
-    `2026 전국 4년제·전문대 대학알리미 공식 ${entry.ko} 순위를 연도·지역별로 비교하고 원문 출처를 확인하세요.`,
+    `대학 ${entry.ko} 순위 · 대학알리미 공식 지표`,
+    `전국 4년제·전문대 대학알리미 공식 ${entry.ko} 순위를 지역별로 비교하고 원문 출처를 확인하세요.`,
     path,
-    [`대학 ${entry.ko} 순위`, `2026 ${entry.ko}`, `대학알리미 ${entry.ko}`, "대학 순위"],
+    [`대학 ${entry.ko} 순위`, `${entry.ko}`, `대학알리미 ${entry.ko}`, "대학 순위"],
     "ko",
   );
 }
