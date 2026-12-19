@@ -15,6 +15,15 @@ export function summaryMetrics(row) {
     const pair=[50,70].flatMap(cut=>metrics.filter(m=>m.code===`${family}_${cut}_CUT`));
     if (pair.length) return pair;
   }
+  // The DB returns metrics by code. Keep related pairs and the basis of each score together.
+  for (const pair of [
+    ['FINAL_TOP2_PERCENTILE','FINAL_TOTAL'], ['FINAL_SCHOOL','FINAL_TOTAL'],
+    ['GUIDE_AVERAGE','GUIDE_LOW'], ['GRAD_AVERAGE','GRAD_LOW'],
+    ['TTC_MEAN','TTC_LOW'], ['INITIAL_GRADE_AVG','ADMITTED_GRADE_LOW'],
+  ]) {
+    const matched=pair.map(code=>metrics.find(m=>m.code===code));
+    if(matched.every(Boolean))return matched;
+  }
   const fallback=row.phase==='JEONGSI'?['COLLEGE_CSAT_AVERAGE','COLLEGE_CSAT_MINIMUM']:['COLLEGE_STUDENT_AVERAGE','COLLEGE_STUDENT_MINIMUM'];
   const chosen=fallback.flatMap(code=>metrics.filter(m=>m.code===code));
   return (chosen.length?chosen:metrics).slice(0,2);
@@ -29,4 +38,10 @@ export function heldScore(row) {
         ['기회균형선발전형','농어촌학생전형','특성화고교졸업자전형'].includes(row.selectionName)))
     && row.metrics.every(m=>m.value===1)
     && [50,70].every(cut=>row.metrics.some(m=>m.code==="CSAT_CONVERTED_SCORE_"+cut+"_CUT"));
+}
+
+export function confirmedShift(rawGroup) {
+  const group = String(rawGroup ?? '');
+  if (group.includes('주야간')) return '';
+  return group.includes('야간') ? '야간' : group.includes('주간') ? '주간' : '';
 }

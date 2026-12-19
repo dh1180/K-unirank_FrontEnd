@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {summaryMetrics,publicMetricValid,heldScore} from '../src/lib/admission-metrics.mjs';
+import {summaryMetrics,publicMetricValid,heldScore,confirmedShift} from '../src/lib/admission-metrics.mjs';
 const metric=(code,value=3,unit='등급')=>({code,value,unit});
 test('50 and 70 grade cuts take precedence over converted scores everywhere',()=>{
  const row={phase:'SUSI',metrics:[metric('CONVERTED_SCORE_70_CUT',991,'점'),metric('STUDENT_GRADE_70_CUT'),metric('STUDENT_GRADE_50_CUT',2.7)]};
@@ -30,4 +30,14 @@ test('1-seat non-disclosed KIU tracks must not show paired placeholders',()=>{
   assert.ok(heldScore(row));
   assert.equal(heldScore({...row,selectionName:'일반전형'}),false);
   assert.equal(heldScore({...row,metrics:[...metrics,metric('GRADE',2)]}),false);
+});
+
+test('an unconfirmed shift is neither evening nor daytime',()=>{
+  assert.equal(confirmedShift('정시모집 · 주야간 확인 중'),'');
+  assert.equal(confirmedShift('수시1차 · 주간 · 파주캠퍼스'),'주간');
+  assert.equal(confirmedShift('정시모집 · 야간'),'야간');
+});
+test('official score pairs are independent of database ordering',()=>{
+  const metrics=[metric('FINAL_CSAT_POINTS',400,'점'),metric('FINAL_SCHOOL'),metric('FINAL_TOTAL',693,'점'),metric('FINAL_TOP2_PERCENTILE',81,'백분위')];
+  assert.deepEqual(summaryMetrics({phase:'JEONGSI',metrics}).map(x=>x.value),[81,693]);
 });
