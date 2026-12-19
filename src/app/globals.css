@@ -7994,7 +7994,7 @@ html[data-site-locale="zh"] body {
   margin-top: 0;
 }
 
-/* Toolbar, Ranking Filter Bar & PNG Export */
+/* Toolbar and ranking filters */
 .ranking-filter-bar {
   display: flex;
   align-items: center;
@@ -8031,24 +8031,6 @@ html[data-site-locale="zh"] body {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-}
-.ranking-export-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 8px 13px;
-  border-radius: 11px;
-  background: #ffffff;
-  border: 1px solid #dce2ea;
-  color: #191f28;
-  cursor: pointer;
-}
-.ranking-export-btn:hover:not(:disabled) {
-  border-color: #3182f6;
-  color: #1b64da;
-  background: #eff6ff;
 }
 
 /* Portfolio Add Button */

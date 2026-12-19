@@ -7,7 +7,6 @@ import { ranking } from "@/lib/api";
 import { Notice } from "@/components/Notice";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { RankingSwitcherTabs } from "@/components/RankingSwitcherTabs";
-import { RankingImageExport } from "@/components/RankingImageExport";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 
@@ -125,18 +124,6 @@ export default async function RankingPage({
           </Link>
         </nav>
         <div className="toolbar-right-actions">
-          {data && data.ranking.length > 0 && (
-            <RankingImageExport
-              title={`2026 ${kind === "college" ? "전문대" : kind === "all" ? "전체 대학" : "4년제 대학"} 선호도 순위 TOP 20`}
-              subtitle="공식 입결 다중 시드 + 1:1 VS 투표 Glicko-2 Rating"
-              rows={data.ranking.slice(0, 20).map((item) => ({
-                rank: item.rank,
-                name: item.name,
-                subLabel: item.category_badge ?? "",
-                valueText: `${item.rating.toFixed(1)}점`,
-              }))}
-            />
-          )}
           <Link className="button primary" href={localizePath("/vs/", locale)}>
             VS 투표 참여하기 →
           </Link>

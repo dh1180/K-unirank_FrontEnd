@@ -14,7 +14,6 @@ import { Notice } from "@/components/Notice";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 import { RankingSwitcherTabs } from "@/components/RankingSwitcherTabs";
-import { RankingImageExport } from "@/components/RankingImageExport";
 import { formatForeignReference } from "@/lib/currency";
 
 function displayValue(value: number, kind: string): [string, string] {
@@ -60,19 +59,14 @@ export async function DataRanking({
     dataRanking(slug, { ...params, page, size: 40 }),
     getRequestLocale(),
   ]);
-  const exportItems = data?.items.filter((row) => row.rank != null).slice(0, 20) ?? [];
-  const showTop20 = !region && !q && page === 0 && exportItems.length === 20;
-  const exportScope = showTop20
-    ? "TOP 20"
-    : `${region || q ? "필터 결과" : "현재 페이지"} ${exportItems.length}개교`;
   const localizedPath = localizePath(path, locale);
   const rankingsHref = localizePath("/admissions/ranking/", locale);
   const t = (text: string) => translateServerText(text, locale);
   const copy = {
-    ko: { four: "4년제", college: "전문대", early: "수시", regular: "정시", entry: "학과별 입결", school: "대학 정보", guide: "산정 기준", save: "이미지 저장", year: "학년도", total: "개 대학", clear: "초기화", area: "지역" },
-    en: { four: "4-year", college: "College", early: "Early", regular: "Regular", entry: "Cutoffs", school: "Profile", guide: "Method", save: "Save", year: "", total: " schools", clear: "Reset", area: "Region" },
-    ja: { four: "4年制", college: "専門大", early: "随時", regular: "定時", entry: "入試結果", school: "大学情報", guide: "算出基準", save: "画像保存", year: "年", total: "校", clear: "リセット", area: "地域" },
-    zh: { four: "四年制", college: "专科", early: "随时", regular: "定时", entry: "录取结果", school: "学校信息", guide: "排名依据", save: "保存图片", year: "年", total: "所大学", clear: "重置", area: "地区" },
+    ko: { four: "4년제", college: "전문대", early: "수시", regular: "정시", entry: "학과별 입결", school: "대학 정보", guide: "산정 기준", year: "학년도", total: "개 대학", clear: "초기화", area: "지역" },
+    en: { four: "4-year", college: "College", early: "Early", regular: "Regular", entry: "Cutoffs", school: "Profile", guide: "Method", year: "", total: " schools", clear: "Reset", area: "Region" },
+    ja: { four: "4年制", college: "専門大", early: "随時", regular: "定時", entry: "入試結果", school: "大学情報", guide: "算出基準", year: "年", total: "校", clear: "リセット", area: "地域" },
+    zh: { four: "四年制", college: "专科", early: "随时", regular: "定时", entry: "录取结果", school: "学校信息", guide: "排名依据", year: "年", total: "所大学", clear: "重置", area: "地区" },
   }[locale];
   const detailQuery = toQuery({ year: data?.selectedYear ?? year, phase });
   const direction = t(data?.metric.ascending ? "낮을수록 상위" : "높을수록 상위");
@@ -193,24 +187,6 @@ export async function DataRanking({
                 </svg>
                 {copy.guide}
               </button>
-              <RankingImageExport
-                buttonLabel={showTop20 ? `TOP 20 ${copy.save}` : copy.save}
-                title={
-                  admissions
-                    ? `${data.selectedYear ?? 2026} ${kind === "college" ? "전문대" : "4년제"} ${phase === "JEONGSI" ? "정시" : "수시"} 입결 순위${showTop20 ? " TOP 20" : ""}`
-                    : `대학 ${data.metric.label} 순위${showTop20 ? " TOP 20" : ""}`
-                }
-                subtitle={`${showTop20 ? "" : `${exportScope} · 전체 순위 기준 · `}${data.metric.label} (${data.metric.ascending ? "낮을수록 상위" : "높을수록 상위"}) · 공식 공개 자료 집계`}
-                rows={exportItems.map((r) => {
-                  const [val, u] = displayValue(r.value, data.metric.kind);
-                  return {
-                    rank: r.rank,
-                    name: r.name,
-                    subLabel: regionLabel(r.region),
-                    valueText: `${val}${u}`,
-                  };
-                })}
-              />
             </div>
           </div>
           <section id="rank-guide" className="rank-guide" popover="auto" aria-labelledby="rank-guide-title">
