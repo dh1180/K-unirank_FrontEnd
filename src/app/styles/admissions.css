@@ -1,22 +1,57 @@
 /* Single search surface shared by the four landing pages. */
 .intl-landing { display: block; padding: 0; }
+/* Keep the landing banner at the same responsive dimensions as J-unirank.
+   When the rail cannot fit next to it, start the rail beside the results. */
+@media (min-width: 761px) {
+  .page-frame:has(.ku-hero) { width: 92%; max-width: 1184px; padding-inline: 0; }
+}
+@media (min-width: 1360px) and (max-width: 1571px) {
+  .page-frame:has(.main-content > .ku-hero):has(.side-rail-column) {
+    --ku-rail-span: 324px;
+    --ku-hero-height: 252.1px;
+    max-width: 1184px;
+  }
+  .page-frame:has(.side-rail-column) .main-content > .ku-hero { width: calc(100% + var(--ku-rail-span)); }
+  .page-frame:has(.main-content > .ku-hero) .side-rail-column { margin-top: calc(var(--ku-hero-height) + 22px); }
+  body:has(.main-content > .ku-hero) :is(.site-header, .footer) .shell { max-width: 1232px; }
+}
+@media (min-width: 1572px) {
+  .page-frame:has(.ku-hero):has(.side-rail-column) { width: 100%; padding-inline: 24px; max-width: 1556px; }
+  .page-frame:has(.ku-hero) > .main-content { max-width: 1184px; }
+  body:has(.ku-hero) :is(.site-header, .footer) .shell { max-width: 1556px; }
+}
+@media (max-width: 355px) {
+  .page-frame:has(.ku-hero) { padding-inline: 10px; }
+}
 .ku-hero {
-  padding: 31px clamp(28px, 3.6vw, 46px) 27px;
+  display: flex;
+  align-items: center;
+  min-height: var(--ku-hero-height, calc(197.5px + clamp(39px, 4.225vw, 54.6px)));
+  padding: 32px 40px 35px;
   background:
     url("/brand/campus-scene.svg") no-repeat right bottom / min(59%, 655px) auto,
     linear-gradient(105deg, #eef5ff 16%, #e6f0ff 51%, #dbeaff);
-  border-radius: 22px;
+  border-radius: 21px;
   box-shadow: inset 0 0 0 1px #2455d60c;
 }
 @media (min-width: 1025px) {
   .ku-hero:not(.ku-international) { background-size: auto 100%, cover; }
 }
-.ku-intro { max-width: 545px; width: 53%; }
-.ku-edition { display: flex; align-items: center; gap: 10px; margin: 0; color: #465e7d; font-size: 14px; font-weight: 550; letter-spacing: -.02em; }
+@media (max-width: 1120px) {
+  .ku-hero { padding: 26px 30px; min-height: calc(182.5px + max(39px, 4.225vw)); }
+}
+@media (max-width: 920px) {
+  .ku-hero { min-height: 219.9px; }
+}
+@media (max-width: 835px) {
+  .ku-hero { min-height: 242.3px; }
+}
+.ku-intro { max-width: 475px; width: 48%; }
+.ku-edition { display: flex; align-items: center; gap: 10px; margin: 0; color: #465e7d; font-size: 13px; line-height: 17.5px; font-weight: 550; letter-spacing: -.02em; }
 .ku-edition strong { color: var(--brand-dark); font-weight: 760; }
 .ku-edition strong + span { border-left: 1px solid #b1c7e3; padding-left: 10px; line-height: 1.05; }
 .ku-edition span + span::before { content: ""; display: inline-block; width: 3px; height: 3px; background: #6c88a9; margin: 0 10px 3px 0; border-radius: 100%; }
-.ku-intro h1 { color: #112649; margin: 10px 0 19px; font-size: clamp(34px, 3.45vw, 44px); font-weight: 830; line-height: 1.2; letter-spacing: -.052em; }
+.ku-intro h1 { color: #112649; margin: 13px 0 27px; font-size: clamp(30px, 3.25vw, 42px); font-weight: 830; line-height: 1.3; letter-spacing: -.052em; }
 .ku-intro h1 em { color: var(--brand); font-style: normal; }
 .ku-international .ku-intro h1 { font-size: clamp(24px, 2.5vw, 34px); line-height: 1.18; letter-spacing: -.035em; text-wrap: balance; }
 .ku-international h1 em { display: block; }
@@ -24,7 +59,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 6px 6px 6px 17px;
+  padding: 5px 5px 5px 16px;
   background: white;
   border-radius: 14px;
   border: 1px solid #acc4f1;
@@ -46,10 +81,10 @@
   line-height: 1.4;
   box-shadow: none;
   outline: none;
-  height: 42px;
+  height: 40px;
 }
 .ku-search input::placeholder { color: #6b7e98; opacity: 1; }
-.ku-search button { flex: none; padding: 0 25px; min-height: 44px; border: 0; border-radius: 10px; background: var(--brand); font-weight: 700; color: white; font-size: 16px; }
+.ku-search button { flex: none; padding: 0 22px; min-height: 40px; border: 0; border-radius: 10px; background: var(--brand); font-weight: 700; color: white; font-size: 16px; }
 .ku-search button:hover { background: var(--brand-dark); }
 .ku-guide-text { font-size: 14px; color: var(--muted); line-height: 1.6; margin: 0 0 12px; }
 .intl-landing .intl-section { margin-top: 38px; }
@@ -73,11 +108,22 @@
 @media (min-width: 1100px) {
   .ku-search-banner { --ku-banner-height: 280px; }
 }
-html[data-site-production="true"][data-site-cn="false"] .ku-search-banner:not(:has(ins[data-ad-status="unfilled"])) {
-  min-height: var(--ku-banner-height);
-  margin-block: 22px 26px;
+@media (scripting: enabled) {
+  html[data-site-production="true"][data-site-cn="false"]:not([data-ad-loader-failed]) .ku-banner-space {
+    height: var(--ku-banner-height);
+    margin-block: 22px 26px;
+  }
 }
-.ku-search-banner .display-ad { min-height: 0; margin: 0; overflow: visible; }
+.ku-search-banner .display-ad { min-height: 0; margin: 22px 0 26px; overflow: visible; }
+/* Blocked scripts never send "unfilled". A late fill immediately restores
+   normal layout without resizing the ad itself or requesting it again. */
+html[data-ad-loader-failed] :is(.display-ad, .side-rail-ad-box):has(> ins.adsbygoogle:not([data-ad-status])),
+:is(.display-ad, .side-rail-ad-box)[data-ad-timed-out]:has(> ins.adsbygoogle:not([data-ad-status])) {
+  max-height: 0;
+  min-height: 0;
+  margin-block: 0;
+  overflow: hidden;
+}
 .ku-search-banner + .explorer { margin-top: 22px; }
 .ku-filters, .ku-selects, .ku-phases, .ku-compare summary, .ku-results, .ku-reset {
   display: flex;
@@ -160,7 +206,6 @@ html[data-site-production="true"][data-site-cn="false"] .ku-search-banner:not(:h
   .ku-records .admissions-table tr > :last-child { padding-right: 22px; }
   .ku-records .admissions-table tr > :is(:nth-child(4),:nth-child(5)) { text-align: center; }
   .ku-records .admissions-table .major-cell small { display: inline; font-size: 13px; }
-  .ku-records .admissions-table .major-cell small:has(a) { white-space: nowrap; margin-left: 7px; font-size: 12px; }
   .ku-records .admissions-table tbody tr:hover { background: #f7faff; }
   .ku-records .phase-cell small { margin-top: 5px; }
   .ku-records .metrics-cell .muted { color: var(--muted); font-size: 13px; }
@@ -176,7 +221,6 @@ html[data-site-production="true"][data-site-cn="false"] .ku-search-banner:not(:h
   .ku-records .admissions-table .major-cell { grid-row: 2; display: flex; gap: 4px 8px; flex-wrap: wrap; align-items: baseline; }
   .ku-records .admissions-table .major-link { font-size: 16px; font-weight: 750; margin: 0; }
   .ku-records .admissions-table .major-cell small { margin: 0; font-size: 13px; }
-  .ku-records .major-cell small:has(a) { margin-left: auto; }
   .ku-records .admissions-table :is(.count-cell, .competition-cell) { grid-row: 3; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; justify-content: flex-start; align-self: start; }
   .ku-records :is(.count-cell,.competition-cell)::before { color: var(--muted); font-size: 12px; margin: 0; }
   .ku-records .stat-value { font-size: 14px; gap: 3px; }
@@ -198,7 +242,7 @@ html[data-site-production="true"][data-site-cn="false"] .ku-search-banner:not(:h
 }
 @media (min-width: 761px) and (max-width: 1024px) {
   .ku-records .admissions-table tbody { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
-  .ku-intro { width: 58%; }
+  .ku-international .ku-intro { width: 58%; }
   .ku-grade { grid-template-columns: minmax(142px, 1fr) minmax(0, 2.5fr); gap: 6px 14px; padding: 18px; }
   .ku-grade .button { padding-inline: 12px; }
   .ku-search input::placeholder { font-size: 14px; }
@@ -210,21 +254,21 @@ html[data-site-production="true"][data-site-cn="false"] .ku-search-banner:not(:h
 
 /* Narrow screens: keep the whole search, phase and score actions one tap away. */
 @media (max-width: 760px) {
-  .ku-hero { padding: 21px 17px 12px; border-radius: 17px; background:
-    linear-gradient(to bottom, transparent 85px, #e7f1ff 132px),
+  .ku-hero { min-height: 0; padding: 21px 18px 17px; border-radius: 16px; background:
+    linear-gradient(to bottom, transparent 106px, #e7f1ff 156px),
     linear-gradient(90deg, #edf4ff 37%, #edf4ffdc 50%, transparent 76%),
-    url('/brand/campus-scene.svg') right -42px top 1px / auto 130px no-repeat,
+    url('/brand/campus-scene.svg') right -22px top 2px / auto 152px no-repeat,
     #e1edff; }
   .ku-intro { width: 100%; max-width: none; }
-  .ku-intro h1 { font-size: clamp(22px,6vw,32px); margin: 10px 0 20px; }
-  .ku-edition { font-size: 12px; gap: 7px; line-height: 1.4; flex-wrap: wrap; max-width: 75%; }
+  .ku-intro h1 { font-size: clamp(20px,5.7vw,28px); line-height: 1.28; margin: 8px 0 54px; }
+  .ku-edition { font-size: 11px; gap: 7px; line-height: 15px; flex-wrap: wrap; max-width: 75%; }
   .ku-edition > span + span { display: none; }
   .ku-edition strong + span { padding-left: 7px; }
   .ku-search { padding: 4px 4px 4px 12px; gap: 7px; border-radius: 12px; }
   .ku-search > svg { width: 19px; height: 19px; }
-  .ku-search input[type=search] { height: 41px; font-size: 16px; }
+  .ku-search input[type=search] { height: 34px; font-size: 16px; }
   .ku-search input::placeholder { font-size: 13px; letter-spacing: -.035em; }
-  .ku-search button { padding-inline: 15px; min-height: 41px; border-radius: 9px; font-size: 14px; }
+  .ku-search button { padding-inline: 15px; min-height: 34px; border-radius: 9px; font-size: 14px; }
   .ku-international .ku-intro h1 { font-size: clamp(18px,4.5vw,25px); max-width: 73%; margin: 8px 0 14px; }
   .ku-search-banner + .explorer { margin-top: 16px; }
   .ku-phases { gap: 2px; }
@@ -256,12 +300,15 @@ html[data-site-production="true"][data-site-cn="false"] .ku-search-banner:not(:h
   .home-school strong { font-size: 13px; }
   .home-school small { font-size: 12px; }
 }
+@media (max-width: 525px) {
+  .ku-intro h1 { margin-bottom: 58px; }
+}
 @media (max-width: 430px) {
   .ku-search input::placeholder { font-size: 13px; }
   .ku-hero { background-position: center, center, right -58px top 1px, center; }
 }
 @media (max-width: 370px) {
-  .ku-hero { padding-inline: 12px; }
+  .ku-international { padding-inline: 12px; }
   .ku-search input::placeholder { font-size: 12px; }
   .ku-international .ku-search button { padding-inline: 10px; }
   .ku-search > svg, .ku-compare summary svg:first-child { display: none; }

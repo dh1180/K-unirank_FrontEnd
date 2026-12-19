@@ -3,7 +3,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { AD_CLIENT, AD_SLOT_RAIL, productionHost } from "@/lib/site-policy.mjs";
-import { requestDisplayAd } from "@/lib/ad-request.mjs";
+import { watchDisplayAd } from "@/lib/ad-request.mjs";
 import { localizePath, stripLocalePrefix, type SiteLocale } from "@/lib/i18n.mjs";
 import { MgidWidget } from "@/components/MgidWidget";
 
@@ -120,13 +120,7 @@ function RailAdUnit({ isMainlandChina }: { isMainlandChina: boolean }) {
     if (!enabled || isCn) return;
     const ad = ref.current;
     if (!ad) return;
-    const request = () => {
-      requestDisplayAd(ad, (window.adsbygoogle ||= []));
-    };
-    const observer = new ResizeObserver(request);
-    observer.observe(ad);
-    request();
-    return () => observer.disconnect();
+    return watchDisplayAd(ad, (window.adsbygoogle ||= []));
   }, [enabled, isCn]);
 
   if (!enabled) return null;

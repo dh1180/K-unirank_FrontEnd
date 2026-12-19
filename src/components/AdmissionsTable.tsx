@@ -200,7 +200,6 @@ export function AdmissionsTable({
             const summary = held ? [] : summaryMetrics(row);
             const mode = showAll || !visible.length ? "&metrics=all" : "";
             const query = "?year=" + row.admissionYear + mode;
-            const source = /^https?:\/\/[^\s/@]+(?:\/[^\s]*)?$/i.test(row.sourceUrl) ? row.sourceUrl : null;
             const majorPath = localizePath(`/admissions/unit/${row.recruitmentUnitId}/`,locale) + query;
             const year26 = row.admissionYear === 2026;
             const ok = year26 && row.universityId === 309;
@@ -267,9 +266,6 @@ export function AdmissionsTable({
                     {majorName}
                   </Link>
                   {subMeta && <small>{subMeta}</small>}
-                  {detailed && source && <small><a href={source} rel="noopener noreferrer" target="_blank">
-                    {{ko:"출처",en:"Source",ja:"出典",zh:"来源"}[locale]} ↗
-                  </a></small>}
                 </td>
                 <td className="count-cell" data-label={t("모집인원")}>
                   <span className="stat-value">

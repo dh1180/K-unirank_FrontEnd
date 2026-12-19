@@ -15,7 +15,7 @@ test("sitemap dates retain Django's Korean calendar day across UTC midnight",()=
   assert.equal(sitemapDate("2026-08-09T17:46:13.778168Z"),"2026-08-10");
   assert.equal(sitemapDate("2026-08-08T08:41:03.713213Z"),"2026-08-08");
 });
-import { requestDisplayAd } from "../src/lib/ad-request.mjs";
+import { requestDisplayAd, watchDisplayAd } from "../src/lib/ad-request.mjs";
 test("existing Google identities and ads.txt remain in the same account", () => {
   assert.equal(GA_ID, "G-5WK14ZDHSP");
   assert.equal(AD_CLIENT, "ca-pub-3862816878614020");
@@ -97,4 +97,38 @@ test("ad requests wait for layout and never duplicate on resize or StrictMode", 
     ),
     false,
   );
+});
+
+test("a missing ad response releases its slot without a second request", t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const previous = globalThis.ResizeObserver;
+  let resize, disconnected = false;
+  globalThis.ResizeObserver = class {
+    constructor(fn) { resize = fn; }
+    observe() {}
+    disconnect() { disconnected = true; }
+  };
+  t.after(() => {
+    if (previous) globalThis.ResizeObserver = previous;
+    else delete globalThis.ResizeObserver;
+  });
+  const queue = [], box = { dataset: {} };
+  const ad = { parentElement: box, dataset: {}, getBoundingClientRect: () => ({ width: 970 }) };
+  const cleanup = watchDisplayAd(ad, queue);
+  assert.equal(queue.length, 1);
+  t.mock.timers.tick(2999);
+  assert.equal(box.dataset.adTimedOut, undefined);
+  t.mock.timers.tick(1);
+  assert.equal(box.dataset.adTimedOut, "true");
+  ad.dataset.adStatus = "filled";
+  resize();
+  assert.equal(queue.length, 1);
+  cleanup();
+  assert.ok(disconnected);
+  assert.equal(box.dataset.adTimedOut, undefined);
+  const stop = watchDisplayAd(ad, queue);
+  t.mock.timers.tick(3000);
+  assert.equal(box.dataset.adTimedOut, undefined);
+  stop();
+  assert.equal(queue.length, 1);
 });

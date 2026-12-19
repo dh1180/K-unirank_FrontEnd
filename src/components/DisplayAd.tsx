@@ -2,7 +2,7 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { AD_CLIENT, AD_SLOT, AD_SLOT_MULTIPLEX, productionHost } from "@/lib/site-policy.mjs";
-import { requestDisplayAd } from "@/lib/ad-request.mjs";
+import { watchDisplayAd } from "@/lib/ad-request.mjs";
 import { MgidWidget } from "@/components/MgidWidget";
 
 type AdVariant = "display" | "multiplex" | "infeed" | "horizontal";
@@ -29,13 +29,7 @@ function AdSlot({ variant = "display" }: { variant?: AdVariant }) {
   useEffect(() => {
     const ad = ref.current;
     if (!ad) return;
-    const request = () => {
-      requestDisplayAd(ad, (window.adsbygoogle ||= []));
-    };
-    const observer = new ResizeObserver(request);
-    observer.observe(ad);
-    request();
-    return () => observer.disconnect();
+    return watchDisplayAd(ad, (window.adsbygoogle ||= []));
   }, []);
   return (
     <aside className="display-ad" aria-label="광고">
@@ -53,6 +47,10 @@ function AdSlot({ variant = "display" }: { variant?: AdVariant }) {
     </aside>
   );
 }
+function BannerSpace() {
+  return <div className="ku-banner-space" aria-hidden="true" />;
+}
+
 function ActiveAd({ variant = "display" }: { variant?: AdVariant }) {
   const path = usePathname(),
     params = useSearchParams();
@@ -72,7 +70,7 @@ function ActiveAd({ variant = "display" }: { variant?: AdVariant }) {
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
   }, []);
-  if (!state.enabled) return null;
+  if (!state.enabled) return variant === "horizontal" ? <BannerSpace /> : null;
   // Keep the banner mounted when users adjust search filters or paginate.
   const routeKey = variant === "horizontal" ? path : `${variant}:${path}?${params.toString()}`;
   if (state.isCn) {
@@ -88,7 +86,7 @@ function ActiveAd({ variant = "display" }: { variant?: AdVariant }) {
 }
 export function DisplayAd({ variant = "display" }: { variant?: AdVariant }) {
   const ad = (
-    <Suspense fallback={null}>
+    <Suspense fallback={variant === "horizontal" ? <BannerSpace /> : null}>
       <ActiveAd variant={variant} />
     </Suspense>
   );
