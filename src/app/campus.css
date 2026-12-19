@@ -196,7 +196,7 @@ html { scroll-padding-top: calc(var(--header-height) + 12px); }
   }
   .campus-dock a[aria-current] { color: var(--brand); font-weight: 700; }
   .campus-dock a[aria-current] svg { stroke-width: 2.4px; }
-  body:has(:is(input:not([type=checkbox]), textarea):focus) .campus-dock { display: none; }
+  body:has(:is(input:not([type=checkbox],[type=radio],[type=submit],[type=button],[type=reset]), textarea):focus) .campus-dock { display: none; }
 }
 @media (max-width: 360px) {
   :root { --gutter: 14px; }

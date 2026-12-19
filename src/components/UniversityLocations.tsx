@@ -29,7 +29,9 @@ export function UniversityLocations({
     <section className="panel university-locations" id="university-locations" aria-labelledby="university-locations-title">
       <div className="locations-heading">
         <h2 id="university-locations-title">{t("캠퍼스 · 주소")}</h2>
-        {locations.length > 1 && <span className="location-count">{locationCountText}</span>}
+        {locations.length > 0 && (
+          <span className={locations.length === 1 ? "sr-only" : "location-count"}>{locationCountText}</span>
+        )}
       </div>
       {locations.length ? <div className={`campus-location-grid ${locations.length === 1 ? "is-single" : locations.length === 2 ? "is-pair" : "is-multi"}`}>
         {locations.map((location, index) => {
