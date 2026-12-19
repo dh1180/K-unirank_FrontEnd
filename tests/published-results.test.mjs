@@ -75,40 +75,35 @@ test("school detail and search both consume the same edition, without doubling A
   const code=ts.transpileModule(readFileSync(new URL("../src/lib/api.ts",import.meta.url),"utf8"),{
     compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}
   }).outputText;
-  function client(count, regularCount=count){
-    const exports={};
-    const modules={
-      "react":{cache:fn=>fn},
-      "server-only":{},
-      "next/navigation":{},
-      "@/lib/query.mjs":{toQuery},
-      "@/lib/i18n-search.mjs":{hasNonKoreanQuery:()=>false},
-      "./official-results":api,
+  const list=api.selectOfficial([33],{phase:"JEONGSI"}).map((item,i)=>({
+    ...item,id:800+i,recruitmentUnitId:100+i,officialSupplement:false
+  }));
+  function client(rows) {
+    const exports={}, calls=[];
+    const modules={"server-only":{},"next/navigation":{},"@/lib/query.mjs":{toQuery},
+      "@/lib/i18n-search.mjs":{hasNonKoreanQuery:()=>false},"./official-results":api};
+    const fakeFetch=async url=>{
+      calls.push(url.pathname);
+      return {ok:true,status:200,json:async()=>url.pathname.endsWith("/overview")
+        ? {admissions:{year:2026,resultCount:50+rows.length,susiCount:50,jeongsiCount:rows.length,ranges:[]}}
+        : {items:rows,selectedYear:2026,totalCount:rows.length,
+            totalPages:rows.length?1:0,page:0,size:20,hasNext:false}};
     };
-    const fakeFetch=async url=>({ok:true,status:200,json:async()=>url.pathname.endsWith("/overview")
-      ? {admissions:{year:2026,resultCount:count,susiCount:count,jeongsiCount:0,ranges:[]}}
-      : {items:[],selectedYear:2026,totalCount:url.searchParams.get("phase")==="JEONGSI"?regularCount:count,
-         totalPages:0,page:0,size:20,hasNext:false}
-    });
     new Function("exports","require","process","fetch",code)(exports,k=>modules[k],{env:{API_INTERNAL_URL:"https://example.invalid"}},fakeFetch);
-    return exports;
+    return { ...exports,calls };
   }
-  const kbc=client(50,0);
+  const kbc=client(list);
   const regular=await kbc.universityAdmissions(33,0,2026,"public",{phase:"JEONGSI"});
   assert.deepEqual(regular.items.map(r=>[r.recruitmentUnitName,r.competitionRate,...r.metrics.map(m=>m.value),r.reserveRank]),
     [["간호학과(4년)",2.69,5,6.5,58],["물리치료학과(3년)",7.5,5.8,5.8,13]]);
-  assert.equal((await kbc.universityAdmissions(33,0,2026,"public",{phase:"SUSI"})).totalCount,50);
-  assert.equal((await kbc.universityAdmissions(33,0,2026,"public")).totalCount,52);
   assert.deepEqual((await kbc.universityOverview(33)).admissions,{year:2026,resultCount:52,susiCount:50,jeongsiCount:2,ranges:[]});
   assert.deepEqual((await kbc.searchAdmissions({q:"경북전문대",phase:"JEONGSI"})).items,regular.items);
-  assert.equal((await client(52,2).universityAdmissions(33,0,2026,"public")).totalCount,52);
-  for (const [id,q,total] of [[10,"강동대",316],[121,"동양미래",166],[239,"오산대",149]]) {
-    const empty=client(0);
-    const school=await empty.universityAdmissions(id,0,2026,"all");
-    const search=await empty.searchAdmissions({q,metrics:"all",size:20});
-    assert.equal(school.totalCount,total);
-    assert.equal(school.items.length,20);
-    assert.deepEqual(search.items,school.items);
-    assert.equal((await client(2).universityAdmissions(id,0,2026,"all")).totalCount,2);
+  assert.equal(kbc.calls.length,3);
+  for (const [id,q] of [[10,"강동대"],[121,"동양미래"],[239,"오산대"],[33,"경북전문대"]]) {
+    const empty=client([]);
+    assert.equal((await empty.universityAdmissions(id,0,2026,"all")).totalCount,0);
+    assert.deepEqual((await empty.searchAdmissions({q,metrics:"all",size:20})).items,[]);
+    assert.equal(empty.calls.length,2);
   }
+  assert.equal(api.currentQuery("고구려대 간호"),"나주대학교 간호");
 });

@@ -5,7 +5,7 @@ import gangdong from "./official/gangdong.json";
 import kbc from "./official/kbc.json";
 
 // Publication year: 2026 results. A guide's cover year can be one year later.
-// These rows are never fed into averages, rank calculations or personal recommendations.
+// Frozen reconciliation fixtures. All production search and overview rows now come from the API.
 export const supplementIds = [10, 121, 239, 33];
 const names: Record<number,string> = {10:"강동대학교",33:"경북전문대학교",121:"동양미래대학교",239:"오산대학교"};
 const kbSource = "https://ipsi.kbc.ac.kr/ipsi/CMS/Contents/Contents.do?mCode=MN032";
@@ -121,7 +121,7 @@ export function addKbcMinimum(row: AdmissionResult): AdmissionResult {
 }
 
 export const formerNames:Record<string,string>={
-  "인천재능대학교":"재능대학교","경주대학교":"신경주대학교","서라벌대학교":"신경주대학교",
+  "고구려대학교":"나주대학교","인천재능대학교":"재능대학교","경주대학교":"신경주대학교","서라벌대학교":"신경주대학교",
   "원광보건대학교":"원광대학교","전남도립대학교":"국립목포대학교"
 };
 export function currentQuery(q:string){

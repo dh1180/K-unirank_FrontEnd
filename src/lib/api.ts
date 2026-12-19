@@ -1,6 +1,5 @@
 import "server-only";
-import { cache } from "react";
-import { appendOfficial, currentDirectory, currentQuery, formerNames, selectOfficial, supplementIds } from "./official-results";
+import { currentDirectory, currentQuery, formerNames } from "./official-results";
 import { notFound } from "next/navigation";
 import type {
   AdmissionPage,
@@ -66,17 +65,6 @@ export async function apiGet<T>(path: string, missingIs404 = false): Promise<T |
   }
 }
 
-// KBC already has rolling admissions. Only its 2026 regular table is supplemental.
-// Retire each table based on the entire publication scope, never a search result.
-const needsSupplement = cache(async (id:number) => {
-  if(!supplementIds.includes(id))return false;
-  const phase = id===33 ? "&phase=JEONGSI" : "";
-  const existing = await apiGet<AdmissionPage>(
-    `/api/v1/admissions/universities/${id}?page=0&size=1&year=2026&metrics=all${phase}`
-  );
-  return existing?.totalCount===0;
-});
-
 export async function searchAdmissions(
   params: Record<string, string | number | undefined>,
 ): Promise<AdmissionPage | null> {
@@ -85,13 +73,7 @@ export async function searchAdmissions(
     const q = currentQuery(nextParams.q.trim());
     nextParams.q = hasNonKoreanQuery(q) ? translateSearchQueryToKorean(q) : q;
   }
-  const [direct, enabled] = await Promise.all([
-    apiGet<AdmissionPage>(`/api/v1/admissions/results?${toQuery(nextParams)}`),
-    Promise.all(supplementIds.map(id=>needsSupplement(id))),
-  ]);
-  if (!direct || (direct.selectedYear && direct.selectedYear !== 2026))return direct;
-  const rows = selectOfficial(supplementIds.filter((_,i)=>enabled[i]),nextParams);
-  return appendOfficial(direct, rows, Number(params.page??0), Number(params.size??60));
+  return apiGet<AdmissionPage>(`/api/v1/admissions/results?${toQuery(nextParams)}`);
 }
 
 export function getUniversity(id: number): Promise<UniversityDetail | null> {
@@ -102,22 +84,7 @@ export function universityRegions():Promise<string[]|null> { return apiGet<strin
 export async function universityOverview(
   id: number,
 ): Promise<UniversityOverview | null> {
-  const [overview, enabled]=await Promise.all([
-    apiGet<UniversityOverview>(`/api/v1/universities/${id}/overview`), needsSupplement(id)
-  ]);
-  if(!overview || !enabled)return overview;
-  const existing = overview.admissions;
-  if(existing?.year && existing.year!==2026)return overview;
-  if(id===33 && existing?.resultCount){
-    if(existing.jeongsiCount!==0)return overview;
-    const extra=selectOfficial([id],{phase:"JEONGSI"}).length;
-    return {...overview,admissions:{...existing,resultCount:existing.resultCount+extra,jeongsiCount:extra}};
-  }
-  if(existing?.resultCount)return overview;
-  const rows=selectOfficial([id],{});
-  const susiCount=rows.filter(r=>r.phase==="SUSI").length;
-  return {...overview,admissions:{year:2026,resultCount:rows.length,susiCount,
-    jeongsiCount:rows.length-susiCount,ranges:[]}};
+  return apiGet<UniversityOverview>(`/api/v1/universities/${id}/overview`);
 }
 
 export type OfficialPdf = {
@@ -199,14 +166,9 @@ export async function universityAdmissions(
   if (nextFilters.q && hasNonKoreanQuery(nextFilters.q)) {
     nextFilters.q = translateSearchQueryToKorean(nextFilters.q);
   }
-  const [direct,enabled]=await Promise.all([
-    apiGet<AdmissionPage>(
-      `/api/v1/admissions/universities/${id}?${toQuery({ ...nextFilters, page, size: 20, year, metrics })}`, true
-    ), needsSupplement(id)
-  ]);
-  if(!direct || !enabled || (direct.selectedYear && direct.selectedYear!==2026))return direct;
-  const rows=selectOfficial([id],{...nextFilters,year,metrics});
-  return appendOfficial(direct,rows,page,20);
+  return apiGet<AdmissionPage>(
+    `/api/v1/admissions/universities/${id}?${toQuery({ ...nextFilters, page, size: 20, year, metrics })}`, true
+  );
 }
 
 export function unitAdmissions(

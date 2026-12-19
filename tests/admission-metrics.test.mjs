@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {summaryMetrics,publicMetricValid} from '../src/lib/admission-metrics.mjs';
+import {summaryMetrics,publicMetricValid,heldScore} from '../src/lib/admission-metrics.mjs';
 const metric=(code,value=3,unit='등급')=>({code,value,unit});
 test('50 and 70 grade cuts take precedence over converted scores everywhere',()=>{
  const row={phase:'SUSI',metrics:[metric('CONVERTED_SCORE_70_CUT',991,'점'),metric('STUDENT_GRADE_70_CUT'),metric('STUDENT_GRADE_50_CUT',2.7)]};
@@ -18,4 +18,16 @@ test('quarantine suspicious mean sentinel and impossible values while retaining 
  assert.equal(publicMetricValid(metric('CSAT_KOREAN_PERCENTILE_70_CUT',100,'백분위')),true);
  assert.equal(publicMetricValid(metric('STUDENT_GRADE_70_CUT',99.99)),false);
  assert.equal(publicMetricValid(metric('CONVERTED_SCORE_70_CUT',1003,'점')),true);
+});
+
+test('published wait list numbers and final ranks are never scores',()=>{
+  const metrics=['ADMISSION_FINAL_RANK','ADMISSION_RESERVE_RANK'].map(c=>metric(c,4,'번'));
+  assert.equal(summaryMetrics({phase:'SUSI',metrics}).length,0);
+});
+test('1-seat non-disclosed KIU tracks must not show paired placeholders',()=>{
+  const metrics=[50,70].map(c=>metric('CSAT_CONVERTED_SCORE_'+c+'_CUT',1,'점'));
+  const row={admissionYear:2026,universityId:39,phase:'JEONGSI',recruitmentCount:1,selectionName:'농어촌학생전형',metrics};
+  assert.ok(heldScore(row));
+  assert.equal(heldScore({...row,selectionName:'일반전형'}),false);
+  assert.equal(heldScore({...row,metrics:[...metrics,metric('GRADE',2)]}),false);
 });
