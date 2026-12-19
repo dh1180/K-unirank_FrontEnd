@@ -11,7 +11,7 @@ import * as regions from "../src/lib/regions.mjs";
 const require=createRequire(import.meta.url),React=require("react");
 const {renderToStaticMarkup}=require("react-dom/server");
 test("held universities retain values, explain evidence and never receive structured numeric ranks",async()=>{
-  const structured=[],exports={},titles=[];
+  const structured=[],exports={};
   const row={universityId:1,name:"대학A",logoPath:null,region:"서울",value:91,sampleCount:3,sourceUrl:"",year:2026};
   const data={metric:{label:"백분위 70% 컷",kind:"백분위",description:"공개값",ascending:false},selectedYear:2026,availableYears:[2026],regions:[],totalCount:2,page:0,size:40,hasNext:false,
     items:[{...row,rank:1},{...row,universityId:2,name:"대학B",rank:null,rankAssessment:{held:true,selectiveCount:2,totalCount:3,reviewedCount:3,evidence:[{id:"sample",scope:"일반전형",reason:"우수 2영역 반영",sourceUrl:"https://www.adiga.kr/"}]}}]};
@@ -26,7 +26,6 @@ test("held universities retain values, explain evidence and never receive struct
     if(name==="@/lib/currency")return {formatForeignReference:()=>null,regularDegreeBadge:()=>null};
     if(name==="@/lib/seo-server")return {getRequestLocale:async()=>"ko",translateServerText:t=>t,translateServerUniversity:t=>t};
     if(name==="@/components/StructuredData")return {StructuredData:({data})=>{structured.push(data);return null;}};
-    if(name==="@/components/RankingImageExport")return {RankingImageExport:({title})=>{titles.push(title); return null;}};
     if(name==="@/components/RankingSwitcherTabs")return {RankingSwitcherTabs:({edition})=>edition||null};
     if(name.startsWith("@/components/"))return new Proxy({},{get:()=>({children})=>children||null});
     return require(name);
@@ -62,7 +61,8 @@ test("held universities retain values, explain evidence and never receive struct
   assert.match(official, /type="hidden" name="year" value="2025"/);
   assert.match(official, /rank-mobile-info">서울<\/small>/);
   assert.doesNotMatch(official, /공시연도|2025년|rank-sample|표본/);
-  assert.match(titles[0], /2026/);
-  assert.match(titles[1], /취업률/);
-  assert.doesNotMatch(titles[1], /2025/);
+  for (const markup of [html, official]) {
+    assert.match(markup, /class="rank-help"/);
+    assert.doesNotMatch(markup, /이미지 저장|ranking-export-btn/);
+  }
 });
