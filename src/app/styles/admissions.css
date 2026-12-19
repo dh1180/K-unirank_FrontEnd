@@ -1,29 +1,25 @@
 /* Single search surface shared by the four landing pages. */
 .intl-landing { display: block; padding: 0; }
-/* Keep the landing banner at the same responsive dimensions as J-unirank.
-   When the rail cannot fit next to it, start the rail beside the results. */
 @media (min-width: 761px) {
   .page-frame:has(.ku-hero) { width: 92%; max-width: 1184px; padding-inline: 0; }
 }
-@media (1360px <= width < 1572px) {
-  .page-frame:has(.main-content > .ku-hero) {
-    --ku-rail-span: 324px;
-    --ku-hero-height: 252.1px;
-    max-width: 1184px;
-  }
-  /* The rail may hydrate after the ad. Reserve its column before the
-     first measurement so an ad never requests the entire hero width. */
-  @media (scripting: enabled) {
-    .page-frame:has(.main-content > .ku-hero) > .main-content { width: calc(100% - var(--ku-rail-span)); }
-    .main-content > .ku-hero { width: calc(100% + var(--ku-rail-span)); }
-  }
-  .page-frame:has(.main-content > .ku-hero) .side-rail-column { margin-top: calc(var(--ku-hero-height) + 22px); }
-  body:has(.main-content > .ku-hero) :is(.site-header, .footer) .shell { max-width: 1232px; }
-}
-@media (min-width: 1572px) {
-  .page-frame:has(.ku-hero):has(.side-rail-column) { width: 100%; padding-inline: 24px; max-width: 1556px; }
-  .page-frame:has(.ku-hero) > .main-content { max-width: 1184px; }
+/* Reserve the quick links column even before the sidebar hydrates, so the
+   search banner, ad and results share the same width from first paint. */
+@media (min-width: 1280px) {
+  .page-frame:has(.ku-hero),
   body:has(.ku-hero) :is(.site-header, .footer) .shell { max-width: 1556px; }
+  .page-frame:has(.ku-hero) {
+    width: 100%;
+    padding-inline: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 24px;
+  }
+  .page-frame:has(.ku-hero) > .main-content { max-width: 1184px; }
+  .page-frame:has(.ku-hero) > .side-rail-column { display: flex; padding-top: 26px; }
+}
+@media (min-width: 1280px) and (scripting: none) {
+  .page-frame:has(.ku-hero):not(:has(.side-rail-column)) { display: block; max-width: 1232px; }
 }
 @media (max-width: 355px) {
   .page-frame:has(.ku-hero) { padding-inline: 10px; }
@@ -31,7 +27,7 @@
 .ku-hero {
   display: flex;
   align-items: center;
-  min-height: var(--ku-hero-height, calc(197.5px + clamp(39px, 4.225vw, 54.6px)));
+  min-height: calc(197.5px + clamp(39px, 4.225vw, 54.6px));
   padding: 32px 40px 35px;
   background:
     url("/brand/campus-scene.svg") no-repeat right bottom / min(59%, 655px) auto,
@@ -41,6 +37,9 @@
 }
 @media (min-width: 1025px) {
   .ku-hero:not(.ku-international) { background-size: auto 100%, cover; }
+}
+@media (1280px <= width < 1360px) {
+  .ku-hero:not(.ku-international) { background-size: 59% auto, cover; }
 }
 @media (max-width: 1120px) {
   .ku-hero { padding: 26px 30px; min-height: calc(182.5px + max(39px, 4.225vw)); }
