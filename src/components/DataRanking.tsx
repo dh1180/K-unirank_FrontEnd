@@ -254,9 +254,6 @@ export async function DataRanking({
                     const detail = admissions
                       ? localizePath(`/admissions/university/${row.universityId}/`, locale) + "?" + detailQuery
                       : school;
-                    // Use the fixed grade/percentile scale. Filtering never stretches the bars.
-                    const extent = unit === "등급" ? (9 - row.value) / 8
-                      : unit === "백분위" || unit === "%" ? row.value / 100 : null;
                     const held = row.rankAssessment?.held;
                     return (
                       <Fragment key={row.universityId}>
@@ -280,18 +277,19 @@ export async function DataRanking({
                             </Link>
                           </th>
                           <td className="rank-area"><span>{area}</span></td>
-                          <td className="rank-score">
-                            <strong>{value}</strong> <span>{t(unit)}</span>
-                            {fx && <small>{fx}</small>}
-                            {extent !== null && !held && (
-                              <span className="rank-scale" aria-hidden="true">
-                                <span style={{ width: Math.min(100, Math.max(0, extent * 100)) + "%" }} />
+                          <td className="rank-result" colSpan={2}>
+                            <Link href={detail}>
+                              <span className="sr-only">{name} </span>
+                              <span className="rank-score">
+                                <strong>{value}</strong> <span>{t(unit)}</span>
+                                {fx && <small>{fx}</small>}
                               </span>
-                            )}
-                          </td>
-                          <td className="rank-visit">
-                            <Link href={detail} aria-label={name + " " + (admissions ? copy.entry : copy.school)}>
-                              <span>{admissions ? copy.entry : copy.school}</span><Icon name="arrow" size={16} />
+                              <span className="rank-visit">
+                                <span>{admissions ? copy.entry : copy.school}</span>
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                  <path d="m6 3 5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                                </svg>
+                              </span>
                             </Link>
                           </td>
                         </tr>

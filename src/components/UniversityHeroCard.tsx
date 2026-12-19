@@ -5,7 +5,6 @@ import { regularDegreeBadge } from "@/lib/currency";
 import { findFoundationByUniversityId } from "@/lib/foundations";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { FavoriteButton } from "@/components/FavoriteButton";
-import { Icon } from "@/components/Icon";
 
 const TAB_LABELS: Record<
   SiteLocale,
@@ -27,8 +26,8 @@ const TAB_LABELS: Record<
     compactAdmissions: "학과별 입결",
     countUnit: "건",
     unitSuffix: "전형별 입결",
-    officialSite: "대학 공식 홈페이지 ↗",
-    admissionsOffice: "입학처 홈페이지 ↗",
+    officialSite: "학교 홈페이지 ↗",
+    admissionsOffice: "입학처 ↗",
   },
   en: {
     overview: "Overview & Official Indicators",
@@ -37,8 +36,8 @@ const TAB_LABELS: Record<
     compactAdmissions: "Cutoffs",
     countUnit: "",
     unitSuffix: "Major Cutoffs",
-    officialSite: "University Website ↗",
-    admissionsOffice: "Admissions Office ↗",
+    officialSite: "Website ↗",
+    admissionsOffice: "Admissions ↗",
   },
   ja: {
     overview: "大学概要・公示指標",
@@ -127,7 +126,7 @@ export function UniversityHeroCard({
 
   return (
     <>
-      <nav className="breadcrumb" aria-label="현재 위치">
+      <nav className="breadcrumb" aria-label={{ ko: "현재 위치", en: "Breadcrumbs", ja: "現在位置", zh: "当前位置" }[locale]}>
         <Link href={listHref}>{t("대학 찾기")}</Link>
         <span>/</span>
         {activeTab === "overview" ? (
@@ -163,14 +162,11 @@ export function UniversityHeroCard({
             name={localizedName}
             logoPath={logoPath}
             size="large"
+            eager
           />
           <div className="univ-hero-copy">
-            <p className="eyebrow">
-              {activeTab === "unit" ? "MAJOR ADMISSIONS" : "UNIVERSITY PROFILE"}
-            </p>
             <h1>{activeTab === "unit" && unitTitle ? unitTitle : localizedName}</h1>
             <p className="univ-hero-meta">
-              <Icon name="pin" size={15} />
               {activeTab === "unit" ? (
                 <>
                   <Link href={overviewHref} className="univ-hero-parent-link">
@@ -228,7 +224,7 @@ export function UniversityHeroCard({
           </div>
         </div>
 
-        <nav className="univ-hero-tabs unified-subtabs" aria-label="대학 상세 메뉴">
+        <nav className="univ-hero-tabs unified-subtabs" aria-label={{ ko: "대학 상세 메뉴", en: "University details", ja: "大学詳細", zh: "大学详情" }[locale]}>
           <Link
             href={overviewHref}
             className={`univ-hero-tab unified-subtab ${activeTab === "overview" ? "active" : ""}`}

@@ -151,7 +151,6 @@ export default async function UniversityDetailPage({ params }: Props) {
         fallbackAdmissionsUrl={criteria?.admissionsUrl ?? data.homepageUrl}
       />
       <AdmissionCriteriaCard data={criteria} locale={locale} />
-      <DisplayAd />
       <UniversityOverview id={id} name={data.name} data={overview} locale={locale} />
       <DisplayAd variant="multiplex" />
     </div>

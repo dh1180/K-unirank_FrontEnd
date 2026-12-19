@@ -30,6 +30,7 @@ export function MetricToggle({
     <label className="metric-toggle" aria-busy={pending}>
       <input
         type="checkbox"
+        aria-label={TOGGLE_LABEL[locale] ?? TOGGLE_LABEL.ko}
         checked={checked}
         disabled={pending}
         onChange={(event) => {
@@ -43,7 +44,7 @@ export function MetricToggle({
           );
         }}
       />
-      <span>{TOGGLE_LABEL[locale] ?? TOGGLE_LABEL.ko}</span>
+      <span>{locale === "ko" ? "입결 공개만 보기" : TOGGLE_LABEL[locale]}</span>
     </label>
   );
 }

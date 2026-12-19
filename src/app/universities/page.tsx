@@ -93,16 +93,12 @@ export default async function UniversitiesPage({
         data-ga-param-query={q}
         data-ga-param-region={region}
       >
-        <div>
-          <p className="eyebrow">UNIVERSITIES</p>
-          <h1>{t("전국 대학 찾기")}</h1>
-          <p>{t("궁금한 대학의 정보와 학과별 입시결과를 한눈에.")}</p>
-        </div>
+        <h1>{t("전국 대학 찾기")}</h1>
         <Link
-          className="button soft-blue directory-foundations"
+          className="directory-foundations"
           href={localizePath("/universities/foundations/", locale)}
         >
-          {t("기업 재단 대학 보기")} <Icon name="arrow" size={16} />
+          {{ ko: "기업 재단 대학", en: "Foundations", ja: "企業財団の大学", zh: "企业财团大学" }[locale]} <Icon name="arrow" size={16} />
         </Link>
       </section>
       <section className="explorer-panel univ-directory-panel" aria-label={t("대학 검색 및 지역 필터")}>
@@ -117,16 +113,17 @@ export default async function UniversitiesPage({
           <Icon name="search" size={20} />
           <input
             id="university-q"
+            key={q}
             name="q"
             type="search"
             aria-label={t("대학명")}
             defaultValue={q}
-            placeholder={t("어떤 대학이 궁금하세요?")}
+            placeholder={t("대학명으로 검색")}
             maxLength={100}
           />
           <input type="hidden" name="region" value={region} />
           <button className="button primary" type="submit">
-            {t("대학 검색")} <Icon name="arrow" size={17} />
+            {t("검색")}
           </button>
         </form>
         <div className="region-chips" aria-label={t("지역 필터")}>
@@ -155,7 +152,7 @@ export default async function UniversitiesPage({
         </Notice>
       ) : (
         <>
-          <div className="result-toolbar" id="results">
+          <div className="result-toolbar directory-results" id="results">
             <p>
               {locale === "ko" ? (
                 <>총 <b>{data.totalCount.toLocaleString("ko-KR")}</b>개 대학</>
@@ -164,7 +161,11 @@ export default async function UniversitiesPage({
               )}{" "}
               {q && <span>· “{q}”</span>}
             </p>
-            <span className="muted">{t("대학명 가나다순")}</span>
+            {q || region ? (
+              <Link className="reset-link" href={baseHref} scroll={false}>{t("조건 초기화 ↻")}</Link>
+            ) : (
+              <span className="muted">{t("대학명 가나다순")}</span>
+            )}
           </div>
           {data.items.length === 0 ? (
             <div className="empty-state">
@@ -197,13 +198,10 @@ export default async function UniversitiesPage({
                     <div className="school-card-content">
                       <h2>{uName}</h2>
                       <p>
-                        <Icon name="pin" size={14} />
                         {t(item.region ?? "지역 정보 없음")}
                       </p>
                     </div>
-                    <span className="school-arrow">
-                      <Icon name="arrow" size={18} />
-                    </span>
+                    <span className="school-arrow" aria-hidden="true" />
                   </Link>
                 );
               })}

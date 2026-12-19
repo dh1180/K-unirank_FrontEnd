@@ -131,7 +131,6 @@ export default async function HomePage({
           </form>
         </div>
       </section>
-      <DisplayAd variant="horizontal" />
       <section
         className="explorer"
         id="explore"
@@ -142,7 +141,7 @@ export default async function HomePage({
         {data ? (
           data.items.length ? (
             <>
-              <AdmissionsTable items={data.items} showAll={metrics==="all"} />
+              <AdmissionsTable banner={<DisplayAd variant="horizontal" />} items={data.items} showAll={metrics==="all"} />
               <Pagination
                 href="/"
                 page={page}
