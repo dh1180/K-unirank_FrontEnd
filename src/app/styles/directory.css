@@ -70,6 +70,15 @@
 .univ-hero-shell .univ-hero-tabs { background: #fafcff; border-top-color: var(--ku-line); }
 .univ-hero-shell .univ-hero-tab { color: var(--ku-muted); }
 .univ-hero-shell .univ-hero-tab.active { color: var(--ku-blue); border-bottom-color: currentColor; }
+.univ-tab-compact { display: none; }
+.univ-tab-count {
+  flex: none;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  justify-content: center;
+  line-height: 1.4;
+}
 .univ-hero-shell .univ-hero-tab.active .univ-tab-count { background: var(--ku-tint); color: var(--ku-blue); }
 .univ-hero-shell .univ-hero-tab:focus-visible { outline-offset: -3px; }
 .university-profile .panel :is(.criteria-head,.intl-admissions-head) h2 { margin: 0 0 5px; }
@@ -139,8 +148,31 @@
   .univ-directory-panel .region-chips .chip { flex: 1 0 auto; justify-content: center; padding-inline: 10px; }
   .school-grid { gap: 8px; }
   .school-grid .school-card { min-height: 78px; padding: 12px 14px; }
-  .univ-hero-shell .univ-hero-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 8px; padding-inline: 10px; align-items: stretch; }
-  .univ-hero-shell .univ-hero-tab { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; justify-content: center; text-align: center; font-size: 13px; line-height: 1.45; gap: 3px; text-wrap: balance; }
+  .univ-hero-shell .univ-hero-tabs {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 4px;
+    padding-inline: 6px;
+    align-items: stretch;
+  }
+  .univ-hero-shell .univ-hero-tabs:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .univ-hero-shell .univ-hero-tab {
+    min-width: 0;
+    min-height: 48px;
+    justify-content: center;
+    flex-wrap: wrap;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.4;
+    gap: 3px 6px;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .univ-tab-full { display: none; }
+  .univ-tab-compact { display: inline; }
+  .univ-tab-count { padding: 2px 7px; font-size: 12px; }
   .univ-hero-actions .favorite-actions { flex: 1 1 100%; }
   .univ-hero-actions .favorite-actions .button { flex: 1; }
   .univ-hero-actions > .button { flex: 1 1 40%; }

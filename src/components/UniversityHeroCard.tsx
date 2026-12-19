@@ -9,11 +9,23 @@ import { Icon } from "@/components/Icon";
 
 const TAB_LABELS: Record<
   SiteLocale,
-  { overview: string; admissions: string; unitSuffix: string; officialSite: string; admissionsOffice: string }
+  {
+    overview: string;
+    admissions: string;
+    compactOverview: string;
+    compactAdmissions: string;
+    countUnit: string;
+    unitSuffix: string;
+    officialSite: string;
+    admissionsOffice: string;
+  }
 > = {
   ko: {
     overview: "대학 개요 · 공시지표",
     admissions: "2026 수시·정시 학과별 입결",
+    compactOverview: "대학 정보",
+    compactAdmissions: "학과별 입결",
+    countUnit: "건",
     unitSuffix: "전형별 입결",
     officialSite: "대학 공식 홈페이지 ↗",
     admissionsOffice: "입학처 홈페이지 ↗",
@@ -21,6 +33,9 @@ const TAB_LABELS: Record<
   en: {
     overview: "Overview & Official Indicators",
     admissions: "2026 Department Cutoffs",
+    compactOverview: "Overview",
+    compactAdmissions: "Cutoffs",
+    countUnit: "",
     unitSuffix: "Major Cutoffs",
     officialSite: "University Website ↗",
     admissionsOffice: "Admissions Office ↗",
@@ -28,6 +43,9 @@ const TAB_LABELS: Record<
   ja: {
     overview: "大学概要・公示指標",
     admissions: "2026 学科別入試結果",
+    compactOverview: "大学情報",
+    compactAdmissions: "学科別結果",
+    countUnit: "件",
     unitSuffix: "選考別入試結果",
     officialSite: "大学公式サイト ↗",
     admissionsOffice: "入試処サイト ↗",
@@ -35,6 +53,9 @@ const TAB_LABELS: Record<
   zh: {
     overview: "大学概况·公示指标",
     admissions: "2026 专业录取分数线",
+    compactOverview: "大学信息",
+    compactAdmissions: "专业录取线",
+    countUnit: "条",
     unitSuffix: "批次录取结果",
     officialSite: "大学官网 ↗",
     admissionsOffice: "招生处官网 ↗",
@@ -213,16 +234,18 @@ export function UniversityHeroCard({
             className={`univ-hero-tab unified-subtab ${activeTab === "overview" ? "active" : ""}`}
             aria-current={activeTab === "overview" ? "page" : undefined}
           >
-            {copy.overview}
+            <span className="univ-tab-full">{copy.overview}</span>
+            <span className="univ-tab-compact">{copy.compactOverview}</span>
           </Link>
           <Link
             href={admissionsHref}
             className={`univ-hero-tab unified-subtab ${activeTab === "admissions" ? "active" : ""}`}
             aria-current={activeTab === "admissions" ? "page" : undefined}
           >
-            <span>{copy.admissions}</span>
+            <span className="univ-tab-full">{copy.admissions}</span>
+            <span className="univ-tab-compact">{copy.compactAdmissions}</span>
             {typeof totalAdmissionsCount === "number" && totalAdmissionsCount > 0 && (
-              <b className="univ-tab-count">{totalAdmissionsCount.toLocaleString("en-US")}</b>
+              <b className="univ-tab-count">{totalAdmissionsCount.toLocaleString("en-US")}{copy.countUnit}</b>
             )}
           </Link>
           {activeTab === "unit" && unitHref && unitTitle && (
@@ -231,7 +254,7 @@ export function UniversityHeroCard({
               className="univ-hero-tab unified-subtab active"
               aria-current="page"
             >
-              {unitTitle} · {copy.unitSuffix}
+              <span><span className="univ-tab-full">{unitTitle} · </span>{copy.unitSuffix}</span>
             </Link>
           )}
         </nav>
