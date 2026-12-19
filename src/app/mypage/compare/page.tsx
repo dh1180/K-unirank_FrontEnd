@@ -9,7 +9,7 @@ export const dynamic="force-dynamic";
 type Reference={year:number|null;cuts:{label:string;unit:string;value50:number|null;value70:number|null}[]};
 export default async function Compare({searchParams}:{searchParams:Promise<{university?:string|string[]}>}){
  const response=await memberRead("/api/v1/member/favorites/universities");
- if(!response?.ok)return <section className="panel"><h1>관심 대학 비교</h1><Link className="button primary" href="/login/?next=%2Fmypage%2Fcompare%2F">로그인하고 비교하기</Link></section>;
+ if(!response?.ok)return <section className="workspace-gate"><h1>관심 대학 비교</h1><Link className="button primary" href="/login/?next=%2Fmypage%2Fcompare%2F">로그인하고 비교하기</Link></section>;
  const favorites=await response.json() as Favorite[];const raw=(await searchParams).university;
  const ids=[...new Set((Array.isArray(raw)?raw:raw?[raw]:[]).map(Number).filter(Number.isSafeInteger))];
  const selected=favorites.filter(f=>ids.includes(f.id));const error=ids.length>0&&(ids.length<2||ids.length>3||ids.length!==selected.length);

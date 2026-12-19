@@ -6,7 +6,7 @@ export const dynamic="force-dynamic";
 export default async function History({searchParams}:{searchParams:Promise<{page?:string}>}){
  const raw=Number((await searchParams).page||0);const page=Number.isInteger(raw)&&raw>=0&&raw<=100000?raw:0;
  const response=await memberRead(`/api/v1/member/history?page=${page}`);
- if(!response?.ok)return <section className="panel"><h1>내 투표 기록</h1><p>{response?.status===401?"로그인 후 내 기록을 확인할 수 있습니다.":"기록을 불러오지 못했습니다."}</p><Link className="button primary" href="/login/?next=%2Fmypage%2Fhistory%2F">로그인</Link></section>;
+ if(!response?.ok)return <section className="workspace-gate"><h1>내 투표 기록</h1><p>{response?.status===401?"로그인 후 내 기록을 확인할 수 있습니다.":"기록을 불러오지 못했습니다."}</p><Link className="button primary" href="/login/?next=%2Fmypage%2Fhistory%2F">로그인</Link></section>;
  const data=await response.json() as {total:number;skipped:number;hasNext:boolean;items:{id:number;created:string;skipped:boolean;board:string;university_a:string;university_b:string;selected:string|null}[]};
  return <div className="member-space" id="history-results">
    <section className="space-box">

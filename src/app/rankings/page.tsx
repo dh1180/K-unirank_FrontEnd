@@ -130,26 +130,6 @@ export default async function RankingsHub() {
           <Icon name="arrow" />
         </Link>
       </div>
-      <div className="voting-entry-banner">
-        <div>
-          <strong>내 선택으로 만드는 대학 선호도</strong>
-          <p>두 대학 중 더 선호하는 대학을 골라보세요.</p>
-        </div>
-        <Link className="button primary" href={localizePath("/vs/", locale)}>
-          대학 투표 참여하기 →
-        </Link>
-      </div>
-      <div className="foundation-hub-banner">
-        <div>
-          <span className="foundation-entry-tag">CORPORATE &amp; MEDICAL</span>
-          <strong>대기업 · 의료 · 공기업 재단 대학교 리스트</strong>
-          <p>삼성·두산·포스코·한진·HD현대·LG 등 주요 재단 대학의 취업률·장학금·등록금을 한눈에 비교해 보세요.</p>
-        </div>
-        <Link className="button" href={localizePath("/universities/foundations/", locale)}>
-          기업 재단 대학 보기 →
-        </Link>
-      </div>
-      <DisplayAd />
       <div className="section-heading">
         <div>
           <p className="eyebrow">OFFICIAL DATA</p>
@@ -192,6 +172,28 @@ export default async function RankingsHub() {
       ) : (
         <Notice>공시 지표 목록을 불러오지 못했어요.</Notice>
       )}
+      <div className="ranking-more">
+        <div className="voting-entry-banner">
+          <div>
+            <strong>내 선택으로 만드는 대학 선호도</strong>
+            <p>두 대학 중 더 선호하는 대학을 골라보세요.</p>
+          </div>
+          <Link className="button primary" href={localizePath("/vs/", locale)}>
+            대학 투표 참여하기 →
+          </Link>
+        </div>
+        <div className="foundation-hub-banner">
+          <div>
+            <span className="foundation-entry-tag">CORPORATE &amp; MEDICAL</span>
+            <strong>대기업 · 의료 · 공기업 재단 대학교 리스트</strong>
+            <p>삼성·두산·포스코·한진·HD현대·LG 등 주요 재단 대학의 취업률·장학금·등록금을 한눈에 비교해 보세요.</p>
+          </div>
+          <Link className="button" href={localizePath("/universities/foundations/", locale)}>
+            기업 재단 대학 보기 →
+          </Link>
+        </div>
+      </div>
+      <DisplayAd />
     </>
   );
 }

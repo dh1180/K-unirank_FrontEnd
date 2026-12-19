@@ -170,7 +170,7 @@ export function AdmissionsTable({
     return "";
   };
   return (
-    <div className="table-scroll">
+    <div className="table-scroll ku-records">
       <table className="admissions-table">
         <caption className="sr-only">
           {t("대학·학과별 모집인원, 경쟁률과 공개 입시결과")}
@@ -297,13 +297,16 @@ export function AdmissionsTable({
                   )}
                 </td>
                 <td className="metrics-cell" data-label={t("공개 입결 지표")}>
-                  {summary.map((metric) => (
-                    <div className="table-metric" key={metric.code}>
-                      <small>{labelFor(metric.code)}</small>
-                      <b>{metric.value.toFixed(2)}</b>
-                      <span>{tUnit(metric.unit)}</span>
+                  {summary.length > 0 && (
+                    <div className="ku-measures">
+                      {summary.map((metric) => (
+                        <div className="table-metric" key={metric.code}>
+                          <small>{labelFor(metric.code)}</small>
+                          <div><b>{metric.value.toFixed(2)}</b> <span>{tUnit(metric.unit)}</span></div>
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  )}
                   {arts && summary.length > 0 && (
                     <small className="muted" style={{display:"block",marginTop:6}}>
                       <a href="https://www.ok.ac.kr/DATA/contents/main/20260814.pdf#page=26" target="_blank" rel="noopener noreferrer">
