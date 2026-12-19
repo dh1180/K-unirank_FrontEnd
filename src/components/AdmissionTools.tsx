@@ -50,11 +50,6 @@ export function AdmissionTools({ filters, total, locale = "ko", path = "/" }: {
               ["csat", t("수능")], ["essay", t("논술")], ["practical", t("실기")]]} />
           <noscript><button className="button">{t("검색")}</button></noscript>
         </form>
-        <Link scroll={false} href={path} className="ku-reset">
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4 10a8 8 0 1 1 .8 6M4 4v6h6"/>
-          </svg>{reset}
-        </Link>
         {locale === "ko" && (
           <details className="ku-compare">
             <summary>
@@ -72,10 +67,15 @@ export function AdmissionTools({ filters, total, locale = "ko", path = "/" }: {
         )}
       </div>
       <div className="ku-results" id="results">
-        <h2 aria-live="polite">{q && <span className="ku-query" title={q}>‘{q}’ </span>}
+        <h2>{q && <span className="ku-query" title={q}>‘{q}’ </span>}
           {results} <strong>{total?.toLocaleString("ko-KR") ?? "—"}{unit}</strong>
         </h2>
         <MetricToggle href={path} params={filters} publicOnly={metrics !== "all"} locale={locale} />
+        <Link scroll={false} href={path} className="ku-reset">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 10a8 8 0 1 1 .8 6M4 4v6h6"/>
+          </svg>{reset}
+        </Link>
       </div>
     </>
   );

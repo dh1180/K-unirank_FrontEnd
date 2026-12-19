@@ -11,7 +11,8 @@
     --ku-hero-height: 252.1px;
     max-width: 1184px;
   }
-  /* Keep the feed width stable while the side rail hydrates. */
+  /* The rail may hydrate after the ad. Reserve its column before the
+     first measurement so an ad never requests the entire hero width. */
   @media (scripting: enabled) {
     .page-frame:has(.main-content > .ku-hero) > .main-content { width: calc(100% - var(--ku-rail-span)); }
     .main-content > .ku-hero { width: calc(100% + var(--ku-rail-span)); }
@@ -24,6 +25,9 @@
   .page-frame:has(.ku-hero) > .main-content { max-width: 1184px; }
   body:has(.ku-hero) :is(.site-header, .footer) .shell { max-width: 1556px; }
 }
+@media (max-width: 355px) {
+  .page-frame:has(.ku-hero) { padding-inline: 10px; }
+}
 .ku-hero {
   display: flex;
   align-items: center;
@@ -32,7 +36,8 @@
   background:
     url("/brand/campus-scene.svg") no-repeat right bottom / min(59%, 655px) auto,
     linear-gradient(105deg, #eef5ff 16%, #e6f0ff 51%, #dbeaff);
-  border-radius: 16px;
+  border-radius: 21px;
+  box-shadow: inset 0 0 0 1px #2455d60c;
 }
 @media (min-width: 1025px) {
   .ku-hero:not(.ku-international) { background-size: auto 100%, cover; }
@@ -46,12 +51,12 @@
 @media (max-width: 835px) {
   .ku-hero { min-height: 242.3px; }
 }
-.ku-intro { max-width: 500px; width: 49%; }
-.ku-edition { display: flex; align-items: center; gap: 10px; margin: 0; color: #465e7d; font-size: 14px; line-height: 18px; font-weight: 490; letter-spacing: -.02em; }
-.ku-edition strong { color: var(--brand-dark); font-weight: 670; }
+.ku-intro { max-width: 475px; width: 48%; }
+.ku-edition { display: flex; align-items: center; gap: 10px; margin: 0; color: #465e7d; font-size: 13px; line-height: 17.5px; font-weight: 550; letter-spacing: -.02em; }
+.ku-edition strong { color: var(--brand-dark); font-weight: 760; }
 .ku-edition strong + span { border-left: 1px solid #b1c7e3; padding-left: 10px; line-height: 1.05; }
 .ku-edition span + span::before { content: ""; display: inline-block; width: 3px; height: 3px; background: #6c88a9; margin: 0 10px 3px 0; border-radius: 100%; }
-.ku-intro h1 { color: var(--ink); margin: 13px 0 27px; font-size: clamp(30px, 3.25vw, 42px); font-weight: 770; line-height: 1.3; letter-spacing: -.048em; }
+.ku-intro h1 { color: #112649; margin: 13px 0 27px; font-size: clamp(30px, 3.25vw, 42px); font-weight: 830; line-height: 1.3; letter-spacing: -.052em; }
 .ku-intro h1 em { color: var(--brand); font-style: normal; }
 .ku-international .ku-intro h1 { font-size: clamp(24px, 2.5vw, 34px); line-height: 1.18; letter-spacing: -.035em; text-wrap: balance; }
 .ku-international h1 em { display: block; }
@@ -61,10 +66,10 @@
   gap: 12px;
   padding: 5px 5px 5px 16px;
   background: white;
-  border-radius: 13px;
-  border: 1px solid #b0c9f0;
+  border-radius: 14px;
+  border: 1px solid #acc4f1;
   color: var(--brand);
-  box-shadow: 0 3px 10px #1e48800a;
+  box-shadow: 0 4px 12px #2347880a, 0 2px 4px #23478808;
 }
 .ku-search:focus-within { box-shadow: 0 0 0 3px #2455d622; border-color: var(--brand); }
 .ku-search > svg { flex: none; }
@@ -83,13 +88,14 @@
   outline: none;
   height: 40px;
 }
-.ku-search input::placeholder { color: var(--muted); opacity: 1; }
-.ku-search button { flex: none; padding: 0 22px; min-height: 42px; border: 0; border-radius: 10px; background: var(--brand); font-weight: 640; color: white; font-size: 16px; }
+.ku-search input::placeholder { color: #6b7e98; opacity: 1; }
+.ku-search button { flex: none; padding: 0 22px; min-height: 40px; border: 0; border-radius: 10px; background: var(--brand); font-weight: 700; color: white; font-size: 16px; }
 .ku-search button:hover { background: var(--brand-dark); }
 .ku-guide-text { font-size: 14px; color: var(--muted); line-height: 1.6; margin: 0 0 12px; }
 .intl-landing .intl-section { margin-top: 38px; }
 
-/* Reserve the slot before hydration so later results don't jump on fill. */
+/* Changing a filter resets only the page. The score form can be expanded in place. */
+/* Reserve the slot before hydration so the filter controls don't jump on fill. */
 .ku-search-banner {
   --ku-banner-height: 50px;
   max-width: 320px;
@@ -110,14 +116,14 @@
 @media (scripting: enabled) {
   html[data-site-production="true"][data-site-cn="false"]:not([data-ad-loader-failed]) .ku-banner-space {
     height: var(--ku-banner-height);
-    margin-block: 22px;
+    margin-block: 22px 26px;
   }
 }
 /* An already filled iframe may keep its old pixel width on resize.
    Keep it scrollable inside its own slot without cropping or reloading it. */
 .ku-search-banner .display-ad {
   min-height: 0;
-  margin: 22px 0;
+  margin: 22px 0 26px;
   /* The inline ad wrapper otherwise adds baseline space below the iframe
      and triggers both scrollbars even when the creative fits exactly. */
   line-height: 0;
@@ -134,33 +140,31 @@ html[data-ad-loader-failed] :is(.display-ad, .side-rail-ad-box):has(> ins.adsbyg
   margin-block: 0;
   overflow: hidden;
 }
-/* Both landing pages share the same filter and results layout. */
-.ku-hero + .explorer { margin-top: 26px; }
+.ku-search-banner + .explorer { margin-top: 22px; }
 .ku-filters, .ku-selects, .ku-phases, .ku-compare summary, .ku-results, .ku-reset {
   display: flex;
   align-items: center;
 }
-.ku-filters { position: relative; flex-wrap: wrap; column-gap: 14px; }
-.ku-phases { gap: 2px; border-radius: 11px; padding: 3px; background: var(--fill); }
-.ku-phases a, .ku-compare summary, .ku-select select { font-size: 15px; font-weight: 580; line-height: 1.35; }
-.ku-phases a { min-width: 68px; padding: 9px 16px; color: var(--muted); text-align: center; border-radius: 9px; }
+.ku-filters { position: relative; flex-wrap: wrap; column-gap: 18px; }
+.ku-phases { gap: 3px; border-radius: 12px; padding: 3px; background: #e9eef6; }
+.ku-phases a, .ku-compare summary, .ku-select select { font-size: 14px; font-weight: 650; line-height: 1.35; }
+.ku-phases a { min-width: 72px; padding: 10px 16px; color: #455674; text-align: center; border-radius: 9px; }
 .ku-phases a:hover { color: var(--brand); }
-.ku-phases a[aria-current] { background: var(--ink); color: white; font-weight: 650; }
-.ku-selects { gap: 8px; }
+.ku-phases a[aria-current] { background: white; color: var(--brand); box-shadow: 0 1px 4px #1027511a; font-weight: 760; }
+.ku-selects { gap: 9px; }
+.ku-selects noscript { grid-column: 1/-1; }
 .ku-select { display: block; position: relative; min-width: 0; }
-.ku-select select { appearance: none; width: 100%; height: 44px; padding: 0 37px 0 14px; background: white; color: #344257; border: 1px solid #dce2eb; border-radius: 10px; cursor: pointer; }
-.ku-select select:hover { border-color: #8ea4c5; }
-.ku-select select:has(option:checked:not([value=""])) { color: var(--brand-dark); background: var(--soft); border-color: #cee0ff; }
-.ku-select svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted); }
-.ku-reset { gap: 5px; min-height: 42px; font-size: 14px; font-weight: 520; color: var(--muted); }
-.ku-reset:hover { color: var(--brand); }
+.ku-select select { appearance: none; width: 100%; height: 44px; padding: 0 38px 0 15px; background: white; color: #324361; border: 1px solid #d6e0ef; border-radius: 11px; cursor: pointer; }
+.ku-select select:hover { border-color: #97b1de; }
+.ku-select select:has(option:checked:not([value=""])) { color: var(--brand); border-color: #afc6f4; }
+.ku-select svg { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted); }
 .ku-compare { flex: 0 0 100%; }
-.ku-compare summary { cursor: pointer; position: absolute; top: 0; right: 0; min-height: 44px; gap: 7px; padding: 0 12px; background: var(--soft); color: var(--brand-dark); border-radius: 10px; list-style: none; }
+.ku-compare summary { cursor: pointer; position: absolute; top: 0; right: 0; min-height: 44px; gap: 8px; padding: 0 15px; border: 1px solid #cdddfb; background: var(--soft); color: #1e4cbe; border-radius: 11px; list-style: none; }
 .ku-compare summary::-webkit-details-marker { display: none; }
 .ku-compare summary:hover, .ku-compare[open] summary { background: #e1ebff; }
 .ku-compare[open] summary svg:last-child { transform: rotate(180deg); }
-.ku-grade { display: grid; grid-template-columns: minmax(190px, 1fr) minmax(480px, 2fr); gap: 5px 22px; padding: 20px 24px; margin-top: 16px; background: var(--fill); border-radius: 12px; }
-.ku-grade h3 { font-size: 18px; margin: 6px 0 0; align-self: end; }
+.ku-grade { display: grid; grid-template-columns: minmax(190px, 1fr) minmax(480px, 2fr); gap: 5px 22px; padding: 20px 24px; margin-top: 16px; background: white; border: 1px solid var(--line); border-radius: 14px; }
+.ku-grade h3 { font-size: 19px; margin: 6px 0 0; align-self: end; }
 .ku-grade p { color: var(--muted); margin: 0; line-height: 1.6; font-size: 14px; }
 .ku-grade form { grid-column: 2; grid-row: 1/3; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 10px; }
 .match-fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
@@ -169,137 +173,94 @@ html[data-ad-loader-failed] :is(.display-ad, .side-rail-ad-box):has(> ins.adsbyg
 .match-presets { grid-column: 1/-1; display: flex; gap: 7px; }
 .match-presets a { min-width: 0; border-radius: 8px; padding: 7px 11px; background: var(--bg); color: var(--muted); font-weight: 600; font-size: 13px; }
 .match-presets a:hover { color: var(--brand); background: var(--soft); }
-.ku-results { padding: 14px 0 8px; gap: 8px 16px; justify-content: space-between; flex-wrap: wrap; }
-.ku-results h2 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 7px; font-size: 18px; line-height: 1.45; letter-spacing: -.03em; font-weight: 690; }
-.ku-results strong { color: var(--brand); font-size: inherit; font-weight: 710; font-variant-numeric: tabular-nums; }
-.ku-query { display: inline-block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; max-width: min(36vw, 32ch); }
-.ku-results .metric-toggle { gap: 7px; }
-.ku-results .metric-toggle input { width: 17px; height: 17px; }
-.discover-universities { margin-top: 48px; }
+.ku-results { padding: 20px 1px 13px; gap: 18px; flex-wrap: wrap; }
+.ku-results h2 { margin: 0 auto 0 0; display: flex; align-items: baseline; gap: 7px; font-size: 19px; line-height: 1.4; letter-spacing: -.035em; }
+.ku-results strong { color: var(--brand); font-size: inherit; font-weight: 760; font-variant-numeric: tabular-nums; }
+.ku-query { display: inline-block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; max-width: 30ch; }
+.ku-reset { gap: 5px; font-size: 14px; font-weight: 560; color: var(--muted); }
+.ku-reset:hover { color: var(--brand); }
+.discover-universities { margin-top: 44px; }
 .discover-universities .section-heading h2 { font-size: 23px; }
-.discover-universities .section-heading p { color: var(--muted); }
-.home-school { padding: 18px 8px; gap: 8px; border: 0; border-radius: var(--radius); background: var(--fill); box-shadow: none; }
-.home-school:hover { transform: none; background: var(--soft); box-shadow: none; }
-.home-school strong { font-size: 15px; font-weight: 640; overflow-wrap: anywhere; }
-.home-school small { font-size: 13px; color: var(--muted); }
+.home-school { padding: 20px 8px; gap: 8px; border-color: var(--line); }
+.home-school:hover { transform: none; border-color: #abc2ef; box-shadow: var(--card-shadow-hover); }
+.home-school strong { font-size: 15px; overflow-wrap: anywhere; }
+.home-school small { font-size: 13px; }
 
-/* One set of links, labels, and numeric values at every width. */
-.table-scroll.ku-records { border: 0; border-radius: 0; box-shadow: none; }
-.ku-records .admissions-table { font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
-.ku-records .table-university, .ku-records .major-link { color: var(--ink); line-height: 1.45; font-size: 15px; font-weight: 660; }
-.ku-records .table-university strong { font-weight: 630; }
-.ku-records .table-university .logo-small { width: 34px; height: 34px; flex: 0 0 34px; padding: 1px; border: 0; border-radius: 50%; }
+/* Results have aligned numeric columns on desktop and labelled cells on mobile. */
+.ku-records .admissions-table { font-size: 14px; color: var(--ink); }
+.ku-records .table-university, .ku-records .major-link { color: var(--ink); line-height: 1.45; font-size: 15px; font-weight: 710; }
+.ku-records .table-university strong { font-weight: 680; }
+.ku-records .table-university .logo-small { width: 37px; height: 37px; flex: 0 0 37px; padding: 3px; border: 0; border-radius: 50%; }
 .ku-records a:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
-.ku-records td > small { color: var(--muted); font-size: 12px; line-height: 1.45; font-weight: 460; }
-.ku-records .phase-cell .badge { padding: 4px 8px; font-weight: 620; font-size: 12px; border-radius: 6px; line-height: 1.4; white-space: normal; }
-.ku-records .phase-cell .badge.purple { color: #1856be; background: var(--soft); }
-.ku-records .phase-cell .badge.neutral { color: #067060; background: #e6f7f2; }
-.ku-records .phase-cell .badge.susi2 { color: #4b50ac; background: #eeefff; }
-.ku-records .stat-value { font-weight: 600; color: var(--ink); font-size: 15px; gap: 3px; }
+.ku-records td > small { color: var(--muted); font-size: 12px; line-height: 1.45; font-weight: 500; }
+.ku-records .phase-cell .badge { padding: 5px 9px; font-weight: 680; font-size: 12px; border-radius: 7px; line-height: 1.3; white-space: normal; }
+.ku-records .phase-cell .badge.purple { color: #214fb9; background: #eaf1ff; }
+.ku-records .phase-cell .badge.neutral { color: #087361; background: #e4f7ef; }
+.ku-records .phase-cell .badge.susi2 { color: #683cb9; background: #f2ebfe; }
+.ku-records .stat-value { font-weight: 670; color: #293e5f; font-size: 16px; gap: 4px; }
 .ku-records .stat-value small { font-size: 12px; }
 .ku-records .ku-measures { display: grid; gap: 5px; width: 100%; }
 .ku-measures .table-metric { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; line-height: 1.4; margin: 0; }
-.ku-measures .table-metric small { font-size: 13px; line-height: 1.4; margin: 0; color: #536177; overflow-wrap: anywhere; font-weight: 480; }
+.ku-measures .table-metric small { font-size: 13px; line-height: 1.4; margin: 0; color: #435676; overflow-wrap: anywhere; }
 .ku-measures .table-metric > div { white-space: nowrap; }
-.ku-measures .table-metric b { font-size: 17px; font-weight: 690; color: var(--brand); letter-spacing: -.025em; }
+.ku-measures .table-metric b { font-size: 17px; font-weight: 760; color: var(--brand); }
 .ku-measures .table-metric span { font-size: 12px; margin: 0; color: var(--muted); }
-.ku-records .all-metrics summary, .ku-records .mobile-admission-details summary { color: var(--muted); font-size: 13px; cursor: pointer; font-weight: 540; }
-.ku-records .all-metrics summary:hover, .ku-records .mobile-admission-details summary:hover { color: var(--brand); }
-.ku-records .all-metrics :is(dt,dd) { font-size: 13px; line-height: 1.6; }
+.ku-records .all-metrics summary, .ku-records .mobile-admission-details summary { color: #3259a8; font-size: 12px; font-weight: 610; }
+.ku-records .all-metrics :is(dt,dd) { font-size: 12px; line-height: 1.6; }
 @media (min-width: 1025px) {
+  .table-scroll.ku-records { border-radius: var(--ku-radius); border-color: var(--line); box-shadow: var(--card-shadow); }
   .ku-records .admissions-table { min-width: 0; }
-  .ku-records .col-university { width: 20%; }
+  .ku-records .col-university { width: 19%; }
   .ku-records .col-phase { width: 10%; }
-  .ku-records .col-major { width: 22%; }
+  .ku-records .col-major { width: 23%; }
   .ku-records .col-count { width: 9%; }
   .ku-records .col-competition { width: 11%; }
   .ku-records .col-metrics { width: 28%; }
-  .ku-records .admissions-table thead { background: none; }
-  .ku-records .admissions-table thead th { font-size: 13px; font-weight: 570; color: #526076; background: var(--fill); padding: 12px 10px; white-space: normal; border: none; }
-  .ku-records .admissions-table thead th:first-child { border-radius: 9px 0 0 9px; }
-  .ku-records .admissions-table thead th:last-child { border-radius: 0 9px 9px 0; }
-  .ku-records .admissions-table td { padding: 16px 10px; vertical-align: middle; border-color: var(--line); }
-  .ku-records .admissions-table tr > :first-child { padding-left: 14px; }
-  .ku-records .admissions-table tr > :last-child { padding-right: 14px; }
+  .ku-records .admissions-table thead th { font-size: 13px; font-weight: 680; color: #435574; background: #eef3f9; padding: 14px 12px; white-space: normal; }
+  .ku-records .admissions-table td { padding: 17px 12px; vertical-align: middle; border-color: #e6ecf4; }
+  .ku-records .admissions-table tr > :first-child { padding-left: 20px; }
+  .ku-records .admissions-table tr > :last-child { padding-right: 22px; }
   .ku-records .admissions-table tr > :is(:nth-child(4),:nth-child(5)) { text-align: center; }
-  .ku-records .admissions-table .major-cell small { font-size: 13px; margin-top: 2px; }
-  .ku-records .admissions-table .major-link { margin-bottom: 0; }
-  .ku-records .admissions-table tbody tr:hover { background: #f8fbff; }
+  .ku-records .admissions-table .major-cell small { display: inline; font-size: 13px; }
+  .ku-records .admissions-table tbody tr:hover { background: #f7faff; }
   .ku-records .phase-cell small { margin-top: 5px; }
   .ku-records .metrics-cell .muted { color: var(--muted); font-size: 13px; }
-  .ku-records .admissions-table tbody tr:last-child td { border-bottom: 1px solid var(--line); }
 }
-/* University and program are the two navigable labels. Keep the same
-   reading order on phones and place the cutoffs next to their units. */
 @media (max-width: 1024px) {
-  .ku-records .admissions-table tbody { gap: 0; grid-template-columns: minmax(0,1fr); border-top: 1px solid var(--line); }
-  .ku-records .admissions-table tbody tr {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 6px 12px;
-    align-items: center;
-    padding: 18px 0;
-    border: none;
-    border-bottom: 1px solid var(--line);
-    border-radius: 0;
-    box-shadow: none;
-    overflow: visible;
-  }
-  .ku-records .admissions-table .university-cell { grid-area: 1 / 1 / 2 / -1; padding: 0 88px 0 0; border-bottom: 0 !important; }
-  .ku-records .admissions-table .phase-cell { grid-area: 1 / 2; justify-self: end; max-width: 86px; text-align: right; }
+  .ku-records .admissions-table tbody { gap: 12px; grid-template-columns: minmax(0,1fr); }
+  .ku-records .admissions-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 12px; align-items: center; padding: 16px; border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--card-shadow); }
+  .ku-records .admissions-table .university-cell { grid-area: 1 / 1 / 2 / -1; padding: 0 82px 0 0; border-bottom: 0 !important; }
+  .ku-records .admissions-table .phase-cell { grid-area: 1 / 2; justify-self: end; max-width: 82px; text-align: right; }
   .ku-records .admissions-table .phase-cell > small { display: none; }
   .ku-records:lang(ko) .admissions-table .university-cell { padding-right: 68px; }
   .ku-records:lang(ko) .admissions-table .phase-cell { max-width: 62px; }
   .ku-records:lang(ko) .phase-cell .badge { max-width: 100%; padding-inline: 6px; }
-  .ku-records .admissions-table .table-university { min-width: 0; gap: 8px; width: fit-content; max-width: 100%; font-size: 15px; }
-  .ku-records .table-university .logo-small { width: 29px; height: 29px; flex-basis: 29px; }
-  .ku-records .admissions-table .major-cell { grid-row: 2; display: flex; gap: 2px 9px; flex-wrap: wrap; align-items: baseline; }
-  .ku-records .admissions-table .major-link { font-size: 18px; font-weight: 710; margin: 0; line-height: 1.45; }
-  .ku-records .admissions-table .major-cell small { margin: 0; font-size: 14px; }
-  .ku-records .admissions-table :is(.count-cell, .competition-cell) { grid-row: 3; display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: baseline; justify-content: flex-start; align-self: start; }
-  .ku-records :is(.count-cell,.competition-cell)::before { color: var(--muted); font-size: 13px; margin: 0; }
+  .ku-records .admissions-table .table-university { min-width: 0; gap: 7px; font-size: 14px; }
+  .ku-records .table-university .logo-small { width: 28px; height: 28px; flex-basis: 28px; padding: 1px; }
+  .ku-records .admissions-table .major-cell { grid-row: 2; display: flex; gap: 4px 8px; flex-wrap: wrap; align-items: baseline; }
+  .ku-records .admissions-table .major-link { font-size: 16px; font-weight: 750; margin: 0; }
+  .ku-records .admissions-table .major-cell small { margin: 0; font-size: 13px; }
+  .ku-records .admissions-table :is(.count-cell, .competition-cell) { grid-row: 3; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; justify-content: flex-start; align-self: start; }
+  .ku-records :is(.count-cell,.competition-cell)::before { color: var(--muted); font-size: 12px; margin: 0; }
   .ku-records .stat-value { font-size: 14px; gap: 3px; }
   .ku-records .admissions-table :is(.count-cell, .competition-cell) > small { flex-basis: 100%; margin: 0; }
-  .ku-records .admissions-table .metrics-cell { position: relative; display: block; grid-row: 4; min-height: 48px; padding: 0; background: none; border-radius: 0; margin-top: 5px; }
-  .ku-records .ku-measures { grid-template-columns: repeat(auto-fit, minmax(min(102px, 100%), 1fr)); gap: 12px; align-items: stretch; padding-right: 52px; }
-  .ku-records .ku-measures .table-metric { flex-direction: column; min-width: 0; margin: 0; padding: 0; border: 0; gap: 3px; }
+  .ku-records .admissions-table .metrics-cell { display: block; grid-row: 4; padding: 10px 12px; background: #f1f6fe; border-radius: 10px; margin-top: 2px; }
+  .ku-records .ku-measures { grid-template-columns: repeat(auto-fit, minmax(min(112px, 100%), 1fr)); gap: 10px; align-items: stretch; }
+  .ku-records .ku-measures .table-metric { flex-direction: column; min-width: 0; margin: 0; padding: 0; border: 0; gap: 4px; }
   .ku-records .ku-measures .table-metric > div { white-space: normal; }
-  .ku-records .ku-measures .table-metric small { font-size: 12.5px; text-wrap: balance; }
-  .ku-records .ku-measures .table-metric b { font-size: 19px; }
-  .ku-records .metrics-cell > :is(small, .muted) { display: block; font-size: 13px; padding-right: 54px; }
+  .ku-records .ku-measures .table-metric small { font-size: 12px; text-wrap: balance; }
   .ku-records .mobile-admission-details { display: block; }
-  .ku-records .mobile-admission-details summary { display: flex; justify-content: center; align-items: center; min-width: 44px; min-height: 46px; position: absolute; inset: 0 0 auto auto; list-style: none; gap: 2px; }
-  .ku-records .mobile-admission-details summary::-webkit-details-marker { display: none; }
-  .ku-records .mobile-admission-details summary span {
-    position: absolute; overflow: hidden; white-space: nowrap; clip-path: inset(50%); width: 1px; height: 1px;
-  }
-  .ku-records .mobile-admission-details summary svg { background: var(--fill); width: 34px; height: 34px; padding: 8px; border-radius: 50%; color: #43516a; }
-  .ku-records .mobile-admission-details[open] summary svg { transform: rotate(180deg); color: var(--brand); background: var(--soft); }
-  .ku-records .mobile-admission-details > div { padding: 15px; margin-top: 12px; background: var(--fill); border-radius: 10px; }
-  .ku-records .mobile-admission-details dl { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-  .ku-records .mobile-admission-details :is(p,dt) { font-size: 13px; line-height: 1.5; }
-  .ku-records .mobile-admission-details p { margin: 0 0 12px; color: #44536a; }
-  .ku-records .mobile-admission-details dd { font-size: 15px; font-weight: 640; color: var(--ink); margin: 3px 0 0; }
+  .ku-records .mobile-admission-details dl { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ku-records .mobile-admission-details summary { display: flex; justify-content: center; align-items: center; padding-top: 8px; border-top: 1px solid #dae5f5; margin: 8px 0 0; }
+  .ku-records .mobile-admission-details summary::after { content: "+"; }
+  .ku-records .mobile-admission-details[open] summary::after { content: "−"; }
+  .ku-records .mobile-admission-details > div { padding: 8px 0 0; margin-top: 0; background: transparent; }
+  .ku-records .mobile-admission-details :is(p,dt) { font-size: 12px; line-height: 1.5; }
+  .ku-records .mobile-admission-details dd { font-size: 14px; font-weight: 680; color: var(--ink); margin: 4px 0 0; }
   .ku-records .metrics-cell .all-metrics { display: none; }
 }
-
-/* No padding or borders on the empty slot. Space is owned by the ad
-   itself so an unfilled or blocked request leaves a continuous list. */
-.ku-records .admissions-table tbody tr.ku-ad-row {
-  background: transparent;
-  grid-column: 1/-1;
-  border: 0;
-  padding: 0;
-}
-.ku-records .admissions-table .ku-ad-row > td:first-child {
-  grid-column: 1/-1;
-  padding: 0;
-  border: 0;
-}
-
-@media (761px <= width <= 1024px) {
-  .ku-records .admissions-table tbody { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 28px; }
-  .ku-records .admissions-table tbody tr { align-content: start; }
+@media (min-width: 761px) and (max-width: 1024px) {
+  .ku-records .admissions-table tbody { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
   .ku-international .ku-intro { width: 58%; }
   .ku-grade { grid-template-columns: minmax(142px, 1fr) minmax(0, 2.5fr); gap: 6px 14px; padding: 18px; }
   .ku-grade .button { padding-inline: 12px; }
@@ -307,82 +268,70 @@ html[data-ad-loader-failed] :is(.display-ad, .side-rail-ad-box):has(> ins.adsbyg
   .ku-search { gap: 9px; }
   .ku-search button { padding-inline: 18px; }
   .ku-hero { background-size: 55% auto, cover; }
-  .ku-filters { column-gap: 9px; }
-  .ku-phases a { padding-inline: 11px; min-width: 55px; }
-  .ku-select select { padding-left: 11px; padding-right: 31px; font-size: 14px; }
-  .ku-compare summary { font-size: 14px; }
+  .ku-international .ku-selects { flex: 1; }
 }
 
-/* Mobile search masthead. The artwork sits behind the title only. */
+/* Narrow screens: keep the whole search, phase and score actions one tap away. */
 @media (max-width: 760px) {
-  .main-content:has(.ku-hero) { padding-top: 0; }
-  .ku-hero {
-    min-height: 0;
-    margin-inline: calc(-1 * var(--gutter));
-    padding: 26px var(--gutter) 18px;
-    background:
-      linear-gradient(0deg, #fff 3%, #ffffff00 56%),
-      linear-gradient(90deg, #f0f6ff 23%, #f0f6ffe8 42%, #f0f6ff00 78%),
-      url('/brand/campus-scene.svg') right -18px top / auto 132px no-repeat,
-      #e4efff;
-    border-radius: 0;
-  }
+  .ku-hero { min-height: 0; padding: 21px 18px 17px; border-radius: 16px; background:
+    linear-gradient(to bottom, transparent 106px, #e7f1ff 156px),
+    linear-gradient(90deg, #edf4ff 37%, #edf4ffdc 50%, transparent 76%),
+    url('/brand/campus-scene.svg') right -22px top 2px / auto 152px no-repeat,
+    #e1edff; }
   .ku-intro { width: 100%; max-width: none; }
-  .ku-intro h1 { font-size: clamp(23px,6.4vw,30px); line-height: 1.28; margin: 7px 0 23px; }
-  .ku-edition { font-size: 12.5px; gap: 8px; line-height: 17px; flex-wrap: wrap; max-width: 75%; }
+  .ku-intro h1 { font-size: clamp(20px,5.7vw,28px); line-height: 1.28; margin: 8px 0 54px; }
+  .ku-edition { font-size: 11px; gap: 7px; line-height: 15px; flex-wrap: wrap; max-width: 75%; }
   .ku-edition > span + span { display: none; }
-  .ku-edition strong + span { padding-left: 8px; }
-  .ku-search { padding: 4px 4px 4px 14px; gap: 9px; border-radius: 13px; border-color: #a8bff0; }
-  .ku-search > svg { width: 20px; height: 20px; }
-  .ku-search input[type=search] { height: 40px; font-size: 16px; }
-  .ku-search input::placeholder { font-size: 15px; letter-spacing: -.03em; }
-  .ku-search button { padding-inline: 18px; min-height: 40px; border-radius: 9px; font-size: 15px; }
-  .ku-international .ku-intro h1 { font-size: clamp(19px,5vw,25px); max-width: 74%; margin: 8px 0 16px; }
-  .ku-hero + .explorer { margin-top: 0; }
-  .ku-filters { column-gap: 8px; }
-  .ku-phases { gap: 1px; }
-  .ku-phases a { padding: 9px 12px; min-width: 55px; font-size: 14px; }
-  .ku-compare summary { font-size: 14px; min-height: 44px; gap: 5px; padding: 0 1px 0 8px; color: var(--brand); background: transparent; }
-  .ku-compare summary:hover, .ku-compare[open] summary { background: none; }
-  .ku-selects { width: calc(100% - 72px); margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ku-select select { padding: 0 29px 0 12px; font-size: 14px; height: 42px; }
-  .ku-select svg { right: 9px; }
-  .ku-reset { margin: 10px 0 0 auto; font-size: 13px; justify-content: flex-end; min-width: 60px; gap: 4px; }
+  .ku-edition strong + span { padding-left: 7px; }
+  .ku-search { padding: 4px 4px 4px 12px; gap: 7px; border-radius: 12px; }
+  .ku-search > svg { width: 19px; height: 19px; }
+  .ku-search input[type=search] { height: 34px; font-size: 16px; }
+  .ku-search input::placeholder { font-size: 13px; letter-spacing: -.035em; }
+  .ku-search button { padding-inline: 15px; min-height: 34px; border-radius: 9px; font-size: 14px; }
+  .ku-international .ku-intro h1 { font-size: clamp(18px,4.5vw,25px); max-width: 73%; margin: 8px 0 14px; }
+  .ku-search-banner + .explorer { margin-top: 16px; }
+  .ku-phases { gap: 2px; }
+  .ku-phases a { padding: 10px 11px; min-width: 51px; }
+  .ku-compare summary { font-size: 13px; min-height: 44px; gap: 5px; padding-inline: 10px; }
+  .ku-selects { width: 100%; margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ku-select select { padding-left: 12px; font-size: 14px; height: 42px; }
   .ku-grade { display: block; padding: 16px; margin-top: 12px; }
   .ku-grade h3 { font-size: 17px; margin: 0 0 4px; }
-  .ku-grade p { color: #4b5a72; font-size: 13px; margin-bottom: 12px; }
+  .ku-grade p { font-size: 13px; margin-bottom: 12px; }
   .ku-grade form { grid-template-columns: minmax(0, 1fr); }
-  .match-fields { gap: 7px; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); }
+  .match-fields { gap: 7px; grid-template-columns: .9fr 1.1fr; }
   .match-fields :is(input,select) { padding: 0 6px; }
   .match-presets { gap: 4px; }
-  .match-presets a { flex: 1; padding: 10px 0; text-align: center; font-size: 12px; }
-  .ku-results { padding: 12px 0 6px; gap: 0 6px; }
-  .ku-results h2 { font-size: 16px; gap: 5px; }
-  .ku-results .metric-toggle { font-size: 13px; margin-left: auto; }
-  .ku-query { max-width: 43vw; }
+  .match-presets a { flex: 1; padding: 9px 0; text-align: center; font-size: 11px; }
+  .ku-results { padding-block: 16px 10px; gap: 6px; }
+  .ku-results h2 { width: 100%; font-size: 17px; }
+  .ku-results .metric-toggle, .ku-results .ku-reset { font-size: 13px; min-height: 34px; }
+  .ku-results .ku-reset { margin-left: auto; }
+  .ku-query { max-width: 43%; }
   .intl-landing .ku-phases { width: 100%; }
   .intl-landing .ku-phases a { flex: 1 1 auto; min-width: 0; padding: 10px 6px; font-size: 13px; }
-  .intl-landing .ku-selects { flex: 1; width: auto; min-width: 0; }
-  .discover-universities .section-heading h2 { font-size: 20px; }
+  .intl-landing .ku-results .metric-toggle { flex: 1; }
+  .discover-universities .section-heading h2 { font-size: 19px; }
   .discover-universities .section-heading p { font-size: 13px; }
-  .discover-universities .text-link { font-size: 13px; flex-shrink: 0; }
+  .discover-universities .text-link { font-size: 12px; flex-shrink: 0; }
   .home-school-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
   .home-school { padding: 16px 8px; gap: 6px; }
-  .home-school strong { font-size: 14px; }
+  .home-school strong { font-size: 13px; }
   .home-school small { font-size: 12px; }
-  .ku-search-banner .display-ad { margin-block: 18px; }
+}
+@media (max-width: 525px) {
+  .ku-intro h1 { margin-bottom: 58px; }
 }
 @media (max-width: 430px) {
-  .ku-hero { background-position: center, center, right -45px top, center; }
+  .ku-search input::placeholder { font-size: 13px; }
+  .ku-hero { background-position: center, center, right -58px top 1px, center; }
 }
 @media (max-width: 370px) {
-  .ku-hero { background-position: center, center, right -47px top, center; background-size: cover, cover, auto 120px, cover; }
-  .ku-edition { font-size: 12px; }
-  .ku-search input::placeholder { font-size: 14px; }
-  .ku-search button { padding-inline: 14px; }
-  .ku-phases a { min-width: 44px; padding-inline: 6px; }
-  .ku-compare summary { font-size: 13px; gap: 4px; }
-  .ku-select select { padding-inline: 9px 23px; font-size: 13px; }
-  .ku-select svg { right: 6px; width: 14px; }
-  .ku-results h2 { font-size: 15px; }
+  .ku-international { padding-inline: 12px; }
+  .ku-search input::placeholder { font-size: 12px; }
+  .ku-international .ku-search button { padding-inline: 10px; }
+  .ku-search > svg, .ku-compare summary svg:first-child { display: none; }
+  .ku-phases a { min-width: 44px; padding-inline: 6px; font-size: 13px; }
+  .ku-compare summary { padding-inline: 7px; }
+  .ku-records .admissions-table tbody tr { padding: 12px; gap: 8px; }
 }
