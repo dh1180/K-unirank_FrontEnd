@@ -195,3 +195,18 @@ html { scroll-padding-top: 82px; }
 @media (prefers-reduced-motion: reduce) {
   .vote-panel .vs-choice, .campus-dock a, .button, .home-school { transition: none; }
 }
+
+/* Let long Korean names use the full available line before wrapping.
+   Balance unavoidable breaks without truncating school or campus names. */
+@media (max-width: 760px) {
+  :is(.rank-school strong, .ranking-row-title a, .podium-card h2,
+      .vote-panel .vs-choice strong, .vote-reference-head strong,
+      .school-grid .school-card h2, .univ-hero-copy h1, .home-school strong,
+      .table-university strong, .compare-university-name, .compare-university-list li > a,
+      .space-record > a strong) {
+    min-width: 0;
+    word-break: normal;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+}
