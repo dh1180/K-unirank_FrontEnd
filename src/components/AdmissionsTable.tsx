@@ -56,6 +56,8 @@ for (const [subject, entry] of Object.entries(subjectLabelsLocalized)) {
 const officialLabels: Record<string,string[]> = {
  "STUDENT_GRADE_MEAN": ["학생부 평균등급", "Mean school grade", "学生簿平均等級", "学生档案平均等级"],
  "CSAT_CONVERTED_SCORE_80_CUT": ["수능 환산점수 80% 컷", "CSAT converted score · 80% cutoff", "修能換算点 80%カット", "韩国高考换算分 80%线"],
+ "OFFICE_CSAT_POINTS_AVG": ["입학처 수능 평균점수", "Mean CSAT points · Admissions office", "入試課発表の修能平均点", "招生办公布的高考平均分"],
+ "OFFICE_CSAT_POINTS_LOW": ["입학처 수능 커트라인", "CSAT cutoff · Admissions office", "入試課発表の修能最低点", "招生办公布的高考分数线"],
  "GUIDE_FIRST": ["최초등급", "Initial grade", "初回等級", "初次等级"],
  "GUIDE_LOW": ["최저등급", "Lowest grade", "最低等級", "最低等级"],
  "GUIDE_AVERAGE": ["평균등급", "Average grade", "平均等級", "平均等级"],
@@ -304,7 +306,7 @@ export function AdmissionsTable({
                       ].filter(Boolean).join(" · ")}
                     </small>
                   )}
-                  {(detailed || row.officialSupplement) &&
+                  {(detailed || row.officialSupplement || ok) &&
                     visible.length > summary.length && (
                       <details className="all-metrics">
                         <summary>{t("전체 입결 지표 보기")}</summary>
