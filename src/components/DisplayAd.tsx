@@ -3,7 +3,6 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { AD_CLIENT, AD_SLOT, AD_SLOT_MULTIPLEX, productionHost } from "@/lib/site-policy.mjs";
 import { requestDisplayAd } from "@/lib/ad-request.mjs";
-import type { SiteLocale } from "@/lib/i18n.mjs";
 import { MgidWidget } from "@/components/MgidWidget";
 
 type AdVariant = "display" | "multiplex" | "infeed" | "horizontal";
@@ -87,20 +86,11 @@ function ActiveAd({ variant = "display" }: { variant?: AdVariant }) {
   }
   return <AdSlot key={routeKey} variant={variant} />;
 }
-export function DisplayAd({ variant = "display", locale = "ko" }: {
-  variant?: AdVariant;
-  locale?: SiteLocale;
-}) {
+export function DisplayAd({ variant = "display" }: { variant?: AdVariant }) {
   const ad = (
     <Suspense fallback={null}>
       <ActiveAd variant={variant} />
     </Suspense>
   );
-  if (variant !== "horizontal") return ad;
-  return (
-    <div className="ku-search-banner">
-      <span aria-hidden="true">{{ ko: "광고", en: "Advertisements", ja: "広告", zh: "广告" }[locale]}</span>
-      {ad}
-    </div>
-  );
+  return variant === "horizontal" ? <div className="ku-search-banner">{ad}</div> : ad;
 }

@@ -55,7 +55,7 @@
 .intl-landing .intl-section { margin-top: 38px; }
 
 /* Changing a filter resets only the page. The score form can be expanded in place. */
-/* Reserve a short slot before hydration so the filter controls don't jump on fill. */
+/* Reserve the slot before hydration so the filter controls don't jump on fill. */
 .ku-search-banner {
   --ku-banner-height: 50px;
   max-width: 320px;
@@ -67,23 +67,17 @@
 @media (min-width: 800px) {
   .ku-search-banner { --ku-banner-height: 90px; max-width: 970px; }
 }
+@media (min-width: 1024px) {
+  .ku-search-banner { --ku-banner-height: 250px; max-width: none; }
+}
+@media (min-width: 1100px) {
+  .ku-search-banner { --ku-banner-height: 280px; }
+}
 html[data-site-production="true"][data-site-cn="false"] .ku-search-banner:not(:has(ins[data-ad-status="unfilled"])) {
-  position: relative;
-  padding-top: 20px;
-  min-height: calc(20px + var(--ku-banner-height));
-  margin-block: 10px 28px;
+  min-height: var(--ku-banner-height);
+  margin-block: 22px 26px;
 }
 .ku-search-banner .display-ad { min-height: 0; margin: 0; overflow: visible; }
-.ku-search-banner > span { display: none; }
-.ku-search-banner:has(ins[data-ad-status="filled"]) > span {
-  display: block;
-  position: absolute;
-  inset: 0 0 auto;
-  color: var(--ku-muted);
-  font-size: 11px;
-  line-height: 16px;
-  text-align: center;
-}
 .ku-search-banner + .explorer { margin-top: 22px; }
 .ku-filters, .ku-selects, .ku-phases, .ku-compare summary, .ku-results, .ku-reset {
   display: flex;

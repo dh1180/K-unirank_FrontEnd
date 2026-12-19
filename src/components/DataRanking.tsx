@@ -69,14 +69,14 @@ export async function DataRanking({
   const rankingsHref = localizePath("/admissions/ranking/", locale);
   const t = (text: string) => translateServerText(text, locale);
   const copy = {
-    ko: { four: "4년제", college: "전문대", early: "수시", regular: "정시", entry: "학과별 입결", school: "대학 정보", guide: "산정 기준", save: "이미지 저장", year: admissions ? "학년도" : "년", total: "개 대학", sample: "건", clear: "초기화", area: "지역" },
-    en: { four: "4-year", college: "College", early: "Early", regular: "Regular", entry: "Cutoffs", school: "Profile", guide: "Method", save: "Save", year: "", total: " schools", sample: "", clear: "Reset", area: "Region" },
-    ja: { four: "4年制", college: "専門大", early: "随時", regular: "定時", entry: "入試結果", school: "大学情報", guide: "算出基準", save: "画像保存", year: "年", total: "校", sample: "件", clear: "リセット", area: "地域" },
-    zh: { four: "四年制", college: "专科", early: "随时", regular: "定时", entry: "录取结果", school: "学校信息", guide: "排名依据", save: "保存图片", year: "年", total: "所大学", sample: "条", clear: "重置", area: "地区" },
+    ko: { four: "4년제", college: "전문대", early: "수시", regular: "정시", entry: "학과별 입결", school: "대학 정보", guide: "산정 기준", save: "이미지 저장", year: "학년도", total: "개 대학", clear: "초기화", area: "지역" },
+    en: { four: "4-year", college: "College", early: "Early", regular: "Regular", entry: "Cutoffs", school: "Profile", guide: "Method", save: "Save", year: "", total: " schools", clear: "Reset", area: "Region" },
+    ja: { four: "4年制", college: "専門大", early: "随時", regular: "定時", entry: "入試結果", school: "大学情報", guide: "算出基準", save: "画像保存", year: "年", total: "校", clear: "リセット", area: "地域" },
+    zh: { four: "四年制", college: "专科", early: "随时", regular: "定时", entry: "录取结果", school: "学校信息", guide: "排名依据", save: "保存图片", year: "年", total: "所大学", clear: "重置", area: "地区" },
   }[locale];
   const detailQuery = toQuery({ year: data?.selectedYear ?? year, phase });
   const direction = t(data?.metric.ascending ? "낮을수록 상위" : "높을수록 상위");
-  const edition = data?.selectedYear ? `${data.selectedYear}${copy.year}` : undefined;
+  const edition = admissions && data?.selectedYear ? `${data.selectedYear}${copy.year}` : undefined;
   const metric = t(data?.metric.label ?? "공시 지표");
   const baseSelection = admissions ? { kind, phase, year } : { year };
   const resetQuery = toQuery(baseSelection);
@@ -160,12 +160,14 @@ export async function DataRanking({
               </div>
             )}
             <div className="rank-queries">
-              {data.availableYears.length > 1 && (
-                <select name="year" aria-label={t(admissions ? "입결 학년도" : "공시연도")}
+              {admissions && data.availableYears.length > 1 ? (
+                <select name="year" aria-label={t("입결 학년도")}
                   key={data.selectedYear} defaultValue={data.selectedYear ?? ""}>
                   {data.availableYears.map((y) => <option value={y} key={y}>{y}{copy.year}</option>)}
                 </select>
-              )}
+              ) : year ? (
+                <input type="hidden" name="year" value={year} />
+              ) : null}
               <select name="region" aria-label={copy.area} defaultValue={region} key={region}>
                 <option value="">{t("전체 지역")}</option>
                 {data.regions.map((r) => <option key={r} value={r}>{t(regionLabel(r))}</option>)}
@@ -196,7 +198,7 @@ export async function DataRanking({
                 title={
                   admissions
                     ? `${data.selectedYear ?? 2026} ${kind === "college" ? "전문대" : "4년제"} ${phase === "JEONGSI" ? "정시" : "수시"} 입결 순위${showTop20 ? " TOP 20" : ""}`
-                    : `${data.selectedYear ?? 2026} 대학 ${data.metric.label} 순위${showTop20 ? " TOP 20" : ""}`
+                    : `대학 ${data.metric.label} 순위${showTop20 ? " TOP 20" : ""}`
                 }
                 subtitle={`${showTop20 ? "" : `${exportScope} · 전체 순위 기준 · `}${data.metric.label} (${data.metric.ascending ? "낮을수록 상위" : "높을수록 상위"}) · 공식 공개 자료 집계`}
                 rows={exportItems.map((r) => {
@@ -222,11 +224,11 @@ export async function DataRanking({
               {data.metric.description && data.metric.description !== "기존 대학 단위 입결 집계값"
                 ? data.metric.description.replace(/[.。]$/, "") + ". " : ""}
               {admissions
-                ? "4년제와 전문대는 수시와 정시를 나눠 비교합니다. 표본은 대학별 집계에 사용한 공개 입결 건수입니다."
-                : "대학알리미의 동일 공시연도, 0보다 큰 공개값을 기준으로 정렬합니다."}{" "}
+                ? "4년제와 전문대는 수시와 정시를 나눠 비교합니다."
+                : "대학알리미에서 같은 해에 공개한 값 중 0보다 큰 값으로 순위를 매깁니다."}{" "}
               개별 대학이나 학과의 종합적인 우열을 뜻하지 않습니다.
             </p>
-            {admissions && <p>공식 자료로 확인된 일부 영역·우수 과목 선택 반영이 공개 모집단위·전형 조합의 50%를 초과하면 해당 학년도·모집 구분의 대학 순위를 —로 표시합니다. 보류 대학도 입결과 상세 정보를 유지하며 숫자 순위 뒤에 이름순으로 표시합니다. 미확인 사례는 임의로 보류하지 않습니다.{phase === "JEONGSI" ? " 또한 정시 일반학과 공개 표본 중 과반이 탐구 1과목만 반영하는 대학에는 '탐구 1과목' 배지를 자동 표시합니다." : ""}</p>}
+            {admissions && <p>공식 자료로 확인된 일부 영역·우수 과목 선택 반영이 공개 모집단위·전형 조합의 50%를 초과하면 해당 학년도·모집 구분의 대학 순위를 —로 표시합니다. 보류 대학도 입결과 상세 정보를 유지하며 숫자 순위 뒤에 이름순으로 표시합니다. 미확인 사례는 임의로 보류하지 않습니다.{phase === "JEONGSI" ? " 또한 정시 일반학과 공개 입결 중 과반이 탐구 1과목만 반영하는 대학에는 '탐구 1과목' 배지를 자동 표시합니다." : ""}</p>}
           </section>
           {(region || q) && <p className="rank-filter-note">{t("검색·지역 필터를 적용해도 전체 순위가 유지됩니다.")}</p>}
           {data.items.length ? (
@@ -239,7 +241,6 @@ export async function DataRanking({
                     <th scope="col">{t("대학명")}</th>
                     <th scope="col" className="rank-area">{copy.area}</th>
                     <th scope="col" className="rank-score">{metric}</th>
-                    <th scope="col" className="rank-sample">{t(admissions ? "표본" : "공시연도")}</th>
                     <th scope="col" className="rank-visit"><span>{admissions ? copy.entry : copy.school}</span></th>
                   </tr>
                 </thead>
@@ -248,7 +249,6 @@ export async function DataRanking({
                     const [value, unit] = displayValue(row.value, data.metric.kind);
                     const name = translateServerUniversity(row.name, locale);
                     const area = t(regionLabel(row.region));
-                    const sample = admissions ? `${row.sampleCount}${copy.sample}` : `${row.year}${copy.year}`;
                     const fx = data.metric.kind === "money" && formatForeignReference(row.value, locale);
                     const school = localizePath(`/universities/${row.universityId}/`, locale);
                     const detail = admissions
@@ -274,7 +274,7 @@ export async function DataRanking({
                                 {admissions && phase === "JEONGSI" && row.singleInquiry && (
                                   <span className="rank-badge" title="정시 일반학과 과반이 탐구 1과목만 반영">탐구 1과목</span>
                                 )}
-                                <small className="rank-mobile-info">{area} · {admissions ? t("표본") + " " : ""}{sample}</small>
+                                <small className="rank-mobile-info">{area}</small>
                                 {held && <small className="rank-warning">반영 기준 상이 · 순위 산정 보류</small>}
                               </span>
                             </Link>
@@ -289,7 +289,6 @@ export async function DataRanking({
                               </span>
                             )}
                           </td>
-                          <td className="rank-sample">{sample}</td>
                           <td className="rank-visit">
                             <Link href={detail} aria-label={name + " " + (admissions ? copy.entry : copy.school)}>
                               <span>{admissions ? copy.entry : copy.school}</span><Icon name="arrow" size={16} />
@@ -298,7 +297,7 @@ export async function DataRanking({
                         </tr>
                         {row.rankAssessment?.held && (
                           <tr className="rank-note">
-                            <td colSpan={6}>
+                            <td colSpan={5}>
                               <details className="ranking-review">
                                 <summary>보류 근거 보기</summary>
                                 <p>{row.year}학년도 {phase === "SUSI" ? "수시 교과" : "정시 수능"} 공개 모집단위·전형 {row.rankAssessment.totalCount}개 중 선택 반영이 확인된 {row.rankAssessment.selectiveCount}개가 과반입니다. 의예·간호 등 일부 모집단위와 관계없이 대학 순위를 보류합니다.</p>
@@ -315,7 +314,7 @@ export async function DataRanking({
               </table>
             </div>
           ) : (
-            <Notice>조건에 맞는 공개 자료가 없어요. 연도나 검색 조건을 변경해 주세요.</Notice>
+            <Notice>조건에 맞는 공개 자료가 없어요. 검색 조건을 변경해 주세요.</Notice>
           )}
           <Pagination href={localizedPath} page={page} hasNext={data.hasNext} params={params} locale={locale} />
           <DisplayAd />

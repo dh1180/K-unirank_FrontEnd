@@ -190,10 +190,9 @@
 .rank-sheet tbody > tr { border-top: 1px solid #e7edf4; }
 .rank-sheet tbody > tr:hover { background: #f8faff; }
 .rank-sheet .rank-order { text-align: center; width: 8%; }
-.rank-sheet .rank-area { width: 11%; text-align: center; }
-.rank-sheet .rank-score { width: 20%; text-align: right; }
-.rank-sheet .rank-sample { width: 13%; text-align: right; padding-right: 3%; }
-.rank-sheet .rank-visit { text-align: center; width: 15%; }
+.rank-sheet .rank-area { width: 14%; text-align: center; }
+.rank-sheet .rank-score { width: 23%; text-align: right; }
+.rank-sheet .rank-visit { text-align: center; width: 19%; }
 .rank-order b {
   display: inline-grid;
   place-items: center;
@@ -212,7 +211,7 @@
 .rank-school strong { font-weight: 720; color: var(--ku-ink); }
 .rank-school:hover strong { color: var(--ku-blue); }
 .rank-mobile-info { display: none; }
-.rank-sheet tbody :is(.rank-area, .rank-sample) { color: var(--ku-muted); }
+.rank-sheet tbody .rank-area { color: var(--ku-muted); }
 .rank-badge { display: inline-block; border-radius: 5px; padding: 3px 6px; background: #eef4ff; color: #2455b6; font-size: 11px; margin-left: 6px; font-weight: 610; }
 .rank-score strong { color: var(--ku-blue); font-size: 20px; letter-spacing: -.02em; }
 .rank-score span, .rank-score small { font-size: 13px; color: var(--ku-muted); }
@@ -233,7 +232,6 @@
   .rank-filters { gap: 10px; }
   .rank-filters label span { min-width: 65px; padding-inline: 10px; }
   .rank-caption { display: none; }
-  .rank-sheet .rank-sample { width: 12%; padding-right: 1%; }
   .rank-visit a { padding-inline: 2px; }
 }
 @media (max-width: 760px) {
@@ -257,7 +255,7 @@
   .rank-sheet thead th { font-size: 12px; padding-block: 11px; }
   .rank-sheet .rank-order { width: 42px; }
   .rank-order b { width: 26px; height: 26px; font-size: 14px; }
-  .rank-sheet :is(.rank-area, .rank-sample), .rank-visit span { display: none; }
+  .rank-sheet .rank-area, .rank-visit span { display: none; }
   .rank-sheet .rank-score { width: clamp(94px, 27%, 155px); }
   .rank-sheet .rank-visit { width: 37px; padding-inline: 0; }
   .rank-visit a { width: 100%; min-height: 42px; }
