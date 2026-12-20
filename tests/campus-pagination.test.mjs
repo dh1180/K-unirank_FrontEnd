@@ -28,3 +28,13 @@ test("refuses to advertise a partial page as a complete result", async () => {
   assert.equal(await paginateCampus(response(input, 0), async (p) => p === 8 ? null : response(input, p), check("daegu"), 0), null);
   assert.equal(await paginateCampus(response(input, 0), async (p) => p === 8 ? { ...response(input, p - 1), page: p } : response(input, p), check("daegu"), 0), null);
 });
+
+test("KNU Sangju programmes stay distinct from Daegu's education and open majors", () => {
+  for (const name of ["동물생명공학과", "체육학부 체육학전공", "체육학부 건강운동관리전공",
+    "위치정보시스템학과", "스마트플랜트공학과", "자율미래인재학부"]) {
+    assert.equal(classifyCampus("경북대학교", name), "sangju", name);
+  }
+  for (const name of ["체육교육과", "자율전공학부", "생명공학부"]) {
+    assert.equal(classifyCampus("경북대학교", name), "daegu", name);
+  }
+});
