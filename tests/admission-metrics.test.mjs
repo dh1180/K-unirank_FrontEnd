@@ -41,3 +41,12 @@ test('official score pairs are independent of database ordering',()=>{
   const metrics=[metric('FINAL_CSAT_POINTS',400,'점'),metric('FINAL_SCHOOL'),metric('FINAL_TOTAL',693,'점'),metric('FINAL_TOP2_PERCENTILE',81,'백분위')];
   assert.deepEqual(summaryMetrics({phase:'JEONGSI',metrics}).map(x=>x.value),[81,693]);
 });
+
+test("keep initial-offer grade cutoffs together and preserve average-only disclosures", () => {
+  const avg = metric("INITIAL_GRADE_AVG", 5.63);
+  const cuts = [metric("INITIAL_GRADE_50_CUT", 6), metric("INITIAL_GRADE_70_CUT", 6.3)];
+  assert.deepEqual(summaryMetrics({phase:"SUSI",metrics:[avg,...cuts]}), cuts);
+  assert.deepEqual(summaryMetrics({phase:"SUSI",metrics:[avg]}), [avg]);
+  assert.equal(publicMetricValid(metric("ENROLLED_CSAT_POINTS_AVG",393.13,"점")), true);
+  assert.equal(publicMetricValid(metric("INITIAL_EXAM_AVG",204,"점")), true);
+});

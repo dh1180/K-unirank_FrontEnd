@@ -53,6 +53,10 @@ for (const [subject, entry] of Object.entries(subjectLabelsLocalized)) {
     ] = `${entry.ko} ${cut}% 컷`;
 }
 const officialLabels: Record<string,string[]> = {
+  INITIAL_GRADE_50_CUT: ["최초합격 내신 50% 컷", "Initial offers · grade 50% cut", "当初合格・内申50%ライン", "初次录取内申50%线"],
+  INITIAL_GRADE_70_CUT: ["최초합격 내신 70% 컷", "Initial offers · grade 70% cut", "当初合格・内申70%ライン", "初次录取内申70%线"],
+  ENROLLED_CSAT_POINTS_AVG: ["등록자 수능 환산 평균", "Enrolled · mean converted CSAT", "登録者・修能換算平均", "报到生高考换算平均分"],
+  INITIAL_EXAM_AVG: ["최초합격 입학고사 평균(300점)", "Initial offers · mean exam score / 300", "当初合格・入試平均（300点満点）", "初次录取考试平均分（满分300）"],
   INITIAL_SCHOOL_AVERAGE: ["최초합격 내신 평균","Initial offers · school mean","当初合格・内申平均","初次录取内申平均"],
   INITIAL_CSAT_AVERAGE: ["최초합격 수능 평균","Initial offers · CSAT mean","当初合格・修能平均","初次录取高考平均"],
   INITIAL_GRADE_HIGH: ["최초합격 최고등급","Initial offers · best grade","当初合格・最高等級","初次录取最高等级"],
@@ -134,6 +138,17 @@ export function AdmissionsTable({
         label: locale === "en" ? "Susi 2nd" : locale === "ja" ? "随時2次" : locale === "zh" ? "随时2批" : "수시 2차",
         tone: "susi2",
       };
+    }
+    // Outside the common Susi/Jeongsi calendar, retain the published round.
+    if (phase === "SPECIAL" && g) {
+      const labels: Record<string, string[]> = {
+        "우선선발": ["우선선발", "Priority", "優先選抜", "优先选拔"],
+        "외국고": ["외국고", "Late", "外国高校", "海外高中"],
+        "8월입시": ["8월 입시", "August", "8月入試", "8月招生"],
+        "10월입시": ["10월 입시", "October", "10月入試", "10月招生"],
+        "11월입시": ["11월 입시", "November", "11月入試", "11月招生"],
+      };
+      return { label: labels[g]?.[{ ko: 0, en: 1, ja: 2, zh: 3 }[locale]] ?? g, tone: "neutral" };
     }
     if (phase === "SUSI") {
       return {
@@ -318,7 +333,9 @@ export function AdmissionsTable({
                       {[
 
                         row.finalRank != null && t("최종등수")+" "+row.finalRank,
-                        row.reserveRank != null && t("예비순위")+" "+row.reserveRank
+                        row.reserveRank != null && (year26 && row.universityId === 31 && row.phase === "JEONGSI"
+                          ? {ko:"추합 최종번호",en:"Last waitlist no.",ja:"補欠合格最終番号",zh:"补录最后序号"}[locale]
+                          : t("예비순위"))+" "+row.reserveRank
                       ].filter(Boolean).join(" · ")}
                     </small>
                   )}
