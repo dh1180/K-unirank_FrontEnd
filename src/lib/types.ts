@@ -66,6 +66,8 @@ export type GradeComparisonRow = {
   recruitmentUnitName: string;
   selectionCategory: string;
   selectionName: string;
+  recruitmentCount?: number | null;
+  competitionRate?: number | null;
   cut50: number | null;
   cut70: number | null;
   referenceCut: number;
