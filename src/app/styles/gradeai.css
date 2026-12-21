@@ -200,16 +200,20 @@
   .compare-result-list .compare-row-details[open] { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) {
+  .comparison-intro h1, .ai-heading h1 { font-size: 22px; font-weight: 720; }
   .comparison-page .comparison-intro { align-items: start; flex-direction: column; gap: 12px; margin-bottom: 16px; }
   .comparison-page .comparison-intro p { font-size: 14px; line-height: 1.55; }
   .comparison-builder .compare-main-fields, .ai-suggestions .ai-examples { grid-template-columns: 1fr; }
   .comparison-builder .compare-grade-presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(68px, 1fr)); text-align: center; }
-  .comparison-builder .compare-grade-presets a { padding: 10px 3px; }
+  .comparison-builder .compare-grade-presets a { padding: 9px 3px; font-size: 13px; }
   .comparison-builder .compare-extra > summary > span { display: block; margin: 4px 0 0; }
-  .compare-result-list .compare-result-row { grid-template-columns: auto minmax(0, 1fr); padding: 16px 13px; }
-  .compare-result-list .compare-university-name { font-size: 13px; line-height: 1.45; }
+  .compare-result-list .compare-result-row { grid-template-columns: auto minmax(0, 1fr); padding: 13px; gap: 8px 10px; }
+  .compare-result-list .compare-university-name { font-size: 14px; font-weight: 650; line-height: 1.45; }
+  .compare-result-list .compare-major-name { font-size: 15px; font-weight: 680; text-wrap: balance; }
   .compare-university-list li > a { font-size: 13px; }
-  .compare-result-list .compare-result-score { grid-column: 1 / -1; grid-row: auto; }
+  .compare-result-list .compare-result-score { grid-column: 1 / -1; grid-row: auto; padding: 9px 11px; }
+  .compare-result-score .compare-score-values strong { font-size: 17px; font-weight: 700; }
+  .compare-result-score .compare-score-values small { font-size: 12px; }
   .compare-result-list .grade-pos-legend > span { white-space: normal; }
   .panel.ai-gate { padding: 26px 20px; }
   .panel.ai-gate > p { font-size: 14px; }
