@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { Readable } from "node:stream";
 import { EventEmitter } from "node:events";
 import ts from "typescript";
-import { careerIndex, careerMatch } from "../src/lib/career-schools.mjs";
+import { careerIndex, careerMatch, schoolClassification } from "../src/lib/career-schools.mjs";
 
 function load(name, context = {}) {
   const { outputText } = ts.transpileModule(readFileSync(new URL("../src/lib/" + name + ".ts", import.meta.url), "utf8"),
@@ -68,4 +68,17 @@ test("school comparison accepts at most three distinct safe positive IDs", () =>
   const { parseSchoolIds } = load("school-selection");
   assert.deepEqual([...parseSchoolIds("1,1,-1,0,77x,9,99999999999999999999,2,4")], [1, 9, 2]);
   assert.equal(parseSchoolIds("../,x,1e3").length, 0);
+});
+
+test("all four verified national schools remain filterable without borrowing campus data", () => {
+  const index = careerIndex([]);
+  const entries = [[51, "공군사관학교"], [255, "육군사관학교"], [385, "해군사관학교"], [547, "전남대학교 여수캠퍼스"]];
+  for (const [id, name] of entries) {
+    const result = schoolClassification(index, { id, name });
+    assert.equal(result.establishmentType, "국립");
+    assert.equal(result.universityType, id === 547 ? "대학교" : "사관학교");
+    assert.equal(result.careerGroup, null);
+    assert.equal(schoolClassification(index, { id, name: "다른 학교" }).universityType, null);
+    assert.equal(schoolClassification(index, { id, name, universityType: "별도 분류" }).universityType, "별도 분류");
+  }
 });
