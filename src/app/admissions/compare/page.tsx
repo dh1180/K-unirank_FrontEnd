@@ -1,6 +1,7 @@
 import { localizedPageMetadata, getRequestLocale, translateServerText } from "@/lib/seo-server";
 import { localizePath } from "@/lib/i18n.mjs";
-import { ExploreTabs } from "@/components/ExploreTabs";
+import { SchoolActions, SelectionBar } from "@/components/SchoolActions";
+import "./score.css";
 import { DisplayAd } from "@/components/DisplayAd";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
@@ -79,6 +80,7 @@ export default async function GradeComparisonPage({
   searchParams: Promise<Search>;
 }) {
   const [raw, locale] = await Promise.all([searchParams, getRequestLocale()]);
+  const title = { ko: "내 점수로 대학 찾기", en: "Find universities by grade", ja: "成績で大学を探す", zh: "按成绩找大学" }[locale];
   const compareBase = localizePath("/admissions/compare/", locale);
   const grade = typeof raw.grade === "string" ? raw.grade.trim() : "";
   const requestedYear = Number(raw.year);
@@ -109,12 +111,20 @@ export default async function GradeComparisonPage({
     attempted && valid
       ? await compareGrades({ ...params, page, size: 60 })
       : null;
+  const resetLabel = (
+    <>
+      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" />
+      </svg>
+      점수 지우기
+    </>
+  );
   return (
     <div className="comparison-page">
       <StructuredData
         data={{
           "@type": "WebApplication",
-          name: translateServerText("내 점수로 학과 찾기", locale),
+          name: title,
           url: `${SITE_ORIGIN}${compareBase}`,
           applicationCategory: "EducationalApplication",
           operatingSystem: "All",
@@ -126,143 +136,127 @@ export default async function GradeComparisonPage({
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: translateServerText("홈", locale), item: `${SITE_ORIGIN}${localizePath("/", locale)}` },
-            { "@type": "ListItem", position: 2, name: translateServerText("내 점수로 학과 찾기", locale), item: `${SITE_ORIGIN}${compareBase}` },
+            { "@type": "ListItem", position: 2, name: title, item: `${SITE_ORIGIN}${compareBase}` },
           ],
         }}
       />
-      <ExploreTabs active="compare" />
-      <section
-        data-ga-view="admission_compare_view"
-        data-ga-param-year={data?.selectedYear ?? ""}
-        className="comparison-intro"
-        id="comparison-search"
-      >
-        <div>
-          <h1>내 점수로 학과 찾기</h1>
-          <p>내신 등급과 학과별 수시 입결을 비교해 보세요.</p>
-        </div>
-      </section>
       <form
         key={toQuery(params)}
         method="get"
         action={`${compareBase}#comparison-results`}
         data-ga-submit="admission_compare_search"
         data-ga-search-field="q"
-        className="grade-search"
+        autoComplete="off"
       >
         {year && <input type="hidden" name="year" value={year} />}
-        <div className="grade-fields">
+        <section
+          data-ga-view="admission_compare_view"
+          data-ga-param-year={data?.selectedYear ?? ""}
+          className="comparison-intro"
+          id="comparison-search"
+        >
+          <h1>{title}</h1>
+          <p>내신 평균등급을 학과별 수시 입결과 비교해 보세요.</p>
+          <div className="score-query">
+            <Icon name="search" size={21} />
+            <input type="search" name="q" id="q" defaultValue={q} maxLength={120}
+              aria-label="학과 검색" placeholder="학과명을 검색하세요 (예: 컴퓨터, 간호)" />
+            <button type="submit">검색</button>
+          </div>
+        </section>
+        <section className="grade-search" aria-labelledby="score-title">
+          <div className="score-title">
+            <h2 id="score-title">내신 성적</h2>
+            {Object.keys(raw).length ? (
+              <Link href={compareBase} aria-label="점수와 모든 검색 조건 지우기">{resetLabel}</Link>
+            ) : (
+              <button type="reset" aria-label="점수와 모든 검색 조건 지우기">{resetLabel}</button>
+            )}
+          </div>
+          <div className="grade-fields">
+            <label className="grade-field" htmlFor="grade">
+              <span>내신 평균등급 <small>{{ko: "9등급제", en: "9-point scale", ja: "9等級制", zh: "9等级制"}[locale]}</small></span>
+              <span className="grade-control">
+                <input
+                  id="grade"
+                  inputMode="decimal"
+                  name="grade"
+                  type="number"
+                  min="1"
+                  max="9"
+                  step="0.01"
+                  defaultValue={grade}
+                  placeholder="예: 3.00"
+                  required
+                />
+                <span>등급</span>
+              </span>
+            </label>
+            <label className="grade-field" htmlFor="track">
+              전형 유형
+              <select name="track" id="track" defaultValue={track}>
+                <option value="student">학생부교과</option>
+                <option value="holistic">학생부종합</option>
+              </select>
+            </label>
+            <CompareGradePresets base={compareBase} params={params} locale={locale} />
+          </div>
+          <details className="grade-options" open={!!university || chartMin !== "2"}>
+            <summary>
+              <strong>상세 조건</strong>
+              <span>{university || "대학 이름 · 대학별 평균 산정 기준"}</span>
+            </summary>
+            <div className="grade-option-fields">
+              <label htmlFor="university">대학 이름
+                <input id="university" name="university" defaultValue={university} placeholder="정식 대학명 (쉼표로 구분)" maxLength={160} />
+              </label>
+              <label htmlFor="chart_min">
+                대학 요약 최소 표본
+                <select id="chart_min" name="chart_min" defaultValue={chartMin}>
+                  {[1, 2, 3, 5].map((n) => (
+                    <option key={n} value={n}>
+                      {`${n}건 이상`}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <p id="special-help">
+              {translateServerText("특별전형에는 특성화고·농어촌·지역인재·학교장추천 등이 포함돼요.", locale)}
+            </p>
+          </details>
+          <div className="score-bottom">
+            <p>70% 컷을 우선하고, 없으면 50% 컷으로 비교해요.</p>
+            <button className="button primary grade-submit" type="submit">
+              내 점수로 찾기 <Icon name="arrow" size={17} />
+            </button>
+          </div>
+        </section>
+        <div className="score-controls">
           <fieldset className="grade-track">
-            <legend>전형 유형</legend>
+            <legend className="sr-only">비교 범위</legend>
             <div>
-              {(["student", "holistic"] as const).map((type) => (
+              {(["near", "all"] as const).map((type) => (
                 <label key={type}>
-                  <input type="radio" name="track" value={type} defaultChecked={track === type} className="sr-only" />
-                  <span>{type === "student" ? "학생부교과" : "학생부종합"}</span>
+                  <input type="radio" name="scope" value={type} defaultChecked={scope === type} className="sr-only" />
+                  <span>{type === "near" ? "내 등급 ±0.5" : "전체 등급"}</span>
                 </label>
               ))}
             </div>
           </fieldset>
-          <label className="grade-field" htmlFor="grade">
-            <span>내신 평균등급 <small>{{ko: "9등급제", en: "9-point scale", ja: "9等級制", zh: "9等级制"}[locale]}</small></span>
-            <span className="grade-control">
-              <input
-                id="grade"
-                inputMode="decimal"
-                name="grade"
-                type="number"
-                min="1"
-                max="9"
-                step="0.01"
-                defaultValue={grade}
-                placeholder="예: 3.00"
-                required
-              />
-              <span>등급</span>
-            </span>
-          </label>
-          <CompareGradePresets base={compareBase} params={params} locale={locale} />
+          <select id="region" name="region" aria-label="지역" defaultValue={region}>
+            <option value="">전국</option>
+            {region.includes(",") && <option value={region}>{region.split(",").join(" · ")}</option>}
+            {regions.map((r) => <option key={r} value={r}>{r}</option>)}
+          </select>
+          <select id="special" name="special" aria-label="전형 범위" defaultValue={special} aria-describedby="special-help">
+            <option value="exclude">{specialLabels.exclude}</option>
+            <option value="all">{specialLabels.all}</option>
+          </select>
+          <button type="submit">필터 적용</button>
         </div>
-        <details className="grade-options">
-          <summary>
-            <strong>
-              <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-                <path d="M2 6h3m4 0h9M2 14h9m4 0h3" />
-                <circle cx="7" cy="6" r="2" /><circle cx="13" cy="14" r="2" />
-              </svg>
-              상세 조건
-            </strong>
-            <span>{conditions}</span>
-          </summary>
-          <div className="grade-option-fields">
-            <label htmlFor="scope">
-              비교 범위
-              <select id="scope" name="scope" defaultValue={scope}>
-                <option value="near">내 등급 ±0.5</option>
-                <option value="all">전체</option>
-              </select>
-            </label>
-            <label htmlFor="special">
-              전형 범위
-              <select id="special" name="special" defaultValue={special} aria-describedby="special-help">
-                <option value="exclude">{specialLabels.exclude}</option>
-                <option value="all">{specialLabels.all}</option>
-              </select>
-            </label>
-            <label htmlFor="q">
-              학과 검색
-              <input
-                id="q"
-                name="q"
-                defaultValue={q}
-                placeholder="컴퓨터, 간호 등"
-              />
-            </label>
-            <label htmlFor="region">
-              지역
-              <select id="region" name="region" defaultValue={region}>
-                <option value="">전국</option>
-                {region.includes(",") && <option value={region}>{region.split(",").join(" · ")}</option>}
-                {regions.map((r) => (
-                  <option key={r} value={r}>
-                    {r}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label htmlFor="university">대학 이름
-              <input id="university" name="university" defaultValue={university} placeholder="대학명 (쉼표로 구분)" maxLength={160} />
-            </label>
-            <label htmlFor="chart_min">
-              대학 요약 최소 표본
-              <select id="chart_min" name="chart_min" defaultValue={chartMin}>
-                {[1, 2, 3, 5].map((n) => (
-                  <option key={n} value={n}>
-                    {`${n}건 이상`}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <div className="compare-filter-actions">
-            <span id="special-help">
-              {translateServerText("특별전형에는 특성화고·농어촌·지역인재·학교장추천 등이 포함돼요.", locale)}
-            </span>
-            <Link href={compareBase}>전체 초기화</Link>
-          </div>
-        </details>
-        <button className="button primary grade-submit" type="submit">
-          <Icon name="search" size={17} />
-          학과 찾아보기
-        </button>
       </form>
       <DisplayAd />
-      {!attempted && (
-        <p className="grade-help">
-          <Icon name="chart" size={16} />
-          <span>70% 컷을 우선하고, 없으면 50% 컷으로 비교해요.</span>
-        </p>
-      )}
       {attempted && !valid && (
         <Notice>내신 등급은 1.0~9.0 사이로 입력해 주세요.</Notice>
       )}
@@ -291,27 +285,20 @@ export default async function GradeComparisonPage({
             <p className="grade-note">
               70% 컷이 없으면 50% 컷으로 비교해요. 과거 입결은 참고용으로만 활용해 주세요.
             </p>
-            {data.items.length > 0 && (() => {
-              const ahead = data.items.filter((i) => i.positionTone === "ahead").length;
-              const near = data.items.filter((i) => i.positionTone === "near").length;
-              const behind = data.items.length - ahead - near;
-              const total = data.items.length;
-              return (
-                <div className="compare-fit-summary" aria-label="현재 페이지 분포 요약">
-                  <div className="compare-fit-counts">
-                    <strong>{locale === "en" ? "This page" : locale === "ja" ? "このページ" : locale === "zh" ? "本页" : "현재 페이지"} · {total}{locale === "ko" ? "건" : ""}</strong>
-                    <span className="fit-chip tone-ahead">컷보다 앞섬 <b>{ahead}</b>건</span>
-                    <span className="fit-chip tone-near">컷과 비슷 <b>{near}</b>건</span>
-                    <span className="fit-chip tone-behind">컷보다 뒤 <b>{behind}</b>건</span>
-                  </div>
-                  <div className="compare-fit-bar" aria-hidden="true">
-                    {ahead > 0 && <span className="seg-ahead" style={{ width: `${(ahead / total) * 100}%` }} />}
-                    {near > 0 && <span className="seg-near" style={{ width: `${(near / total) * 100}%` }} />}
-                    {behind > 0 && <span className="seg-behind" style={{ width: `${(behind / total) * 100}%` }} />}
-                  </div>
-                </div>
-              );
-            })()}
+            {data.items.length > 0 && (
+              <fieldset className="score-status" key={toQuery({ ...params, page })}>
+                <legend>현재 페이지에서 보기</legend>
+                {([["all", "전체"], ["ahead", "컷보다 앞섬"], ["near", "컷과 비슷"], ["behind", "컷보다 뒤"]] as const).map(([tone, label]) => {
+                  const count = tone === "all" ? data.items.length : data.items.filter(item => item.positionTone === tone).length;
+                  return (
+                    <label key={tone}>
+                      <input className="sr-only" type="radio" name="position" value={tone} defaultChecked={tone === "all"} disabled={!count} />
+                      <span>{label} <b>{count}</b></span>
+                    </label>
+                  );
+                })}
+              </fieldset>
+            )}
             {!data.items.length ? (
               <Notice>
                 {scope === "near" ? "조건에 맞는 학과가 없어요. 비교 범위를 넓혀 보세요." : "조건에 맞는 학과가 없어요. 검색 조건을 변경해 보세요."}
@@ -319,15 +306,18 @@ export default async function GradeComparisonPage({
             ) : (
               <ol className="compare-result-list">
                 {data.items.map((row) => (
-                  <li className="grade-match" key={row.resultId}>
+                  <li className="grade-match" key={row.resultId} data-tone={row.positionTone}>
                     <div className="match-school">
                       <UniversityLogo id={row.universityId} name={row.universityName} size="small" />
-                      <Link href={localizePath(`/universities/${row.universityId}/`, locale)}>
+                      <Link prefetch={false} href={localizePath(`/universities/${row.universityId}/`, locale)}>
                         {row.universityName}
                       </Link>
                     </div>
+                    <div className="score-actions">
+                      <SchoolActions id={row.universityId} name={row.universityName} locale={locale} />
+                    </div>
                     <div className="match-major">
-                      <Link href={localizePath(`/admissions/unit/${row.recruitmentUnitId}/`, locale)}>
+                      <Link prefetch={false} href={localizePath(`/admissions/unit/${row.recruitmentUnitId}/`, locale)}>
                         {row.recruitmentUnitName}
                       </Link>
                       <span>{row.selectionName}</span>
@@ -377,7 +367,7 @@ export default async function GradeComparisonPage({
                         />
                         <div className="match-source">
                           <p>{row.selectionCategory} · {row.selectionName} · {row.sourceName}</p>
-                          <Link href={localizePath(`/admissions/unit/${row.recruitmentUnitId}/`, locale)}>
+                          <Link prefetch={false} href={localizePath(`/admissions/unit/${row.recruitmentUnitId}/`, locale)}>
                             학과별 입결·원문 출처 보기 <Icon name="arrow" size={14} />
                           </Link>
                         </div>
@@ -420,7 +410,7 @@ export default async function GradeComparisonPage({
                       name={row.universityName}
                       size="small"
                     />
-                    <Link href={localizePath(`/admissions/university/${row.universityId}/`, locale)}>
+                    <Link prefetch={false} href={localizePath(`/admissions/university/${row.universityId}/`, locale)}>
                       {row.universityName}
                       <small>
                         {row.sampleCount}개 표본 · {row.referenceBasis}
@@ -437,6 +427,7 @@ export default async function GradeComparisonPage({
           </details>
         </>
       )}
+      <SelectionBar locale={locale} />
     </div>
   );
 }

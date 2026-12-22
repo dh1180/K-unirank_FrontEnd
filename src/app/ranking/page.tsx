@@ -4,6 +4,8 @@ import { DisplayAd } from "@/components/DisplayAd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ranking } from "@/lib/api";
+import { directoryIndex } from "@/lib/directory";
+import { PreferenceBoard } from "./PreferenceBoard";
 import { Notice } from "@/components/Notice";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { RankingSwitcherTabs } from "@/components/RankingSwitcherTabs";
@@ -38,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
   );
 }
 
-type Search = { kind?: string };
+type Search = { kind?: string; show?: string };
 
 export default async function RankingPage({
   searchParams,
@@ -55,7 +57,14 @@ export default async function RankingPage({
       : rawParams.kind === "all"
         ? "all"
         : "four";
-  const data = await ranking("overall", 500, kind);
+  const [data, schools] = await Promise.all([
+    ranking("overall", 500, kind),
+    directoryIndex().catch(() => null),
+  ]);
+  const show = typeof rawParams.show === "string" && /^\d{1,3}$/.test(rawParams.show)
+    ? Math.min(500, Math.max(40, Number(rawParams.show))) : 40;
+  const visible = data?.ranking.slice(0, show) ?? [];
+  const t = (s: string) => translateServerText(s, locale);
   const baseHref = localizePath("/ranking/", locale);
 
   return (
@@ -68,9 +77,9 @@ export default async function RankingPage({
             url: `${SITE_ORIGIN}${baseHref}`,
             mainEntity: {
               "@type": "ItemList",
-              itemListElement: data.ranking.map((row, index) => ({
+              itemListElement: visible.map((row, index) => ({
                 "@type": "ListItem",
-                position: index + 1,
+                position: row.rank ?? index + 1,
                 item: {
                   "@type": "CollegeOrUniversity",
                   name: translateServerUniversity(row.name, locale),
@@ -100,38 +109,43 @@ export default async function RankingPage({
         <RankingSwitcherTabs activeKey="preference" locale={locale} />
       </section>
       <div className="ranking-filter-bar">
-        <nav className="ranking-kind-tabs" aria-label="대학 유형 선택">
+        <nav className="ranking-kind-tabs" aria-label={t("대학 유형")}>
           <Link
             scroll={false}
             className={`chip ${kind === "four" ? "active" : ""}`}
+            aria-current={kind === "four" ? "page" : undefined}
             href={baseHref}
           >
-            4년제 대학
+            {t("4년제 대학")}
           </Link>
           <Link
             scroll={false}
             className={`chip ${kind === "college" ? "active" : ""}`}
+            aria-current={kind === "college" ? "page" : undefined}
             href={`${baseHref}?kind=college`}
           >
-            전문대
+            {t("전문대")}
           </Link>
           <Link
             scroll={false}
             className={`chip ${kind === "all" ? "active" : ""}`}
+            aria-current={kind === "all" ? "page" : undefined}
             href={`${baseHref}?kind=all`}
           >
-            전체 대학
+            {t("전체 대학")}
           </Link>
         </nav>
         <div className="toolbar-right-actions">
           <Link className="button primary" href={localizePath("/vs/", locale)}>
-            VS 투표 참여하기 →
+            {t("VS 투표 참여하기")} →
           </Link>
         </div>
       </div>
       <div className="ranking-notice">
-        <span className="status-dot" />
-        정시 백분위·수시 교과·이공계특성화 입결 기반 다중 시드에 동일 티어 라이벌 VS 투표 전적을 반영한 Glicko-2 순위입니다.
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <circle cx="10" cy="10" r="8" /><path d="M10 9v5m0-9v2"/>
+        </svg>
+        {t("정시 백분위·수시 교과·이공계특성화 입결 기반 다중 시드에 동일 티어 라이벌 VS 투표 전적을 반영한 Glicko-2 순위입니다.")}
       </div>
       {!data ? (
         <Notice>잠시 순위를 불러오지 못했어요.</Notice>
@@ -142,6 +156,7 @@ export default async function RankingPage({
           <div className="podium-grid">
             {data.ranking.slice(0, 3).map((item) => (
               <Link
+                prefetch={false}
                 className={`podium-card podium-${item.rank}`}
                 data-ga-event="ranking_university_open"
                 data-ga-param-board="overall"
@@ -160,10 +175,10 @@ export default async function RankingPage({
                 <p>
                   <b>
                     {item.rating.toLocaleString("ko-KR", {
-                      maximumFractionDigits: 2,
+                      minimumFractionDigits: 2, maximumFractionDigits: 2,
                     })}
                   </b>{" "}
-                  <span>점</span>
+                  <span>{t("점")}</span>
                 </p>
                 <small>
                   {translateServerText(`${item.match_count.toLocaleString("ko-KR")}번의 선택이 모였어요`, locale)}
@@ -172,61 +187,14 @@ export default async function RankingPage({
             ))}
           </div>
           <DisplayAd />
-          <section className="ranking-panel">
-            <div className="ranking-table-heading">
-              <h2>
-                {translateServerText(
-                  kind === "four"
-                    ? `4년제 선호도 순위 (${data.ranking.length.toLocaleString("ko-KR")}개 대학)`
-                    : kind === "college"
-                      ? `전문대 선호도 순위 (${data.ranking.length.toLocaleString("ko-KR")}개 대학)`
-                      : `전체 선호도 순위 (${data.ranking.length.toLocaleString("ko-KR")}개 대학)`,
-                  locale,
-                )}
-              </h2>
-              <span>{translateServerText("공식 입결 다중 시드 + Glicko-2 Rating", locale)}</span>
-            </div>
-            <ol className="ranking-list">
-              {data.ranking.map((item) => (
-                <li className="ranking-row" key={item.university_id}>
-                  <span
-                    className={`rank-number ${item.rank <= 3 ? `top rank-${item.rank}` : ""}`}
-                  >
-                    {item.rank}
-                  </span>
-                  <UniversityLogo id={item.university_id} name={translateServerUniversity(item.name, locale)} />
-                  <div>
-                    <div className="ranking-row-title">
-                      <Link
-                        data-ga-event="ranking_university_open"
-                        data-ga-param-board="overall"
-                        data-ga-param-rank={item.rank}
-                        data-ga-param-university={item.name}
-                        href={localizePath(`/universities/${item.university_id}/`, locale)}
-                      >
-                        {translateServerUniversity(item.name, locale)}
-                      </Link>
-                      {item.category_badge && item.category_badge !== "4년제" && (
-                        <span className="ranking-category-badge">
-                          {translateServerText(item.category_badge, locale)}
-                        </span>
-                      )}
-                    </div>
-                    <small>
-                      {translateServerText(
-                        `${item.match_count.toLocaleString("ko-KR")}전 · ${item.win_count.toLocaleString("ko-KR")}승 · ${item.loss_count.toLocaleString("ko-KR")}패`,
-                        locale,
-                      )}
-                    </small>
-                  </div>
-                  <span className="rank-rating">
-                    {item.rating.toFixed(2)}
-                    <small>Rating</small>
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </section>
+          <PreferenceBoard
+            title={t(`${kind === "four" ? "4년제" : kind === "college" ? "전문대" : "전체"} 선호도 순위 (${data.ranking.length.toLocaleString("ko-KR")}개 대학)`)}
+            slug="overall"
+            ranking={visible}
+            locale={locale}
+            schools={schools}
+            nextHref={show < data.ranking.length ? `${baseHref}?kind=${kind}&show=${Math.min(500, show + 40)}` : undefined}
+          />
           {data.ranking.length >= 12 && <DisplayAd />}
         </>
       )}

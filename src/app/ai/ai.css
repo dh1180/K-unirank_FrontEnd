@@ -1,0 +1,155 @@
+/* Keep the advisor centered independently of the directory and ranking rails. */
+body:has(.ku-advisor) { background: #f7f8fa; }
+.ku-advisor {
+  --advisor-muted: #606e83;
+  --advisor-stroke: #e2e6ec;
+  max-width: 860px;
+  margin: 6px auto 0;
+  color: #182943;
+  letter-spacing: -.02em;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.ku-advisor :is(.advisor-head, .advisor-head h1, .advisor-head button,
+  .advisor-questions > *, .advisor-source, .advisor-input, .advisor-login, .advisor-note) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ku-advisor :is(.advisor-head, .advisor-questions > *, .advisor-login, .advisor-note) {
+  justify-content: space-between;
+}
+.advisor-head h1 { font-size: 25px; margin: 0; letter-spacing: -.04em; }
+.advisor-head h1 svg, .advisor-questions svg { color: var(--brand); }
+.advisor-head button {
+  color: var(--advisor-muted);
+  font-size: 14px;
+  font-weight: 600;
+  border: 0;
+  padding: 6px 0;
+  background: transparent;
+}
+.advisor-head button:hover { color: var(--brand); }
+.advisor-feed, .ai-gate .advisor-welcome { padding: 24px 0; }
+/* Keep the grade chart's markers below the sticky question field. */
+.advisor-feed { isolation: isolate; }
+.advisor-welcome h2 {
+  margin: 6vh 0 8px;
+  letter-spacing: -.04em;
+  font-size: clamp(22px, 3vw, 30px);
+  text-align: center;
+}
+.advisor-welcome > p { margin: 0; text-align: center; color: var(--advisor-muted); }
+.advisor-questions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 34px auto 10px;
+}
+.advisor-questions > *, .ku-advisor .ai-reply .ai-evidence > li, .ku-advisor .ai-school {
+  border: 1px solid var(--advisor-stroke);
+  background: white;
+  border-radius: 16px;
+  padding: 18px 22px;
+  text-align: left;
+  min-width: 0;
+}
+.advisor-questions > * { font-size: 16px; font-weight: 630; color: inherit; letter-spacing: inherit; }
+.advisor-questions > :is(:focus-visible, :hover) { border-color: #aabff6; }
+.ku-advisor .advisor-turn { margin-bottom: 25px; scroll-margin-top: 72px; }
+.ku-advisor .advisor-turn > h2 {
+  width: fit-content;
+  max-width: 92%;
+  margin: 0 0 16px auto;
+  border-radius: 16px 16px 4px 16px;
+  background: #182943;
+  color: white;
+  font-size: 16px;
+  font-weight: 580;
+  padding: 14px 19px;
+  white-space: pre-wrap;
+}
+.ku-advisor .ai-reply > h2 { margin: 0 0 8px; font-size: 19px; }
+.advisor-summary { white-space: pre-wrap; line-height: 1.8; margin: 0 0 12px; }
+.ku-advisor :is(.advisor-meta, .help) { font-size: 14px; color: var(--advisor-muted); line-height: 1.65; }
+.advisor-meta:empty { display: none; }
+.ku-advisor .ai-evidence { gap: 10px; margin: 10px 0 16px; }
+.advisor-source { font-weight: 700; font-size: 16px; text-wrap: balance; }
+.advisor-source > span:first-child { font-size: 14px; color: var(--advisor-muted); }
+.advisor-source > span { flex: none; }
+.advisor-source .university-logo { width: 32px; height: 32px; padding: 1px; box-shadow: none; border: 0; }
+.ku-advisor .ai-evidence .advisor-official, .advisor-all, .advisor-source:hover,
+.ku-advisor .ai-indicators a, .ku-advisor [role=alert] a { color: var(--brand); font-weight: 650; }
+.advisor-official { font-size: 14px; }
+.ku-advisor .ai-reply .ai-cuts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 95px), 1fr)); }
+.ku-advisor .ai-reply .ai-cuts b { font-size: 20px; font-weight: 760; }
+.ku-advisor .ai-school-grid { gap: 12px; }
+.ku-advisor .ai-school .ai-evidence > li { border-width: 1px 0 0; padding: 14px 0 0; border-radius: 0; }
+.ku-advisor .ai-school :is(h3,h4) { font-size: 16px; }
+.ku-advisor .ai-reply .ai-document-excerpt { margin-inline: 0; border: 0; background: #f7f8fa; }
+.ku-advisor [role=alert] { margin-block: 12px; font-size: 14px; }
+.advisor-entry { padding: 16px 0 22px; background: #f7f8fa; }
+.advisor-ask { position: sticky; bottom: 0; z-index: 1; }
+.advisor-input, .advisor-login {
+  background: white;
+  box-shadow: 0 4px 18px #31273a0a;
+  border-radius: 17px;
+  border: 1px solid #d7dbe3;
+  padding: 8px 9px 8px 18px;
+}
+.advisor-input:focus-within, .advisor-login:hover { border-color: var(--brand); }
+.advisor-input #ai-question {
+  min-width: 0;
+  flex: 1;
+  outline: none;
+  font-size: 16px;
+  resize: none;
+  padding: 7px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  field-sizing: content;
+  min-height: 38px;
+  max-height: min(142px, 25vh);
+}
+.advisor-login { font-size: 16px; font-weight: 620; }
+.advisor-input button, .advisor-login span {
+  display: grid;
+  place-items: center;
+  background: var(--brand);
+  border: 0;
+  color: white;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+.advisor-input button:disabled { cursor: default; }
+.advisor-input button:hover:enabled, .advisor-login:hover span { background: var(--brand-dark); }
+.advisor-note { margin-top: 10px; }
+.advisor-note small { font-size: 13px; color: var(--advisor-muted); }
+.advisor-note a { font-size: 13px; font-weight: 650; color: var(--brand); }
+.advisor-note :last-child { white-space: nowrap; }
+@media (max-width: 760px) {
+  .ku-advisor { margin-top: 7px; }
+  /* The K mobile dock is present until a text field takes focus. */
+  .advisor-ask { bottom: calc(68px + env(safe-area-inset-bottom)); padding-block: 10px 15px; }
+  .advisor-ask:has(textarea:focus) { bottom: 0; }
+  body:has(.ku-advisor) .scroll-top-fab { bottom: calc(204px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 650px) {
+  .advisor-welcome h2 { margin-top: 12px; }
+  .advisor-welcome > p, .advisor-login, .advisor-source { font-size: 14px; }
+  .advisor-questions { grid-template-columns: 1fr; gap: 9px; margin-top: 20px; }
+  .advisor-questions > *, .ku-advisor .ai-reply .ai-evidence > li, .ku-advisor .ai-school {
+    font-size: 14px;
+    padding: 15px;
+  }
+  .advisor-note small, .ku-advisor #ai-length { font-size: 12px; }
+  .ku-advisor .advisor-turn > h2 { font-size: 15px; padding: 12px 15px; }
+  .advisor-input, .advisor-login { padding-left: 14px; }
+}
+@media (max-height: 490px) {
+  .advisor-ask { position: static; }
+}

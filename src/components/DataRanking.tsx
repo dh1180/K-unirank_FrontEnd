@@ -9,6 +9,8 @@ import { localizePath } from "@/lib/i18n.mjs";
 import { regionLabel } from "@/lib/regions.mjs";
 import { getRequestLocale, translateServerText, translateServerUniversity } from "@/lib/seo-server";
 import { Pagination } from "@/components/Pagination";
+import { directoryIndex } from "@/lib/directory";
+import { SchoolActions } from "@/components/SchoolActions";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { Notice } from "@/components/Notice";
 import { StructuredData } from "@/components/StructuredData";
@@ -55,9 +57,10 @@ export async function DataRanking({
   const year =
     search.year && /^\d{4}$/.test(search.year) ? search.year : undefined;
   const params = { year, q, region, ...(admissions ? { kind, phase } : {}) };
-  const [data, locale] = await Promise.all([
+  const [data, locale, schools] = await Promise.all([
     dataRanking(slug, { ...params, page, size: 40 }),
     getRequestLocale(),
+    directoryIndex().catch(() => null),
   ]);
   const localizedPath = localizePath(path, locale);
   const rankingsHref = localizePath("/admissions/ranking/", locale);
@@ -72,6 +75,15 @@ export async function DataRanking({
   const direction = t(data?.metric.ascending ? "낮을수록 상위" : "높을수록 상위");
   const edition = admissions && data?.selectedYear ? `${data.selectedYear}${copy.year}` : undefined;
   const metric = t(data?.metric.label ?? "공시 지표");
+  const areaHeading = data?.items.some(row => schools?.get(row.universityId)?.establishmentType)
+    ? { ko: "설립 · 지역", en: "Type · Region", ja: "設立 · 地域", zh: "性质 · 地区" }[locale]
+    : copy.area;
+  const filtersNote = {
+    ko: "검색·지역 필터를 적용해도 전체 순위가 유지됩니다.",
+    en: "Search and region filters preserve the national rank.",
+    ja: "検索や地域の絞り込み後も全国順位を表示します。",
+    zh: "搜索或筛选地区后仍显示全国排名。",
+  }[locale];
   const baseSelection = admissions ? { kind, phase, year } : { year };
   const resetQuery = toQuery(baseSelection);
   const clearHref = resetQuery ? `${localizedPath}?${resetQuery}` : localizedPath;
@@ -131,6 +143,12 @@ export async function DataRanking({
       ) : (
         <>
           <RankFilterForm action={localizedPath}>
+            <div className="rank-query">
+              <Icon name="search" size={21} />
+              <input key={q} type="search" name="q" maxLength={100} defaultValue={q}
+                aria-label={t("대학명으로 검색")} placeholder={t("대학명으로 검색")} />
+              <button type="submit">{t("검색")}</button>
+            </div>
             {admissions && (
               <div className="rank-choices" key={`${kind}-${phase}`}>
                 <fieldset>
@@ -166,11 +184,6 @@ export async function DataRanking({
                 <option value="">{t("전체 지역")}</option>
                 {data.regions.map((r) => <option key={r} value={r}>{t(regionLabel(r))}</option>)}
               </select>
-              <div className="rank-query">
-                <input key={q} type="search" name="q" maxLength={100} defaultValue={q}
-                  aria-label={t("대학명으로 검색")} placeholder={t("대학명으로 검색")} />
-                <button type="submit" aria-label={t("검색")}><Icon name="search" size={19} /></button>
-              </div>
             </div>
           </RankFilterForm>
 
@@ -195,7 +208,7 @@ export async function DataRanking({
               <button type="button" popoverTarget="rank-guide" popoverTargetAction="hide" aria-label={t("닫기")}>×</button>
             </header>
             <strong>{[edition, metric, direction].filter(Boolean).join(" · ")}</strong>
-            <p>검색·지역 필터를 적용해도 전체 순위가 유지됩니다.</p>
+            <p>{filtersNote}</p>
             <p>
               {data.metric.description && data.metric.description !== "기존 대학 단위 입결 집계값"
                 ? data.metric.description.replace(/[.。]$/, "") + ". " : ""}
@@ -206,7 +219,7 @@ export async function DataRanking({
             </p>
             {admissions && <p>공식 자료로 확인된 일부 영역·우수 과목 선택 반영이 공개 모집단위·전형 조합의 50%를 초과하면 해당 학년도·모집 구분의 대학 순위를 —로 표시합니다. 보류 대학도 입결과 상세 정보를 유지하며 숫자 순위 뒤에 이름순으로 표시합니다. 미확인 사례는 임의로 보류하지 않습니다.{phase === "JEONGSI" ? " 또한 정시 일반학과 공개 입결 중 과반이 탐구 1과목만 반영하는 대학에는 '탐구 1과목' 배지를 자동 표시합니다." : ""}</p>}
           </section>
-          {(region || q) && <p className="rank-filter-note">{t("검색·지역 필터를 적용해도 전체 순위가 유지됩니다.")}</p>}
+          {(region || q) && <p className="rank-filter-note">{filtersNote}</p>}
           {data.items.length ? (
             <div className="rank-sheet">
               <table>
@@ -215,24 +228,25 @@ export async function DataRanking({
                   <tr>
                     <th scope="col" className="rank-order">{t("순위")}</th>
                     <th scope="col">{t("대학명")}</th>
-                    <th scope="col" className="rank-area"><span>{copy.area}</span></th>
+                    <th scope="col" className="rank-area"><span>{areaHeading}</span></th>
                     <th scope="col" className="rank-score">{metric}</th>
-                    <th scope="col" className="rank-visit"><span>{admissions ? copy.entry : copy.school}</span></th>
+                    <th scope="col" className="rank-visit"><span>{admissions ? copy.entry : copy.school}</span><span>{{ko:"관심 · 비교",en:"Save · Compare",ja:"保存 · 比較",zh:"收藏 · 对比"}[locale]}</span></th>
                   </tr>
                 </thead>
                 <tbody>
                   {data.items.map((row) => {
                     const [value, unit] = displayValue(row.value, data.metric.kind);
                     const name = translateServerUniversity(row.name, locale);
-                    const area = t(regionLabel(row.region));
+                    const establishment = schools?.get(row.universityId)?.establishmentType;
+                    const area = [establishment && t(establishment), t(regionLabel(row.region))].filter(Boolean).join(" · ");
                     const fx = data.metric.kind === "money" && formatForeignReference(row.value, locale);
                     const school = localizePath(`/universities/${row.universityId}/`, locale);
                     const detail = admissions
                       ? localizePath(`/admissions/university/${row.universityId}/`, locale) + "?" + detailQuery
                       : school;
-                    // Use the fixed grade/percentile scale. Filtering never stretches the bars.
+                    // Only show a point for a real, bounded scale. No inferred ranges.
                     const extent = unit === "등급" ? (9 - row.value) / 8
-                      : unit === "백분위" || unit === "%" ? row.value / 100 : null;
+                      : unit === "백분위" || (unit === "%" && row.value <= 100) ? row.value / 100 : null;
                     const held = row.rankAssessment?.held;
                     return (
                       <Fragment key={row.universityId}>
@@ -243,7 +257,7 @@ export async function DataRanking({
                             </b>
                           </td>
                           <th scope="row">
-                            <Link className="rank-school" href={school}>
+                            <Link className="rank-school" prefetch={false} href={school}>
                               <UniversityLogo id={row.universityId} name={name} logoPath={row.logoPath} />
                               <span>
                                 <strong>{name}</strong>
@@ -257,18 +271,25 @@ export async function DataRanking({
                           </th>
                           <td className="rank-area"><span>{area}</span></td>
                           <td className="rank-score">
-                            <strong>{value}</strong> <span>{t(unit)}</span>
+                            <small className="rank-score-caption">{metric}</small>
+                            <span className="rank-value"><strong>{value}</strong> <span>{t(unit)}</span></span>
                             {fx && <small>{fx}</small>}
                             {extent !== null && !held && (
                               <span className="rank-scale" aria-hidden="true">
-                                <span style={{ width: Math.min(100, Math.max(0, extent * 100)) + "%" }} />
+                                <span style={{ left: Math.min(100, Math.max(0, extent * 100)) + "%" }} />
                               </span>
                             )}
                           </td>
                           <td className="rank-visit">
-                            <Link href={detail} aria-label={name + " " + (admissions ? copy.entry : copy.school)}>
-                              <span>{admissions ? copy.entry : copy.school}</span><Icon name="arrow" size={16} />
-                            </Link>
+                            <div className="rank-actions">
+                              <Link prefetch={false} href={detail} aria-label={name + " " + (admissions ? copy.entry : copy.school)}>
+                                {admissions ? copy.entry : copy.school}
+                                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7">
+                                  <path d="m6 3 5 5-5 5" />
+                                </svg>
+                              </Link>
+                              <SchoolActions id={row.universityId} name={name} locale={locale} />
+                            </div>
                           </td>
                         </tr>
                         {row.rankAssessment?.held && (

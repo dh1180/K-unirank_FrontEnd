@@ -1,0 +1,313 @@
+/* Scoped to the grade comparison route. Keep the shared navigation unchanged. */
+body:has(.comparison-page) { background: #f7f8fa; }
+.comparison-page {
+  --score-ink: #182943;
+  --score-muted: #606e83;
+  --score-line: #e2e6ec;
+  color: var(--score-ink);
+  font-size: 15px;
+  line-height: 1.45;
+  letter-spacing: -.02em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.comparison-page .comparison-intro { display: block; }
+.comparison-page .comparison-intro h1 {
+  margin: 0 0 18px;
+  color: var(--score-ink);
+  font-size: 30px;
+  font-weight: 790;
+  line-height: 1.3;
+  letter-spacing: -.045em;
+}
+.comparison-page .comparison-intro p { margin: 15px 0; color: var(--score-muted); line-height: 1.45; }
+.comparison-page .score-query {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 680px;
+  background: white;
+  color: var(--brand);
+  border: 1px solid var(--score-line);
+  border-radius: 14px;
+  margin-top: 20px;
+  padding: 5px 5px 5px 16px;
+  box-shadow: 0 4px 12px #1829430a, 0 2px 4px #18294308;
+}
+.comparison-page .score-query:focus-within, .comparison-page .grade-control:focus-within {
+  outline: 2px solid var(--brand);
+  background: white;
+}
+.comparison-page .score-query input[type=search] {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--score-ink);
+  font-size: 16px;
+  font-weight: 500;
+  outline: none;
+  box-shadow: none;
+}
+.comparison-page .score-query input::placeholder { color: #87909e; }
+.comparison-page .score-query button, .comparison-page .score-controls button {
+  min-height: 41px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 9px;
+  font-size: 14px;
+  color: white;
+  font-weight: 700;
+  background: var(--brand);
+  cursor: pointer;
+}
+.comparison-page .score-query button:hover { background: var(--brand-dark); }
+
+/* Scores, optional fields and submission. */
+.comparison-page .grade-search {
+  display: block;
+  border: 1px solid var(--score-line);
+  border-radius: 16px;
+  padding: 22px 26px;
+  background: white;
+  margin: 0 0 26px;
+}
+.comparison-page :is(.score-title, .score-bottom, .score-controls) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.comparison-page .score-title h2 { font-size: 20px; margin: 0; font-weight: 750; color: var(--score-ink); }
+.comparison-page .score-title :is(a,button) { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #596a80; min-height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
+.comparison-page .score-title :is(a,button):hover { color: var(--brand); }
+.comparison-page .grade-fields {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(300px,2fr);
+  gap: 14px;
+  margin: 16px 0 18px;
+  border: none;
+  padding: 0;
+}
+.comparison-page :is(.grade-field, .grade-option-fields label, .grade-shortcuts) {
+  gap: 7px;
+  align-content: end;
+  font-size: 13px;
+  color: #405269;
+  font-weight: 600;
+  min-width: 0;
+}
+.comparison-page :is(.grade-field select, .grade-control, .grade-option-fields select, .grade-option-fields input, .score-controls select) {
+  min-width: 0;
+  width: 100%;
+  height: 45px;
+  min-height: 0;
+  border: 1px solid #dce3ea;
+  border-radius: 9px;
+  padding: 0 12px;
+  background-color: #fafbfd;
+  color: var(--score-ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.comparison-page select { cursor: pointer; }
+.comparison-page .grade-search .grade-control input {
+  flex: 1;
+  font-size: 16px;
+  color: var(--score-ink);
+  font-weight: 550;
+}
+.comparison-page .grade-control input::placeholder { font-size: 15px; color: #8491a6; }
+.comparison-page .grade-control > span { flex: none; white-space: nowrap; font-size: 13px; color: #65768a; font-weight: 450; }
+.comparison-page .grade-shortcuts a { min-height: 45px; font-size: 14px; background: #fafbfd; border-color: #dce3ea; border-radius: 9px; }
+.comparison-page .grade-shortcuts a:is(:hover,[aria-current]) { background: var(--soft); color: var(--brand); border-color: #becff7; }
+.comparison-page .grade-options { border-block: 1px solid var(--score-line); }
+.comparison-page .grade-options summary { padding: 14px 0; gap: 8px; }
+.comparison-page .grade-options summary strong { font-size: 14px; font-weight: 650; }
+.comparison-page .grade-options summary span,
+.comparison-page :is(.score-bottom p, #special-help) { font-size: 13px; line-height: 1.6; color: #5c6c80; font-weight: 400; margin: 0 auto 0 0; }
+.comparison-page .grade-options #special-help { margin-bottom: 16px; }
+.comparison-page .grade-option-fields { grid-template-columns: minmax(0,2fr) minmax(165px,1fr); margin: 0 0 12px; }
+.comparison-page .score-bottom { margin-top: 16px; }
+.comparison-page .grade-search .grade-submit {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+  background: #192f4b;
+  color: white;
+  font-size: 15px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.comparison-page .grade-search .grade-submit:hover { background: #274869; }
+.comparison-page .score-controls { gap: 10px; margin-bottom: 20px; }
+.comparison-page .score-controls .grade-track { flex: 0 0 242px; }
+.comparison-page .grade-track > div { border-radius: 12px; background: #e9edf3; gap: 3px; }
+.comparison-page .grade-track label span {
+  white-space: nowrap;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-weight: 650;
+  color: #47576e;
+  font-size: 14px;
+}
+.comparison-page .grade-track input:checked + span { background: white; color: var(--brand); font-weight: 760; box-shadow: 0 1px 4px #1027511a; }
+.comparison-page .score-controls select { flex: 1; font-weight: 630; border-radius: 11px; background-color: white; height: 44px; font-size: 14px; }
+.comparison-page .score-controls button { background: white; color: var(--brand); border: 1px solid var(--score-line); border-radius: 11px; min-height: 44px; }
+.comparison-page .score-controls button:hover { background: var(--soft); }
+
+/* Current-page filters never change the API's cross-page result count. */
+.comparison-page .score-status { border: none; margin: 16px 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; min-width: 0; }
+.comparison-page .score-status legend { color: var(--score-muted); font-size: 13px; margin-bottom: 8px; padding: 0; }
+.comparison-page .score-status label { cursor: pointer; position: relative; }
+.comparison-page .score-status span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 8px 15px;
+  background: #edf0f5;
+  border-radius: 9px;
+  color: #41536a;
+  font-size: 14px;
+  font-weight: 550;
+}
+.comparison-page .score-status input:checked + span { background: #192f4b; color: white; }
+.comparison-page .score-status input[value="ahead"]:checked + span { background: #087465; }
+.comparison-page .score-status input[value="near"]:checked + span { background: var(--brand); }
+.comparison-page .score-status input[value="behind"]:checked + span { background: #b8313c; }
+.comparison-page .score-status input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
+.comparison-page .score-status input:disabled + span { opacity: .65; cursor: default; }
+.score-status:has([value="ahead"]:checked) ~ .compare-result-list .grade-match:not([data-tone="ahead"]),
+.score-status:has([value="near"]:checked) ~ .compare-result-list .grade-match:not([data-tone="near"]),
+.score-status:has([value="behind"]:checked) ~ .compare-result-list .grade-match:not([data-tone="behind"]) { display: none; }
+
+.comparison-page .grade-heading h2 { font-size: 19px; font-weight: 750; }
+.comparison-page .grade-note { font-size: 13px; line-height: 1.65; }
+.comparison-page .compare-result-list { border: 1px solid var(--score-line); overflow: hidden; border-radius: 16px; }
+.comparison-page .grade-match {
+  grid-template-columns: minmax(0,27%) minmax(0,1fr) auto;
+  grid-template-areas: "school major actions" "school figures actions" "school details actions";
+  align-items: center;
+  gap: 10px 24px;
+  padding: 20px 24px 14px;
+}
+.comparison-page .grade-match + .grade-match { border-color: var(--score-line); }
+.comparison-page .grade-match:hover { background: #fcfcfe; }
+.comparison-page .match-school { grid-area: school; gap: 12px; }
+.comparison-page .match-school .university-logo { flex-basis: 50px; width: 50px; height: 50px; border-radius: 8px; }
+.comparison-page .match-school a { font-size: 17px; font-weight: 730; letter-spacing: -.035em; word-break: keep-all; }
+.comparison-page .score-actions { grid-area: actions; justify-self: end; }
+.comparison-page .match-major { grid-area: major; padding-right: 92px; }
+.comparison-page .match-major a { color: var(--score-ink); font-size: 16px; }
+.comparison-page .match-position { grid-area: major; max-width: 88px; }
+.comparison-page .match-position.behind { color: #ab3036; background: #fff4f1; }
+.comparison-page .match-figures { grid-area: figures; align-items: baseline; margin: 0; padding: 11px 14px; border-radius: 9px; background: #f3f6fd; }
+.comparison-page .grade-match[data-tone="ahead"] .match-figures { background: #effaf6; }
+.comparison-page .grade-match[data-tone="behind"] .match-figures { background: #fff4f1; }
+.comparison-page .match-figures dd { font-size: 16px; line-height: 1.35; }
+.comparison-page .match-details { grid-area: details; }
+.comparison-page .match-details > div { grid-template-columns: minmax(0,1fr); gap: 8px; padding: 12px; }
+.comparison-page .match-details summary { font-size: 13px; }
+.comparison-page .compare-universities { border-color: var(--score-line); border-radius: 16px; }
+.comparison-page .compare-universities > summary { font-size: 15px; color: var(--score-ink); }
+.comparison-page .compare-universities > summary > span:last-child,
+.comparison-page .compare-universities > summary b, .comparison-page .compare-universities > p { font-size: 13px; }
+.comparison-page .compare-university-list li > a { font-size: 15px; }
+.comparison-page .compare-university-list li small { font-size: 12px; }
+
+@media (max-width: 920px) {
+  .comparison-page .grade-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .comparison-page .grade-shortcuts { grid-column: 1/-1; }
+  .comparison-page .grade-match {
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-areas: "school actions" "major major" "figures figures" "details details";
+    gap: 10px;
+    padding: 16px 18px 10px;
+  }
+  .comparison-page .match-school .university-logo { width: 38px; height: 38px; flex-basis: 38px; }
+  .comparison-page .match-school a { font-size: 15px; }
+}
+@media (max-width: 760px) {
+  .comparison-page .comparison-intro { margin-bottom: 16px; }
+  .comparison-page .comparison-intro h1 { font-size: 24px; }
+  .comparison-page .comparison-intro p { font-size: 14px; }
+  .comparison-page .score-query { gap: 8px; padding: 4px 4px 4px 10px; border-radius: 11px; }
+  .comparison-page .score-query input[type=search] { font-size: 15px; }
+  .comparison-page .score-query input::placeholder { font-size: 13px; }
+  .comparison-page .score-query button { padding-inline: 14px; min-height: 36px; font-size: 13px; border-radius: 7px; }
+  .comparison-page .grade-search { padding: 16px; margin-bottom: 20px; }
+  .comparison-page .grade-fields { gap: 12px; }
+  .comparison-page .grade-field small { font-size: 11px; white-space: nowrap; margin-left: 2px; }
+  .comparison-page .grade-shortcuts a { min-height: 38px; font-size: 13px; }
+  .comparison-page .grade-option-fields { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .comparison-page .grade-options summary {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 4px;
+  }
+  .comparison-page .grade-options summary strong { max-width: none; }
+  .comparison-page .grade-options summary span { font-size: 12px; grid-column: 1; }
+  .comparison-page .grade-options summary::after { grid-area: 1 / 2; }
+  .comparison-page .score-bottom { flex-direction: column; }
+  .comparison-page .score-bottom p { font-size: 12px; }
+  .comparison-page .grade-search .grade-submit { width: 100%; }
+  .comparison-page .score-controls { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: 8px; }
+  .comparison-page .grade-track > div { gap: 1px; }
+  .comparison-page .grade-track label span { font-size: 13px; min-height: 35px; padding-inline: 8px; }
+  .comparison-page .score-controls button, .comparison-page .score-controls select { min-height: 40px; height: 40px; padding-inline: 10px; font-size: 14px; }
+  .comparison-page .score-controls .grade-track { grid-column: 1; grid-row: 1; }
+  .comparison-page .score-controls button { grid-column: 2; grid-row: 1; }
+  .comparison-page .grade-heading h2 { font-size: 17px; }
+  .comparison-page :is(.grade-conditions, .grade-note) { text-wrap: balance; }
+  .comparison-page .score-status { gap: 5px; }
+  .comparison-page .score-status span { font-size: 13px; gap: 6px; padding: 7px 9px; }
+  .comparison-page .grade-match { padding: 14px 14px 8px; gap: 9px; }
+  .comparison-page .match-major { gap: 3px 8px; }
+  .comparison-page .match-school { gap: 8px; }
+  .comparison-page .match-figures { padding: 10px 12px; }
+  .comparison-page .match-details summary { font-size: 12px; }
+}
+@media (max-width: 570px) {
+  .comparison-page .grade-track > div { gap: 3px; }
+  .comparison-page .score-controls { grid-template-columns: minmax(0,.8fr) minmax(0,1.25fr) auto; }
+  .comparison-page .score-controls .grade-track { grid-column: 1/-1; }
+  .comparison-page .score-controls button { grid-column: 3; grid-row: 2; font-size: 13px; }
+  .comparison-page .score-controls select { font-size: 13px; padding-inline: 8px; }
+  .comparison-page .score-status { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .comparison-page .grade-match {
+    grid-template-areas: "school tone" "major major" "figures figures" "details details";
+    grid-template-columns: minmax(0,1fr) auto;
+  }
+  .comparison-page .match-school .university-logo { width: 34px; height: 34px; flex-basis: 34px; }
+  .comparison-page .match-school a { min-width: 0; }
+  .comparison-page .match-position { grid-area: tone; }
+  .comparison-page .match-major { padding: 0; }
+  .comparison-page .match-figures dd { font-size: 15px; }
+  .comparison-page .score-actions { grid-area: details; align-self: start; z-index: 1; }
+  .comparison-page .match-details summary { width: calc(100% - 120px); min-height: 40px; font-size: 13px; }
+  .comparison-page .match-details summary > span { display: none; }
+  .comparison-page .match-details summary strong { margin: 0; color: var(--brand); font-weight: 650; }
+}
+@media (max-width: 395px) {
+  .comparison-page .grade-search { padding: 14px; }
+  .comparison-page .grade-fields { gap: 12px 8px; }
+  .comparison-page .grade-field select, .comparison-page .grade-control { padding-inline: 8px; font-size: 14px; }
+  .comparison-page .grade-control input::placeholder { font-size: 13px; }
+  .comparison-page .grade-match { padding-inline: 10px; }
+  .comparison-page .match-figures { padding-inline: 8px; gap: 4px; }
+  .comparison-page .match-figures dd { font-size: 14px; }
+  .comparison-page .match-figures small { font-size: 11px; }
+}
+@media (max-width: 355px) {
+  .comparison-page .score-controls { grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); }
+  .comparison-page .score-controls button { grid-column: 1/-1; grid-row: 3; }
+  .comparison-page .match-figures { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 12px; }
+}
