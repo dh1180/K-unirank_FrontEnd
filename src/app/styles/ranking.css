@@ -1,23 +1,45 @@
 /* Shared title and tab hierarchy for admissions, preference and indicators. */
-.rank-page-header { margin: 6px 0 20px; color: var(--ku-ink); }
+.rank-page-header { container: rank-header / inline-size; margin: 6px 0 20px; color: var(--ku-ink); }
 .rank-title { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
 .rank-title h1 { font-weight: 790; font-size: 30px; line-height: 1.35; letter-spacing: -.045em; margin: 0; }
 .rank-title small { color: var(--ku-blue); font-size: 13px; font-weight: 650; }
-.rank-sections, .rank-indicators { display: flex; align-items: stretch; gap: 24px; flex-wrap: wrap; }
+.rank-sections, .rank-indicators { display: flex; align-items: stretch; gap: clamp(12px,2cqi,24px); }
 .rank-sections { border-bottom: 1px solid var(--ku-line); }
-.rank-sections a {
-  display: flex; align-items: center; min-height: 44px; padding: 8px 0 11px;
-  border-bottom: 3px solid transparent; color: var(--ku-muted); font-size: 15px;
-  line-height: 1.45; font-weight: 670; letter-spacing: -.02em;
+.rank-sections a, .rank-more-menu summary {
+  display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 0 11px;
+  border-bottom: 3px solid transparent; color: var(--ku-muted); font-size: 15px; text-align: center;
+  line-height: 1.45; font-weight: 670; letter-spacing: -.02em; word-break: keep-all;
 }
-.rank-sections a[aria-current] { color: var(--ku-blue); border-color: currentColor; }
-.rank-sections a:hover, .rank-indicators a:hover { color: var(--ku-blue); }
-.rank-indicators { gap: 9px; margin-top: 20px; }
-.rank-indicators a {
-  background: #fff; border: 1px solid var(--ku-line); border-radius: 10px;
-  font-size: 14px; font-weight: 640; padding: 10px 14px; color: #47576e;
+.rank-sections a[aria-current], .rank-more-menu summary.selected { color: var(--ku-blue); border-color: currentColor; }
+.rank-sections a:hover, .rank-more-menu summary:hover { color: var(--ku-blue); }
+.rank-more-menu { display: none; position: relative; }
+.rank-more-menu summary { height: 100%; cursor: pointer; gap: 4px; list-style: none; }
+.rank-more-menu summary::-webkit-details-marker { display: none; }
+.rank-more-menu svg { flex: none; }
+.rank-more-menu[open] svg { transform: rotate(180deg); }
+.rank-more-menu > div {
+  position: absolute; z-index: 10; top: calc(100% + 5px); right: 0; width: min(246px,84vw); padding: 6px;
+  max-height: 66dvh; overflow-y: auto; background: white; border: 1px solid var(--ku-line);
+  border-radius: 12px; box-shadow: 0 8px 24px #1424421a;
 }
-.rank-indicators a[aria-current] { background: var(--ku-tint); color: var(--brand-dark); border-color: var(--ku-blue); }
+.rank-more-menu a { justify-content: flex-start; border: 0; padding: 9px 12px; min-height: 42px; border-radius: 8px; }
+.rank-more-menu a:is([aria-current], :hover) { background: var(--ku-tint); }
+@container rank-header (max-width: 940px) {
+  .rank-sections a, .rank-more-menu summary { font-size: 14px; }
+}
+@container rank-header (max-width: 760px) {
+  .rank-indicators { display: none; }
+  .rank-more-menu { display: block; }
+  .rank-more-menu > div { right: auto; left: 0; }
+  .rank-sections { gap: 20px; }
+}
+@container rank-header (max-width: 530px) {
+  .rank-sections { gap: 8px; }
+  .rank-sections > * { flex: 1 1 auto; min-width: 0; }
+  .rank-sections > a { white-space: nowrap; }
+  .rank-more-menu summary { overflow-wrap: anywhere; }
+  .rank-more-menu > div { right: 0; left: auto; }
+}
 
 /* Place the main search above the segmented filters, in one GET form. */
 .rank-filters, .rank-query, .rank-choices, .rank-queries, .rank-filters fieldset {
@@ -178,10 +200,6 @@
 @media (max-width: 760px) {
   .rank-page-header { margin: 8px 0 16px; }
   .rank-title h1 { font-size: 24px; }
-  .rank-sections { gap: 15px; flex-wrap: nowrap; overflow: auto; scrollbar-width: none; }
-  .rank-sections a { white-space: nowrap; font-size: 14px; }
-  .rank-indicators { gap: 6px; margin-top: 15px; }
-  .rank-indicators a { font-size: 13px; padding: 8px 10px; }
   .rank-query { flex-basis: 100%; gap: 8px; padding: 4px 4px 4px 10px; border-radius: 11px; }
   .rank-query input[type="search"] { height: 36px; }
   .rank-query button { min-height: 36px; padding-inline: 14px; }
@@ -266,7 +284,7 @@
 .ranking-row a { min-width: 0; overflow-wrap: anywhere; }
 .ranking-row a { color: var(--ku-ink); font-size: 16px; line-height: 1.45; }
 .ranking-row a:hover { color: var(--ku-blue); }
-.ranking-row small, .ranking-notice, .ranking-table-heading > span {
+.ranking-row small, .ranking-table-heading > span {
   color: var(--ku-muted);
   font-size: 12px;
   line-height: 1.55;
@@ -325,13 +343,35 @@
 .ranking-personal .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* Preference rankings retain their voting records alongside school actions. */
-.ranking-kind-tabs { background: #e9edf3; }
-.ranking-kind-tabs .chip.active { box-shadow: 0 1px 4px #1027511a; }
-.ranking-notice {
-  align-items: flex-start; gap: 9px; padding: 14px 18px; margin: 16px 0 22px;
-  background: #eef2f7; border-radius: 12px; font-size: 14px; line-height: 1.6;
+.ranking-filter-bar { flex-wrap: nowrap; gap: 12px; }
+.ranking-kind-tabs { flex-wrap: nowrap; gap: 0; border-radius: 30px; background: #e9edf3; }
+.ranking-kind-tabs .chip {
+  flex: 1 0 auto; min-width: 66px; padding: 8px 14px; border-radius: 28px;
+  white-space: nowrap; font-size: 14px; font-weight: 650; justify-content: center;
 }
-.ranking-notice svg { flex: none; margin-top: 2px; }
+.ranking-kind-tabs .chip.active { box-shadow: 0 1px 4px #1027511a; }
+.ranking-filter-bar .preference-vote {
+  flex: none; gap: 6px; min-height: 44px; padding: 10px 16px; border-radius: 10px;
+  white-space: nowrap; font-size: 14px; background: var(--ku-blue); color: white;
+}
+.ranking-filter-bar .preference-vote:hover { background: var(--brand-dark); }
+.ranking-filter-bar .preference-compact { display: none; }
+@media (max-width: 760px) {
+  .ranking-filter-bar { gap: 8px; margin-bottom: 14px; }
+  .ranking-kind-tabs { padding: 3px; }
+  .ranking-kind-tabs .chip { padding: 8px 9px; font-size: 13px; min-height: 35px; min-width: 0; }
+  .ranking-filter-bar .preference-vote { padding: 8px 10px; min-height: 41px; font-size: 13px; gap: 4px; }
+}
+@media (max-width: 500px) {
+  .ranking-kind-tabs { flex: 1; }
+  .ranking-kind-tabs .chip { padding-inline: 6px; }
+  .ranking-kind-tabs .preference-full { display: none; }
+  .ranking-kind-tabs .preference-compact { display: inline; }
+}
+@media (max-width: 359px) {
+  .preference-vote .preference-full { display: none; }
+  .preference-vote .preference-compact { display: inline; }
+}
 .preference-board {
   overflow: hidden; border: 1px solid var(--ku-line); border-radius: 16px;
   background: white; color: var(--ku-ink); font-variant-numeric: tabular-nums;
@@ -363,7 +403,6 @@
 }
 .preference-more:hover { background: var(--ku-tint); }
 @media (max-width: 760px) {
-  .ranking-notice { margin: 12px 0; padding: 12px; font-size: 13px; }
   .preference-board { border-radius: 12px; }
   .preference-board h2 { font-size: 16px; padding: 15px 12px; }
   .preference-board li {
@@ -438,8 +477,6 @@
   .ranking-row .university-logo { width: 36px; height: 36px; flex-basis: 36px; padding: 4px; }
   .ranking-row .rank-rating { font-size: 15px; }
   .ranking-row small { font-size: 12px; }
-  .ranking-filter-bar .toolbar-right-actions { width: 100%; }
-  .ranking-filter-bar .toolbar-right-actions > * { flex: 1 1 auto; justify-content: center; }
   .podium-grid { grid-template-columns: 1fr; gap: 8px; }
   .podium-grid .podium-card {
     display: grid;
@@ -457,8 +494,8 @@
   .podium-card p b { white-space: nowrap; }
   .podium-card > small { font-size: 12px; }
   .ranking-row .rank-number, .podium-card .podium-rank { width: 26px; height: 26px; font-size: 14px; border-radius: 8px; }
-  .ranking-kind-tabs, .vs-kind-tabs { width: 100%; }
-  :is(.ranking-kind-tabs, .vs-kind-tabs) .chip { flex: 1 1 0; white-space: normal; overflow-wrap: anywhere; padding-inline: 4px; text-align: center; }
+  .vs-kind-tabs { width: 100%; }
+  .vs-kind-tabs .chip { flex: 1 1 0; white-space: normal; overflow-wrap: anywhere; padding-inline: 4px; text-align: center; }
   .vote-panel .actions .button { min-width: 0; padding: 10px 6px; font-size: 13px; }
   .vote-panel .actions .notice { grid-column: 1 / -1; }
   .vote-panel .vote-card .vs-choice { padding-inline: 8px; }

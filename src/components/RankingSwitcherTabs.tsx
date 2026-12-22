@@ -97,21 +97,17 @@ export function RankingSwitcherTabs({
       </div>
       <nav className="rank-sections" aria-label={label}>
         {primary.map(tabLink)}
-        <Link
-          prefetch={false}
-          href={localizePath(indicator?.href ?? indicators[0].href, locale)}
-          data-ga-event="ranking_hub_open"
-          data-ga-param-ranking={indicator?.key ?? indicators[0].key}
-          aria-current={indicator ? "location" : undefined}
-        >
-          {more}
-        </Link>
+        <div className="rank-indicators">{indicators.map(tabLink)}</div>
+        <details className="rank-more-menu" key={activeKey}>
+          <summary className={indicator ? "selected" : undefined}>
+            {indicator?.label[locale] ?? more}
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </summary>
+          <div>{indicators.map(tabLink)}</div>
+        </details>
       </nav>
-      {indicator && (
-        <nav className="rank-indicators" aria-label={more}>
-          {indicators.map(tabLink)}
-        </nav>
-      )}
     </>
   );
 }

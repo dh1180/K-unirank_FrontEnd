@@ -87,10 +87,15 @@ test("all ranking routes expose one comparison tray and the active criterion",()
     if(name==="@/components/SchoolActions")return {SelectionBar:({locale})=>React.createElement("aside",{"data-bar":locale})};
     return require(name);
   }});
-  for (const [activeKey,label,count] of [["admissions","입결 순위",3],["preference","선호도 순위",3],["average-tuition","평균 등록금",10]]) {
+  for (const [activeKey,label] of [["admissions","입결 순위"],["preference","선호도 순위"],["average-tuition","평균 등록금"]]) {
     const html=renderToStaticMarkup(exports.RankingSwitcherTabs({activeKey,locale:"ko"}));
     assert.equal((html.match(/data-bar="ko"/g)||[]).length,1);
-    assert.equal((html.match(/<a /g)||[]).length,count);
+    const desktop=html.match(/<div class="rank-indicators">(.*?)<\/div>/)?.[1];
+    const mobile=html.match(/<details class="rank-more-menu">.*?<div>(.*?)<\/div><\/details>/)?.[1];
+    assert.ok(desktop && mobile);
+    assert.equal((desktop.match(/<a /g)||[]).length,7);
+    assert.equal(mobile,desktop);
+    assert.ok(html.includes(activeKey==="average-tuition" ? '<summary class="selected">평균 등록금' : '<summary>공시 지표'));
     assert.ok(html.includes('aria-current="page">'+label+'</a>'));
   }
 });

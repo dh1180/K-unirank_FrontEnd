@@ -1,5 +1,4 @@
 /* Keep the advisor centered independently of the directory and ranking rails. */
-body:has(.ku-advisor) { background: #f7f8fa; }
 .ku-advisor {
   --advisor-muted: #606e83;
   --advisor-stroke: #e2e6ec;
@@ -73,6 +72,11 @@ body:has(.ku-advisor) { background: #f7f8fa; }
 .advisor-summary { white-space: pre-wrap; line-height: 1.8; margin: 0 0 12px; }
 .ku-advisor :is(.advisor-meta, .help) { font-size: 14px; color: var(--advisor-muted); line-height: 1.65; }
 .advisor-meta:empty { display: none; }
+.ku-advisor .advisor-meta strong { color: var(--ku-blue); }
+.ku-advisor .advisor-schools { margin: 0 0 8px; font-size: 14px; color: var(--advisor-muted); }
+.ku-advisor .advisor-schools summary { cursor: pointer; width: fit-content; }
+.ku-advisor .advisor-schools div { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:8px; }
+.ku-advisor .advisor-schools a { color:var(--ku-blue); padding-block:4px; }
 .ku-advisor .ai-evidence { gap: 10px; margin: 10px 0 16px; }
 .advisor-source { font-weight: 700; font-size: 16px; text-wrap: balance; }
 .advisor-source > span:first-child { font-size: 14px; color: var(--advisor-muted); }
@@ -88,7 +92,7 @@ body:has(.ku-advisor) { background: #f7f8fa; }
 .ku-advisor .ai-school :is(h3,h4) { font-size: 16px; }
 .ku-advisor .ai-reply .ai-document-excerpt { margin-inline: 0; border: 0; background: #f7f8fa; }
 .ku-advisor [role=alert] { margin-block: 12px; font-size: 14px; }
-.advisor-entry { padding: 16px 0 22px; background: #f7f8fa; }
+.advisor-entry { padding: 16px 0 22px; background: var(--bg); }
 .advisor-ask { position: sticky; bottom: 0; z-index: 1; }
 .advisor-input, .advisor-login {
   background: white;
