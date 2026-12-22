@@ -4,7 +4,7 @@ import type { University } from "./types";
 import { currentDirectory, formerNames } from "./official-results";
 import { hasNonKoreanQuery, matchKoreanUniversityNames, translateSearchQueryToKorean } from "./i18n-search.mjs";
 import { regionLabel } from "./regions.mjs";
-import { careerMatch } from "./career-schools.mjs";
+import { schoolClassification } from "./career-schools.mjs";
 import { careerSchools } from "./careernet";
 import { dataRanking } from "./rankings";
 
@@ -24,12 +24,7 @@ export async function directoryIndex(q = "") {
   if (Array.isArray(list)) {
     const metadata = careerSchools();
     for (const school of currentDirectory(list) as DirectorySchool[]) {
-      const match = careerMatch(metadata, school);
-      index.set(school.id, match ? {
-        ...school, careerGroup: match.group,
-        establishmentType: school.establishmentType || match.owner,
-        universityType: school.universityType || match.type || match.group,
-      } : school);
+      index.set(school.id, { ...school, ...schoolClassification(metadata, school) });
     }
   }
   return index;
