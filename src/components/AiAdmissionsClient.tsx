@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { type FormEvent, useEffect, useRef, useState } from "react";
+import { UniversityLogo } from "@/components/UniversityLogo";
 import type { GradeComparison, UniversityOverview } from "@/lib/types";
 
 type Conditions = {
@@ -46,11 +47,15 @@ export function AdmissionEvidenceResults({data,reply}:{data:GradeComparison;repl
   return <>
     <p>{data.selectedYear ?? "미확인"}학년도 · 공개 입결 {data.totalCount.toLocaleString("ko-KR")}건</p>
     {!data.items.length ? <p className="notice">현재 조건의 공개 자료가 없습니다. 다른 대학·학년도나 전형으로 자동 대체하지 않았습니다.</p> :
-    <ul className="ai-evidence">{data.items.map(row=>{
+    <ul className="ai-evidence">{data.items.map((row, index)=>{
       const evidence=reply.evidence.find(e=>e.resultId===row.resultId);
       const source=safeSource(evidence?.sourceUrl);
       return <li key={row.resultId}>
-        <strong>{row.universityName} · {row.recruitmentUnitName}</strong>
+        <Link className="advisor-source" prefetch={false} href={`/admissions/unit/${row.recruitmentUnitId}/`}>
+          <span>{index + 1}</span>
+          <span aria-hidden="true"><UniversityLogo id={row.universityId} name={row.universityName} size="small" /></span>
+          {row.universityName} · {row.recruitmentUnitName}<AdvisorIcon name="right" size={15} />
+        </Link>
         <p className="muted">{row.selectionCategory} · {row.selectionName} · {row.sourceName}</p>
         <div className="ai-cuts">
           {row.cut50!=null && <p><span>50% 컷</span><b>{Number(row.cut50).toFixed(2)}<small>등급</small></b></p>}
@@ -64,67 +69,94 @@ export function AdmissionEvidenceResults({data,reply}:{data:GradeComparison;repl
           <p className="help">모집인원 {evidence.recruitmentCount!=null && evidence.recruitmentCount>0?`${evidence.recruitmentCount}명`:"미공개"} · 경쟁률 {evidence.competitionRate!=null && evidence.competitionRate>0?`${Number(evidence.competitionRate).toFixed(2)} : 1`:"미공개"}</p>
           <details className="ai-explanation"><summary>이 결과를 보여준 이유</summary><p>{evidence.explanation}</p></details>
         </>}
-        <div className="ai-result-links"><Link href={`/admissions/unit/${row.recruitmentUnitId}/`}>입결 근거 확인 →</Link>{source && <a href={source} target="_blank" rel="noopener noreferrer">공식 원문 ↗</a>}</div>
+        {source && <a className="advisor-official" href={source} target="_blank" rel="noopener noreferrer">공식 원문 ↗</a>}
       </li>;
     })}</ul>}
   </>;
 }
-export default function AiAdmissionsPage() {
-  const questionField=useRef<HTMLTextAreaElement>(null);
-  const [question,setQuestion]=useState("");
-  const [response,setResponse]=useState<AiReply|null>(null);
-  const [pending,setPending]=useState(false);
-  const [error,setError]=useState("");
-  const [needsLogin,setNeedsLogin]=useState(false);
-  const [history,setHistory]=useState<string[]>([]);
-  useEffect(()=>{
-    const initial=new URLSearchParams(window.location.search).get("q")?.trim();
-    if(initial && initial.length<=200) setQuestion(initial);
-  },[]);
-  async function submit(event:FormEvent<HTMLFormElement>) {
-    event.preventDefault(); if(pending) return;
-    setPending(true);setError("");setNeedsLogin(false);
-    const text=question.trim();
-    try {
-      const result=await fetch("/api/ai/questions",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({question:text,context:response?.context})});
-      const data=await result.json().catch(()=>({}));
-      if(!result.ok) {
-        if(result.status===401)setNeedsLogin(true);
-        throw new Error(typeof data.detail==="string"?data.detail:"질문을 처리하지 못했습니다.");
-      }
-      setResponse(data as AiReply);setHistory(old=>[...old,text].slice(-6));setQuestion("");
-    } catch(ex) {setError(ex instanceof Error?ex.message:"질문을 처리하지 못했습니다.");}
-    finally {setPending(false);}
-  }
-  function reset() {setResponse(null);setHistory([]);setQuestion("");setError("");setNeedsLogin(false);questionField.current?.focus();}
-  const f=response?.filters;
-  return <>
-    <section className="page-header ai-heading"><h1>AI 입결 검색</h1><p>대학·학과의 공개 입결을 찾고, 내신과 비교하거나 공식 모집요강을 확인해 보세요.</p></section>
-    <section className="panel ai-composer">
-      {response && <div className="ai-conversation-context"><p>이전 조건을 이어서 검색합니다. 대학·학과·학년도 등을 바꾸거나 새 질문을 시작할 수 있어요.</p><button type="button" className="button" disabled={pending} onClick={reset}>새 질문</button></div>}
-      {history.length>0 && <ol className="ai-question-history" aria-label="이번 대화의 질문">{history.map((text,i)=><li key={i}>{text}</li>)}</ol>}
-      {f && <p className="ai-filter-summary">{f.university??"전체 대학"} · {f.major??"전체 학과"} · {response.mode==="documents"?"공식 모집요강":f.track==="holistic"?"학생부종합":"학생부교과"}{f.region?` · ${f.region}`:""}{f.grade!=null?` · 내신 ${f.grade}등급`:" · 등급 없이 조회"}{response.context?.year?` · ${response.context.year}학년도`:""}</p>}
-      <form className="ai-form" onSubmit={submit}>
-        <label htmlFor="ai-question">{response?"이어서 질문하기":"입결 질문"}</label>
-        <textarea id="ai-question" ref={questionField} readOnly={pending} aria-describedby="ai-length" required minLength={2} maxLength={500} value={question} onChange={event=>setQuestion(event.target.value)}
-          placeholder={response?"서울에 있는 학과만 보여줘":"내신 3.2등급과 가까운 수도권 간호학과 교과 입결을 찾아줘"}/>
-        <span id="ai-length">{question.length} / 500</span>
-        <button type="submit" className="button primary" disabled={pending||question.trim().length<2}>{pending?"근거를 확인하는 중…":"입결 찾아보기"}</button>
-      </form>
-      <p role="status" className="help">{pending?"검색 중입니다. 잠시 기다려 주세요.":""}</p>
-      {pending && <div className="ai-loading-skeleton" aria-hidden="true"><div /><div /></div>}
-      {error && <p role="alert" className="notice">{error} <Link href={needsLogin?"/login/?next=%2Fai%2F":"/admissions/compare/"}>{needsLogin?"다시 로그인 →":"내 점수로 직접 찾기 →"}</Link></p>}
-      {!response && !pending && <div className="ai-suggestions">
-        <h2>질문 예시</h2>
-        <div className="ai-examples" aria-label="질문 예시">{[
-          "중앙대 컴퓨터공학과 교과 입결 알려줘","건동홍 2.3등급으로 갈만한 학과 찾아줘","경희대 중앙대 경영 교과 비교해줘","지거국 3.0등급 간호학과 찾아줘"
-        ].map(example=><button type="button" key={example} disabled={pending} onClick={()=>{reset();setQuestion(example);}}>{example}</button>)}</div>
-      </div>}
-    </section>
-    {response && <section className="panel results ai-reply" aria-label="검색 결과">
+const examples = [
+  "중앙대 컴퓨터공학과 교과 입결 알려줘",
+  "내신 3.0등급에 가까운 수도권 간호학과",
+  "경희대와 중앙대 경영학과 교과 입결 비교",
+  "연세대 수시 모집요강에서 수능 최저 찾아줘",
+];
+const login = "/login/?next=%2Fai%2F";
+const exampleKey = "kunirank.ai.example";
+
+function AdvisorIcon({ name, size }: { name: "book" | "arrow" | "right" | "reset"; size: number }) {
+  const paths = {
+    book: "M12 6Q5 3 2 5v14q4-2 10 1 6-3 10-1V5q-4-2-10 1v14",
+    arrow: "M4 12h16m-6-6 6 6-6 6",
+    right: "m9 6 6 6-6 6",
+    reset: "M3 10a9 9 0 1 1 1 7M3 4v6h6",
+  };
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>;
+}
+
+function AdvisorHeading({ reset }: { reset?: () => void }) {
+  return <div className="advisor-head">
+    <h1><AdvisorIcon name="book" size={25} /> AI 입결 검색</h1>
+    {reset && <button type="button" onClick={reset}><AdvisorIcon name="reset" size={15} />새 질문</button>}
+  </div>;
+}
+
+// Only remember the public example number across login. Never store typed queries.
+function rememberExample(index?: number) {
+  try {
+    if (index == null) sessionStorage.removeItem(exampleKey);
+    else sessionStorage.setItem(exampleKey, String(index));
+  } catch { /* Storage is optional. */ }
+}
+
+function AdvisorWelcome({ choose }: { choose?: (prompt: string) => void }) {
+  return <div className="advisor-welcome">
+    <h2>어떤 대학과 학과가 궁금하세요?</h2>
+    <p>대학명과 함께 입결, 내신 등급, 모집요강을 물어보세요.</p>
+    <div className="advisor-questions" role="group" aria-label="질문 예시">
+      {examples.map((prompt, index) => {
+        const contents = <>{prompt}<AdvisorIcon name="arrow" size={16} /></>;
+        return choose
+          ? <button key={prompt} type="button" onClick={() => choose(prompt)}>{contents}</button>
+          : <Link key={prompt} prefetch={false} href={login} onClick={() => rememberExample(index)}
+              aria-label={prompt + " · 로그인 후 질문하기"}>{contents}</Link>;
+      })}
+    </div>
+  </div>;
+}
+
+export function AiGuest({ status }: { status: "disabled" | "signedOut" | "unavailable" }) {
+  return <section className="ku-advisor ai-gate">
+    <AdvisorHeading />
+    {status === "disabled" ? <div className="advisor-welcome">
+      <h2>AI 입결 검색을 준비하고 있습니다</h2>
+      <p>지금은 공개 입결을 찾거나 내 점수와 비교할 수 있어요.</p>
+      <div className="advisor-questions">
+        <Link href="/">입결 찾기<AdvisorIcon name="arrow" size={16} /></Link>
+        <Link href="/admissions/compare/">내 점수로 학과 찾기<AdvisorIcon name="arrow" size={16} /></Link>
+      </div>
+    </div> : <>
+      <AdvisorWelcome />
+      <div className="advisor-entry">
+        <Link className="advisor-login" href={login} onClick={() => rememberExample()}>
+          로그인하고 AI 입결 검색하기<span><AdvisorIcon name="arrow" size={21} /></span>
+        </Link>
+        <div className="advisor-note">
+          <small>로그인하면 내신과 공개 입결을 비교하고 공식 모집요강을 확인할 수 있어요.</small>
+          <Link href="/register/?next=%2Fai%2F" onClick={() => rememberExample()}>회원가입</Link>
+        </div>
+        {status === "unavailable" && <p role="alert">회원 정보를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.</p>}
+      </div>
+    </>}
+  </section>;
+}
+
+function AdvisorReply({ response }: { response: AiReply }) {
+  const f = response.filters;
+  return <section className="ai-reply" aria-label="검색 결과">
       <h2>{response.mode==="documents"?"공식 모집요강 근거":response.mode==="schools"?"대학별 비교":"입결 검색 결과"}</h2>
-      <p>{response.summary}</p>
+      <p className="advisor-summary">{response.summary}</p>
+      <p className="advisor-meta">{f.university ?? "전체 대학"} · {f.major ?? "전체 학과"} · {response.mode === "documents" ? "공식 모집요강" : f.track === "holistic" ? "학생부종합" : "학생부교과"}{f.region && ` · ${f.region}`}{f.grade != null && ` · 내신 ${f.grade}등급`}{response.context?.year && ` · ${response.context.year}학년도`}</p>
       {response.filters.notes?.map(note=><p className="help" key={note}>{note}</p>)}
       {response.mode==="schools" ? <div className="ai-school-grid">{response.schools.map(school=><section className="ai-school" key={school.name}>
         <h3>{school.name}</h3><AdmissionEvidenceResults data={school.admissions} reply={response}/>
@@ -140,11 +172,113 @@ export default function AiAdmissionsPage() {
           <blockquote className="ai-document-excerpt">{passage.text}</blockquote>
           {safeSource(passage.sourceUrl)&&<a href={safeSource(passage.sourceUrl)!} target="_blank" rel="noopener noreferrer">이 페이지를 공식 PDF에서 보기 ↗</a>}
         </li>)}</ul>
-        <p className="help">공식 모집요강 검색: 서울대·연세대·고려대·성균관대·한양대 등 주요 85개 대학 2027 수시모집요강 PDF 색인 완료. 문서가 없는 대학·학년도는 임의로 대체하지 않습니다.</p>
+        <p className="help">지원 전 대학 입학처에서 최신 모집요강과 정정 공지를 확인해 주세요.</p>
       </>}
-      {response.admissions && <Link className="button" href={response.filters.grade!=null?`/admissions/compare/?${new URLSearchParams({grade:String(response.filters.grade),track:response.filters.track,special:response.filters.special,scope:response.filters.scope,...(response.context.year?{year:String(response.context.year)}:{}),...(response.filters.region?{region:response.filters.region}:{}),...(response.filters.major?{q:response.filters.major}:{}),...(response.filters.university?{university:response.filters.university}:{})})}`:`/?${new URLSearchParams({q:response.filters.university?.split(",")[0]??response.filters.major?.split(",")[0]??"",phase:"SUSI",track:response.filters.track})}#explore`}>{response.filters.grade!=null?"같은 조건으로 전체 결과 보기 →":"입결 찾기에서 검색 →"}</Link>}
+      {response.admissions && <Link prefetch={false} className="advisor-all" href={response.filters.grade!=null?`/admissions/compare/?${new URLSearchParams({grade:String(response.filters.grade),track:response.filters.track,special:response.filters.special,scope:response.filters.scope,...(response.context.year?{year:String(response.context.year)}:{}),...(response.filters.region?{region:response.filters.region}:{}),...(response.filters.major?{q:response.filters.major}:{}),...(response.filters.university?{university:response.filters.university}:{})})}`:`/?${new URLSearchParams({q:response.filters.university?.split(",")[0]??response.filters.major?.split(",")[0]??"",phase:"SUSI",track:response.filters.track})}#explore`}>{response.filters.grade!=null?"같은 조건으로 전체 결과 보기 →":"입결 찾기에서 검색 →"}</Link>}
       <p className="help">{response.evidencePolicy}</p>
       {response.mode!=="documents" && <p className="help">70% 컷을 우선 비교하고, 없으면 50% 컷을 사용합니다. 수시 9등급제 내신 기준의 참고 자료이며, 합격·지원 자격을 보장하지 않습니다.</p>}
-    </section>}
-  </>;
+    </section>;
+}
+
+type Turn = { question: string; response: AiReply };
+
+export default function AiAdmissionsPage() {
+  const questionField = useRef<HTMLTextAreaElement>(null);
+  const currentTurn = useRef<HTMLDivElement>(null);
+  const [question, setQuestion] = useState("");
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+  const [needsLogin, setNeedsLogin] = useState(false);
+
+  useEffect(() => {
+    const initial = new URLSearchParams(window.location.search).get("q")?.trim();
+    if (initial && initial.length <= 200) setQuestion(initial);
+    try {
+      const choice = sessionStorage.getItem(exampleKey);
+      rememberExample();
+      if (!initial && choice !== null) setQuestion(examples[Number(choice)] ?? "");
+    } catch { /* Examples still work when storage is unavailable. */ }
+  }, []);
+
+  useEffect(() => {
+    if (!error && (pending || turns.length)) currentTurn.current?.scrollIntoView({ block: "start" });
+  }, [pending, turns, error]);
+
+  function reset() {
+    setTurns([]);
+    setQuestion("");
+    setError("");
+    setNeedsLogin(false);
+    questionField.current?.focus();
+  }
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const text = question.trim();
+    if (pending || text.length < 2) return;
+    setPending(true);
+    setError("");
+    setNeedsLogin(false);
+    try {
+      const result = await fetch("/api/ai/questions", {
+        method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: text, context: turns.at(-1)?.response.context }),
+      });
+      const data = await result.json().catch(() => null);
+      if (!result.ok || !data?.filters) {
+        if (result.status === 401) setNeedsLogin(true);
+        throw new Error(typeof data?.detail === "string" ? data.detail : "질문을 처리하지 못했습니다.");
+      }
+      setTurns(old => [...old, { question: text, response: data as AiReply }].slice(-6));
+      setQuestion("");
+    } catch (ex) {
+      setError(ex instanceof Error ? ex.message : "질문을 처리하지 못했습니다.");
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return <section className="ku-advisor">
+    <AdvisorHeading reset={!pending && (turns.length || error) ? reset : undefined} />
+    <div className="advisor-feed" aria-label="질문과 답변">
+      {!turns.length && !pending && <AdvisorWelcome choose={prompt => {
+        reset();
+        setQuestion(prompt);
+      }} />}
+      {turns.map((turn, index) => <div key={index} className="advisor-turn"
+        ref={!pending && index === turns.length - 1 ? currentTurn : undefined}>
+        <h2>{turn.question}</h2>
+        <AdvisorReply response={turn.response} />
+      </div>)}
+      {pending && <div ref={currentTurn} className="advisor-turn">
+        <h2>{question}</h2>
+        <div className="ai-loading-skeleton" aria-hidden="true"><div /><div /></div>
+      </div>}
+      <p className="advisor-meta" role="status">{pending ? "입결 자료를 확인하고 있어요." : turns.length ? <span className="sr-only">답변을 확인해 주세요.</span> : ""}</p>
+      {error && <p role="alert">{error} <Link href={needsLogin ? login : "/admissions/compare/"}>
+        {needsLogin ? "다시 로그인 →" : "내 점수로 직접 찾기 →"}</Link></p>}
+    </div>
+    <form className="advisor-entry advisor-ask" onSubmit={submit}>
+      <div className="advisor-input">
+        <textarea id="ai-question" rows={1} ref={questionField} readOnly={pending} required minLength={2} maxLength={500}
+          aria-label={turns.length ? "이어서 질문하기" : "입결 질문"} aria-describedby="ai-length"
+          autoComplete="off" value={question} onChange={event => setQuestion(event.target.value)}
+          onKeyDown={event => {
+            if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+            event.preventDefault();
+            event.currentTarget.form?.requestSubmit();
+          }}
+          placeholder={turns.length ? "이어서 질문하세요" : "대학 입시에 대해 질문하세요"} />
+        <button type="submit" disabled={pending || question.trim().length < 2} aria-label="입결 찾아보기"
+          onMouseDown={event => event.preventDefault()}>
+          <AdvisorIcon name="arrow" size={21} />
+        </button>
+      </div>
+      <div className="advisor-note">
+        <small>{turns.length ? "이전 질문의 조건을 이어서 검색해요." : "공개된 입시 자료에서 답변을 찾아요."} 합격 여부는 예측하지 않아요.</small>
+        <small id="ai-length">{question.length} / 500</small>
+      </div>
+    </form>
+  </section>;
 }

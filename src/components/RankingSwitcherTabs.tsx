@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SelectionBar } from "@/components/SchoolActions";
 import { localizePath, type SiteLocale } from "@/lib/i18n.mjs";
 
 type RankingTabItem = {
@@ -72,12 +73,12 @@ export function RankingSwitcherTabs({
   edition?: string;
 }) {
   const [parent, label, more] = COPY[locale];
-  const current = TABS.find(tab => tab.key === activeKey);
   const primary = TABS.slice(0, 2);
   const indicators = TABS.slice(2);
   const indicator = indicators.find(tab => tab.key === activeKey);
   const tabLink = (tab: RankingTabItem) => (
     <Link
+      prefetch={false}
       key={tab.key}
       href={localizePath(tab.href, locale)}
       data-ga-event="ranking_hub_open"
@@ -89,25 +90,28 @@ export function RankingSwitcherTabs({
   );
   return (
     <>
+      <SelectionBar locale={locale} />
       <div className="rank-title">
-        <Link href={localizePath("/admissions/ranking/", locale)}>{parent}</Link>
-        <span aria-hidden="true">/</span>
-        <h1>{current?.label[locale] ?? more}</h1>
+        <h1>{parent}</h1>
         {edition && <small>{edition}</small>}
       </div>
       <nav className="rank-sections" aria-label={label}>
         {primary.map(tabLink)}
-        <div className="rank-indicators">{indicators.map(tabLink)}</div>
-        <details className="rank-more-menu" key={activeKey}>
-          <summary className={indicator ? "selected" : undefined}>
-            {indicator?.label[locale] ?? more}
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </summary>
-          <div>{indicators.map(tabLink)}</div>
-        </details>
+        <Link
+          prefetch={false}
+          href={localizePath(indicator?.href ?? indicators[0].href, locale)}
+          data-ga-event="ranking_hub_open"
+          data-ga-param-ranking={indicator?.key ?? indicators[0].key}
+          aria-current={indicator ? "location" : undefined}
+        >
+          {more}
+        </Link>
       </nav>
+      {indicator && (
+        <nav className="rank-indicators" aria-label={more}>
+          {indicators.map(tabLink)}
+        </nav>
+      )}
     </>
   );
 }

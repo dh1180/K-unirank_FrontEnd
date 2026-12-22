@@ -1,0 +1,131 @@
+.ku-comparison, .ku-comparison-empty {
+  color: var(--ku-ink);
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.ku-comparison-empty, .ku-comparison-card {
+  border: 1px solid var(--ku-line);
+  background: white;
+  border-radius: 16px;
+}
+.ku-comparison-empty {
+  text-align: center;
+  padding: 36px 16px;
+}
+.ku-comparison-empty p { margin: 0 0 12px; color: var(--ku-muted); }
+.ku-comparison-tools, .ku-comparison-title, .ku-comparison-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ku-comparison-tools {
+  margin: 0 0 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ku-comparison-tools strong { margin-right: auto; }
+.ku-comparison-tools strong span { color: var(--ku-blue); white-space: nowrap; margin-left: 4px; }
+.ku-comparison-tools a, .ku-comparison-empty a, .ku-comparison-detail {
+  color: var(--ku-blue);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+}
+.ku-comparison-tools a { font-size: 13px; padding: 0 4px; }
+.ku-comparison a:hover, .ku-comparison-empty a:hover { text-decoration: underline; }
+.ku-comparison-note {
+  background: var(--ku-tint);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 0 14px;
+}
+.ku-comparison-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(265px, 100%), 1fr));
+  gap: 14px;
+}
+.ku-comparison-card {
+  padding: 18px 18px 10px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.ku-comparison-card:only-child { max-width: 510px; }
+.ku-comparison-title { color: inherit; min-height: 55px; }
+.ku-comparison-title .university-logo {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+}
+.ku-comparison-title h2 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.ku-comparison-title p, .ku-comparison-message {
+  font-size: 13px;
+  margin: 4px 0 0;
+  color: var(--ku-muted);
+}
+.ku-comparison-card dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 6px 0 0;
+}
+.ku-comparison-card .ku-comparison-metrics {
+  background: #f5f7fb;
+  margin: 16px 0;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+}
+.ku-comparison-metrics div + div { border-left: 1px solid var(--ku-line); }
+.ku-comparison-card dt, .ku-comparison-card small, .ku-comparison-card h3 span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ku-muted);
+}
+.ku-comparison-card dd {
+  color: var(--ku-blue);
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 750;
+}
+.ku-comparison-metrics dd { font-size: 18px; }
+.ku-comparison-card h3 {
+  font-size: 15px;
+  margin: 0;
+  justify-content: space-between;
+}
+.ku-comparison-cut { padding: 12px 0; }
+.ku-comparison-cut + .ku-comparison-cut { border-top: 1px solid var(--ku-line); }
+.ku-comparison-message { padding: 6px 0 16px; }
+.ku-comparison-detail {
+  margin-top: auto;
+  border-top: 1px solid var(--ku-line);
+  min-height: 44px;
+  padding-top: 6px;
+  justify-content: space-between;
+}
+@media (max-width: 600px) {
+  .ku-comparison-list { gap: 10px; grid-template-columns: minmax(0, 1fr); }
+  .ku-comparison-card { padding: 14px 14px 6px; }
+  .ku-comparison-card:only-child { max-width: none; }
+  .ku-comparison-title { min-height: auto; gap: 10px; }
+  .ku-comparison-title .university-logo { width: 42px; height: 42px; }
+  .ku-comparison-title h2 { font-size: 16px; }
+  .ku-comparison-card .ku-comparison-metrics { margin: 12px 0; padding: 8px; }
+  .ku-comparison-cut { padding: 9px 0; }
+  .ku-comparison-tools { gap: 6px; font-size: 13px; margin-bottom: 10px; }
+  .ku-comparison-tools .ku-clear { min-height: 40px; }
+}
