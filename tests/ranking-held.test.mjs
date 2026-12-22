@@ -8,6 +8,7 @@ import * as query from "../src/lib/query.mjs";
 import * as site from "../src/lib/site-policy.mjs";
 import * as i18n from "../src/lib/i18n.mjs";
 import * as regions from "../src/lib/regions.mjs";
+import { EstablishmentBadge } from "./establishment-badge.mjs";
 const require=createRequire(import.meta.url),React=require("react");
 const {renderToStaticMarkup}=require("react-dom/server");
 test("held universities retain values, explain evidence and never receive structured numeric ranks",async()=>{
@@ -19,6 +20,7 @@ test("held universities retain values, explain evidence and never receive struct
   vm.runInNewContext(code,{exports,require:name=>{
     if(name==="next/link")return {__esModule:true,default:({children,prefetch,...props})=>React.createElement("a",props,children)};
     if(name==="@/lib/directory")return {directoryIndex:async()=>directory};
+    if(name==="@/components/EstablishmentBadge")return {EstablishmentBadge};
     if(name==="@/components/SchoolActions")return {SchoolActions:({id,name})=>React.createElement("button",{"data-id":id},name)};
     if(name==="@/lib/rankings")return {dataRanking:async()=>data};
     if(name==="@/lib/query.mjs")return query;
@@ -67,7 +69,8 @@ test("held universities retain values, explain evidence and never receive struct
   assert.match(official, /<strong>서울과학기술대학교<\/strong>/);
   assert.equal((official.match(/scope="col"/g) || []).length, 5);
   assert.match(official, /type="hidden" name="year" value="2025"/);
-  assert.match(official, /rank-mobile-info">국립 · 서울<\/small>/);
+  assert.match(official, /rank-mobile-info"><span class="ku-establishment-area"><span class="ku-establishment" data-kind="national">국립<\/span><span class="ku-establishment-dot"> · <\/span>서울/);
+  assert.equal((official.match(/data-kind="national"/g)||[]).length,2);
   assert.doesNotMatch(official, /공시연도|2025년|rank-sample|표본/);
   for (const markup of [html, official]) {
     assert.match(markup, /class="rank-help"/);
@@ -112,6 +115,7 @@ test("preference rows preserve scoring, match counts, comparison and next result
     if(name==="@/lib/regions.mjs")return regions;
     if(name==="@/lib/seo-server")return {translateServerText:t=>t,translateServerUniversity:t=>t};
     if(name==="@/components/UniversityLogo")return {UniversityLogo:()=>null};
+    if(name==="@/components/EstablishmentBadge")return {EstablishmentBadge};
     if(name==="@/components/SchoolActions")return {SchoolActions:({id})=>React.createElement("button",{"data-id":id})};
     return require(name);
   }});
@@ -122,7 +126,7 @@ test("preference rows preserve scoring, match counts, comparison and next result
     schools:new Map([[11,{establishmentType:"국립",region:"서울"}]]),nextHref:"/ranking/?kind=four&show=160",
   }));
   assert.match(html,/class="preference-place">121</);
-  assert.match(html,/국립 · 서울/);
+  assert.match(html,/data-kind="national">국립<\/span><span class="ku-establishment-dot"> · <\/span>서울/);
   assert.match(html,/1512\.50/);
   assert.match(html,/5전 · 3승 · 2패/);
   assert.equal((html.match(/class="preference-games"/g)||[]).length,1);

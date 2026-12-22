@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Icon } from "@/components/Icon";
+import { SearchBox } from "@/components/SearchBox";
 import { comparePath, useSchoolIds } from "@/components/SchoolActions";
 import { localizePath, type SiteLocale } from "@/lib/i18n.mjs";
 import type { Filters } from "@/lib/directory";
@@ -49,12 +49,10 @@ export function DirectoryFilters({ locale, view, filters, regions, withRates, li
     data-ga-submit="university_search" data-ga-search-field="q" data-async-scroll="false"
     className="ku-school-filters" aria-label={t.hint}>
     {view && <input type="hidden" name="view" value={view} />}
-    <div className="ku-school-search">
-      <Icon name="search" size={20} />
+    <SearchBox submitLabel={t.search}>
       <input id="university-q" name="q" type="search" aria-label={t.hint}
-        defaultValue={q} placeholder={t.hint} maxLength={100} />
-      <button type="submit">{t.search}</button>
-    </div>
+        key={q} defaultValue={q} placeholder={t.hint} maxLength={100} />
+    </SearchBox>
     <div className="ku-school-options" onChange={e => e.currentTarget.closest("form")?.requestSubmit()}>
       <div role="radiogroup" aria-label={t.owner} className="ku-school-owners">
         {["", "국립", "공립", "사립"].map((value, i) => <label key={value}>

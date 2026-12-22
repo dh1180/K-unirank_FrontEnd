@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { RankFilterForm } from "@/components/RankFilterForm";
-import { Icon } from "@/components/Icon";
+import { SearchBox } from "@/components/SearchBox";
 import { DisplayAd } from "@/components/DisplayAd";
 import Link from "next/link";
 import { dataRanking, type RankSearch } from "@/lib/rankings";
@@ -11,6 +11,7 @@ import { getRequestLocale, translateServerText, translateServerUniversity } from
 import { Pagination } from "@/components/Pagination";
 import { directoryIndex } from "@/lib/directory";
 import { SchoolActions } from "@/components/SchoolActions";
+import { EstablishmentBadge } from "@/components/EstablishmentBadge";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { Notice } from "@/components/Notice";
 import { StructuredData } from "@/components/StructuredData";
@@ -143,12 +144,10 @@ export async function DataRanking({
       ) : (
         <>
           <RankFilterForm action={localizedPath}>
-            <div className="rank-query">
-              <Icon name="search" size={21} />
+            <SearchBox className="rank-query" submitLabel={t("검색")}>
               <input key={q} type="search" name="q" maxLength={100} defaultValue={q}
                 aria-label={t("대학명으로 검색")} placeholder={t("대학명으로 검색")} />
-              <button type="submit">{t("검색")}</button>
-            </div>
+            </SearchBox>
             {admissions && (
               <div className="rank-choices" key={`${kind}-${phase}`}>
                 <fieldset>
@@ -238,7 +237,7 @@ export async function DataRanking({
                     const [value, unit] = displayValue(row.value, data.metric.kind);
                     const name = translateServerUniversity(row.name, locale);
                     const establishment = schools?.get(row.universityId)?.establishmentType;
-                    const area = [establishment && t(establishment), t(regionLabel(row.region))].filter(Boolean).join(" · ");
+                    const area = <EstablishmentBadge type={establishment} region={regionLabel(row.region)} locale={locale} />;
                     const fx = data.metric.kind === "money" && formatForeignReference(row.value, locale);
                     const school = localizePath(`/universities/${row.universityId}/`, locale);
                     const detail = admissions

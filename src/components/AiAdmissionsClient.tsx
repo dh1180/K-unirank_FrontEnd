@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SearchBox } from "@/components/SearchBox";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import type { GradeComparison, UniversityOverview } from "@/lib/types";
@@ -274,7 +275,11 @@ export default function AiAdmissionsPage() {
         {needsLogin ? "다시 로그인 →" : "내 점수로 직접 찾기 →"}</Link></p>}
     </div>
     <form className="advisor-entry advisor-ask" onSubmit={submit}>
-      <div className="advisor-input">
+      <SearchBox className="advisor-input" submitProps={{
+        disabled: pending || question.trim().length < 2,
+        "aria-label": "입결 찾아보기",
+        onMouseDown: event => event.preventDefault(),
+      }}>
         <textarea id="ai-question" rows={1} ref={questionField} readOnly={pending} required minLength={2} maxLength={500}
           aria-label={turns.length ? "이어서 질문하기" : "입결 질문"} aria-describedby="ai-length"
           autoComplete="off" value={question} onChange={event => setQuestion(event.target.value)}
@@ -284,11 +289,7 @@ export default function AiAdmissionsPage() {
             event.currentTarget.form?.requestSubmit();
           }}
           placeholder={turns.length ? "이어서 질문하세요" : "대학 입시에 대해 질문하세요"} />
-        <button type="submit" disabled={pending || question.trim().length < 2} aria-label="입결 찾아보기"
-          onMouseDown={event => event.preventDefault()}>
-          <AdvisorIcon name="arrow" size={21} />
-        </button>
-      </div>
+      </SearchBox>
       <div className="advisor-note">
         <small>{turns.length ? "이전 질문의 조건을 이어서 검색해요." : "공개된 입시 자료에서 답변을 찾아요."} 합격 여부는 예측하지 않아요.</small>
         <small id="ai-length">{question.length} / 500</small>

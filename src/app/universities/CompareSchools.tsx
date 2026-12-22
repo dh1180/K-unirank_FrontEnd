@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CompareSelection } from "@/components/SchoolActions";
+import { EstablishmentBadge } from "@/components/EstablishmentBadge";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { apiGet } from "@/lib/api";
 import type { DirectorySchool } from "@/lib/directory";
@@ -82,7 +83,7 @@ export async function CompareSchools({ schools, rates, locale }: {
                 <UniversityLogo id={school.id} name={name} logoPath={school.logoPath} />
                 <div>
                   <h2>{name}</h2>
-                  <p>{[t(school.establishmentType), t(regionLabel(school.region ?? ""))].filter(Boolean).join(" · ")}</p>
+                  <p><EstablishmentBadge type={school.establishmentType} region={regionLabel(school.region ?? "")} locale={locale} /></p>
                 </div>
               </Link>
               <dl className="ku-comparison-metrics">

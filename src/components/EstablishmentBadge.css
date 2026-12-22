@@ -1,0 +1,28 @@
+/* Keep the original inline "설립 · 지역" text on small screens. */
+@media (min-width: 761px) {
+  .ku-establishment-area {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px 9px;
+    flex-wrap: wrap;
+    max-width: 100%;
+    vertical-align: middle;
+  }
+  .ku-establishment-dot { display: none; }
+  .ku-establishment {
+    display: inline-block;
+    max-width: 100%;
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #4c5e73;
+    background: #f1f4f7;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .ku-establishment[data-kind="national"] { color: #295ba5; background: #edf4ff; }
+  .ku-establishment[data-kind="public"] { color: #087e70; background: #e2f6f1; }
+  .ku-establishment[data-kind="private"] { color: #7554a5; background: #f3f0fb; }
+}

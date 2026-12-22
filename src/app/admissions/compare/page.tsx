@@ -13,6 +13,7 @@ import { Notice } from "@/components/Notice";
 import { Pagination } from "@/components/Pagination";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { Icon } from "@/components/Icon";
+import { SearchBox } from "@/components/SearchBox";
 import { CompareGradePresets } from "@/components/CompareGradePresets";
 import { GradePositionBar } from "@/components/GradePositionBar";
 
@@ -157,12 +158,10 @@ export default async function GradeComparisonPage({
         >
           <h1>{title}</h1>
           <p>내신 평균등급을 학과별 수시 입결과 비교해 보세요.</p>
-          <div className="score-query">
-            <Icon name="search" size={21} />
-            <input type="search" name="q" id="q" defaultValue={q} maxLength={120}
+          <SearchBox className="score-query">
+            <input type="search" name="q" id="q" key={q} defaultValue={q} maxLength={120}
               aria-label="학과 검색" placeholder="학과명을 검색하세요 (예: 컴퓨터, 간호)" />
-            <button type="submit">검색</button>
-          </div>
+          </SearchBox>
         </section>
         <section className="grade-search" aria-labelledby="score-title">
           <div className="score-title">

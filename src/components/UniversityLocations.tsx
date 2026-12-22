@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { EstablishmentBadge } from "@/components/EstablishmentBadge";
 import { localizePath, type SiteLocale } from "@/lib/i18n.mjs";
 import type { UniversityDetail } from "@/lib/types";
 
@@ -30,7 +31,9 @@ export function UniversityLocations({
         <span className="location-count">{locationCountText}</span>
       </div>
       <dl className="university-info-strip">
-        <div><dt>설립 구분</dt><dd>{university.establishmentType || "정보 준비 중"}</dd></div>
+        <div><dt>설립 구분</dt><dd>{university.establishmentType?.trim()
+          ? <EstablishmentBadge type={university.establishmentType} locale={locale} />
+          : "정보 준비 중"}</dd></div>
         <div><dt>대학 유형</dt><dd>{university.universityType || "정보 준비 중"}</dd></div>
         <div><dt>대표 지역</dt><dd>{university.region || "정보 준비 중"}</dd></div>
       </dl>

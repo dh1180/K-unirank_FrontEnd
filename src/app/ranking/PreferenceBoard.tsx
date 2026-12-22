@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SchoolActions } from "@/components/SchoolActions";
+import { EstablishmentBadge } from "@/components/EstablishmentBadge";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import type { directoryIndex } from "@/lib/directory";
 import { localizePath, type SiteLocale } from "@/lib/i18n.mjs";
@@ -26,8 +27,6 @@ export function PreferenceBoard({ title, slug, ranking, locale, schools, nextHre
           const id = item.university_id;
           const where = schools?.get(id);
           const name = translateServerUniversity(item.name, locale);
-          const location = [where?.establishmentType, where?.region && regionLabel(where.region)]
-            .filter((part): part is string => Boolean(part)).map(t).join(" · ");
           const place = item.rank ?? i + 1;
           return (
             <li key={id}>
@@ -47,7 +46,9 @@ export function PreferenceBoard({ title, slug, ranking, locale, schools, nextHre
                   {item.category_badge && item.category_badge !== "4년제" && (
                     <span className="ranking-category-badge">{t(item.category_badge)}</span>
                   )}
-                  {location && <small>{location}</small>}
+                  {(where?.establishmentType || where?.region) && (
+                    <small><EstablishmentBadge type={where.establishmentType} region={regionLabel(where.region ?? "")} locale={locale} /></small>
+                  )}
                 </span>
                 <span className="preference-rating">{item.rating.toFixed(2)}<small>Rating</small></span>
               </Link>

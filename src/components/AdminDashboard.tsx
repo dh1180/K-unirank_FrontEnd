@@ -3,6 +3,7 @@ import { requestPage, requestState } from "@/lib/dashboard.mjs";
 import { Pagination } from "@/components/Pagination";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import Link from "next/link";
+import { SearchBox } from "@/components/SearchBox";
 export type AdminOverview={operator:string;generatedAt:string;latestAdmissionYear:number|null;stats:{label:string;value:number}[];suspiciousPercentiles:number;shingyeongjuExcluded:number;votesToday:number;skipsToday:number;activeSessions:number;
   socialMembers?:number;topUniversities?:{university_id:number;name:string;win_count:number;match_count:number}[];
   activity:{day:string;votes:number;skips:number;members:number;ai:number}[];aiUsage:{requests:number;successes:number;users:number;average_ms:number};recentAiRequests:{username:string;nickname?:string|null;social?:boolean;status_code:number;elapsed_ms:number;created_at:string}[]};
@@ -162,7 +163,13 @@ function Directory({tab, q, state, kind, listing}: Props) {
     <form key={JSON.stringify(params)} action="/admin/" className="admin-filters" data-async-scroll="false" method="get">
       <input type="hidden" name="tab" value={tab}/>
       {members ? <>
-        <label>회원 검색<input type="search" name="q" defaultValue={q} maxLength={80} placeholder="아이디, 이메일 또는 닉네임"/></label>
+        <div className="admin-member-query">
+          <label htmlFor="member-query">회원 검색</label>
+          <SearchBox>
+            <input id="member-query" type="search" name="q" defaultValue={q} maxLength={80}
+              placeholder="아이디, 이메일 또는 닉네임" />
+          </SearchBox>
+        </div>
         <label>계정 상태<select name="state" defaultValue={state}>
           <option value="all">전체 계정</option><option value="active">활성 계정</option>
           <option value="inactive">비활성 계정</option><option value="admin">관리자</option>
@@ -172,7 +179,7 @@ function Directory({tab, q, state, kind, listing}: Props) {
         <option value="shingyeongju">신경주대 백분위 99</option>
         <option value="range">등급·백분위 범위 이상</option>
       </select></label>}
-      <button className="button primary">조회</button>
+      {!members && <button className="button primary">조회</button>}
       <Link className="button" href={`/admin/?tab=${tab}`} scroll={false}>초기화</Link>
     </form>
     {!members && <p className="help">원본 지표를 조회합니다. 집계값과 원본 데이터는 변경되지 않습니다.</p>}

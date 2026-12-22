@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { SchoolActions } from "@/components/SchoolActions";
+import { EstablishmentBadge } from "@/components/EstablishmentBadge";
 import { localizePath, type SiteLocale } from "@/lib/i18n.mjs";
 import { translateServerText, translateServerUniversity } from "@/lib/seo-server";
 import { regionLabel } from "@/lib/regions.mjs";
@@ -21,7 +22,6 @@ export function DirectoryCard({ item, locale, rate, ratesAvailable }: {
   const sub = locale === "ko" ? translateServerUniversity(item.name, "en") : item.name;
   const t = (value: string) => translateServerText(value, locale);
   const [units, admissions, employment, unavailable] = labels[locale];
-  const info = [item.establishmentType, regionLabel(item.region || "")].filter(Boolean).map(v => t(v!));
   const subtitle = sub !== title ? sub : (item.careerGroup || item.universityType);
   return <article className="school-card">
     <Link prefetch={false} className="ku-school-profile" href={localizePath(`/universities/${item.id}/`, locale)}
@@ -33,7 +33,7 @@ export function DirectoryCard({ item, locale, rate, ratesAvailable }: {
       </div>
     </Link>
     <div className="ku-school-meta">
-      <span>{info.join(" · ")}</span>
+      <span><EstablishmentBadge type={item.establishmentType} region={regionLabel(item.region || "")} locale={locale} /></span>
       {ratesAvailable && <strong>{employment} {rate == null ? unavailable : rate.toFixed(1) + "%"}</strong>}
     </div>
     <div className="ku-school-footer">

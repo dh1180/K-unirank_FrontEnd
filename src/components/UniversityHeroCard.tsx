@@ -5,6 +5,7 @@ import { regularDegreeBadge } from "@/lib/currency";
 import { findFoundationByUniversityId } from "@/lib/foundations";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { FavoriteButton } from "@/components/FavoriteButton";
+import { EstablishmentBadge } from "@/components/EstablishmentBadge";
 import { Icon } from "@/components/Icon";
 
 const TAB_LABELS: Record<
@@ -119,12 +120,6 @@ export function UniversityHeroCard({
   const degreeBadge = regularDegreeBadge(universityType, locale);
   const foundation = findFoundationByUniversityId(id);
 
-  const metaParts = [
-    region ? t(region) : t("지역 미상"),
-    establishmentType ? t(establishmentType) : null,
-    universityType ? t(universityType) : null,
-  ].filter(Boolean);
-
   return (
     <>
       <nav className="breadcrumb" aria-label="현재 위치">
@@ -171,16 +166,17 @@ export function UniversityHeroCard({
             <h1>{activeTab === "unit" && unitTitle ? unitTitle : localizedName}</h1>
             <p className="univ-hero-meta">
               <Icon name="pin" size={15} />
-              {activeTab === "unit" ? (
-                <>
-                  <Link href={overviewHref} className="univ-hero-parent-link">
-                    {localizedName}
-                  </Link>
-                  {metaParts.length > 0 ? ` · ${metaParts.join(" · ")}` : ""}
-                </>
-              ) : (
-                metaParts.join(" · ")
+              {activeTab === "unit" && (
+                <Link href={overviewHref} className="univ-hero-parent-link">
+                  {localizedName}
+                </Link>
               )}
+              <span>
+                {activeTab === "unit" && " · "}
+                {region ? t(region) : t("지역 미상")}
+                {establishmentType && <> · <EstablishmentBadge type={establishmentType} locale={locale} /></>}
+                {universityType && ` · ${t(universityType)}`}
+              </span>
             </p>
             {foundation && (
               <Link
