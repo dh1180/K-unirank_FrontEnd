@@ -78,7 +78,6 @@ export function RankingSwitcherTabs({
   const indicator = indicators.find(tab => tab.key === activeKey);
   const tabLink = (tab: RankingTabItem) => (
     <Link
-      prefetch={false}
       key={tab.key}
       href={localizePath(tab.href, locale)}
       data-ga-event="ranking_hub_open"
@@ -91,7 +90,7 @@ export function RankingSwitcherTabs({
   return (
     <>
       <div className="rank-title">
-        <Link prefetch={false} href={localizePath("/admissions/ranking/", locale)}>{parent}</Link>
+        <Link href={localizePath("/admissions/ranking/", locale)}>{parent}</Link>
         <span aria-hidden="true">/</span>
         <h1>{current?.label[locale] ?? more}</h1>
         {edition && <small>{edition}</small>}

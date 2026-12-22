@@ -32,7 +32,6 @@ export function AdmissionTools({ filters, total, locale = "ko", path = "/" }: {
         <nav className="ku-phases" aria-label={t("모집 구분")}>
           {[["", "전체"], ["SUSI", "수시"], ["JEONGSI", "정시"]].map(([value, title]) => (
             <Link
-              prefetch={false}
               key={value}
               href={path + "?" + toQuery({ ...filters, phase: value })}
               scroll={false}

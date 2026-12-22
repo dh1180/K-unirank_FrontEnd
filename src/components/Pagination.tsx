@@ -78,7 +78,7 @@ export function Pagination({
   return (
     <nav aria-label={copy.aria} className="pagination" aria-busy={pending}>
       {prev ? (
-        <Link prefetch={false} href={prev} onClick={(e) => navigate(e, prev)}>
+        <Link href={prev} onClick={(e) => navigate(e, prev)}>
           {copy.prev}
         </Link>
       ) : (
@@ -86,7 +86,7 @@ export function Pagination({
       )}
       <span>{copy.pageLabel(page + 1)}</span>
       {next ? (
-        <Link prefetch={false} href={next} onClick={(e) => navigate(e, next)}>
+        <Link href={next} onClick={(e) => navigate(e, next)}>
           {copy.next}
         </Link>
       ) : (

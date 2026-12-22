@@ -1,7 +1,8 @@
 import { pageMetadata } from "@/lib/seo.mjs";
+import { ExploreTabs } from "@/components/ExploreTabs";
 import { DisplayAd } from "@/components/DisplayAd";
 import Link from "next/link";
-import { searchAdmissions, listUniversities, warmPublicNavigation } from "@/lib/api";
+import { searchAdmissions, listUniversities } from "@/lib/api";
 import { positivePage, toQuery } from "@/lib/query.mjs";
 import { Icon } from "@/components/Icon";
 import { AdmissionsTable } from "@/components/AdmissionsTable";
@@ -41,9 +42,6 @@ export default async function HomePage({
     searchAdmissions({ metrics: "all", size: 1 }),
     listUniversities("", 0),
   ]);
-  if (data && !q && !kind && !phase && !track && page === 0 && metrics === "public") {
-    warmPublicNavigation();
-  }
   const [unfiltered,matchingSchools] = data?.totalCount===0
     ? await Promise.all([
         metrics==="public" ? searchAdmissions({...filters,metrics:"all",page:0,size:1}) : null,
@@ -112,6 +110,7 @@ export default async function HomePage({
           },
         }}
       />
+      <ExploreTabs active="admissions" />
       <section className="ku-hero" aria-labelledby="ku-title">
         <div className="ku-intro">
           <p className="ku-edition">
@@ -187,7 +186,6 @@ export default async function HomePage({
         <div className="home-school-grid">
           {universities?.items.slice(0, 6).map((u) => (
             <Link
-              prefetch={false}
               key={u.id}
               className="home-school"
               href={`/universities/${u.id}/`}

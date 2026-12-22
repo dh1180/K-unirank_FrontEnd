@@ -10,9 +10,8 @@
 }
 .comparison-intro h1, .ai-heading h1 {
   color: var(--ku-ink);
-  font-size: 30px;
-  font-weight: 790;
-  letter-spacing: -.045em;
+  font-size: clamp(26px, 3vw, 34px);
+  letter-spacing: -.04em;
   margin: 0 0 6px;
 }
 .comparison-page .comparison-intro p, .ai-heading p:last-child {
@@ -31,9 +30,8 @@
   background: #fff;
   border-radius: var(--ku-radius);
   border: 1px solid var(--ku-line);
-  padding: 22px 26px;
-  box-shadow: var(--card-shadow);
-  margin-bottom: 22px;
+  padding: 24px;
+  margin-bottom: 20px;
 }
 .grade-fields {
   grid-column: 1 / -1;
@@ -47,7 +45,7 @@
 .grade-fields, .grade-option-fields { font-size: 14px; font-weight: 650; line-height: 1.45; }
 .grade-track { margin: 0; padding: 0; min-width: 0; border: 0; }
 .grade-track legend { padding: 0; margin-bottom: 8px; }
-.grade-track > div { display: flex; background: #e9ecf2; padding: 3px; border-radius: 10px; }
+.grade-track > div { display: flex; background: #edf1f7; padding: 3px; border-radius: 10px; }
 .grade-track label { flex: 1; display: flex; min-width: 0; position: relative; cursor: pointer; }
 .grade-track label span {
   width: 100%;
@@ -63,11 +61,10 @@
 .grade-track input:focus-visible + span { outline: 2px solid var(--ku-blue); }
 .grade-field, .grade-shortcuts, .grade-option-fields label { display: grid; gap: 8px; min-width: 0; }
 .grade-field small { color: var(--ku-muted); font-size: 12px; margin-left: 4px; font-weight: 500; }
-.grade-control { display: flex; gap: 4px; align-items: center; padding: 0 13px; height: 48px; border: 1px solid #c7cfee; border-radius: 9px; color: var(--ku-muted); font-weight: 500; }
-.grade-control > span { flex: none; white-space: nowrap; }
+.grade-control { display: flex; gap: 4px; align-items: center; padding: 0 13px; height: 48px; border: 1px solid #b4c7ed; border-radius: 9px; color: var(--ku-muted); font-weight: 500; }
 .grade-control:focus-within { border-color: var(--ku-blue); box-shadow: 0 0 0 3px var(--ku-tint); }
 .grade-search .grade-control input {
-  flex: 1; width: 100%; min-width: 0; height: 100%; min-height: 0; padding: 0; border: 0;
+  width: 100%; min-width: 0; height: 100%; min-height: 0; padding: 0; border: 0;
   font-size: 21px; font-weight: 700; color: var(--ku-blue); font-variant-numeric: tabular-nums;
   background: transparent; box-shadow: none; outline: none; appearance: textfield;
 }
@@ -75,10 +72,10 @@
 .grade-control input::placeholder { font-size: 17px; font-weight: 500; color: #74839a; }
 .grade-shortcuts > div { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 5px; }
 .grade-shortcuts a {
-  display: grid; place-items: center; min-height: 48px; color: #42516a; background: #f7f8fa; border-radius: 10px;
+  display: grid; place-items: center; min-height: 48px; color: #39506f; border-radius: 8px;
   border: 1px solid var(--ku-line); font-variant-numeric: tabular-nums;
 }
-.grade-shortcuts a:is(:hover,[aria-current]) { color: var(--ku-blue); background: var(--ku-tint); border-color: #b8c4f7; }
+.grade-shortcuts a:is(:hover,[aria-current]) { color: var(--ku-blue); background: var(--ku-tint); border-color: #a1bdf8; }
 .grade-options[open] { grid-column: 1/-1; }
 .grade-options summary, .match-details summary {
   display: flex; cursor: pointer; align-items: center; gap: 12px; list-style: none; min-height: 42px;
@@ -170,7 +167,7 @@
   .match-details > div { grid-template-columns: minmax(0,1fr); gap: 8px; }
 }
 @media (max-width: 700px) {
-  .grade-search { grid-template-columns: minmax(0,1fr); padding: 16px; border-radius: 16px; gap: 14px; margin-bottom: 16px; }
+  .grade-search { grid-template-columns: minmax(0,1fr); padding: 16px; border-radius: 13px; gap: 10px; margin-bottom: 16px; }
   .grade-search .grade-submit { grid-column: 1; width: 100%; }
   .grade-fields { padding-bottom: 14px; }
   .grade-track legend { margin-bottom: 6px; }
@@ -202,7 +199,7 @@
   .match-major { font-size: 12px; }
 }
 @media (max-width: 370px) {
-  .grade-search { padding: 14px; }
+  .grade-search { padding: 12px; }
   .grade-option-fields { grid-template-columns: minmax(0,1fr); }
   .grade-shortcuts > div { gap: 3px; }
   .grade-options summary { flex-wrap: wrap; gap: 3px; }
@@ -286,7 +283,7 @@
 .ai-reply .ai-cuts b, .ai-reply .ai-explanation summary { color: var(--ku-blue); }
 
 @media (max-width: 700px) {
-  .comparison-intro h1, .ai-heading h1 { font-size: 24px; font-weight: 790; }
+  .comparison-intro h1, .ai-heading h1 { font-size: 22px; font-weight: 720; }
   .comparison-page .comparison-intro { align-items: start; flex-direction: column; gap: 12px; margin-bottom: 16px; }
   .comparison-page .comparison-intro p { font-size: 14px; line-height: 1.55; }
   .ai-suggestions .ai-examples { grid-template-columns: 1fr; }

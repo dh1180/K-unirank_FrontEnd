@@ -102,7 +102,6 @@ export default async function RankingPage({
       <div className="ranking-filter-bar">
         <nav className="ranking-kind-tabs" aria-label="대학 유형 선택">
           <Link
-            prefetch={false}
             scroll={false}
             className={`chip ${kind === "four" ? "active" : ""}`}
             href={baseHref}
@@ -110,7 +109,6 @@ export default async function RankingPage({
             4년제 대학
           </Link>
           <Link
-            prefetch={false}
             scroll={false}
             className={`chip ${kind === "college" ? "active" : ""}`}
             href={`${baseHref}?kind=college`}
@@ -118,7 +116,6 @@ export default async function RankingPage({
             전문대
           </Link>
           <Link
-            prefetch={false}
             scroll={false}
             className={`chip ${kind === "all" ? "active" : ""}`}
             href={`${baseHref}?kind=all`}
@@ -145,7 +142,6 @@ export default async function RankingPage({
           <div className="podium-grid">
             {data.ranking.slice(0, 3).map((item) => (
               <Link
-                prefetch={false}
                 className={`podium-card podium-${item.rank}`}
                 data-ga-event="ranking_university_open"
                 data-ga-param-board="overall"
@@ -202,7 +198,6 @@ export default async function RankingPage({
                   <div>
                     <div className="ranking-row-title">
                       <Link
-                        prefetch={false}
                         data-ga-event="ranking_university_open"
                         data-ga-param-board="overall"
                         data-ga-param-rank={item.rank}
