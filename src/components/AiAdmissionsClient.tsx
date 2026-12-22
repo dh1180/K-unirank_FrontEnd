@@ -153,11 +153,25 @@ export function AiGuest({ status }: { status: "disabled" | "signedOut" | "unavai
 
 function AdvisorReply({ response }: { response: AiReply }) {
   const f = response.filters;
+  const schools = f.university?.split(",").filter(Boolean) ?? [];
+  const documents = response.mode === "documents";
+  const range = f.scope === "near" ? "±0.5등급" : "전체 등급";
   return <section className="ai-reply" aria-label="검색 결과">
       <h2>{response.mode==="documents"?"공식 모집요강 근거":response.mode==="schools"?"대학별 비교":"입결 검색 결과"}</h2>
-      <p className="advisor-summary">{response.summary}</p>
-      <p className="advisor-meta">{f.university ?? "전체 대학"} · {f.major ?? "전체 학과"} · {response.mode === "documents" ? "공식 모집요강" : f.track === "holistic" ? "학생부종합" : "학생부교과"}{f.region && ` · ${f.region}`}{f.grade != null && ` · 내신 ${f.grade}등급`}{response.context?.year && ` · ${response.context.year}학년도`}</p>
-      {response.filters.notes?.map(note=><p className="help" key={note}>{note}</p>)}
+      {(documents || response.mode === "schools") && <p className="advisor-summary">{response.summary}</p>}
+      <p className="advisor-meta">
+        {!documents && f.grade != null && <><strong>내신 {Number(f.grade).toFixed(2)}등급 · {range}</strong> · </>}
+        {schools.length < 2 && <>{f.university || "전체 대학"} · </>}
+        {f.major?.replaceAll(",", "·") || "전체 학과"} · {documents ? "공식 모집요강" : f.track === "holistic" ? "학생부종합" : "학생부교과"}
+        {f.region && ` · ${f.region.replaceAll(",", "·")}`}{!response.admissions && response.context?.year && ` · ${response.context.year}학년도`}
+      </p>
+      {schools.length > 1 && <details className="advisor-schools">
+        <summary>검색한 대학 {schools.length}곳</summary>
+        <div>{schools.map(name => <Link prefetch={false} key={name}
+          href={`/?${new URLSearchParams({q:name, phase:"SUSI", track:f.track})}#explore`}>{name} ↗</Link>)}</div>
+        {f.notes?.map(note=><p className="help" key={note}>{note}</p>)}
+      </details>}
+      {schools.length < 2 && f.notes?.map(note=><p className="help" key={note}>{note}</p>)}
       {response.mode==="schools" ? <div className="ai-school-grid">{response.schools.map(school=><section className="ai-school" key={school.name}>
         <h3>{school.name}</h3><AdmissionEvidenceResults data={school.admissions} reply={response}/>
         <h4>대학 공식 공시 지표</h4>
@@ -174,7 +188,7 @@ function AdvisorReply({ response }: { response: AiReply }) {
         </li>)}</ul>
         <p className="help">지원 전 대학 입학처에서 최신 모집요강과 정정 공지를 확인해 주세요.</p>
       </>}
-      {response.admissions && <Link prefetch={false} className="advisor-all" href={response.filters.grade!=null?`/admissions/compare/?${new URLSearchParams({grade:String(response.filters.grade),track:response.filters.track,special:response.filters.special,scope:response.filters.scope,...(response.context.year?{year:String(response.context.year)}:{}),...(response.filters.region?{region:response.filters.region}:{}),...(response.filters.major?{q:response.filters.major}:{}),...(response.filters.university?{university:response.filters.university}:{})})}`:`/?${new URLSearchParams({q:response.filters.university?.split(",")[0]??response.filters.major?.split(",")[0]??"",phase:"SUSI",track:response.filters.track})}#explore`}>{response.filters.grade!=null?"같은 조건으로 전체 결과 보기 →":"입결 찾기에서 검색 →"}</Link>}
+      {response.admissions && (f.grade != null || schools.length < 2) && <Link prefetch={false} className="advisor-all" href={response.filters.grade!=null?`/admissions/compare/?${new URLSearchParams({grade:String(response.filters.grade),track:response.filters.track,special:response.filters.special,scope:response.filters.scope,...(response.context.year?{year:String(response.context.year)}:{}),...(response.filters.region?{region:response.filters.region}:{}),...(response.filters.major?{q:response.filters.major}:{}),...(response.filters.university?{university:response.filters.university}:{})})}`:`/?${new URLSearchParams({q:response.filters.university?.split(",")[0]??response.filters.major?.split(",")[0]??"",phase:"SUSI",track:response.filters.track})}#explore`}>{response.filters.grade!=null?"같은 조건으로 전체 결과 보기 →":"입결 찾기에서 검색 →"}</Link>}
       <p className="help">{response.evidencePolicy}</p>
       {response.mode!=="documents" && <p className="help">70% 컷을 우선 비교하고, 없으면 50% 컷을 사용합니다. 수시 9등급제 내신 기준의 참고 자료이며, 합격·지원 자격을 보장하지 않습니다.</p>}
     </section>;

@@ -66,6 +66,17 @@ export default async function RankingPage({
   const visible = data?.ranking.slice(0, show) ?? [];
   const t = (s: string) => translateServerText(s, locale);
   const baseHref = localizePath("/ranking/", locale);
+  const compact = {
+    ko: ["4년제", "전문대", "전체", "VS 투표"],
+    en: ["4-year", "College", "All", "Vote"],
+    ja: ["4年制", "専門大", "全て", "VS 投票"],
+    zh: ["四年制", "专科", "全部", "VS 投票"],
+  }[locale];
+  const types = [
+    ["four", t("4년제 대학"), baseHref],
+    ["college", t("전문대"), `${baseHref}?kind=college`],
+    ["all", t("전체 대학"), `${baseHref}?kind=all`],
+  ] as const;
 
   return (
     <>
@@ -110,42 +121,27 @@ export default async function RankingPage({
       </section>
       <div className="ranking-filter-bar">
         <nav className="ranking-kind-tabs" aria-label={t("대학 유형")}>
-          <Link
-            scroll={false}
-            className={`chip ${kind === "four" ? "active" : ""}`}
-            aria-current={kind === "four" ? "page" : undefined}
-            href={baseHref}
-          >
-            {t("4년제 대학")}
-          </Link>
-          <Link
-            scroll={false}
-            className={`chip ${kind === "college" ? "active" : ""}`}
-            aria-current={kind === "college" ? "page" : undefined}
-            href={`${baseHref}?kind=college`}
-          >
-            {t("전문대")}
-          </Link>
-          <Link
-            scroll={false}
-            className={`chip ${kind === "all" ? "active" : ""}`}
-            aria-current={kind === "all" ? "page" : undefined}
-            href={`${baseHref}?kind=all`}
-          >
-            {t("전체 대학")}
-          </Link>
+          {types.map(([key, label, href], index) => (
+            <Link
+              key={key}
+              scroll={false}
+              className={`chip ${kind === key ? "active" : ""}`}
+              aria-current={kind === key ? "page" : undefined}
+              aria-label={label}
+              href={href}
+            >
+              <span className="preference-full">{label}</span>
+              <span className="preference-compact">{compact[index]}</span>
+            </Link>
+          ))}
         </nav>
-        <div className="toolbar-right-actions">
-          <Link className="button primary" href={localizePath("/vs/", locale)}>
-            {t("VS 투표 참여하기")} →
-          </Link>
-        </div>
-      </div>
-      <div className="ranking-notice">
-        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-          <circle cx="10" cy="10" r="8" /><path d="M10 9v5m0-9v2"/>
-        </svg>
-        {t("정시 백분위·수시 교과·이공계특성화 입결 기반 다중 시드에 동일 티어 라이벌 VS 투표 전적을 반영한 Glicko-2 순위입니다.")}
+        <Link className="button primary preference-vote" href={localizePath("/vs/", locale)} aria-label={t("VS 투표 참여하기")}>
+          <span className="preference-full">{t("VS 투표 참여하기")}</span>
+          <span className="preference-compact">{compact[3]}</span>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <path d="M2 8h12M9 3l5 5-5 5" />
+          </svg>
+        </Link>
       </div>
       {!data ? (
         <Notice>잠시 순위를 불러오지 못했어요.</Notice>
