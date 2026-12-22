@@ -99,6 +99,7 @@ export default async function UniversitiesPage({
           <p>{t("궁금한 대학의 정보와 학과별 입시결과를 한눈에.")}</p>
         </div>
         <Link
+          prefetch={false}
           className="button soft-blue directory-foundations"
           href={localizePath("/universities/foundations/", locale)}
         >
@@ -135,6 +136,7 @@ export default async function UniversitiesPage({
               key={value}
               scroll={false}
               className={`chip ${value === region ? "active" : ""}`}
+              prefetch={false}
               href={`${baseHref}?${toQuery({ q, region: value })}`}
               aria-current={value === region ? "true" : undefined}
             >
@@ -180,31 +182,41 @@ export default async function UniversitiesPage({
               {data.items.map((item) => {
                 const uName = translateServerUniversity(item.name, locale);
                 return (
-                  <Link
-                    key={item.id}
-                    className="school-card"
-                    data-ga-event="university_open"
-                    data-ga-param-university={item.name}
-                    data-ga-param-region={item.region ?? ""}
-                    title={t("대학 정보 · 입시결과")}
-                    href={localizePath(`/universities/${item.id}/`, locale)}
-                  >
-                    <UniversityLogo
-                      id={item.id}
-                      name={uName}
-                      logoPath={item.logoPath}
-                    />
-                    <div className="school-card-content">
-                      <h2>{uName}</h2>
-                      <p>
-                        <Icon name="pin" size={14} />
-                        {t(item.region ?? "지역 정보 없음")}
-                      </p>
-                    </div>
-                    <span className="school-arrow">
-                      <Icon name="arrow" size={18} />
-                    </span>
-                  </Link>
+                  <article key={item.id} className="school-card">
+                    <Link
+                      prefetch={false}
+                      className="school-overview"
+                      data-ga-event="university_open"
+                      data-ga-param-university={item.name}
+                      data-ga-param-region={item.region ?? ""}
+                      title={t("대학 정보 · 입시결과")}
+                      href={localizePath(`/universities/${item.id}/`, locale)}
+                    >
+                      <UniversityLogo
+                        id={item.id}
+                        name={uName}
+                        logoPath={item.logoPath}
+                      />
+                      <div className="school-card-content">
+                        <h2>{uName}</h2>
+                        <p>
+                          <Icon name="pin" size={14} />
+                          {t(item.region ?? "지역 정보 없음")}
+                        </p>
+                      </div>
+                      <span className="school-arrow">
+                        <Icon name="arrow" size={18} />
+                      </span>
+                    </Link>
+                    <Link
+                      prefetch={false}
+                      className="school-results"
+                      href={localizePath(`/admissions/university/${item.id}/`, locale)}
+                      aria-label={uName + " " + t("학과별 입시결과")}
+                    >
+                      {t("학과별 입시결과")} <Icon name="arrow" size={15} />
+                    </Link>
+                  </article>
                 );
               })}
             </div>

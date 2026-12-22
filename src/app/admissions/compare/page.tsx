@@ -1,6 +1,5 @@
 import { localizedPageMetadata, getRequestLocale, translateServerText } from "@/lib/seo-server";
 import { localizePath } from "@/lib/i18n.mjs";
-import { ExploreTabs } from "@/components/ExploreTabs";
 import { DisplayAd } from "@/components/DisplayAd";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
@@ -130,7 +129,6 @@ export default async function GradeComparisonPage({
           ],
         }}
       />
-      <ExploreTabs active="compare" />
       <section
         data-ga-view="admission_compare_view"
         data-ga-param-year={data?.selectedYear ?? ""}
@@ -322,12 +320,12 @@ export default async function GradeComparisonPage({
                   <li className="grade-match" key={row.resultId}>
                     <div className="match-school">
                       <UniversityLogo id={row.universityId} name={row.universityName} size="small" />
-                      <Link href={localizePath(`/universities/${row.universityId}/`, locale)}>
+                      <Link prefetch={false} href={localizePath(`/universities/${row.universityId}/`, locale)}>
                         {row.universityName}
                       </Link>
                     </div>
                     <div className="match-major">
-                      <Link href={localizePath(`/admissions/unit/${row.recruitmentUnitId}/`, locale)}>
+                      <Link prefetch={false} href={localizePath(`/admissions/unit/${row.recruitmentUnitId}/`, locale)}>
                         {row.recruitmentUnitName}
                       </Link>
                       <span>{row.selectionName}</span>
@@ -377,7 +375,7 @@ export default async function GradeComparisonPage({
                         />
                         <div className="match-source">
                           <p>{row.selectionCategory} · {row.selectionName} · {row.sourceName}</p>
-                          <Link href={localizePath(`/admissions/unit/${row.recruitmentUnitId}/`, locale)}>
+                          <Link prefetch={false} href={localizePath(`/admissions/unit/${row.recruitmentUnitId}/`, locale)}>
                             학과별 입결·원문 출처 보기 <Icon name="arrow" size={14} />
                           </Link>
                         </div>
@@ -420,7 +418,7 @@ export default async function GradeComparisonPage({
                       name={row.universityName}
                       size="small"
                     />
-                    <Link href={localizePath(`/admissions/university/${row.universityId}/`, locale)}>
+                    <Link prefetch={false} href={localizePath(`/admissions/university/${row.universityId}/`, locale)}>
                       {row.universityName}
                       <small>
                         {row.sampleCount}개 표본 · {row.referenceBasis}

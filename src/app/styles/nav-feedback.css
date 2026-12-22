@@ -1,0 +1,60 @@
+/* Next keeps the current route active until it commits the destination. */
+.site-header :is(#primary-navigation, .campus-dock) a:is(:active, :has(.ku-link-pending)) {
+  background-color: var(--soft);
+  color: var(--deep, var(--brand-dark));
+}
+
+/* Keep the progress line visible even when the clicked menu has closed. */
+.site-header:has(.ku-link-pending)::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  height: 2px;
+  pointer-events: none;
+  background: var(--accent, var(--brand));
+  transform-origin: left;
+  animation: ku-nav-progress 2.5s ease-out 120ms both;
+}
+
+@keyframes ku-nav-progress {
+  from { transform: scaleX(0); }
+  25% { transform: scaleX(.65); }
+  to { transform: scaleX(.94); }
+}
+
+.ku-ranking-loading {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 15px;
+  min-height: 72svh;
+  padding-block: 70px;
+  color: var(--muted);
+  font-size: 14px;
+  animation: ku-nav-reveal 100ms ease-out 120ms both;
+}
+
+.ku-ranking-loading::before {
+  content: "";
+  width: 48px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent, var(--brand));
+  animation: ku-nav-pulse 850ms ease-in-out infinite alternate;
+}
+
+@keyframes ku-nav-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ku-nav-pulse {
+  to { opacity: .3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header:has(.ku-link-pending)::before,
+  .ku-ranking-loading { animation: ku-nav-reveal 0s 120ms both; }
+  .ku-ranking-loading::before { animation: none; }
+}

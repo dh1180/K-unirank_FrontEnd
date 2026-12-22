@@ -170,7 +170,7 @@ function ActiveRightRail({ locale, isMainlandChina }: { locale: SiteLocale; isMa
         <ul className="side-rail-links">
           {copy.links.map((item) => (
             <li key={item.href}>
-              <Link href={localizeHrefWithQuery(item.href, locale)}>
+              <Link prefetch={false} href={localizeHrefWithQuery(item.href, locale)}>
                 <span>{item.label}</span>
                 <span className="side-rail-arrow" aria-hidden="true">›</span>
               </Link>

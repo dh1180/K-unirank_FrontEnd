@@ -1,15 +1,79 @@
 "use client";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NAV_COPY, localizePath, stripLocalePrefix } from "@/lib/i18n.mjs";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import "@/app/styles/nav-feedback.css";
+
+const coreItems = [
+  ["admissions", "/"],
+  ["compare", "/admissions/compare/"],
+  ["universities", "/universities/"],
+  ["rankings", "/admissions/ranking/"],
+] as const;
+
+function LinkFeedback() {
+  const { pending } = useLinkStatus();
+  return pending ? <span className="ku-link-pending" hidden /> : null;
+}
+
+function NavLink({ href, children, ...props }: {
+  href: string;
+  children: string;
+  className?: string;
+  "aria-current"?: "page";
+  onNavigate?: () => void;
+}) {
+  const pathname = usePathname();
+  const [intent, setIntent] = useState(false);
+  const hover = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const basePath = stripLocalePrefix(href);
+  const canWarm = href !== pathname && coreItems.some(([, path]) => path === basePath);
+
+  useEffect(() => {
+    setIntent(false);
+    return () => clearTimeout(hover.current);
+  }, [pathname, href]);
+
+  function warm() {
+    clearTimeout(hover.current);
+    if (!canWarm) return;
+    const connection = (navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }).connection;
+    if (connection?.saveData || connection?.effectiveType?.includes("2g")) return;
+    setIntent(true);
+  }
+
+  return (
+    <Link
+      {...props}
+      href={href}
+      prefetch={canWarm && intent}
+      onMouseEnter={() => { if (canWarm) hover.current = setTimeout(warm, 80); }}
+      onMouseLeave={() => clearTimeout(hover.current)}
+      onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) warm(); }}
+      onTouchStart={warm}
+    >
+      {children}
+      <LinkFeedback />
+    </Link>
+  );
+}
 
 export function Navigation({ ai, member, locale = "ko" }: { ai: boolean; member: boolean; locale?: "ko" | "en" | "ja" | "zh" }) {
   const pathname = usePathname();
   const copy = NAV_COPY[locale] ?? NAV_COPY.ko;
   const [profile, setProfile] = useState<{ username: string; admin: boolean } | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menu = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  function dismissMenu() {
+    setMenuOpen(false);
+    toggle.current?.focus({ preventScroll: true });
+  }
 
   useEffect(() => {
     setMenuOpen(false);
@@ -17,18 +81,24 @@ export function Navigation({ ai, member, locale = "ko" }: { ai: boolean; member:
 
   useEffect(() => {
     if (!menuOpen) return;
+    menu.current?.querySelector("a")?.focus({ preventScroll: true });
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") dismissMenu();
     };
-    const onPointerDown = (e: PointerEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target && !target.closest(".site-header")) setMenuOpen(false);
+    const closeOutside = (event: Event) => {
+      const target = event.target;
+      if (target instanceof Element && !menu.current?.contains(target) &&
+          !toggle.current?.contains(target) && !target.closest(".mobile-nav-backdrop")) {
+        setMenuOpen(false);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
-    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
     };
   }, [menuOpen]);
 
@@ -56,10 +126,7 @@ export function Navigation({ ai, member, locale = "ko" }: { ai: boolean; member:
   const active = activeRoute(pathname);
 
   const links = [
-    { baseHref: "/", href: localizePath("/", locale), label: copy.admissions },
-    { baseHref: "/admissions/compare/", href: localizePath("/admissions/compare/", locale), label: copy.compare },
-    { baseHref: "/universities/", href: localizePath("/universities/", locale), label: copy.universities },
-    { baseHref: "/admissions/ranking/", href: localizePath("/admissions/ranking/", locale), label: copy.rankings },
+    ...coreItems.map(([key, baseHref]) => ({ baseHref, href: localizePath(baseHref, locale), label: copy[key] })),
     ...(ai ? [{ baseHref: "/ai/", href: "/ai/", label: copy.ai }] : []),
     { baseHref: "/vs/", href: localizePath("/vs/", locale), label: copy.vs },
   ];
@@ -70,43 +137,49 @@ export function Navigation({ ai, member, locale = "ko" }: { ai: boolean; member:
         <div
           className="mobile-nav-backdrop"
           aria-hidden="true"
-          onClick={() => setMenuOpen(false)}
+          onClick={dismissMenu}
         />
       )}
       <nav
+        ref={menu}
         id="primary-navigation"
         aria-label="주요 메뉴"
         className={menuOpen ? "is-open" : ""}
       >
         {links.map((link) => (
-          <Link
+          <NavLink
             key={link.baseHref}
             href={link.href}
             className={active(link.baseHref) ? "active" : ""}
             aria-current={active(link.baseHref) ? "page" : undefined}
-            onClick={() => setMenuOpen(false)}
+            onNavigate={() => setMenuOpen(false)}
           >
             {link.label}
-          </Link>
+          </NavLink>
         ))}
-        <div className="mobile-nav-lang">
-          <LanguageSwitcher locale={locale} />
-        </div>
+        {member && (
+          <NavLink href="/mypage/" className={active("/mypage/") ? "mobile-nav-account active" : "mobile-nav-account"}
+            aria-current={active("/mypage/") ? "page" : undefined} onNavigate={() => setMenuOpen(false)}>
+            {copy.mypage}
+          </NavLink>
+        )}
       </nav>
       <div className="header-actions">
+        <LanguageSwitcher locale={locale} compact />
         {member && (
           <div className="header-account" aria-label="내 계정">
-            <Link className={pathname.startsWith("/mypage") ? "active" : ""} href="/mypage/">
+            <NavLink className={pathname.startsWith("/mypage") ? "active" : ""} href="/mypage/">
               {copy.mypage}
-            </Link>
+            </NavLink>
             {profile?.admin ? (
-              <Link href="/admin/">{copy.admin}</Link>
+              <NavLink href="/admin/">{copy.admin}</NavLink>
             ) : (
-              !profile && <Link href="/login/">{copy.login}</Link>
+              !profile && <NavLink href="/login/">{copy.login}</NavLink>
             )}
           </div>
         )}
         <button
+          ref={toggle}
           type="button"
           className={`mobile-nav-toggle ${menuOpen ? "is-open" : ""}`}
           aria-expanded={menuOpen}
@@ -152,29 +225,17 @@ function activeRoute(pathname: string) {
   };
 }
 
-const dockItems = [
-  ["admissions", "/", "M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"],
-  ["compare", "/admissions/compare/", "M3 20h18M5 16v-5m7 5V4m7 12V8"],
-  ["universities", "/universities/", "M2 9l10-6 10 6H2zm4 3v6m6-6v6m6-6v6M3 21h18"],
-  ["rankings", "/admissions/ranking/", "M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 6 5 6m9-6h4q0 6-5 6m-4 3v6m-4 1h8"],
-  ["vs", "/vs/", "M4 7h16l-4-4m4 14H4l4 4"],
-] as const;
-
 export function MobileDock({ locale }: { locale: keyof typeof NAV_COPY }) {
   const path = usePathname();
   const active = activeRoute(path);
   if (path.startsWith("/admin")) return null;
   return (
-    <nav className="campus-dock" aria-label={NAV_COPY[locale].footerTagline}>
-      {dockItems.map(([key, href, d]) => (
-        <Link key={key} href={localizePath(href, locale)}
+    <nav className="campus-dock" aria-label={{ ko: "빠른 메뉴", en: "Quick links", ja: "クイックリンク", zh: "快捷导航" }[locale]}>
+      {coreItems.map(([key, href]) => (
+        <NavLink key={key} href={localizePath(href, locale)}
           aria-current={active(href) ? "page" : undefined}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d={d} />
-          </svg>
           {NAV_COPY[locale][key]}
-        </Link>
+        </NavLink>
       ))}
     </nav>
   );

@@ -11,7 +11,7 @@ import {
 
 type Locale = "ko" | "en" | "ja" | "zh";
 
-export function LanguageSwitcher({ locale }: { locale: Locale }) {
+export function LanguageSwitcher({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
   const pathname = usePathname();
 
   function select(next: Locale) {
@@ -25,6 +25,25 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
       return;
     }
     window.location.reload();
+  }
+
+  if (compact) {
+    return (
+      <label className="header-language">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+          <path d="M2 12h20" />
+        </svg>
+        <span aria-hidden="true">{LOCALE_META[locale].short}</span>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+          <path d="m2 4 4 4 4-4" />
+        </svg>
+        <select aria-label="Language" value={locale} onChange={(event) => select(event.target.value as Locale)}>
+          {SUPPORTED_LOCALES.map((code) => <option key={code} value={code}>{LOCALE_META[code as Locale].label}</option>)}
+        </select>
+      </label>
+    );
   }
 
   return (

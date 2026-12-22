@@ -40,6 +40,7 @@ export function UniversityAdmissionFilters({
         <div>
           {options.map(([value, text]) => (
             <Link
+              prefetch={false}
               key={value}
               scroll={false}
               className={`chip ${filters[key] === value ? "active" : ""}`}

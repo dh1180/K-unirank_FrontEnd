@@ -17,7 +17,7 @@ test("held universities retain values, explain evidence and never receive struct
     items:[{...row,rank:1},{...row,universityId:2,name:"대학B",rank:null,rankAssessment:{held:true,selectiveCount:2,totalCount:3,reviewedCount:3,evidence:[{id:"sample",scope:"일반전형",reason:"우수 2영역 반영",sourceUrl:"https://www.adiga.kr/"}]}}]};
   const code=ts.transpileModule(readFileSync(new URL("../src/components/DataRanking.tsx",import.meta.url),"utf8"),{fileName:"DataRanking.tsx",compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
   vm.runInNewContext(code,{exports,require:name=>{
-    if(name==="next/link")return {__esModule:true,default:({children,...props})=>React.createElement("a",props,children)};
+    if(name==="next/link")return {__esModule:true,default:({children,prefetch,...props})=>React.createElement("a",props,children)};
     if(name==="@/lib/rankings")return {dataRanking:async()=>data};
     if(name==="@/lib/query.mjs")return query;
     if(name==="@/lib/site-policy.mjs")return site;
