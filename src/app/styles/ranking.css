@@ -11,12 +11,12 @@
 .rank-title > a { font-size: clamp(16px, 1.7vw, 21px); color: var(--ku-muted); font-weight: 650; }
 .rank-title > a:hover { color: var(--ku-blue); }
 .rank-title > span { font-size: 23px; font-weight: 400; color: #adb9cd; }
-.rank-title h1 { margin: 0; font-size: clamp(26px,3vw,34px); line-height: 1.3; overflow-wrap: anywhere; }
+.rank-title h1 { margin: 0; font-size: 30px; font-weight: 790; letter-spacing: -.045em; line-height: 1.3; overflow-wrap: anywhere; }
 .rank-title small {
   display: inline-block;
   padding: 4px 8px;
   border-radius: 6px;
-  background: #e8efff;
+  background: var(--soft);
   color: var(--ku-blue);
   font-weight: 680;
   font-size: 13px;
@@ -24,7 +24,7 @@
 .rank-sections, .rank-indicators {
   display: flex;
   align-items: stretch;
-  column-gap: clamp(14px, 2.5cqi, 34px);
+  column-gap: clamp(14px, 2.4cqi, 24px);
 }
 .rank-sections {
   border-bottom: 1px solid #d8e1ed;
@@ -92,7 +92,7 @@
   gap: 2px;
   border: none;
   border-radius: 11px;
-  background: #e9eef6;
+  background: #e9ecf2;
 }
 .rank-filters label { flex: 1; margin: 0; cursor: pointer; }
 .rank-filters label span {
@@ -109,7 +109,7 @@
 }
 .rank-filters label:hover span { color: var(--ku-blue); }
 .rank-filters input:checked + span { color: var(--ku-blue); background: white; box-shadow: 0 1px 4px #203e6b21; }
-.rank-filters fieldset:first-child input:checked + span { background: var(--ku-ink); color: white; }
+.rank-filters fieldset:first-child input:checked + span { color: var(--deep); font-weight: 760; }
 .rank-filters input:focus-visible + span { outline: 2px solid var(--ku-blue); outline-offset: 2px; }
 .rank-queries { flex: 1 1 375px; justify-content: flex-end; }
 .rank-filters select, .rank-query {
@@ -179,14 +179,14 @@
 .rank-sheet {
   overflow: hidden;
   background: white;
-  border-radius: 15px;
+  border-radius: 16px;
   border: 1px solid var(--ku-line);
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 .rank-sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.rank-sheet :is(th, td) { padding: 15px 8px; text-align: left; overflow-wrap: anywhere; }
-.rank-sheet thead th { font-weight: 640; font-size: 13px; padding-block: 14px; color: var(--ku-muted); background: #f1f5fa; }
+.rank-sheet :is(th, td) { padding: 13px 10px; text-align: left; overflow-wrap: anywhere; }
+.rank-sheet thead th { font-weight: 640; font-size: 13px; padding-block: 14px; color: var(--ku-muted); background: #f3f5f9; }
 .rank-sheet tbody > tr { border-top: 1px solid #e7edf4; }
 .rank-sheet tbody > tr:hover { background: #f8faff; }
 .rank-sheet .rank-order { text-align: center; width: 8%; white-space: nowrap; overflow-wrap: normal; }
@@ -207,15 +207,15 @@
 .rank-order b[data-rank="1"] { color: #8c5600; background: #fff1c7; box-shadow: inset 0 0 0 1px #f0d998; }
 .rank-order b[data-rank="2"] { color: #455675; background: #edf1f7; box-shadow: inset 0 0 0 1px #dce3ed; }
 .rank-order b[data-rank="3"] { color: #924b26; background: #ffebde; box-shadow: inset 0 0 0 1px #f1d3bd; }
-.rank-school { display: flex; align-items: center; gap: 14px; font-size: 16px; line-height: 1.4; }
-.rank-school .university-logo { flex: 0 0 48px; width: 48px; height: 48px; margin: 0; border: 0; border-radius: 0; padding: 2px; background: none; box-shadow: none; }
+.rank-school { display: flex; align-items: center; gap: 12px; font-size: 17px; line-height: 1.4; }
+.rank-school .university-logo { flex: 0 0 42px; width: 42px; height: 42px; margin: 0; border: 0; border-radius: 0; padding: 2px; background: none; box-shadow: none; }
 .rank-school > span:last-child { flex: 1; min-width: 0; }
-.rank-school strong { font-weight: 720; color: var(--ku-ink); }
+.rank-school strong { font-weight: 750; color: var(--ku-ink); }
 .rank-score strong { white-space: nowrap; overflow-wrap: normal; }
 .rank-school:hover strong { color: var(--ku-blue); }
 .rank-mobile-info { display: none; }
 .rank-sheet tbody .rank-area { color: var(--ku-muted); }
-.rank-badge { display: inline-block; border-radius: 5px; padding: 3px 6px; background: #eef4ff; color: #2455b6; font-size: 11px; margin-left: 6px; font-weight: 610; }
+.rank-badge { display: inline-block; border-radius: 5px; padding: 3px 6px; background: var(--soft); color: var(--deep); font-size: 11px; margin-left: 6px; font-weight: 610; }
 .rank-score strong { color: var(--ku-blue); font-size: 20px; letter-spacing: -.02em; }
 .rank-score span, .rank-score small { font-size: 13px; color: var(--ku-muted); }
 .rank-score small { display: block; }

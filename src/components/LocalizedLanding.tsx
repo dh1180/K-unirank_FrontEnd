@@ -211,6 +211,7 @@ export async function LocalizedLanding({
         <div className="home-school-grid">
           {universities?.items.slice(0, 6).map((u) => (
             <Link
+              prefetch={false}
               key={u.id}
               className="home-school"
               href={localizePath(`/universities/${u.id}/`, lang)}

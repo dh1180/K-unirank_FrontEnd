@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
       ...[
         "/brand/k-unirank.png",
         "/brand/k-unirank.svg",
+        "/brand/campus-scene.svg",
         "/og-k-unirank.png",
         "/apple-touch-icon.png",
         "/llms.txt",

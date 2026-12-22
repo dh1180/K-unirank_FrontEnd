@@ -17,6 +17,7 @@ import "./styles/directory.css";
 import "./styles/ranking.css";
 import "./styles/gradeai.css";
 import "./styles/accounts.css";
+import "./styles/companion.css";
 import { Navigation, MobileDock } from "@/components/Navigation";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { SideRailAds } from "@/components/SideRailAds";
@@ -183,7 +184,7 @@ export default async function RootLayout({
         </a>
         <header className="site-header">
           <div className="shell header-inner">
-            <Link className="brand" href={locale === "ko" ? "/" : `/${locale}/`} aria-label="K-unirank">
+            <Link prefetch={false} className="brand" href={locale === "ko" ? "/" : `/${locale}/`} aria-label="K-unirank">
               <span className="brand-mark" aria-hidden="true" />K-unirank
             </Link>
             <Navigation
@@ -192,17 +193,17 @@ export default async function RootLayout({
               locale={locale}
             />
           </div>
+          <MobileDock locale={locale} />
         </header>
         <div className="page-frame">
           <main id="main" className="main-content">{children}</main>
           <SideRailAds locale={locale} isMainlandChina={isMainlandChina} />
         </div>
-        <MobileDock locale={locale} />
         <ScrollToTopButton />
         <footer className="footer">
           <div className="shell footer-inner">
             <div>
-              <Link className="brand" href={locale === "ko" ? "/" : `/${locale}/`}>
+              <Link prefetch={false} className="brand" href={locale === "ko" ? "/" : `/${locale}/`}>
                 <span className="brand-mark small" aria-hidden="true" />K-unirank
               </Link>
               <p>{copy.footerTagline}</p>
@@ -212,15 +213,15 @@ export default async function RootLayout({
             </div>
             <div>
               <div className="footer-links">
-                <Link href={localizePath("/", locale)}>{copy.admissions}</Link>
-                <Link href={localizePath("/admissions/compare/", locale)}>{copy.compare}</Link>
-                <Link href={localizePath("/universities/", locale)}>{copy.universities}</Link>
-                <Link href={localizePath("/admissions/ranking/", locale)}>{copy.rankings}</Link>
-                {process.env.AI_FRONTEND_ENABLED==="true"&&<Link href="/ai/">{copy.ai}</Link>}
-                <Link href={localizePath("/vs/", locale)}>{copy.vs}</Link>
-                {process.env.MEMBER_FRONTEND_ENABLED==="true"&&<Link href="/mypage/">{copy.mypage}</Link>}
-                <Link href={localizePath("/privacy/", locale)}>{copy.privacy}</Link>
-                <Link href={localizePath("/terms/", locale)}>{copy.terms}</Link>
+                <Link prefetch={false} href={localizePath("/", locale)}>{copy.admissions}</Link>
+                <Link prefetch={false} href={localizePath("/admissions/compare/", locale)}>{copy.compare}</Link>
+                <Link prefetch={false} href={localizePath("/universities/", locale)}>{copy.universities}</Link>
+                <Link prefetch={false} href={localizePath("/admissions/ranking/", locale)}>{copy.rankings}</Link>
+                {process.env.AI_FRONTEND_ENABLED==="true"&&<Link prefetch={false} href="/ai/">{copy.ai}</Link>}
+                <Link prefetch={false} href={localizePath("/vs/", locale)}>{copy.vs}</Link>
+                {process.env.MEMBER_FRONTEND_ENABLED==="true"&&<Link prefetch={false} href="/mypage/">{copy.mypage}</Link>}
+                <Link prefetch={false} href={localizePath("/privacy/", locale)}>{copy.privacy}</Link>
+                <Link prefetch={false} href={localizePath("/terms/", locale)}>{copy.terms}</Link>
               </div>
               <p>
                 {copy.footerDisclaimer1}

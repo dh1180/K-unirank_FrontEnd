@@ -249,6 +249,7 @@ export function AdmissionsTable({
               <tr key={row.id}>
                 <td className="university-cell" data-label={t("대학")}>
                   <Link
+                    prefetch={false}
                     className="table-university"
                     data-ga-event="admission_university_open"
                     data-ga-param-university={row.universityName}
@@ -272,6 +273,7 @@ export function AdmissionsTable({
                 </td>
                 <td className="major-cell" data-label={t("모집단위 · 전형")}>
                   <Link
+                    prefetch={false}
                     className="major-link"
                     data-ga-event="admission_unit_open"
                     data-ga-param-university={row.universityName}

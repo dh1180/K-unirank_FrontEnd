@@ -243,7 +243,7 @@ export async function DataRanking({
                             </b>
                           </td>
                           <th scope="row">
-                            <Link className="rank-school" href={school}>
+                            <Link prefetch={false} className="rank-school" href={school}>
                               <UniversityLogo id={row.universityId} name={name} logoPath={row.logoPath} />
                               <span>
                                 <strong>{name}</strong>
@@ -266,7 +266,7 @@ export async function DataRanking({
                             )}
                           </td>
                           <td className="rank-visit">
-                            <Link href={detail} aria-label={name + " " + (admissions ? copy.entry : copy.school)}>
+                            <Link prefetch={false} href={detail} aria-label={name + " " + (admissions ? copy.entry : copy.school)}>
                               <span>{admissions ? copy.entry : copy.school}</span><Icon name="arrow" size={16} />
                             </Link>
                           </td>
