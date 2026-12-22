@@ -1,7 +1,7 @@
 /* Shared title and tab hierarchy for admissions, preference and indicators. */
 .rank-page-header { container: rank-header / inline-size; margin: 6px 0 20px; color: var(--ku-ink); }
 .rank-title { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
-.rank-title h1 { font-weight: 790; font-size: 30px; line-height: 1.35; letter-spacing: -.045em; margin: 0; }
+.rank-title h1 { font-weight: 790; font-size: var(--ku-page-title); line-height: 1.35; letter-spacing: -.045em; margin: 0; }
 .rank-title small { color: var(--ku-blue); font-size: 13px; font-weight: 650; }
 .rank-sections, .rank-indicators { display: flex; align-items: stretch; gap: clamp(12px,2cqi,24px); }
 .rank-sections { border-bottom: 1px solid var(--ku-line); }
@@ -42,27 +42,11 @@
 }
 
 /* Place the main search above the segmented filters, in one GET form. */
-.rank-filters, .rank-query, .rank-choices, .rank-queries, .rank-filters fieldset {
+.rank-filters, .rank-choices, .rank-queries, .rank-filters fieldset {
   display: flex; align-items: center; min-width: 0; gap: 10px;
 }
 .rank-filters { flex-wrap: wrap; }
-.rank-query {
-  flex: 0 0 min(100%,680px); margin-right: auto; gap: 12px;
-  background: white; padding: 5px 5px 5px 16px; border-radius: 14px;
-  border: 1px solid var(--ku-line); color: var(--ku-blue); box-shadow: 0 4px 12px #2332690a, 0 2px 4px #23326908;
-}
-.rank-query:focus-within { border-color: var(--ku-blue); box-shadow: 0 0 0 3px var(--ku-tint); }
-.rank-query input[type="search"] {
-  min-width: 0; flex: 1; background: transparent; padding: 0;
-  font-size: 16px; font-weight: 500; color: var(--ku-ink); height: 40px;
-  border: none; outline: none; box-shadow: none;
-}
-.rank-query input::placeholder { color: #768397; }
-.rank-query button {
-  border: 0; color: white; background: var(--ku-blue); font-size: 14px; font-weight: 700; padding: 0 22px;
-  min-height: 41px; border-radius: 9px; cursor: pointer;
-}
-.rank-query button:hover { background: var(--brand-dark); }
+.rank-query { flex: 0 0 auto; margin-right: auto; }
 .rank-filters::before { content: ""; order: 1; flex-basis: 100%; height: 2px; }
 .rank-choices, .rank-queries { order: 2; }
 .rank-filters fieldset { margin: 0; padding: 3px; gap: 3px; border: 0; border-radius: 12px; background: #e9edf3; }
@@ -147,7 +131,7 @@
 .rank-order b[data-rank="3"] { color: #ab582e; background: #fdf0e7; border-color: #f2d9ca; }
 .rank-school {
   display: flex; text-align: left; gap: 15px; align-items: center; padding: 11px 0;
-  min-height: 92px; min-width: 0; line-height: 1.45;
+  min-height: 91px; min-width: 0; line-height: 1.45;
 }
 .rank-school .university-logo {
   flex: none; margin: 0; width: 56px; height: 56px; padding: 4px;
@@ -199,10 +183,6 @@
 }
 @media (max-width: 760px) {
   .rank-page-header { margin: 8px 0 16px; }
-  .rank-title h1 { font-size: 24px; }
-  .rank-query { flex-basis: 100%; gap: 8px; padding: 4px 4px 4px 10px; border-radius: 11px; }
-  .rank-query input[type="search"] { height: 36px; }
-  .rank-query button { min-height: 36px; padding-inline: 14px; }
   .rank-filters { gap: 8px; }
   .rank-filters::before { display: none; }
   .rank-choices { width: 100%; gap: 8px; margin-top: 8px; }
@@ -222,7 +202,7 @@
 }
 /* Bottom actions span the school and score columns. This ensures a long
    Korean name never competes with the compare button for line width. */
-@container ranking (max-width: 700px) {
+@container ranking (max-width: 760px) {
   .rank-sheet table, .rank-sheet tbody { display: block; }
   .rank-sheet thead {
     position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden;
@@ -231,7 +211,8 @@
   .rank-sheet tbody tr:first-child { border-top: 0; }
   .rank-sheet tbody tr:not(.rank-note) {
     display: grid; align-items: center; grid-template-columns: 29px minmax(0,1fr) auto;
-    gap: 2px 9px; min-height: 108px; padding: 10px 11px 9px;
+    grid-template-rows: minmax(64px, auto) auto;
+    gap: 0 9px; min-height: 122.5px; padding: 10px 11px 9px;
   }
   .rank-sheet tbody :is(.rank-visit, .rank-score, .rank-order, th) { padding: 0; width: auto; min-width: 0; }
   .rank-sheet .rank-order { grid-area: 1 / 1; }
@@ -244,7 +225,7 @@
   .rank-mobile-info { font-size: 12px; margin-top: 5px; }
   .rank-sheet tbody .rank-area { display: none; }
   .rank-sheet tbody .rank-score { grid-area: 1 / 3; text-align: right; max-width: 116px; }
-  .rank-score .rank-score-caption { display: block; font-size: 11px; margin-bottom: 4px; color: var(--ku-muted); text-wrap: balance; }
+  .rank-score .rank-score-caption { display: block; font-size: 11px; line-height: 1.25; margin-bottom: 4px; color: var(--ku-muted); text-wrap: balance; }
   .rank-score small, .rank-value span { font-size: 11px; }
   .rank-value strong { font-size: 15px; }
   .rank-scale { width: 85px; margin: 7px 4px 4px auto; }
@@ -254,7 +235,7 @@
   .rank-sheet .rank-note td { padding: 0 10px 12px 44px; }
 }
 @container ranking (max-width: 375px) {
-  .rank-sheet tbody tr:not(.rank-note) { gap: 2px 6px; padding-inline: 6px; }
+  .rank-sheet tbody tr:not(.rank-note) { column-gap: 6px; padding-inline: 6px; }
   .rank-school { gap: 7px; }
   .rank-school strong, .rank-value strong { font-size: 14px; }
   .rank-school .university-logo { width: 37px; height: 37px; }
@@ -379,7 +360,7 @@
 .preference-board h2 { margin: 0; font-size: 19px; padding: 20px 24px; }
 .preference-board ol { list-style: none; margin: 0; padding: 0; }
 .preference-board li {
-  display: grid; align-items: center; padding: 16px 24px; gap: 14px;
+  display: grid; align-items: center; min-height: 92px; padding: 16px 24px; gap: 14px;
   grid-template-columns: 42px 50px minmax(0,1fr) auto 92px auto;
   border-top: 1px solid var(--ku-line);
 }
@@ -407,7 +388,8 @@
   .preference-board h2 { font-size: 16px; padding: 15px 12px; }
   .preference-board li {
     grid-template-columns: 28px 38px minmax(0,1fr) 33px 74px;
-    grid-template-rows: auto auto; padding: 12px 10px 8px; gap: 4px 8px;
+    grid-template-rows: minmax(61px, auto) auto;
+    min-height: 122.5px; padding: 12px 10px 8px; gap: 4px 8px;
   }
   .preference-place { font-size: 14px; }
   .preference-school .university-logo { width: 38px; height: 38px; }

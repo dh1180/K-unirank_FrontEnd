@@ -17,6 +17,7 @@ import "./styles/directory.css";
 import "./styles/ranking.css";
 import "./styles/gradeai.css";
 import "./styles/accounts.css";
+import "./styles/search.css";
 import { Navigation, MobileDock } from "@/components/Navigation";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { SideRailAds } from "@/components/SideRailAds";

@@ -10,7 +10,7 @@
   overflow-wrap: anywhere;
 }
 .ku-advisor :is(.advisor-head, .advisor-head h1, .advisor-head button,
-  .advisor-questions > *, .advisor-source, .advisor-input, .advisor-login, .advisor-note) {
+  .advisor-questions > *, .advisor-source, .advisor-login, .advisor-note) {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -94,31 +94,23 @@
 .ku-advisor [role=alert] { margin-block: 12px; font-size: 14px; }
 .advisor-entry { padding: 16px 0 22px; background: var(--bg); }
 .advisor-ask { position: sticky; bottom: 0; z-index: 1; }
-.advisor-input, .advisor-login {
+.advisor-login {
   background: white;
   box-shadow: 0 4px 18px #31273a0a;
   border-radius: 17px;
   border: 1px solid #d7dbe3;
   padding: 8px 9px 8px 18px;
 }
-.advisor-input:focus-within, .advisor-login:hover { border-color: var(--brand); }
+.advisor-login:hover { border-color: var(--brand); }
+.ku-advisor .advisor-input { max-width: none; }
 .advisor-input #ai-question {
-  min-width: 0;
-  flex: 1;
-  outline: none;
-  font-size: 16px;
   resize: none;
-  padding: 7px 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  box-shadow: none;
+  padding: calc((var(--search-control) - 1.4em) / 2) 0;
   field-sizing: content;
-  min-height: 38px;
   max-height: min(142px, 25vh);
 }
 .advisor-login { font-size: 16px; font-weight: 620; }
-.advisor-input button, .advisor-login span {
+.advisor-login span {
   display: grid;
   place-items: center;
   background: var(--brand);
@@ -130,7 +122,7 @@
   border-radius: 12px;
 }
 .advisor-input button:disabled { cursor: default; }
-.advisor-input button:hover:enabled, .advisor-login:hover span { background: var(--brand-dark); }
+.advisor-login:hover span { background: var(--brand-dark); }
 .advisor-note { margin-top: 10px; }
 .advisor-note small { font-size: 13px; color: var(--advisor-muted); }
 .advisor-note a { font-size: 13px; font-weight: 650; color: var(--brand); }
@@ -152,7 +144,7 @@
   }
   .advisor-note small, .ku-advisor #ai-length { font-size: 12px; }
   .ku-advisor .advisor-turn > h2 { font-size: 15px; padding: 12px 15px; }
-  .advisor-input, .advisor-login { padding-left: 14px; }
+  .advisor-login { padding-left: 14px; }
 }
 @media (max-height: 490px) {
   .advisor-ask { position: static; }

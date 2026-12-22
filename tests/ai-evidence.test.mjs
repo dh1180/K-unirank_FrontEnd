@@ -13,6 +13,7 @@ vm.runInNewContext(ts.transpileModule(readFileSync(new URL("../src/components/Ai
 }).outputText,{exports,URL,require:name=>{
   if(name==="next/link")return {__esModule:true,default:({children,prefetch,...props})=>React.createElement("a",props,children)};
   if(name==="@/components/UniversityLogo")return {UniversityLogo:()=>null};
+  if(name==="@/components/SearchBox")return {SearchBox:({children})=>children};
   return require(name);
 }});
 const row={resultId:1,universityName:"대학",recruitmentUnitName:"컴퓨터공학과",recruitmentUnitId:2,selectionCategory:"학생부교과",selectionName:"일반",sourceName:"대학 입학처",cut50:2.1,cut70:2.4,referenceCut:2.4,referenceBasis:"70% 컷"};

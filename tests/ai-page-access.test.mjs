@@ -19,6 +19,7 @@ test("AI page renders the input only after live membership verification", async 
   const resolve = name => {
     if (name === "next/link") return { __esModule: true, default: ({ children, href }) => React.createElement("a", { href }, children) };
     if (name === "@/components/AiAdmissionsClient") return client;
+    if (name === "@/components/SearchBox") return { SearchBox: ({children}) => children };
     if (name === "@/components/UniversityLogo") return { UniversityLogo: () => null };
     if (name === "@/lib/member-server") return { memberRead: async () => new Response(null, { status }) };
     if (name === "./ai.css") return {};

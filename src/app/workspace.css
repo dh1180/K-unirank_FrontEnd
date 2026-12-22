@@ -116,8 +116,8 @@
 .space-overview a svg { color: var(--ku-blue); flex-shrink: 0; }
 .space-overview a:last-child { border: 0; }
 .space-overview b { font-size: 21px; color: var(--ku-blue); }
-.space-tools { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; margin-top: 5px; }
-.space-tools label, .space-tools select, .ops-board .admin-filters :is(input,select) {
+.space-tools { display: grid; grid-template-columns: minmax(0,680px) auto; gap: 10px; margin-top: 5px; align-items: center; justify-content: space-between; }
+.space-tools select, .ops-board .admin-filters select {
   height: 48px;
   border: var(--edge);
   background: white;
@@ -127,19 +127,6 @@
   font-size: 15px;
   font-weight: 580;
   min-width: 0;
-}
-.space-tools label { display: flex; align-items: center; gap: 9px; }
-.space-tools label:focus-within { border-color: var(--ku-blue); outline: 3px solid var(--ku-tint); }
-.space-tools input {
-  padding: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  height: 100%;
-  width: 100%;
-  min-width: 0;
-  box-shadow: none;
-  font-size: 16px;
 }
 .space-title, .space-compare, .space-list li, .ops-section-label {
   display: flex;
@@ -291,7 +278,9 @@
 .ops-board .admin-day-list div { background: var(--ku-tint); color: var(--ku-blue); }
 .ops-board .admin-filters { padding: 16px; background: #f5f8fd; border-radius: 14px; gap: 10px; }
 .ops-board .admin-filters label { color: #435673; font-size: 13px; min-width: 0; }
-.ops-board .admin-filters :is(input,select,.button) { height: 44px; }
+.ops-board .admin-filters :is(select,.button) { height: 44px; }
+.admin-member-query { display: grid; gap: 8px; min-width: 0; flex: 2; }
+.ops-board .admin-filters:has(.admin-member-query) :is(select, .button) { height: 53px; }
 .ops-board .admin-filters a { border: var(--edge); background: #fff; }
 .ops-board .admin-member-list small, .ops-board .admin-request-list small { font-size: 13px; line-height: 1.45; }
 .ops-board .admin-request-list article { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(90px,auto); }
@@ -371,11 +360,8 @@
   .space-actions > *, .space-row-actions > *, .space-confirm button, .space-more, .space-title a { min-height: 44px; }
   .space-overview a { padding: 8px; gap: 4px; font-size: 13px; }
   .space-overview b { font-size: 18px; }
-  .space-tools { gap: 7px; grid-template-columns: minmax(0,1fr) minmax(0,max-content); }
-  .space-tools select { max-width: 38vw; }
-  .space-tools select { padding: 0 7px; font-size: 16px; }
-  .space-tools label { gap: 6px; padding: 0 10px; }
-  .space-tools input::placeholder { font-size: 13px; }
+  .space-tools { gap: 8px; grid-template-columns: minmax(0,1fr); }
+  .space-tools select { justify-self: end; max-width: 100%; padding: 0 8px; font-size: 14px; height: 40px; }
   .space-title, .space-compare { gap: 8px; flex-wrap: wrap; }
   .space-title h2, .ops-section-label h2, .ops-board .panel h2 { font-size: 18px; }
   .space-title a, .space-compare p, .space-feedback { font-size: 13px; }
@@ -403,8 +389,10 @@
   .ops-plot button { font-size: 11px; letter-spacing: -.04em; }
   .ops-plot button span { min-width: 0; overflow-wrap: anywhere; }
   .ops-board .admin-filters { display: grid; grid-template-columns: 1fr 1fr; padding: 12px; }
-  .ops-board .admin-filters label { grid-column: 1/-1; }
-  .ops-board .admin-filters :is(input,select) { font-size: 16px; padding-inline: 9px; }
+  .ops-board .admin-filters :is(label,.admin-member-query) { grid-column: 1/-1; }
+  .ops-board .admin-filters select { font-size: 16px; padding-inline: 9px; }
+  .ops-board .admin-filters:has(.admin-member-query) > label { grid-column: auto; }
+  .ops-board .admin-filters:has(.admin-member-query) :is(select, .button) { height: 46px; }
   .ops-board .admin-filters .button { padding-inline: 5px; }
   .ops-board .admin-request-list article { grid-template-columns: 1fr auto; gap: 8px; }
   .ops-board .admin-request-list article > div { grid-column: 1/-1; }

@@ -7,7 +7,7 @@ import { translateText } from "@/lib/i18n-phrases.mjs";
 import { pageMetadata } from "@/lib/seo.mjs";
 import { positivePage } from "@/lib/query.mjs";
 import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
-import { Icon } from "@/components/Icon";
+import { SearchBox } from "@/components/SearchBox";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { StructuredData } from "@/components/StructuredData";
 import { DisplayAd } from "@/components/DisplayAd";
@@ -136,10 +136,10 @@ export async function LocalizedLanding({
             {Object.entries({ kind, phase, track, metrics }).map(([name, value]) =>
               <input key={name} type="hidden" name={name} value={value} />
             )}
-            <Icon name="search" size={23} />
+          <SearchBox submitLabel={translateText("검색", lang)}>
             <input type="search" name="q" aria-label={copy.searchButton} placeholder={{ en: "University or major", ja: "大学・学科を検索", zh: "搜索大学或专业" }[lang]}
               key={q} defaultValue={q} />
-            <button type="submit">{translateText("검색", lang)}</button>
+          </SearchBox>
           </form>
         </div>
       </section>

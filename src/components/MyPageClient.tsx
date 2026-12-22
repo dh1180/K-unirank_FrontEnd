@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { SearchBox } from "@/components/SearchBox";
 import {filterFavorites, comparisonHref} from "@/lib/dashboard.mjs";
 import {Icon} from "@/components/Icon";
 import {useState, useTransition} from "react";
@@ -118,10 +119,16 @@ export function MyPageClient({profile,universities,units}:{profile:Member;univer
     </section>
 
     {(schools.length + majors.length > 0) && <div className="space-tools">
-      <label><Icon name="search" size={19}/>
-        <input type="search" value={query} maxLength={100} aria-label="관심 목록 검색" placeholder="대학, 학과, 지역 검색"
-          onChange={e => {setQuery(e.target.value);setConfirm("");}}/>
-      </label>
+      <form role="search" data-async="false" onSubmit={event => {
+        event.preventDefault();
+        const target = !visibleSchools.length && visibleMajors.length ? "my-units" : "my-universities";
+        document.getElementById(target)?.focus();
+      }}>
+        <SearchBox>
+          <input type="search" value={query} maxLength={100} aria-label="관심 목록 검색" placeholder="대학, 학과, 지역 검색"
+            onChange={e => {setQuery(e.target.value);setConfirm("");}}/>
+        </SearchBox>
+      </form>
       <select value={sort} aria-label="관심 목록 정렬" onChange={e => setSort(e.target.value)}>
         <option value="default">기본순</option><option value="name">가나다순</option>
       </select>
@@ -129,7 +136,7 @@ export function MyPageClient({profile,universities,units}:{profile:Member;univer
     {query && <p className="space-feedback" role="status">검색 결과 · 대학 {visibleSchools.length}곳 · 학과 {visibleMajors.length}개</p>}
     {message && <p role="status" className="space-feedback">{message}</p>}
     {error && <p role="alert" className="notice">{error} <Link href="/login/">로그인</Link></p>}
-    <section className="space-box" id="my-universities">
+    <section className="space-box" id="my-universities" tabIndex={-1}>
       <div className="space-title">
         <h2>관심 대학 <span>{universities?.length ?? "—"}</span></h2>
         <Link href="/universities/">대학 찾기 <Icon name="arrow" size={15}/></Link>
@@ -164,7 +171,7 @@ export function MyPageClient({profile,universities,units}:{profile:Member;univer
       {schools.length > 0 && <Link className="space-more" href="/mypage/compare/">관심 대학 비교 화면 열기 <Icon name="arrow" size={14}/></Link>}
     </section>
 
-    <section className="space-box" id="my-units">
+    <section className="space-box" id="my-units" tabIndex={-1}>
       <div className="space-title">
         <h2>관심 학과·모집단위 <span>{units?.length ?? "—"}</span></h2>
         <Link href="/#explore">입결 찾기 <Icon name="arrow" size={15}/></Link>

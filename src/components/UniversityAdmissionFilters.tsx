@@ -1,6 +1,6 @@
 import { localizePath, type SiteLocale } from "@/lib/i18n.mjs";
 import Link from "next/link";
-import { Icon } from "@/components/Icon";
+import { SearchBox } from "@/components/SearchBox";
 import { toQuery } from "@/lib/query.mjs";
 import { MetricToggle } from "@/components/MetricToggle";
 
@@ -64,23 +64,25 @@ export function UniversityAdmissionFilters({
           data-ga-submit="admission_detail_search"
           data-ga-search-field="q"
           data-async-scroll="false"
-          className="explorer-search"
+          role="search"
           action={`${href}#admission-search`}
           method="get"
         >
-          <Icon name="search" />
-          <input
-            name="q"
-            aria-label="학과·전형 검색"
-            placeholder="학과, 모집단위, 전형 검색"
-            defaultValue={q}
-          />
+          <SearchBox>
+            <input
+              type="search"
+              name="q"
+              key={q}
+              aria-label="학과·전형 검색"
+              placeholder="학과, 모집단위, 전형 검색"
+              defaultValue={q}
+            />
+          </SearchBox>
           {Object.entries({ phase, track, year: year ?? "all", metrics, campus }).map(
             ([key, value]) => (
               <input key={key} type="hidden" name={key} value={value ?? ""} />
             ),
           )}
-          <button className="button primary">검색</button>
         </form>
         <div className="filter-groups">
           {campusOptions.length > 0 &&

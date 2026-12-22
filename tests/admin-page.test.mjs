@@ -27,7 +27,7 @@ function loadTsx(file, overrides={}) {
   vm.runInNewContext(code,{exports,URLSearchParams,require:name=>overrides[name]??modules[name]??require(name)});
   return exports;
 }
-for (const name of ['Icon','Pagination','WorkspaceGate','MyPageClient','ComparisonPicker']) {
+for (const name of ['Icon','SearchBox','Pagination','WorkspaceGate','MyPageClient','ComparisonPicker']) {
   modules['@/components/'+name]=loadTsx('components/'+name);
 }
 modules['./AdminActivity']=loadTsx('components/AdminActivity');
@@ -67,6 +67,7 @@ test('AI filter renders only matching rows, including the requested sort',()=>{
 test('member pagination preserves search and state, quality pagination preserves type',()=>{
   const props={data:{},listing:{page:1,items:[],total:20,hasNext:true},state:'active',kind:'range',q:'A&B'};
   const members=markup(dashboard.AdminDashboard,{...props,tab:'members'});
+  assert.match(members, /class="ku-search-box"><svg.*?type="search".*?<button type="submit">검색<\/button>/s);
   assert.match(members,/q=A%26B&amp;state=active&amp;page=2/);
   const quality=markup(dashboard.AdminDashboard,{...props,tab:'quality'});
   assert.match(quality,/kind=range&amp;page=2/);

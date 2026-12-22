@@ -522,30 +522,6 @@ input::placeholder {
   padding: 22px;
   border-radius: 15px;
 }
-.explorer-search {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  padding: 5px 5px 5px 14px;
-  border: 1px solid #e0e1eb;
-  border-radius: 9px;
-}
-.explorer-search > svg {
-  color: var(--muted);
-}
-.explorer-search input:not([type="hidden"]) {
-  width: 100%;
-  flex: 1;
-  border: 0;
-  padding: 8px 0;
-  box-shadow: none;
-  font-size: 12px;
-}
-.explorer-search .button {
-  min-height: 37px;
-  padding: 8px 23px;
-  font-size: 11px;
-}
 .filter-groups {
   display: grid;
   gap: 11px;
@@ -1590,9 +1566,6 @@ input::placeholder {
   .chip {
     padding: 7px 10px;
     font-size: 10px;
-  }
-  .explorer-search .button {
-    padding: 8px 16px;
   }
   .table-scroll {
     border-radius: 10px;
@@ -3406,14 +3379,6 @@ input::placeholder {
 .university-admission-search .explorer-panel {
   padding: 26px;
 }
-.university-admission-search .explorer-search input:not([type="hidden"]) {
-  font-size: 15px;
-  min-width: 0;
-}
-.university-admission-search .explorer-search .button {
-  font-size: 14px;
-  min-height: 44px;
-}
 .university-admission-search .filter-groups {
   gap: 14px;
 }
@@ -3522,18 +3487,6 @@ input::placeholder {
 @media (max-width: 760px) {
   .university-admission-search .explorer-panel {
     padding: 16px;
-  }
-  .university-admission-search .explorer-search {
-    gap: 7px;
-    padding-left: 10px;
-  }
-  .university-admission-search .explorer-search input:not([type="hidden"]) {
-    font-size: 13px;
-  }
-  .university-admission-search .explorer-search .button {
-    font-size: 12px;
-    padding: 8px 13px;
-    min-height: 38px;
   }
   .university-admission-search .filter-chip-row {
     gap: 8px;
@@ -7437,24 +7390,20 @@ html[data-site-locale="zh"] body {
 }
 
 @media (max-width: 640px) {
-  /* Stack hero, directory, and explorer search bars so input gets full width in en/ja/zh */
   .hero-search,
-  .directory-search,
-  .explorer-search {
+  .directory-search {
     flex-wrap: wrap;
     gap: 8px;
     padding: 10px 12px;
   }
   .hero-search input,
-  .directory-search input,
-  .explorer-search input:not([type="hidden"]) {
+  .directory-search input {
     flex: 1 1 calc(100% - 36px);
     min-width: 0;
     width: 100%;
   }
   .hero-search button,
-  .directory-search button,
-  .explorer-search .button {
+  .directory-search button {
     width: 100%;
     justify-content: center;
     padding: 11px 16px;

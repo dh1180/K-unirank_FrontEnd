@@ -58,37 +58,6 @@
 .ku-intro h1 em { color: var(--brand); font-style: normal; }
 .ku-international .ku-intro h1 { font-size: clamp(24px, 2.5vw, 34px); line-height: 1.18; letter-spacing: -.035em; text-wrap: balance; }
 .ku-international h1 em { display: block; }
-.ku-search {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 5px 5px 5px 16px;
-  background: white;
-  border-radius: 14px;
-  border: 1px solid #acc4f1;
-  color: var(--brand);
-  box-shadow: 0 4px 12px #2347880a, 0 2px 4px #23478808;
-}
-.ku-search:focus-within { box-shadow: 0 0 0 3px #2455d622; border-color: var(--brand); }
-.ku-search > svg { flex: none; }
-.ku-search input[type=search] {
-  flex: 1;
-  min-width: 0;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  border-radius: 0;
-  background: white;
-  color: var(--ink);
-  font-size: 16px;
-  line-height: 1.4;
-  box-shadow: none;
-  outline: none;
-  height: 40px;
-}
-.ku-search input::placeholder { color: #6b7e98; opacity: 1; }
-.ku-search button { flex: none; padding: 0 22px; min-height: 40px; border: 0; border-radius: 10px; background: var(--brand); font-weight: 700; color: white; font-size: 16px; }
-.ku-search button:hover { background: var(--brand-dark); }
 .ku-guide-text { font-size: 14px; color: var(--muted); line-height: 1.6; margin: 0 0 12px; }
 .intl-landing .intl-section { margin-top: 38px; }
 
@@ -262,9 +231,6 @@ html[data-ad-loader-failed] :is(.display-ad, .side-rail-ad-box):has(> ins.adsbyg
   .ku-international .ku-intro { width: 58%; }
   .ku-grade { grid-template-columns: minmax(142px, 1fr) minmax(0, 2.5fr); gap: 6px 14px; padding: 18px; }
   .ku-grade .button { padding-inline: 12px; }
-  .ku-search input::placeholder { font-size: 14px; }
-  .ku-search { gap: 9px; }
-  .ku-search button { padding-inline: 18px; }
   .ku-hero { background-size: 55% auto, cover; }
   .ku-international .ku-selects { flex: 1; }
 }
@@ -281,11 +247,6 @@ html[data-ad-loader-failed] :is(.display-ad, .side-rail-ad-box):has(> ins.adsbyg
   .ku-edition { font-size: 11px; gap: 7px; line-height: 15px; flex-wrap: wrap; max-width: 75%; }
   .ku-edition > span + span { display: none; }
   .ku-edition strong + span { padding-left: 7px; }
-  .ku-search { padding: 4px 4px 4px 12px; gap: 7px; border-radius: 12px; }
-  .ku-search > svg { width: 19px; height: 19px; }
-  .ku-search input[type=search] { height: 34px; font-size: 16px; }
-  .ku-search input::placeholder { font-size: 13px; letter-spacing: -.035em; }
-  .ku-search button { padding-inline: 15px; min-height: 34px; border-radius: 9px; font-size: 14px; }
   .ku-international .ku-intro h1 { font-size: clamp(18px,4.5vw,25px); max-width: 73%; margin: 8px 0 14px; }
   .ku-search-banner + .explorer { margin-top: 16px; }
   .ku-phases { gap: 2px; padding: 2px; border-radius: 9px; }
@@ -393,14 +354,11 @@ html[data-ad-loader-failed] :is(.display-ad, .side-rail-ad-box):has(> ins.adsbyg
   .ku-intro h1 { margin-bottom: 58px; }
 }
 @media (max-width: 430px) {
-  .ku-search input::placeholder { font-size: 13px; }
   .ku-hero { background-position: center, center, right -58px top 1px, center; }
 }
 @media (max-width: 370px) {
   .ku-international { padding-inline: 12px; }
-  .ku-search input::placeholder { font-size: 12px; }
-  .ku-international .ku-search button { padding-inline: 10px; }
-  .ku-search > svg, .ku-compare summary svg:first-child { display: none; }
+  .ku-compare summary svg:first-child { display: none; }
   .ku-phases a { min-width: 44px; padding-inline: 6px; font-size: 13px; }
   .ku-compare summary { padding-inline: 7px; }
   .ku-records .admissions-table tbody tr { --result-gap: 8px; padding-inline: 10px; }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { searchAdmissions, listUniversities } from "@/lib/api";
 import { positivePage, toQuery } from "@/lib/query.mjs";
 import { Icon } from "@/components/Icon";
+import { SearchBox } from "@/components/SearchBox";
 import { AdmissionsTable } from "@/components/AdmissionsTable";
 import { Pagination } from "@/components/Pagination";
 import { UniversityLogo } from "@/components/UniversityLogo";
@@ -124,10 +125,10 @@ export default async function HomePage({
             {Object.entries({ kind, phase, track, metrics }).map(([name, value]) =>
               <input key={name} type="hidden" name={name} value={value} />
             )}
-            <Icon name="search" size={23} />
+          <SearchBox>
             <input type="search" name="q" aria-label="대학·학과·전형 검색" maxLength={100}
               placeholder="대학명, 학과명, 전형 검색" key={q} defaultValue={q} />
-            <button type="submit">검색</button>
+          </SearchBox>
           </form>
         </div>
       </section>

@@ -8,24 +8,6 @@
 }
 .ku-school-tabs a:hover, .ku-school-tabs a[aria-current] { color:var(--ku-blue); }
 .ku-school-tabs a[aria-current] { border-color:currentColor; font-weight:750; }
-.ku-school-search {
-  box-sizing:border-box; display:flex; align-items:center; gap:12px; width:min(100%,680px); min-height:52px;
-  background:white; padding:5px 5px 5px 16px; border-radius:13px; border:1px solid var(--ku-stroke);
-  box-shadow:0 2px 6px #16223d0b; color:var(--ku-blue);
-}
-.ku-school-search svg { flex:none; }
-.ku-school-search input[type=search] {
-  flex:1; min-width:0; border:none; background:none; color:var(--ku-ink); height:40px; padding:0;
-  min-height:0; font-size:16px; font-weight:500; box-shadow:none; outline:none; margin:0;
-}
-.ku-school-search:focus-within { border-color:var(--ku-blue); box-shadow:0 0 0 3px var(--ku-tint); }
-.ku-school-search input::placeholder { color:#808b9d; }
-.ku-school-search button {
-  display:inline-flex; align-items:center; justify-content:center; flex:none; cursor:pointer;
-  border:0; background:var(--ku-blue); color:white; min-width:68px; padding:0 15px;
-  height:40px; border-radius:9px; font-size:14px; font-weight:700;
-}
-.ku-school-search button:hover { filter:brightness(.93); }
 .ku-school-options {
   display:grid; gap:10px; margin-top:22px; grid-template-columns:1.2fr .95fr 1fr 1.1fr;
 }
@@ -103,10 +85,6 @@
   .ku-directory .school-grid .school-card { padding:16px; border-radius:14px; }
   .ku-school-tabs { margin-bottom:14px; gap:20px; }
   .ku-school-tabs a { min-height:42px; padding-bottom:10px; font-size:14px; }
-  .ku-school-search { padding:4px 4px 4px 12px; gap:8px; min-height:46px; }
-  .ku-school-search input[type=search] { height:36px; }
-  .ku-school-search input::placeholder { font-size:13px; }
-  .ku-school-search button { min-width:56px; padding:0 10px; height:36px; font-size:13px; }
   .ku-school-options { grid-template-columns:.84fr 1.13fr 1.03fr; gap:7px; }
   .ku-school-options select { min-height:40px; padding:0 22px 0 9px; background-position:right 5px center; font-size:13px; }
   .ku-school-owners span { min-height:35px; font-size:13px; }
@@ -118,5 +96,4 @@
   .ku-school-options select { padding-left:6px; font-size:12px; }
   .ku-directory .school-grid .school-card { padding:14px; }
   .ku-directory .school-grid .school-card h2 { font-size:16px; }
-  .ku-school-search input::placeholder { font-size:12px; }
 }
