@@ -1,0 +1,210 @@
+.banner,
+.dialog {
+  --ink: #141a20;
+  --paper: #fff9ed;
+  --gold: #d9ba80;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  margin-top: 14px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  line-height: 1.4;
+}
+
+:global(html:not([data-site-locale="ko"])) .banner {
+  display: none;
+}
+
+.banner strong {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+
+.edition,
+.more,
+.banner svg {
+  color: var(--gold);
+}
+
+.edition {
+  font-size: 13px;
+  font-weight: 650;
+  padding-right: 14px;
+  margin-right: 4px;
+  border-right: 1px solid #d9ba805c;
+}
+
+.more {
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.banner:hover {
+  background-color: #222b34;
+}
+
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}
+
+.dialog {
+  width: min(440px, 100% - 24px);
+  max-width: none;
+  max-height: calc(100% - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  margin: auto;
+  border: 1px solid #d9ba805c;
+  border-radius: 20px;
+  box-shadow: 0 24px 92px #08121f52;
+  overscroll-behavior: contain;
+  text-align: center;
+}
+
+.dialog::backdrop {
+  background-color: rgb(11 18 27 / 55%);
+  backdrop-filter: blur(3px);
+}
+
+.panel {
+  position: relative;
+  padding: 52px 0 9px;
+}
+
+.panel button {
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: #cccac5;
+  min-height: 44px;
+}
+
+.panel button:hover {
+  color: var(--paper);
+}
+
+.panel :focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 2px;
+}
+
+.close {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.panel .close:focus-visible {
+  outline: 1px solid #d9ba80a8;
+  outline-offset: -6px;
+}
+
+.kicker {
+  margin: 0 12px 16px;
+  font-size: clamp(12px, 3.4vw, 14px);
+  color: var(--gold);
+  line-height: 1.5;
+  font-weight: 550;
+}
+
+.title {
+  margin: 0 12px;
+  font: 700 clamp(26px, 8vw, 35px) / 1.32 "Noto Serif KR", "Noto Serif CJK KR",
+    "AppleMyungjo", "NanumMyeongjo", "Batang", serif;
+  letter-spacing: -.045em;
+  color: var(--paper);
+}
+
+.summary {
+  margin: 16px 12px 0;
+  font-size: clamp(14px, 3.8vw, 16px);
+  line-height: 1.62;
+  color: #dadbd9;
+  letter-spacing: -.018em;
+}
+
+.campus {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: 15px 20px;
+  color: var(--gold);
+}
+
+.action {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 clamp(16px, 7vw, 32px);
+  padding: 12px;
+  min-height: 48px;
+  background-color: var(--gold);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 720;
+  border-radius: 9px;
+}
+
+.action:hover {
+  background-color: #e8cc99;
+}
+
+.hideToday {
+  margin-top: 5px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+@media (max-width: 540px) {
+  .banner {
+    min-height: 46px;
+    gap: 8px;
+    padding: 9px 12px;
+    margin-top: 10px;
+  }
+  .edition {
+    font-size: 12px;
+    padding-right: 8px;
+    margin-right: 0;
+  }
+  .banner strong {
+    font-size: 14px;
+  }
+  .more {
+    display: none;
+  }
+}
+
+@media (max-height: 480px) {
+  .panel {
+    padding-top: 18px;
+  }
+  .kicker {
+    margin: 0 48px 8px;
+    font-size: 12px;
+  }
+  .title {
+    font-size: 25px;
+  }
+  .summary {
+    margin-block: 9px 16px;
+    font-size: 14px;
+  }
+  .campus {
+    display: none;
+  }
+}

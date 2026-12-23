@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/seo.mjs";
 import { ExploreTabs } from "@/components/ExploreTabs";
+import { AssemblyNotice } from "@/components/AssemblyNotice";
 import { DisplayAd } from "@/components/DisplayAd";
 import Link from "next/link";
 import { searchAdmissions, listUniversities } from "@/lib/api";
@@ -132,6 +133,7 @@ export default async function HomePage({
           </form>
         </div>
       </section>
+      {!Object.keys(raw).length && <AssemblyNotice />}
       <DisplayAd variant="horizontal" />
       <section
         className="explorer"
