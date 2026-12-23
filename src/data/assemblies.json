@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T01:29:38+09:00",
+  "updatedAt": "2026-12-24T02:28:50+09:00",
   "events": [
     {
       "id": "postech",
@@ -268,12 +268,17 @@
       "attendance": 1165,
       "quorum": 1055,
       "sources": [
-        "https://www.yna.co.kr/view/AKR20261223176900061",
-        "https://www.yna.co.kr/view/AKR20261223180600061?section=society%2Fall",
-        "https://www.newsis.com/view/NISX20261223_0003922064"
+        "https://www.news1.kr/local/gyeonggi/6397247",
+        "https://www.yna.co.kr/view/AKR20261223176951061?section=society%2Fall"
       ],
       "motion": "제1호 대법원장 탄핵소추안 통과 규탄 결의",
-      "note": "표결 인원과 세부 표수는 추가 확인 중입니다."
+      "votes": {
+        "total": 1169,
+        "yes": 1150,
+        "no": 1,
+        "abstain": 7,
+        "invalid": 11
+      }
     },
     {
       "id": "skku",
