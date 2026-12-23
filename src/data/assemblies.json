@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-12-24T00:23:53+09:00",
+  "updatedAt": "2026-12-24T00:28:55+09:00",
   "events": [
     {
       "id": "postech",
       "school": "포항공과대학교",
       "date": "2026-12-23",
-      "time": "22:00",
+      "time": "22:50",
       "venue": "대강당 · 온라인 병행",
-      "status": "예정",
+      "status": "개회",
       "sources": [
-        "https://www.yna.co.kr/view/AKR20261221138200053",
-        "https://www.hidomin.com/news/articleView.html?idxno=735076"
+        "https://www.news1.kr/local/daegu-gyeongbuk/6397251",
+        "https://www.chosun.com/national/national_general/2026/12/23/ZPVYMVXBDBGGHIQJHGQKHWZUC4/"
       ],
       "quorum": 606
     },
