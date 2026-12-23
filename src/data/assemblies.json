@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T02:28:50+09:00",
+  "updatedAt": "2026-12-24T03:32:39+09:00",
   "events": [
     {
       "id": "postech",
@@ -268,6 +268,7 @@
       "attendance": 1165,
       "quorum": 1055,
       "sources": [
+        "https://press.ajou.ac.kr/news/articleView.html?idxno=11914",
         "https://www.news1.kr/local/gyeonggi/6397247",
         "https://www.yna.co.kr/view/AKR20261223176951061?section=society%2Fall"
       ],
@@ -278,7 +279,8 @@
         "no": 1,
         "abstain": 7,
         "invalid": 11
-      }
+      },
+      "time": "21:37"
     },
     {
       "id": "skku",
@@ -334,7 +336,8 @@
       "quorum": 1370,
       "sources": [
         "https://www.newsis.com/view/NISX20261223_0003922017",
-        "https://www.fnnews.com/news/202612232208123292"
+        "https://www.fnnews.com/news/202612232208123292",
+        "https://www.yna.co.kr/view/AKR20261223087853004"
       ],
       "motion": "대법원장 탄핵소추안 가결에 대한 학생사회 규탄 결의의 안",
       "votes": {
@@ -342,7 +345,9 @@
         "yes": 1698,
         "no": 0,
         "abstain": 33
-      }
+      },
+      "time": "23:10",
+      "note": "언론이 보도한 제1호 안건의 가결 시각은 23시 10분께입니다."
     },
     {
       "id": "kgu",
@@ -689,7 +694,7 @@
     },
     {
       "id": "sinchon",
-      "school": "전국 32개 대학 총학생회",
+      "school": "민주헌정질서 수호를 위한 전국 대학 총학생회 공동행동",
       "date": "2026-12-23",
       "venue": "서울 신촌 연세로",
       "status": "발표",
@@ -733,12 +738,11 @@
       "time": "13:00",
       "venue": "수산해양대학 덕암홀",
       "status": "예정",
-      "provisional": true,
       "note": "여수MBC 보도에 따르면 정족수 미달로 소집 시간을 24일까지 연장했습니다. 개회 여부는 확인 중입니다.",
       "sources": [
-        "https://krassemble.org/jnu-yeosu",
         "https://www.instagram.com/p/DhPsSWfGi_T/"
-      ]
+      ],
+      "quorum": 250
     },
     {
       "id": "donga",
@@ -776,11 +780,8 @@
       "time": "14:00",
       "venue": "노천극장",
       "status": "예정",
-      "provisional": true,
       "note": "서울캠퍼스와 별도로 소집한 총회입니다.",
       "sources": [
-        "https://krassemble.org/kku",
-        "https://ripkorea.com/statements/",
         "https://www.instagram.com/p/DhPmO2QBrdK/"
       ]
     },
@@ -791,13 +792,11 @@
       "time": "17:00",
       "venue": "낙산관 체육관",
       "status": "예정",
-      "provisional": true,
       "note": "규탄 결의와 후속 조치 위임을 각각 논의할 예정입니다.",
       "sources": [
-        "https://krassemble.org/hansung",
-        "https://ripkorea.com/statements/",
         "https://www.instagram.com/p/DhP8OW8mecP/"
-      ]
+      ],
+      "quorum": 669
     },
     {
       "id": "kumoh",
@@ -820,10 +819,8 @@
       "time": "18:30",
       "venue": "테니스장",
       "status": "예정",
-      "provisional": true,
       "note": "사전 참여 조사에서 1,907명 이상이 참여해야 열리는 조건부 일정입니다.",
       "sources": [
-        "https://krassemble.org/smu",
         "https://www.instagram.com/p/DhQWwF9Tsbz/"
       ]
     },
@@ -835,12 +832,10 @@
       "time": "18:30",
       "venue": "노천극장",
       "status": "예정",
-      "provisional": true,
       "note": "사전 참여 조사에서 1,709명 이상이 참여해야 열리는 조건부 일정입니다.",
       "sources": [
-        "https://krassemble.org/smu-cheonan",
-        "https://www.newsis.com/view/NISX20261223_0003922036",
-        "https://www.instagram.com/p/DhRs3nDgeF4/"
+        "https://www.instagram.com/p/DhRs3nDgeF4/",
+        "https://www.newsis.com/view/NISX20261223_0003922036"
       ]
     },
     {
@@ -851,12 +846,11 @@
       "time": "19:00",
       "venue": "학생회관 4층 대강당",
       "status": "예정",
-      "provisional": true,
       "note": "규탄 결의와 후속 대응 위임이 별도 안건으로 안내됐습니다.",
       "sources": [
-        "https://ripkorea.com/statements/",
         "https://www.instagram.com/p/DhRyDIeSanT/"
-      ]
+      ],
+      "quorum": 641
     },
     {
       "id": "mju",
@@ -866,10 +860,7 @@
       "time": "18:00",
       "venue": "운동장",
       "status": "예정",
-      "provisional": true,
-      "note": "인문캠퍼스 학생총회 일정입니다.",
       "sources": [
-        "https://krassemble.org/mju",
         "https://www.instagram.com/p/DhOv5PxT49b/"
       ]
     },
@@ -880,10 +871,7 @@
       "time": "18:00",
       "venue": "대운동장",
       "status": "예정",
-      "provisional": true,
-      "note": "일시와 장소는 총학생회 공지에서 다시 확인해 주세요.",
       "sources": [
-        "https://krassemble.org/kookmin",
         "https://www.instagram.com/p/DhSUdhKARfZ/"
       ]
     },
@@ -895,12 +883,10 @@
       "time": "20:00",
       "venue": "대운동장",
       "status": "예정",
-      "provisional": true,
-      "note": "서울캠퍼스 학생총회 일정입니다.",
       "sources": [
-        "https://krassemble.org/hongik",
         "https://www.instagram.com/p/DhNu6Uuxi3i/"
-      ]
+      ],
+      "quorum": 1000
     },
     {
       "id": "sch",
@@ -909,10 +895,7 @@
       "time": "20:00",
       "venue": "대운동장",
       "status": "예정",
-      "provisional": true,
-      "note": "일시와 장소는 총학생회 공지에서 다시 확인해 주세요.",
       "sources": [
-        "https://krassemble.org/sch",
         "https://www.instagram.com/p/DhSh9-cRs_I/"
       ]
     },
@@ -935,10 +918,8 @@
       "time": "18:00",
       "venue": "동명스타디움",
       "status": "예정",
-      "provisional": true,
-      "note": "일시와 장소는 총학생회 공지에서 다시 확인해 주세요.",
       "sources": [
-        "https://krassemble.org/tu",
+        "https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261224.22008008075",
         "https://www.instagram.com/p/DhSBU1DO3fL/"
       ]
     },
@@ -950,12 +931,10 @@
       "time": "17:00",
       "venue": "체육관",
       "status": "예정",
-      "provisional": true,
-      "note": "의정부캠퍼스 긴급 학생총회 일정입니다.",
       "sources": [
-        "https://krassemble.org/shinhan",
         "https://www.instagram.com/p/DhSUAqak6PY/"
-      ]
+      ],
+      "quorum": 800
     },
     {
       "id": "knut",
@@ -1022,10 +1001,9 @@
       "date": "2026-12-23",
       "status": "추진",
       "stage": "수요조사",
-      "provisional": true,
-      "note": "25일 자정 직전까지 학생 의견을 받는 것으로 알려졌습니다.",
+      "note": "총학생회가 12월 25일까지 학생총회 개최에 대한 의견을 온라인으로 조사합니다.",
       "sources": [
-        "https://namu.wiki/w/2026%EB%85%84%20%EB%8C%80%ED%95%99%EA%B0%80%20%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%20%EA%B7%9C%ED%83%84%20%ED%95%99%EC%83%9D%EC%B4%9D%ED%9A%8C#s-4"
+        "https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261224.22008008075"
       ]
     },
     {
@@ -1299,6 +1277,19 @@
       "note": "시국선언과 별도로 학생총회 소집 서명 소식이 있습니다.",
       "sources": [
         "https://koreastudentassembly.com/"
+      ]
+    },
+    {
+      "id": "deu",
+      "school": "동의대학교",
+      "date": "2026-12-23",
+      "status": "추진",
+      "stage": "소집 요청",
+      "note": "총학생회가 연서명 1,504명으로 소집 발의 요건 1,500명을 충족했다고 발표했습니다. 총회 소집 공고는 확인 중입니다.",
+      "sources": [
+        "https://www.instagram.com/deu_synergy/p/DhSogbyICbG/",
+        "https://www.instagram.com/deu_synergy/p/DhP5_n-oFcu/",
+        "https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261224.22008008075"
       ]
     }
   ]
