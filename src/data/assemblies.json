@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T05:30:07+09:00",
+  "updatedAt": "2026-12-24T06:29:35+09:00",
   "events": [
     {
       "id": "postech",
@@ -497,8 +497,12 @@
       "note": "서면과 현장 표결을 합산한 수치가 보도마다 달라 표수는 보류했습니다.",
       "sources": [
         "https://www.yna.co.kr/view/AKR20261223087852004",
-        "https://www.newsis.com/view/NISX20261223_0003921087?pc_view=1"
-      ]
+        "https://www.newsis.com/view/NISX20261223_0003921087?pc_view=1",
+        "https://imnews.imbc.com/news/2026/society/article/10002634_36918.html",
+        "https://www.hankookilbo.com/news/article/A2026122313250000766",
+        "https://www.yna.co.kr/view/AKR20261223087853004"
+      ],
+      "time": "12:26"
     },
     {
       "id": "ewha",
@@ -516,8 +520,11 @@
       "quorum": 1485,
       "sources": [
         "https://www.yna.co.kr/view/AKR20261222181553004",
-        "https://www.news1.kr/society/incident-accident/6395802"
-      ]
+        "https://www.news1.kr/society/incident-accident/6395802",
+        "https://www.news1.kr/society/incident-accident/6395788",
+        "https://www.fnnews.com/news/202612230101157634"
+      ],
+      "attendance": 1490
     },
     {
       "id": "khu",
@@ -1411,6 +1418,77 @@
       "sources": [
         "https://www.news1.kr/local/daegu-gyeongbuk/6384579",
         "https://www.yna.co.kr/view/AKR20261213030752053"
+      ]
+    },
+    {
+      "id": "donga-student-council-statement",
+      "school": "동아대학교 총학생회",
+      "date": "2026-12-11",
+      "status": "발표",
+      "motion": "대법원장 탄핵소추안 가결을 규탄하고 사법부 독립 존중을 촉구하는 성명",
+      "sources": [
+        "https://kookje.co.kr/news2011/asp/newsbody.asp?code=00&key=20261211.99099003920",
+        "https://www.fnnews.com/news/202612111846422266"
+      ]
+    },
+    {
+      "id": "kmou-student-council-statement",
+      "school": "국립한국해양대학교 총학생회",
+      "date": "2026-12-11",
+      "status": "발표",
+      "motion": "국회에 대법원장 탄핵소추의 헌법적 근거와 정당성 설명을 요구하는 입장문",
+      "sources": [
+        "https://kookje.co.kr/news2011/asp/newsbody.asp?code=00&key=20261211.99099003920",
+        "https://www.fnnews.com/news/202612111846422266"
+      ]
+    },
+    {
+      "id": "pknu-council-statement",
+      "school": "국립부경대학교 총학생회·중앙운영위원회",
+      "date": "2026-12-11",
+      "status": "발표",
+      "motion": "국회의 탄핵소추권 행사와 사법부 독립에 헌법적 책임과 견제가 적용된다는 시국선언",
+      "sources": [
+        "https://kookje.co.kr/news2011/asp/newsbody.asp?code=00&key=20261211.99099003920",
+        "https://www.fnnews.com/news/202612111846422266"
+      ]
+    },
+    {
+      "id": "pusan-student-council-statement",
+      "school": "부산대학교 총학생회",
+      "date": "2026-12-12",
+      "status": "발표",
+      "motion": "대법원장 탄핵소추와 관련해 헌법과 삼권분립 수호를 촉구하는 시국선언",
+      "sources": [
+        "https://www.khan.co.kr/article/202612141522011/",
+        "https://www.yna.co.kr/view/AKR20261217124900051?input=yeongnam"
+      ]
+    },
+    {
+      "id": "gumi-four-student-delegations-statement",
+      "school": "국립금오공대·경운대·한국폴리텍대학 구미캠퍼스·구미대 학생대표",
+      "date": "2026-12-14",
+      "venue": "구미역 광장",
+      "status": "발표",
+      "motion": "대법원장 탄핵소추안 가결에 우려를 표명하고 삼권분립과 절차적 정당성을 강조한 공동 시국선언",
+      "sources": [
+        "https://www.yna.co.kr/amp/view/AKR20261214165700053",
+        "https://www.newsis.com/view/NISI20261214_0021568136",
+        "https://www.news1.kr/local/daegu-gyeongbuk/6386584"
+      ]
+    },
+    {
+      "id": "pusan-constituents-impeachment-statement",
+      "school": "조희대 파면을 촉구하는 부산대학교 구성원 일동",
+      "date": "2026-12-17",
+      "time": "16:30",
+      "venue": "부산대학교 정문 앞",
+      "status": "발표",
+      "motion": "대법원장 탄핵소추를 지지하고 헌법재판소에 신속한 심판과 파면을 촉구하는 시국선언",
+      "sources": [
+        "https://kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261217.99099006062&kid=0310",
+        "https://www.newsis.com/view/NISX20261218_0003915594",
+        "https://www.news1.kr/local/busan-gyeongnam/6390757"
       ]
     }
   ]
