@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T07:32:39+09:00",
+  "updatedAt": "2026-12-24T08:31:50+09:00",
   "events": [
     {
       "id": "postech",
@@ -20,7 +20,7 @@
         "no": 2,
         "abstain": 13
       },
-      "note": "제2호 후속 대응의 전체학생대의원회 위임안도 가결됐습니다. 투표 625표 중 찬성 595표·반대 10표·기권 20표이며, 미투표 11명은 투표수에서 제외했습니다.",
+      "note": "제1호 안건 가결은 24일 02:38 교내 방송 집계에서 확인됐습니다. 제2호 후속 대응의 전체학생대의원회 위임안도 가결됐습니다. 투표 625표 중 찬성 595표·반대 10표·기권 20표이며, 미투표 11명은 투표수에서 제외했습니다.",
       "attendance": 715
     },
     {
@@ -379,7 +379,8 @@
       "votes": {
         "total": 1452,
         "yes": 1407
-      }
+      },
+      "note": "제1호 안건 가결 시각은 24일 01:10~01:11경으로 보도됐습니다."
     },
     {
       "id": "jejunu",
@@ -401,8 +402,30 @@
         "no": 6,
         "abstain": 6
       },
-      "note": "23일 제2호 후속 행동의 중앙운영위원회 위임안은 부결됐습니다(재석 476명, 찬성 17표·반대 404표·기권 55표). 24일 새벽 재소집 보도가 있으며, 후속 표결 결과와 추가 재개 일정은 확인 중입니다.",
+      "note": "23일 제2호 후속 행동의 중앙운영위원회 위임안은 부결됐습니다(재석 476명, 찬성 17표·반대 404표·기권 55표). 24일 재소집 총회에서 규탄 결의문을 별도로 채택했습니다.",
       "attendance": 509
+    },
+    {
+      "id": "jejunu-2",
+      "school": "제주대학교",
+      "campus": "아라",
+      "date": "2026-12-24",
+      "venue": "사회과학대학 강당",
+      "status": "가결",
+      "motion": "대법원장 탄핵소추 규탄 결의문 채택",
+      "quorum": 430,
+      "votes": {
+        "total": 564,
+        "yes": 559,
+        "no": 0,
+        "abstain": 5
+      },
+      "note": "23일 1차 총회에 이어 중앙운영위원회가 재소집한 2차 총회입니다. 04:58 표결 시작과 05:06 결과 발표를 파이낸셜뉴스가 보도했습니다.",
+      "sources": [
+        "https://www.news1.kr/local/jeju/6397291",
+        "https://www.fnnews.com/news/202612240726084474",
+        "https://prod.biz.chosun.com/topics/topics_social/2026/12/24/36GIJALDJFEC5EZZZ7UW2CF43A/"
+      ]
     },
     {
       "id": "konkuk",
@@ -438,9 +461,10 @@
       "sources": [
         "https://www.yna.co.kr/view/AKR20261223179951054?section=society%2Fall",
         "https://www.news1.kr/local/gwangju-jeonnam/6397276",
-        "https://www.news1.kr/local/gwangju-jeonnam/6397219"
+        "https://www.news1.kr/local/gwangju-jeonnam/6397219",
+        "https://www.chosun.com/national/national_general/2026/12/24/H7ANZJJRMNFLLEBCVI3BLPWQBI/"
       ],
-      "note": "여수캠퍼스와 별도로 열렸습니다. 제1호 의결의 정확한 시각과 제2호 후속 대응 일임안 결과는 추가 확인 중입니다.",
+      "note": "여수캠퍼스와 별도로 열렸습니다. 제1호 안건 개표 결과는 24일 00:40경 발표됐습니다. 제2호 후속 대응 일임안의 최종 결과는 확인 중입니다.",
       "attendance": 1653,
       "motion": "대법원장 탄핵소추 규탄을 전남대학교 학생사회의 공식 입장으로 채택",
       "votes": {
@@ -1488,6 +1512,29 @@
         "https://kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261217.99099006062&kid=0310",
         "https://www.newsis.com/view/NISX20261218_0003915594",
         "https://www.news1.kr/local/busan-gyeongnam/6390757"
+      ]
+    },
+    {
+      "id": "busan-student-alumni-coalition-statement",
+      "school": "전국대학생연대 부산지부·국립부경대·경성대·동아대 민주동문회",
+      "date": "2026-12-18",
+      "time": "13:00",
+      "status": "발표",
+      "motion": "조희대 대법원장 탄핵소추를 지지하고 파면을 촉구하는 공동 입장",
+      "note": "세 대학에서 같은 날 기자회견으로 발표했습니다.",
+      "sources": [
+        "https://www.newsis.com/view/NISX20261218_0003915594",
+        "https://www.news1.kr/local/busan-gyeongnam/6392066"
+      ]
+    },
+    {
+      "id": "hknu-student-council-statement",
+      "school": "한경국립대학교 제4대 총학생회",
+      "date": "2026-12-22",
+      "status": "발표",
+      "motion": "조희대 대법원장 탄핵소추에 반대하고 헌법재판소의 공정한 심판을 촉구하는 시국선언",
+      "sources": [
+        "https://www.instagram.com/p/DhQMT96AvnK/"
       ]
     },
     {
