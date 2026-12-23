@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T06:29:35+09:00",
+  "updatedAt": "2026-12-24T07:32:39+09:00",
   "events": [
     {
       "id": "postech",
@@ -10,7 +10,7 @@
       "sources": [
         "https://www.hidomin.com/news/articleView.html?idxno=735268",
         "https://www.yna.co.kr/view/AKR20261224003700053?section=society%2Fall",
-        "https://www.news1.kr/local/daegu-gyeongbuk/6397251"
+        "https://www.news1.kr/local/daegu-gyeongbuk/6397283"
       ],
       "quorum": 606,
       "motion": "제1호 대법원장 탄핵소추에 대한 학부 총학생회 규탄 결의안",
@@ -20,7 +20,8 @@
         "no": 2,
         "abstain": 13
       },
-      "note": "제2호 후속 대응의 전체학생대의원회 위임안도 가결됐습니다. 투표 625표 중 찬성 595표·반대 10표·기권 20표이며, 미투표 11명은 투표수에서 제외했습니다."
+      "note": "제2호 후속 대응의 전체학생대의원회 위임안도 가결됐습니다. 투표 625표 중 찬성 595표·반대 10표·기권 20표이며, 미투표 11명은 투표수에서 제외했습니다.",
+      "attendance": 715
     },
     {
       "id": "dgu",
@@ -388,8 +389,10 @@
       "status": "가결",
       "quorum": 430,
       "sources": [
-        "https://www.news1.kr/local/jeju/6397159",
-        "https://www.yna.co.kr/view/AKR20261223180700056?section=society%2Fall"
+        "https://www.hani.co.kr/arti/area/jeju/1293450.html",
+        "https://www.khan.co.kr/article/202612232321001",
+        "https://www.news1.kr/local/jeju/6397266",
+        "https://www.news1.kr/local/jeju/6397291"
       ],
       "motion": "제1호 대법원장 탄핵소추에 대한 입장 결의",
       "votes": {
@@ -398,7 +401,8 @@
         "no": 6,
         "abstain": 6
       },
-      "note": "제2호 후속 행동의 중앙운영위원회 위임안은 부결됐습니다. 재석 476명 중 찬성 17표, 반대 404표, 기권 55표입니다."
+      "note": "23일 제2호 후속 행동의 중앙운영위원회 위임안은 부결됐습니다(재석 476명, 찬성 17표·반대 404표·기권 55표). 24일 새벽 재소집 보도가 있으며, 후속 표결 결과와 추가 재개 일정은 확인 중입니다.",
+      "attendance": 509
     },
     {
       "id": "konkuk",
@@ -432,12 +436,12 @@
       "status": "가결",
       "quorum": 1523,
       "sources": [
-        "https://www.newsis.com/view/NISX20261224_0003922122",
-        "https://www.yna.co.kr/view/AKR20261223179900054?section=society%2Fall"
+        "https://www.yna.co.kr/view/AKR20261223179951054?section=society%2Fall",
+        "https://www.news1.kr/local/gwangju-jeonnam/6397276",
+        "https://www.news1.kr/local/gwangju-jeonnam/6397219"
       ],
-      "note": "개회 인원은 1,653명입니다. 여수캠퍼스와 별도 총회이며, 제2호 후속 대처 일임안 결과는 확인 중입니다.",
+      "note": "여수캠퍼스와 별도로 열렸습니다. 제1호 의결의 정확한 시각과 제2호 후속 대응 일임안 결과는 추가 확인 중입니다.",
       "attendance": 1653,
-      "time": "00:39",
       "motion": "대법원장 탄핵소추 규탄을 전남대학교 학생사회의 공식 입장으로 채택",
       "votes": {
         "total": 2103,
@@ -1116,10 +1120,9 @@
       "date": "2026-12-23",
       "status": "추진",
       "stage": "수요조사",
-      "provisional": true,
-      "note": "학생총회 개최에 동의하는지 묻는 사전 설문 단계로 알려졌습니다.",
+      "note": "총학생회가 24일 16시까지 재학생 대상 소집 요구를 조사합니다. 재학생 10분의 1 이상이 요구하면 총회 일시와 장소를 공고할 예정입니다.",
       "sources": [
-        "https://namu.wiki/w/2026%EB%85%84%20%EB%8C%80%ED%95%99%EA%B0%80%20%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%20%EA%B7%9C%ED%83%84%20%ED%95%99%EC%83%9D%EC%B4%9D%ED%9A%8C#s-4"
+        "https://www.instagram.com/p/DhP5RTUH0xW/"
       ]
     },
     {
@@ -1176,11 +1179,9 @@
       "date": "2026-12-23",
       "status": "추진",
       "stage": "수요조사",
-      "provisional": true,
-      "note": "임시 학생총회 소집을 위한 의견 수렴과 참여 조사 단계로 알려졌습니다.",
+      "note": "총학생회가 27일 23시 59분까지 사전 참여 의사를 조사합니다. 안내문에 제시한 30일 13시 대운동장 일정은 소집 공고 확인 전입니다.",
       "sources": [
-        "https://namu.wiki/w/2026%EB%85%84%20%EB%8C%80%ED%95%99%EA%B0%80%20%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%20%EA%B7%9C%ED%83%84%20%ED%95%99%EC%83%9D%EC%B4%9D%ED%9A%8C#s-4",
-        "https://koreastudentassembly.com/"
+        "https://www.instagram.com/p/DhSJUYKE1k_/"
       ]
     },
     {
@@ -1236,10 +1237,10 @@
       "school": "인제대학교",
       "date": "2026-12-23",
       "status": "추진",
-      "stage": "논의",
-      "note": "총학생회가 회칙과 학내 여건을 고려해 개최 여부를 논의하겠다고 밝혔습니다.",
+      "stage": "수요조사",
+      "note": "총학생회가 25일 20시까지 재학생 의견을 조사합니다. 644명 이상이 참석 의사를 밝히면 28일에 소집 절차를 밟을 예정입니다.",
       "sources": [
-        "https://www.yna.co.kr/view/AKR20261223098600052?section=society%2Feducation"
+        "https://www.instagram.com/p/DhSeGMYTFch/"
       ]
     },
     {
@@ -1272,10 +1273,9 @@
       "date": "2026-12-23",
       "status": "추진",
       "stage": "연서명",
-      "provisional": true,
-      "note": "소집 요건 충족을 전제로 28일 개최가 거론됩니다. 확정 공고는 확인 중입니다.",
+      "note": "총학생회 비상대책위원회가 25일 23시 59분까지 연서명을 받을 계획입니다. 게시문은 재학생 270명 이상이 동의할 경우 28일 15시를 잠정 일정으로 제시합니다.",
       "sources": [
-        "https://koreastudentassembly.com/"
+        "https://www.instagram.com/p/DhSIXFJo4W4/"
       ]
     },
     {
@@ -1284,10 +1284,9 @@
       "date": "2026-12-23",
       "status": "추진",
       "stage": "연서명",
-      "provisional": true,
-      "note": "전체학생총회 소집 여부를 결정하기 위한 연서명 소식이 있습니다.",
+      "note": "총학생회가 소집을 위한 연서명을 받습니다. 마감 결과를 바탕으로 총회 개최 여부를 결정할 예정입니다.",
       "sources": [
-        "https://koreastudentassembly.com/"
+        "https://www.instagram.com/p/DhQgVhyyQ-Z/"
       ]
     },
     {
@@ -1489,6 +1488,80 @@
         "https://kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261217.99099006062&kid=0310",
         "https://www.newsis.com/view/NISX20261218_0003915594",
         "https://www.news1.kr/local/busan-gyeongnam/6390757"
+      ]
+    },
+    {
+      "id": "dongseo",
+      "school": "동서대학교",
+      "status": "추진",
+      "stage": "수요조사",
+      "date": "2026-12-23",
+      "note": "총학생회가 25일 20시까지 재학생 의견과 참여 의향을 조사한 뒤 학생총회 개최 여부를 검토할 예정입니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhRrukFH2pT/"
+      ]
+    },
+    {
+      "id": "wku",
+      "school": "원광대학교",
+      "status": "추진",
+      "stage": "연서명",
+      "date": "2026-12-23",
+      "note": "총학생회가 25일 23시 50분까지 학생총회 소집을 위한 연서명을 받습니다. 재학생 2,000명 이상이 서명하면 소집을 요청합니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhS6OtNTVgL/"
+      ]
+    },
+    {
+      "id": "kosin",
+      "school": "고신대학교",
+      "status": "추진",
+      "stage": "연서명",
+      "date": "2026-12-24",
+      "note": "총학생회가 26일 23시 30분까지 소집 연서명을 받습니다. 소집 요구 기준은 회원 360명 이상입니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhTOLThku6i/"
+      ]
+    },
+    {
+      "id": "ptu",
+      "school": "평택대학교",
+      "status": "추진",
+      "stage": "연서명",
+      "date": "2026-12-22",
+      "note": "경영학과 학생회 계정에 전체학생총회 소집을 요청하는 연서명 안내가 게시됐습니다. 전체 총회 공고는 확인 중입니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhQ_5CjhGp6/"
+      ]
+    },
+    {
+      "id": "chosun-student-council-statement",
+      "school": "조선대학교 총학생회",
+      "status": "발표",
+      "date": "2026-12-14",
+      "motion": "국회에 탄핵소추의 법적 근거와 의결 과정 공개를 요구하고 헌법재판소의 독립적이고 공정한 심판을 촉구",
+      "sources": [
+        "https://www.instagram.com/p/Dg7lTjkyNMX/"
+      ]
+    },
+    {
+      "id": "jnu-council-statement",
+      "school": "전남대학교 중앙운영위원회",
+      "status": "발표",
+      "date": "2026-12-11",
+      "motion": "국회의 대법원장 탄핵소추 절차를 비판하고 헌법재판소의 공정한 심판을 촉구",
+      "sources": [
+        "https://www.instagram.com/cnu_green/p/DgzdL-YxJbM/"
+      ]
+    },
+    {
+      "id": "syu-emergency-council-statement",
+      "school": "삼육대학교 총학생회 비상대책위원회",
+      "status": "발표",
+      "date": "2026-12-12",
+      "motion": "국회에 탄핵소추 절차의 정당성 소명을 요구하고 사법부 독립과 공정한 탄핵심판을 촉구",
+      "sources": [
+        "https://www.instagram.com/p/Dg1ciYixbcX/"
       ]
     }
   ]
