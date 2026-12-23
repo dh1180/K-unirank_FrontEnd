@@ -1,10 +1,14 @@
 export type Vote = { total: number; yes: number; no?: number; abstain?: number; invalid?: number };
-const statuses = ["예정", "개회", "가결", "부결", "무산", "취소", "연기", "발표"] as const;
+const statuses = ["예정", "개회", "가결", "부결", "무산", "취소", "연기", "발표", "추진"] as const;
+const stages = ["연서명", "수요조사", "소집 요청", "논의", "일정 조율"] as const;
 export type RecordItem = {
   id: string;
   school: string;
   campus?: string;
   status: typeof statuses[number];
+  stage?: typeof stages[number];
+  provisional?: boolean;
+  // For 추진 this is the evidence date, never the date of an assembly.
   date: string;
   time?: string;
   venue?: string;
@@ -27,15 +31,24 @@ const press: Record<string, string> = {
   "khan.co.kr": "경향신문", "hankyung.com": "한국경제", "kmib.co.kr": "국민일보",
   "asiatoday.co.kr": "아시아투데이", "kwnews.co.kr": "강원일보", "donga.com": "동아일보",
   "pennmike.com": "펜앤드마이크", "hidomin.com": "경북도민일보",
-  "instagram.com": "공고 원문", "chosun.com": "조선일보", "hani.co.kr": "한겨레",
+  "instagram.com": "인스타그램", "chosun.com": "조선일보", "hani.co.kr": "한겨레",
+  "segye.com": "세계일보", "heraldcorp.com": "헤럴드경제", "koreadaily.com": "미주중앙일보",
+  "iusm.co.kr": "울산매일",
   "kbs.co.kr": "KBS", "imbc.com": "MBC", "sbs.co.kr": "SBS", "ytn.co.kr": "YTN",
   "hankookilbo.com": "한국일보", "joongang.co.kr": "중앙일보", "mt.co.kr": "머니투데이",
+};
+const secondary: Record<string,string> = {
+  "krassemble.org": "총회 집계", "koreastudentassembly.com": "전국 집계",
+  "ripkorea.com": "학생총회 현황", "namu.wiki": "나무위키", "namu.moe": "나무위키 미러",
 };
 export function sourceLabel(value: string) {
   try {
     const u = new URL(value);
-    if (u.protocol !== "https:" || u.username || u.password || u.port || u.pathname === "/") return "";
+    if (u.protocol !== "https:" || u.username || u.password || u.port ||
+        (u.pathname === "/" && u.href !== "https://koreastudentassembly.com/")) return "";
     const host = u.hostname.replace(/^www\./, "");
+    const tracker = Object.keys(secondary).find(k => host === k || host.endsWith("." + k));
+    if (tracker) return secondary[tracker];
     const name = Object.keys(press).find(k => host === k || host.endsWith("." + k));
     return name ? press[name] : host.endsWith(".ac.kr") ? host : "";
   } catch { return ""; }
@@ -54,10 +67,19 @@ function validEvent(e: RecordItem, updated: number) {
       (e.time !== undefined && (typeof e.time !== "string" || !clock.test(e.time))) ||
       !Array.isArray(e.sources) || !e.sources.length || e.sources.length > 5 ||
       !e.sources.every(s => typeof s === "string" && s.length < 600 && sourceLabel(s))) return false;
+  if (e.provisional !== undefined && typeof e.provisional !== "boolean") return false;
+  if (e.provisional) {
+    if (!["추진","예정"].includes(e.status) || !e.note || e.attendance || e.votes) return false;
+  } else if (e.sources.every(s => Object.values(secondary).includes(sourceLabel(s)))) return false;
+  if (e.status === "추진") {
+    return !!e.stage && stages.includes(e.stage) && !!e.note && eventTime(e) <= updated &&
+      [e.time,e.venue,e.motion,e.attendance,e.quorum,e.votes].every(v => v === undefined);
+  }
+  if (e.stage !== undefined) return false;
   const decided = e.status === "가결" || e.status === "부결";
   if ((decided || e.status === "개회" || e.status === "발표") && eventTime(e) > updated) return false;
   if ((decided || e.status === "발표") && !e.motion) return false;
-  if (e.status === "예정" && (!e.time || !e.venue)) return false;
+  if (e.status === "예정" && (!e.time || (!e.venue && !e.note))) return false;
   if (e.status === "발표" && (e.attendance || e.quorum)) return false;
   if (e.votes === undefined) return true;
   const v = e.votes;
@@ -85,6 +107,7 @@ export function eventTime(e: RecordItem) {
 }
 
 export function category(e: RecordItem, now: number) {
+  if (e.status === "추진") return "추진 중";
   if (e.status === "예정") return eventTime(e) > now ? "일정" : "확인 중";
   if (e.status === "개회") return "확인 중";
   if (e.status === "발표") return "시국선언";
@@ -92,6 +115,8 @@ export function category(e: RecordItem, now: number) {
 }
 
 export function timeLabel(e: RecordItem) {
+  if (e.status === "추진") return "일정 미정";
+  if (e.provisional) return "잠정";
   if (e.status === "예정") return "소집";
   if (e.status === "가결" || e.status === "부결") return "표결";
   if (e.status === "발표" || e.status === "개회") return e.status;

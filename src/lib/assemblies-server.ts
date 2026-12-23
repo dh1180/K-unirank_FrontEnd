@@ -2,7 +2,7 @@ import seed from "@/data/assemblies.json";
 import { validEdition, type Edition, type Feed } from "./assemblies";
 
 // Only the data branch is polled. A newsroom update never redeploys the site.
-const url = "https://raw.githubusercontent.com/dh1180/K-unirank_FrontEnd/campus-updates/src/data/assemblies.json";
+const url = "https://raw.githubusercontent.com/dh1180/K-unirank_FrontEnd/campus-updates/src/data/assemblies.json?schema=2";
 let last = seed as Edition;
 let checked = 0;
 let offline = true;

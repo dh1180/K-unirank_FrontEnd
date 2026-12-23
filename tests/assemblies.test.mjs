@@ -41,3 +41,31 @@ test("invalid counts are rejected, partial results and distinct attendance are a
     assert.ok(!check({...vote,votes:{...vote.votes,...change}}));
   assert.ok(!check({...scheduled,votes:vote.votes}));
 });
+test("undated efforts have only an evidence date, never an event time or a result",()=>{
+  const effort = seed.events.find(e=>e.status==="추진" && e.provisional);
+  assert.ok(check(effort));
+  assert.equal(category(effort,0),"추진 중");
+  assert.equal(category(effort,now+86400000),"추진 중");
+  for (const change of [{stage:"가결"},{stage:undefined},{note:""},{time:"12:00"},{venue:"교정"},
+    {attendance:15},{quorum:35},{votes:vote.votes},{date:"2099-12-23"},{provisional:false}])
+    assert.ok(!check({...effort,...change}));
+  assert.ok(!check({...scheduled,stage:"연서명"}));
+});
+test("tracker reports cannot become confirmed schedules or results on their own",()=>{
+  const secondary = ["https://krassemble.org/tu","https://namu.wiki/w/test"];
+  const tentative = {...scheduled,provisional:true,note:"원문 확인 전",sources:secondary};
+  assert.ok(check(tentative));
+  assert.ok(!check({...tentative,provisional:false}));
+  assert.ok(!check({...tentative,provisional:"yes"}));
+  assert.ok(!check({...vote,provisional:true}));
+  assert.ok(!check({...vote,sources:secondary}));
+  assert.ok(!check({...scheduled,venue:undefined,note:undefined}));
+  assert.ok(!sourceLabel("https://krassemble.org.evil.example/tu"));
+  assert.ok(!sourceLabel("https://namu.wiki/"));
+});
+test("separate campuses stay distinct and each meeting is listed once",()=>{
+  const meetings = seed.events.filter(e=>e.status!=="발표");
+  assert.equal(new Set(meetings.map(e=>[e.school,e.campus].join("/"))).size,meetings.length);
+  assert.deepEqual(meetings.filter(e=>e.school==="전남대학교").map(e=>e.campus).sort(),["광주","여수"]);
+  assert.equal(meetings.filter(e=>e.school==="동아대학교").length,1);
+});
