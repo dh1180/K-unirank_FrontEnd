@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T04:37:11+09:00",
+  "updatedAt": "2026-12-24T05:30:07+09:00",
   "events": [
     {
       "id": "postech",
@@ -9,6 +9,7 @@
       "status": "가결",
       "sources": [
         "https://www.hidomin.com/news/articleView.html?idxno=735268",
+        "https://www.yna.co.kr/view/AKR20261224003700053?section=society%2Fall",
         "https://www.news1.kr/local/daegu-gyeongbuk/6397251"
       ],
       "quorum": 606,
@@ -18,7 +19,8 @@
         "yes": 624,
         "no": 2,
         "abstain": 13
-      }
+      },
+      "note": "제2호 후속 대응의 전체학생대의원회 위임안도 가결됐습니다. 투표 625표 중 찬성 595표·반대 10표·기권 20표이며, 미투표 11명은 투표수에서 제외했습니다."
     },
     {
       "id": "dgu",
@@ -261,9 +263,12 @@
       "venue": "통일광장 · 비룡플라자 앞",
       "status": "예정",
       "sources": [
-        "https://www.yna.co.kr/amp/view/AKR20261223141400065",
+        "https://www.yna.co.kr/view/AKR20261223141400065?section=society%2Feducation",
+        "https://www.newsis.com/view/NISX20261223_0003920472",
         "https://www.inhapress.com/news/articleView.html?idxno=21896"
-      ]
+      ],
+      "quorum": 2532,
+      "note": "사전 집결은 18시이며 총회는 21시에 소집됩니다. 별도로 추진 중인 학생총투표와는 다른 절차입니다."
     },
     {
       "id": "ajou",
@@ -359,18 +364,21 @@
       "id": "kgu",
       "school": "경기대학교",
       "campus": "수원·서울 공동",
-      "date": "2026-12-23",
-      "time": "23:17",
+      "date": "2026-12-24",
       "venue": "수원 텔레컨벤션센터 · 서울 본관 8층 체육관",
-      "status": "개회",
+      "status": "가결",
       "sources": [
-        "https://www.yna.co.kr/view/AKR20261223176900061",
-        "https://www.newsis.com/view/NISX20261223_0003920205",
+        "https://www.yna.co.kr/view/AKR20261223176951061?section=society%2Fall",
+        "https://www.newsis.com/view/NISX20261224_0003922127",
         "https://www.instagram.com/p/DhSTxFsy-Rx/"
       ],
       "quorum": 1251,
-      "note": "제1호 안건 결과와 세부 표수는 공식 원문 또는 독립 보도 추가 확인 후 반영합니다.",
-      "attendance": 1420
+      "attendance": 1420,
+      "motion": "제1호 대법원장 탄핵소추에 관한 학생사회의 입장 결정안(탄핵소추 규탄)",
+      "votes": {
+        "total": 1452,
+        "yes": 1407
+      }
     },
     {
       "id": "jejunu",
@@ -1027,10 +1035,11 @@
       "school": "계명대학교",
       "date": "2026-12-23",
       "status": "추진",
-      "stage": "소집 요청",
-      "note": "학생들이 소집 요구 서명을 총학생회에 전달했습니다. 개최 여부는 논의 중입니다.",
+      "stage": "논의",
+      "note": "학생들이 소집을 요구하는 서명을 총학생회에 전달했습니다. 총학생회는 24일 19시 중앙운영위원회에서 학생총회 소집 여부를 논의할 예정입니다.",
       "sources": [
-        "https://mbiz.heraldcorp.com/article/10978946"
+        "https://www.yna.co.kr/view/AKR20261223157000053?section=society%2Fcourt-police",
+        "https://www.news1.kr/local/daegu-gyeongbuk/6397126"
       ]
     },
     {
@@ -1355,6 +1364,53 @@
       "motion": "대법원장 탄핵소추안 가결을 규탄하고 국회에 처리 경위 설명을 요구하는 공동 시국선언",
       "sources": [
         "https://www.instagram.com/cwnu_studentcouncil/p/DgznJTUTph3/"
+      ]
+    },
+    {
+      "id": "incheon-inha-student-coalition",
+      "school": "인천대·인하대 연합",
+      "date": "2026-12-15",
+      "venue": "인천시청 앞",
+      "status": "발표",
+      "motion": "대법원장 탄핵소추를 규탄하고 사법부 독립을 요구하는 공동 시국선언",
+      "sources": [
+        "https://www.hankyung.com/article/202612150954h",
+        "https://imnews.imbc.com/news/2026/society/article/10000696_36918.html",
+        "https://www.yna.co.kr/view/AKR20261215063200065?section=local%2Fall"
+      ]
+    },
+    {
+      "id": "snu-student-branch-statement",
+      "school": "내란 청산과 사법개혁을 바라는 전국 대학생 모임 서울대지부",
+      "date": "2026-12-14",
+      "time": "12:00",
+      "venue": "서울대학교 학생회관 앞",
+      "status": "발표",
+      "motion": "대법원장 파면과 사법개혁을 촉구하는 시국선언",
+      "sources": [
+        "https://www.yna.co.kr/view/AKR20261214102151004?section=politics%2Fall"
+      ]
+    },
+    {
+      "id": "kmu-student-council-statement",
+      "school": "계명대학교 총학생회",
+      "date": "2026-12-13",
+      "status": "발표",
+      "motion": "대법원장 탄핵소추에 반대하고 사법부 독립과 삼권분립을 촉구하는 성명",
+      "sources": [
+        "https://www.newsis.com/view/NISX20261213_0003906938",
+        "https://www.yna.co.kr/view/AKR20261223157000053?section=society%2Fcourt-police"
+      ]
+    },
+    {
+      "id": "knu-student-council-statement",
+      "school": "경북대학교 총학생회",
+      "date": "2026-12-11",
+      "status": "발표",
+      "motion": "대법원장 탄핵소추에 반대하고 헌법재판소에 기각을 촉구하는 성명",
+      "sources": [
+        "https://www.news1.kr/local/daegu-gyeongbuk/6384579",
+        "https://www.yna.co.kr/view/AKR20261213030752053"
       ]
     }
   ]
