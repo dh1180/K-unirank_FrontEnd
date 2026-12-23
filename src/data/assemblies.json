@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T23:23:53+09:00",
+  "updatedAt": "2026-12-24T00:23:53+09:00",
   "events": [
     {
       "id": "postech",
@@ -324,12 +324,20 @@
       "school": "숭실대학교",
       "date": "2026-12-23",
       "venue": "슈파크 돌계단",
-      "status": "개회",
+      "status": "가결",
+      "attendance": 1391,
+      "quorum": 1370,
       "sources": [
-        "https://www.fnnews.com/news/202612222214045079",
-        "https://www.newsis.com/view/NISX20261223_0003922011"
+        "https://www.newsis.com/view/NISX20261223_0003922017",
+        "https://www.fnnews.com/news/202612232208123292"
       ],
-      "note": "오후 10시 15분께 정족수를 충족해 개회했다는 현장 보도가 나왔습니다."
+      "motion": "대법원장 탄핵소추안 가결에 대한 학생사회 규탄 결의의 안",
+      "votes": {
+        "total": 1731,
+        "yes": 1698,
+        "no": 0,
+        "abstain": 33
+      }
     },
     {
       "id": "kgu",
