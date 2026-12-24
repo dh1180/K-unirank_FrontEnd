@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T21:03:03+09:00",
+  "updatedAt": "2026-12-25T01:48:50+09:00",
   "events": [
     {
       "id": "postech",
@@ -790,8 +790,9 @@
       "time": "13:00",
       "venue": "수산해양대학 덕암홀",
       "status": "예정",
-      "note": "개회 정족수 250명을 채우지 못해 24일 저녁까지 소집을 연장했습니다. 개회 여부는 확인 중입니다.",
+      "note": "민간 집계는 25일 0시 41분 참석 105명으로 정족수 250명에 미달해 무산됐다고 전했습니다. 총학생회 최종 공지는 확인 중입니다.",
       "sources": [
+        "https://krassemble.org/jnu-yeosu",
         "https://news.ikbc.co.kr/article/view/kbc202612240045",
         "https://www.instagram.com/p/DhPsSWfGi_T/"
       ],
@@ -991,18 +992,19 @@
     {
       "id": "knut",
       "school": "국립한국교통대학교",
-      "date": "2026-12-30",
+      "date": "2026-12-27",
       "status": "예정",
       "sources": [
-        "https://www.instagram.com/p/DhSmpimMfn4/",
-        "https://www.yna.co.kr/view/AKR20261224171600064?section=society/all"
+        "https://www.instagram.com/p/DhU3kkmMvh5/",
+        "https://www.newsis.com/view/NISX20261224_0003923813",
+        "https://www.yna.co.kr/view/AKR20261224171600064?section=society/all",
+        "https://krassemble.org/ut"
       ],
-      "time": "18:00",
+      "time": "19:00",
       "campus": "충주·증평·의왕 공동",
-      "venue": "충주캠퍼스 국원노천극장",
+      "venue": "의왕캠퍼스 운동장",
       "quorum": 393,
-      "provisional": true,
-      "note": "일시·장소 확인 필요. 기존 등록 일정은 30일 18시 충주 국원노천극장이나, 24일 연합뉴스는 27일 19시 의왕캠퍼스 운동장으로 보도했습니다. 총학생회 최신 공고를 확인해 주세요."
+      "note": "30일 충주캠퍼스에서 27일 의왕캠퍼스로 변경됐습니다."
     },
     {
       "id": "yonsei-mirae",
@@ -1076,25 +1078,29 @@
     {
       "id": "kmu",
       "school": "계명대학교",
-      "date": "2026-12-23",
-      "status": "추진",
-      "stage": "논의",
-      "note": "학생들이 소집을 요구하는 서명을 총학생회에 전달했습니다. 총학생회는 24일 19시 중앙운영위원회에서 학생총회 소집 여부를 논의할 예정입니다.",
+      "date": "2026-12-29",
+      "status": "예정",
       "sources": [
-        "https://www.yna.co.kr/view/AKR20261223157000053?section=society%2Fcourt-police",
-        "https://www.news1.kr/local/daegu-gyeongbuk/6397126"
-      ]
+        "https://www.yna.co.kr/view/AKR20261224141551053?section=society/all",
+        "https://www.newsis.com/view/NISX20261224_0003923807"
+      ],
+      "campus": "달서구",
+      "time": "14:00",
+      "venue": "체육관",
+      "quorum": 2032
     },
     {
       "id": "kyungnam",
       "school": "경남대학교",
       "date": "2026-12-23",
       "status": "추진",
-      "stage": "논의",
-      "note": "중앙운영위원회에서 관련 회칙을 검토한 뒤 서명과 참여 조사를 진행할 계획입니다.",
+      "stage": "일정 조율",
+      "note": "민간 집계에 2027년 1월 4일로 표시됐습니다. 시각과 장소는 확인 중입니다.",
       "sources": [
+        "https://krassemble.org/kyungnam",
         "https://www.yna.co.kr/view/AKR20261223098600052?section=society%2Feducation"
-      ]
+      ],
+      "provisional": true
     },
     {
       "id": "suwon",
@@ -1137,25 +1143,30 @@
     {
       "id": "knue",
       "school": "한국교원대학교",
-      "date": "2026-12-23",
-      "status": "추진",
-      "stage": "소집 요청",
-      "provisional": true,
-      "note": "학생들이 임시회 소집을 요청했습니다. 23일 22시는 확대운영위원회 논의 예정 시각입니다.",
+      "date": "2026-12-28",
+      "status": "예정",
       "sources": [
-        "https://namu.wiki/w/2026%EB%85%84%20%EB%8C%80%ED%95%99%EA%B0%80%20%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%20%EA%B7%9C%ED%83%84%20%ED%95%99%EC%83%9D%EC%B4%9D%ED%9A%8C#s-4"
-      ]
+        "https://krassemble.org/knue",
+        "https://www.instagram.com/p/DhTN88EGQjC/"
+      ],
+      "time": "19:00",
+      "venue": "제1학생회관 소극장과 온라인",
+      "provisional": true,
+      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요."
     },
     {
       "id": "koreatech",
       "school": "한국기술교육대학교",
-      "date": "2026-12-23",
-      "status": "추진",
-      "stage": "수요조사",
-      "note": "총학생회가 24일 16시까지 재학생 대상 소집 요구를 조사합니다. 재학생 10분의 1 이상이 요구하면 총회 일시와 장소를 공고할 예정입니다.",
+      "date": "2026-12-28",
+      "status": "예정",
       "sources": [
-        "https://www.instagram.com/p/DhP5RTUH0xW/"
-      ]
+        "https://krassemble.org/koreatech",
+        "https://www.instagram.com/koreatech_forstudent/"
+      ],
+      "time": "17:00",
+      "venue": "제1캠퍼스 담헌실학관 담헌홀",
+      "provisional": true,
+      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요."
     },
     {
       "id": "scnu",
@@ -1208,25 +1219,30 @@
     {
       "id": "silla",
       "school": "신라대학교",
-      "date": "2026-12-23",
-      "status": "추진",
-      "stage": "수요조사",
-      "note": "총학생회가 27일 23시 59분까지 사전 참여 의사를 조사합니다. 안내문에 제시한 30일 13시 대운동장 일정은 소집 공고 확인 전입니다.",
+      "date": "2026-12-30",
+      "status": "예정",
       "sources": [
-        "https://www.instagram.com/p/DhSJUYKE1k_/"
-      ]
+        "https://krassemble.org/silla",
+        "https://www.instagram.com/p/DhSmkKCTciX/"
+      ],
+      "time": "13:00",
+      "venue": "대운동장",
+      "provisional": true,
+      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요."
     },
     {
       "id": "gyeongkuk",
       "school": "국립경국대학교",
-      "date": "2026-12-23",
-      "status": "추진",
-      "stage": "연서명",
-      "provisional": true,
-      "note": "학생들이 22일부터 소집을 요구하는 서명을 받는 것으로 알려졌습니다.",
+      "date": "2026-12-29",
+      "status": "예정",
       "sources": [
-        "https://namu.wiki/w/2026%EB%85%84%20%EB%8C%80%ED%95%99%EA%B0%80%20%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%20%EA%B7%9C%ED%83%84%20%ED%95%99%EC%83%9D%EC%B4%9D%ED%9A%8C#s-4"
-      ]
+        "https://www.newsis.com/view/NISX20261224_0003923779",
+        "https://www.yna.co.kr/view/AKR20261224141551053?section=society/all",
+        "https://www.newsis.com/view/NISX20261224_0003923807"
+      ],
+      "campus": "안동",
+      "time": "18:30",
+      "venue": "중앙광장"
     },
     {
       "id": "daegu",
@@ -1268,13 +1284,16 @@
     {
       "id": "inje",
       "school": "인제대학교",
-      "date": "2026-12-23",
-      "status": "추진",
-      "stage": "수요조사",
-      "note": "총학생회가 25일 20시까지 재학생 의견을 조사합니다. 644명 이상이 참석 의사를 밝히면 28일에 소집 절차를 밟을 예정입니다.",
+      "date": "2026-12-28",
+      "status": "예정",
       "sources": [
-        "https://www.instagram.com/p/DhSeGMYTFch/"
-      ]
+        "https://krassemble.org/inje",
+        "https://www.instagram.com/p/DhVMQimzp-g/"
+      ],
+      "time": "18:00",
+      "venue": "김해캠퍼스 대운동장",
+      "provisional": true,
+      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요."
     },
     {
       "id": "ulsan",
@@ -1316,25 +1335,30 @@
     {
       "id": "skuniv",
       "school": "서경대학교",
-      "date": "2026-12-23",
-      "status": "추진",
-      "stage": "연서명",
-      "note": "총학생회가 소집을 위한 연서명을 받습니다. 마감 결과를 바탕으로 총회 개최 여부를 결정할 예정입니다.",
+      "date": "2026-12-28",
+      "status": "예정",
       "sources": [
-        "https://www.instagram.com/p/DhQgVhyyQ-Z/"
-      ]
+        "https://krassemble.org/seokyeong",
+        "https://www.instagram.com/p/DhU85EOPx0w/"
+      ],
+      "time": "18:00",
+      "venue": "수인관",
+      "provisional": true,
+      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요."
     },
     {
       "id": "kongju",
       "school": "국립공주대학교",
-      "date": "2026-12-23",
-      "status": "추진",
-      "stage": "연서명",
-      "provisional": true,
-      "note": "시국선언과 별도로 학생총회 소집 서명 소식이 있습니다.",
+      "date": "2026-12-30",
+      "status": "예정",
       "sources": [
-        "https://koreastudentassembly.com/"
-      ]
+        "https://krassemble.org/kongju",
+        "https://www.instagram.com/p/DhVhD-GvmW2/"
+      ],
+      "time": "18:00",
+      "venue": "신관캠퍼스 운동장",
+      "provisional": true,
+      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요."
     },
     {
       "id": "deu",
@@ -1626,13 +1650,16 @@
       "id": "mju-natural",
       "school": "명지대학교",
       "campus": "자연",
-      "status": "추진",
-      "date": "2026-12-24",
-      "stage": "수요조사",
-      "note": "자연캠퍼스 총학생회가 회원 517명 이상 동의하면 소집을 발의한다고 안내했습니다. 소집 시 28일 13시 야외음악당에서 개최하는 방안을 제시했습니다.",
+      "status": "예정",
+      "date": "2026-12-28",
       "sources": [
-        "https://www.instagram.com/p/DhPySmQDiDo/"
-      ]
+        "https://krassemble.org/mju-natural",
+        "https://www.instagram.com/p/DhU8GD6AaXY/"
+      ],
+      "time": "13:00",
+      "venue": "자연캠퍼스 야외음악당 · 장소는 실내로 바뀔 수 있음",
+      "provisional": true,
+      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요."
     },
     {
       "id": "gwangju-univ",
@@ -1654,6 +1681,162 @@
       "note": "학생총회 일정과 안건을 논의 중입니다.",
       "sources": [
         "https://www.news1.kr/local/gwangju-jeonnam/6397586"
+      ]
+    },
+    {
+      "id": "dcu",
+      "school": "대구가톨릭대학교",
+      "campus": "경산",
+      "status": "예정",
+      "date": "2026-12-30",
+      "time": "18:00",
+      "venue": "소운동장",
+      "sources": [
+        "https://www.yna.co.kr/view/AKR20261224141551053?section=society/all",
+        "https://www.newsis.com/view/NISX20261224_0003923807"
+      ]
+    },
+    {
+      "id": "puts",
+      "school": "장로회신학대학교",
+      "date": "2026-12-31",
+      "time": "10:00",
+      "venue": "미스바 광장",
+      "status": "예정",
+      "provisional": true,
+      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요.",
+      "sources": [
+        "https://krassemble.org/puts",
+        "https://www.instagram.com/p/DhU6ZxYo5wA/"
+      ]
+    },
+    {
+      "id": "hongik-sejong",
+      "school": "홍익대학교",
+      "campus": "세종",
+      "date": "2026-12-29",
+      "time": "16:00",
+      "venue": "세종캠퍼스 L동 신체육관",
+      "status": "예정",
+      "provisional": true,
+      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요.",
+      "sources": [
+        "https://krassemble.org/hongik-sejong",
+        "https://www.instagram.com/p/DhUuXnIIw0W/"
+      ]
+    },
+    {
+      "id": "hknu",
+      "school": "한경국립대학교",
+      "date": "2026-12-30",
+      "time": "13:00",
+      "venue": "학생회관 3층 학생극장",
+      "status": "예정",
+      "provisional": true,
+      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요.",
+      "sources": [
+        "https://krassemble.org/hknu",
+        "https://www.instagram.com/p/DhU1rklmBXP/"
+      ]
+    },
+    {
+      "id": "kangwon-wonju",
+      "school": "강원대학교",
+      "campus": "원주",
+      "date": "2026-12-28",
+      "time": "18:00",
+      "venue": "원주캠퍼스 태화홀",
+      "status": "예정",
+      "provisional": true,
+      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요.",
+      "sources": [
+        "https://krassemble.org/kangwon-wonju",
+        "https://www.instagram.com/p/DhVALZvPs6V/"
+      ]
+    },
+    {
+      "id": "ks",
+      "school": "경성대학교",
+      "date": "2026-12-28",
+      "time": "18:00",
+      "venue": "제2호관(자연관) 주차장",
+      "status": "예정",
+      "provisional": true,
+      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요.",
+      "sources": [
+        "https://krassemble.org/ks",
+        "https://www.instagram.com/ksu43rd/p/DhUaiN7PoHH/"
+      ]
+    },
+    {
+      "id": "kangwon-samcheok",
+      "school": "강원대학교",
+      "campus": "삼척·도계",
+      "date": "2026-12-28",
+      "time": "18:00",
+      "venue": "삼척캠퍼스 그린에너지관 3층 국제회의실",
+      "status": "예정",
+      "provisional": true,
+      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요.",
+      "sources": [
+        "https://krassemble.org/kangwon-samcheok"
+      ]
+    },
+    {
+      "id": "ginue",
+      "school": "경인교육대학교",
+      "date": "2026-12-28",
+      "time": "16:00",
+      "venue": "인천캠퍼스 · 온라인 병행",
+      "status": "예정",
+      "provisional": true,
+      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요.",
+      "sources": [
+        "https://krassemble.org/ginue",
+        "https://www.instagram.com/p/DhVi35kpzFv/"
+      ]
+    },
+    {
+      "id": "kangwon-gangneung",
+      "school": "강원대학교",
+      "campus": "강릉",
+      "date": "2026-12-28",
+      "time": "13:00",
+      "venue": "강릉캠퍼스 체육관",
+      "status": "예정",
+      "provisional": true,
+      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요.",
+      "sources": [
+        "https://krassemble.org/kangwon-gangneung",
+        "https://www.instagram.com/p/DhUrqeChvh3/"
+      ]
+    },
+    {
+      "id": "kaist",
+      "school": "한국과학기술원",
+      "date": "2026-12-28",
+      "time": "17:00",
+      "venue": "대강당",
+      "status": "예정",
+      "provisional": true,
+      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요.",
+      "sources": [
+        "https://krassemble.org/kaist",
+        "https://www.instagram.com/p/DhVj02wvgLp/"
+      ]
+    },
+    {
+      "id": "handong",
+      "school": "한동대학교",
+      "date": "2026-12-27",
+      "time": "19:00",
+      "venue": "효암채플 본관 · 온라인 병행",
+      "status": "예정",
+      "provisional": true,
+      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요.",
+      "sources": [
+        "https://krassemble.org/handong",
+        "https://www.instagram.com/p/DhUyHleji17/"
       ]
     }
   ]
