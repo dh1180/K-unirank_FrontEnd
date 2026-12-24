@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T09:29:53+09:00",
+  "updatedAt": "2026-12-24T17:16:04+09:00",
   "events": [
     {
       "id": "postech",
@@ -788,8 +788,9 @@
       "time": "13:00",
       "venue": "수산해양대학 덕암홀",
       "status": "예정",
-      "note": "여수MBC 보도에 따르면 정족수 미달로 소집 시간을 24일까지 연장했습니다. 개회 여부는 확인 중입니다.",
+      "note": "개회 정족수 250명을 채우지 못해 24일 저녁까지 소집을 연장했습니다. 개회 여부는 확인 중입니다.",
       "sources": [
+        "https://news.ikbc.co.kr/article/view/kbc202612240045",
         "https://www.instagram.com/p/DhPsSWfGi_T/"
       ],
       "quorum": 250
@@ -813,9 +814,9 @@
       "time": "13:00",
       "venue": "70주년기념관 청강아카데미홀",
       "status": "예정",
-      "provisional": true,
-      "note": "24일 예정된 정식 소집 공고에서 일시와 장소를 다시 확인해 주세요.",
+      "note": "KBC가 28일 오후 1시 청강아카데미홀 일정을 보도했습니다. 안건과 개회 정족수는 총학생회 공고를 확인해 주세요.",
       "sources": [
+        "https://news.ikbc.co.kr/article/view/kbc202612240045",
         "https://krassemble.org/mokpo",
         "https://www.instagram.com/p/DhSiVvVNxXf/"
       ]
@@ -1624,6 +1625,17 @@
       "note": "자연캠퍼스 총학생회가 회원 517명 이상 동의하면 소집을 발의한다고 안내했습니다. 소집 시 28일 13시 야외음악당에서 개최하는 방안을 제시했습니다.",
       "sources": [
         "https://www.instagram.com/p/DhPySmQDiDo/"
+      ]
+    },
+    {
+      "id": "gwangju-univ",
+      "school": "광주대학교",
+      "date": "2026-12-23",
+      "status": "추진",
+      "stage": "수요조사",
+      "note": "총학생회가 학생총회 소집 요구와 참여 의사를 조사하겠다고 밝혔습니다. 개최 일정은 미정입니다.",
+      "sources": [
+        "https://news.ikbc.co.kr/article/view/kbc202612240045"
       ]
     }
   ]
