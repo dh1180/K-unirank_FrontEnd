@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T08:31:50+09:00",
+  "updatedAt": "2026-12-24T09:29:53+09:00",
   "events": [
     {
       "id": "postech",
@@ -393,7 +393,8 @@
         "https://www.hani.co.kr/arti/area/jeju/1293450.html",
         "https://www.khan.co.kr/article/202612232321001",
         "https://www.news1.kr/local/jeju/6397266",
-        "https://www.news1.kr/local/jeju/6397291"
+        "https://www.news1.kr/local/jeju/6397291",
+        "https://busan.fnnews.com/news/202612240726084474"
       ],
       "motion": "제1호 대법원장 탄핵소추에 대한 입장 결의",
       "votes": {
@@ -402,7 +403,7 @@
         "no": 6,
         "abstain": 6
       },
-      "note": "23일 제2호 후속 행동의 중앙운영위원회 위임안은 부결됐습니다(재석 476명, 찬성 17표·반대 404표·기권 55표). 24일 재소집 총회에서 규탄 결의문을 별도로 채택했습니다.",
+      "note": "23일 제2호 후속 행동의 중앙운영위원회 위임안은 부결됐습니다(재석 476명, 찬성 17표·반대 404표·기권 55표). 같은 총회에서 규탄 입장을 명시하는 별도 긴급 안건이 가결됐고, 24일 재소집 총회에서 결의문을 채택했습니다.",
       "attendance": 509
     },
     {
@@ -464,7 +465,7 @@
         "https://www.news1.kr/local/gwangju-jeonnam/6397219",
         "https://www.chosun.com/national/national_general/2026/12/24/H7ANZJJRMNFLLEBCVI3BLPWQBI/"
       ],
-      "note": "여수캠퍼스와 별도로 열렸습니다. 제1호 안건 개표 결과는 24일 00:40경 발표됐습니다. 제2호 후속 대응 일임안의 최종 결과는 확인 중입니다.",
+      "note": "여수캠퍼스와 별도로 열렸습니다. 제1호 안건 개표 결과는 24일 00:40경 발표됐습니다. KBC 보도에 따르면 제2호 후속 대응의 중앙운영위원회 일임안은 총 1,617표 중 찬성 1,406표·반대 93표·기권 67표·무효 51표로 가결됐습니다.",
       "attendance": 1653,
       "motion": "대법원장 탄핵소추 규탄을 전남대학교 학생사회의 공식 입장으로 채택",
       "votes": {
@@ -1270,13 +1271,15 @@
     {
       "id": "ulsan",
       "school": "울산대학교",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "status": "추진",
       "stage": "수요조사",
-      "note": "25일 18시까지 학생 의견을 받습니다. 30일 개최 여부는 설문과 중앙운영위원회 논의를 거쳐 결정됩니다.",
+      "note": "총학생회 공지 기준 24일 00시까지 1,303명이 의견수렴에 응답했습니다. 조사 마감은 25일 23시 59분입니다. 총회 개최 여부는 후속 절차에서 결정됩니다.",
       "sources": [
         "https://www.yna.co.kr/view/AKR20261223160900057",
-        "https://www.iusm.co.kr/news/articleView.html?idxno=1071987"
+        "https://www.iusm.co.kr/news/articleView.html?idxno=1071987",
+        "https://www.instagram.com/uou_4allstudent/p/DhSQXtsE-0E/",
+        "https://www.instagram.com/uou_4allstudent/p/DhS8TufzChK/"
       ]
     },
     {
@@ -1609,6 +1612,18 @@
       "motion": "국회에 탄핵소추 절차의 정당성 소명을 요구하고 사법부 독립과 공정한 탄핵심판을 촉구",
       "sources": [
         "https://www.instagram.com/p/Dg1ciYixbcX/"
+      ]
+    },
+    {
+      "id": "mju-natural",
+      "school": "명지대학교",
+      "campus": "자연",
+      "status": "추진",
+      "date": "2026-12-24",
+      "stage": "수요조사",
+      "note": "자연캠퍼스 총학생회가 회원 517명 이상 동의하면 소집을 발의한다고 안내했습니다. 소집 시 28일 13시 야외음악당에서 개최하는 방안을 제시했습니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhPySmQDiDo/"
       ]
     }
   ]
