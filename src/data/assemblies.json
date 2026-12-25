@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T09:25:55+09:00",
+  "updatedAt": "2026-12-25T16:31:12+09:00",
   "events": [
     {
       "id": "postech",
@@ -859,14 +859,15 @@
       "id": "kumoh",
       "school": "국립금오공과대학교",
       "date": "2026-12-28",
+      "status": "예정",
+      "sources": [
+        "https://www.instagram.com/p/DhVCDUPEtj4/",
+        "https://krassemble.org/kumoh"
+      ],
       "time": "18:00",
       "venue": "야외공연장",
-      "status": "예정",
-      "provisional": true,
-      "note": "집계에 기재된 입장 시각은 16시 30분, 소집 시각은 18시입니다.",
-      "sources": [
-        "https://krassemble.org/kumoh"
-      ]
+      "quorum": 437,
+      "note": "16시 30분부터 입장합니다. 개회 인원은 재학생 기준입니다."
     },
     {
       "id": "smu",
@@ -918,7 +919,8 @@
       "venue": "운동장",
       "status": "예정",
       "sources": [
-        "https://www.instagram.com/p/DhOv5PxT49b/"
+        "https://www.instagram.com/p/DhOv5PxT49b/",
+        "https://www.yna.co.kr/view/AKR20261225020800004"
       ]
     },
     {
@@ -1028,13 +1030,15 @@
     {
       "id": "gnu",
       "school": "경상국립대학교",
-      "date": "2026-12-23",
+      "date": "2026-12-25",
       "status": "추진",
-      "stage": "소집 요청",
-      "note": "서명 인원이 소집 요구 기준을 넘겼습니다. 대의원총회 등 의결 절차가 남았습니다.",
       "sources": [
-        "https://www.yna.co.kr/view/AKR20261223098600052?section=society%2Feducation"
-      ]
+        "https://www.instagram.com/p/DhUrUyHIzjR/",
+        "https://www.instagram.com/p/DhQVvzvo0tt/",
+        "https://www.news1.kr/local/busan-gyeongnam/6398780"
+      ],
+      "stage": "일정 조율",
+      "note": "유효 서명 1,991명으로 소집 요구 기준 1,168명을 충족했습니다. 총학생회가 30일 개최를 검토 중이며 의결 절차가 남아 있습니다. 개회에는 4,675명 이상이 필요합니다."
     },
     {
       "id": "sookmyung",
@@ -1051,25 +1055,25 @@
       "id": "dgu-wise",
       "school": "동국대학교",
       "campus": "WISE",
-      "date": "2026-12-23",
+      "date": "2026-12-22",
       "status": "추진",
-      "stage": "수요조사",
-      "provisional": true,
-      "note": "서울캠퍼스와 별도로 설문 결과에 따라 개최 여부를 검토하는 단계입니다.",
       "sources": [
-        "https://namu.wiki/w/2026%EB%85%84%20%EB%8C%80%ED%95%99%EA%B0%80%20%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%20%EA%B7%9C%ED%83%84%20%ED%95%99%EC%83%9D%EC%B4%9D%ED%9A%8C#s-4"
-      ]
+        "https://www.instagram.com/p/DhQNcA5HQnL/"
+      ],
+      "stage": "수요조사",
+      "note": "총학생회가 재학생·휴학생을 대상으로 25일 18시까지 의견을 받습니다. 서울캠퍼스와 별도이며 개최 여부는 미정입니다."
     },
     {
       "id": "kmou",
       "school": "국립한국해양대학교",
-      "date": "2026-12-23",
+      "date": "2026-12-25",
       "status": "추진",
-      "stage": "수요조사",
-      "note": "총학생회가 12월 25일까지 학생총회 개최에 대한 의견을 온라인으로 조사합니다.",
       "sources": [
+        "https://www.yna.co.kr/view/AKR20261224059300051",
         "https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261224.22008008075"
-      ]
+      ],
+      "stage": "수요조사",
+      "note": "총학생회가 25일까지 온라인으로 의견을 받습니다. 개회 기준은 22일 기준 재학생 5,893명의 4분의 1 이상인 1,474명입니다."
     },
     {
       "id": "kw",
@@ -1099,14 +1103,15 @@
     {
       "id": "kyungnam",
       "school": "경남대학교",
-      "date": "2026-12-23",
+      "date": "2026-12-25",
       "status": "추진",
-      "stage": "일정 조율",
-      "note": "총학생회가 연서명 1,000명 돌파와 2027년 1월 4일 개최 계획을 안내했습니다. 개회 기준은 1,891명이며 시각과 장소는 확인 중입니다.",
       "sources": [
         "https://www.instagram.com/p/DhUWkiSPnlg/",
-        "https://www.instagram.com/p/DhSTeZuxwAH/"
-      ]
+        "https://www.instagram.com/p/DhSTeZuxwAH/",
+        "https://www.news1.kr/local/busan-gyeongnam/6398780"
+      ],
+      "stage": "일정 조율",
+      "note": "2027년 1월 4일 개최로 보도됐습니다. 총학생회가 소집 요건 충족을 공지했으며 개회 기준은 1,891명입니다. 시각과 장소는 확인 중입니다."
     },
     {
       "id": "suwon",
@@ -1124,27 +1129,25 @@
     {
       "id": "sungshin",
       "school": "성신여자대학교",
-      "date": "2026-12-23",
+      "date": "2026-12-25",
       "status": "추진",
-      "stage": "연서명",
-      "provisional": true,
-      "note": "23일부터 전체학생총회 소집을 위한 서명을 받는 것으로 알려졌습니다.",
       "sources": [
-        "https://namu.wiki/w/2026%EB%85%84%20%EB%8C%80%ED%95%99%EA%B0%80%20%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%20%EA%B7%9C%ED%83%84%20%ED%95%99%EC%83%9D%EC%B4%9D%ED%9A%8C#s-4"
-      ]
+        "https://www.instagram.com/p/DhWl3NACgZF/"
+      ],
+      "stage": "연서명",
+      "note": "학생 연서명 계정이 25일 9시 2분 기준 소집 서명 목표를 979명으로 안내했습니다. 개최 일정은 미정입니다."
     },
     {
       "id": "chungwoon-incheon",
       "school": "청운대학교",
       "campus": "인천",
-      "date": "2026-12-23",
+      "date": "2026-12-22",
       "status": "추진",
-      "stage": "수요조사",
-      "provisional": true,
-      "note": "인천캠퍼스에서 학생 의견을 수렴하기 위한 설문이 시작된 것으로 알려졌습니다.",
       "sources": [
-        "https://namu.wiki/w/2026%EB%85%84%20%EB%8C%80%ED%95%99%EA%B0%80%20%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%20%EA%B7%9C%ED%83%84%20%ED%95%99%EC%83%9D%EC%B4%9D%ED%9A%8C#s-4"
-      ]
+        "https://www.instagram.com/p/DhPufslGXBw/"
+      ],
+      "stage": "논의",
+      "note": "인천캠퍼스의 의견 수렴 기간은 24일 23시 59분까지였습니다. 소집 절차와 후속 공지를 확인 중입니다."
     },
     {
       "id": "knue",
@@ -1152,13 +1155,13 @@
       "date": "2026-12-28",
       "status": "예정",
       "sources": [
-        "https://krassemble.org/knue",
-        "https://www.instagram.com/p/DhTN88EGQjC/"
+        "https://www.instagram.com/p/DhVVQ0iGeS8/",
+        "https://krassemble.org/knue"
       ],
       "time": "19:00",
-      "venue": "제1학생회관 소극장과 온라인",
-      "provisional": true,
-      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요."
+      "venue": "학생회관 소극장 · 온라인(Zoom)",
+      "quorum": 372,
+      "note": "온라인 참여는 사전 신청자에 한하며, 온라인 참석 인원도 개회 정족수에 포함됩니다."
     },
     {
       "id": "koreatech",
@@ -1177,50 +1180,50 @@
     {
       "id": "scnu",
       "school": "국립순천대학교",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "status": "추진",
-      "stage": "연서명",
-      "provisional": true,
-      "note": "학생총회 소집을 위한 연서명 소식이 있습니다.",
       "sources": [
-        "https://namu.wiki/w/2026%EB%85%84%20%EB%8C%80%ED%95%99%EA%B0%80%20%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%20%EA%B7%9C%ED%83%84%20%ED%95%99%EC%83%9D%EC%B4%9D%ED%9A%8C#s-4"
-      ]
+        "https://www.instagram.com/p/DhU3g8Guczo/"
+      ],
+      "stage": "논의",
+      "note": "서명 325명으로 소집 기준 795명에 미달했습니다. 28일 15시는 학생총회 개최 여부와 소집 규정을 논의할 긴급 전체학생대표자회의 시각입니다."
     },
     {
       "id": "nuch",
       "school": "한국전통문화대학교",
-      "date": "2026-12-23",
+      "date": "2026-12-25",
       "status": "추진",
-      "stage": "연서명",
-      "provisional": true,
-      "note": "학생총회 소집을 위한 연서명 소식이 있습니다.",
       "sources": [
-        "https://namu.wiki/w/2026%EB%85%84%20%EB%8C%80%ED%95%99%EA%B0%80%20%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%20%EA%B7%9C%ED%83%84%20%ED%95%99%EC%83%9D%EC%B4%9D%ED%9A%8C#s-4"
-      ]
+        "https://krassemble.org/knuh"
+      ],
+      "stage": "소집 요청",
+      "note": "민간 집계에 따르면 학생들이 연서명을 비상대책위원회에 전달했습니다. 소집 공고는 확인 중입니다.",
+      "provisional": true
     },
     {
       "id": "uhs",
       "school": "협성대학교",
-      "date": "2026-12-23",
-      "status": "추진",
-      "stage": "연서명",
-      "provisional": true,
-      "note": "23일부터 학생총회 소집을 위한 서명을 받는 것으로 알려졌습니다.",
+      "date": "2026-12-30",
+      "status": "예정",
       "sources": [
-        "https://namu.wiki/w/2026%EB%85%84%20%EB%8C%80%ED%95%99%EA%B0%80%20%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%20%EA%B7%9C%ED%83%84%20%ED%95%99%EC%83%9D%EC%B4%9D%ED%9A%8C#s-4"
-      ]
+        "https://krassemble.org/uhs"
+      ],
+      "time": "14:00",
+      "venue": "인문사회관 지하 1층 대강당",
+      "quorum": 362,
+      "note": "민간 집계에 기재된 25일 소집 공고 기준입니다. 장소가 변경될 수 있어 총학생회 비상대책위원회 공지를 확인해 주세요.",
+      "provisional": true
     },
     {
       "id": "swu",
       "school": "서울여자대학교",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "status": "추진",
-      "stage": "연서명",
-      "provisional": true,
-      "note": "학생총회 소집을 위한 연서명 소식이 있습니다.",
       "sources": [
-        "https://namu.wiki/w/2026%EB%85%84%20%EB%8C%80%ED%95%99%EA%B0%80%20%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%20%EA%B7%9C%ED%83%84%20%ED%95%99%EC%83%9D%EC%B4%9D%ED%9A%8C#s-4"
-      ]
+        "https://www.instagram.com/p/DhS_kNlsNAA/"
+      ],
+      "stage": "연서명",
+      "note": "학생 연서명 계정에 따르면 24일 0시 51분 기준 510명이 참여했습니다. 총회 소집 여부는 미정입니다."
     },
     {
       "id": "silla",
@@ -1264,14 +1267,14 @@
     {
       "id": "dima",
       "school": "동아방송예술대학교",
-      "date": "2026-12-23",
+      "date": "2026-12-25",
       "status": "추진",
-      "stage": "연서명",
-      "provisional": true,
-      "note": "학생들이 23일부터 소집을 요구하는 서명을 받는 것으로 알려졌습니다.",
       "sources": [
-        "https://namu.wiki/w/2026%EB%85%84%20%EB%8C%80%ED%95%99%EA%B0%80%20%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%20%EA%B7%9C%ED%83%84%20%ED%95%99%EC%83%9D%EC%B4%9D%ED%9A%8C#s-4"
-      ]
+        "https://krassemble.org/dima"
+      ],
+      "stage": "소집 요청",
+      "note": "학생들이 연서명 요건을 충족해 총학생회에 제출했다는 민간 집계입니다. 공식 접수 결과는 확인 중입니다.",
+      "provisional": true
     },
     {
       "id": "changwon",
@@ -1594,12 +1597,13 @@
       "id": "wku",
       "school": "원광대학교",
       "status": "추진",
-      "stage": "연서명",
-      "date": "2026-12-23",
-      "note": "총학생회가 25일 23시 50분까지 학생총회 소집을 위한 연서명을 받습니다. 재학생 2,000명 이상이 서명하면 소집을 요청합니다.",
+      "date": "2026-12-24",
       "sources": [
+        "https://www.instagram.com/p/DhUzGfYJBvt/",
         "https://www.instagram.com/p/DhS6OtNTVgL/"
-      ]
+      ],
+      "stage": "연서명",
+      "note": "총학생회가 25일 23시 50분으로 정했던 연서명 마감을 없앴습니다. 소집 요구에는 2,000명 이상이 필요합니다."
     },
     {
       "id": "kosin",
@@ -1660,13 +1664,13 @@
       "status": "예정",
       "date": "2026-12-28",
       "sources": [
-        "https://krassemble.org/mju-natural",
+        "https://www.yna.co.kr/view/AKR20261225020800004",
+        "https://www.news1.kr/society/incident-accident/6398788",
         "https://www.instagram.com/p/DhU8GD6AaXY/"
       ],
       "time": "13:00",
-      "venue": "자연캠퍼스 야외음악당 · 장소는 실내로 바뀔 수 있음",
-      "provisional": true,
-      "note": "총학생회가 소집 요건 충족을 발표했습니다. 실내로 장소가 바뀔 수 있어 정식 소집 공고를 확인해 주세요."
+      "venue": "야외음악당 예정 · 실내 변경 검토 중",
+      "note": "소집 일정은 확정됐습니다. 추위로 실내 장소를 검토 중이므로 최종 장소는 총학생회 공지를 확인해 주세요."
     },
     {
       "id": "gwangju-univ",
@@ -1812,15 +1816,16 @@
       "id": "kaist",
       "school": "한국과학기술원",
       "date": "2026-12-28",
+      "status": "예정",
+      "sources": [
+        "https://www.instagram.com/p/DhVj02wvgLp/",
+        "https://www.yna.co.kr/view/AKR20261225008900063",
+        "https://weekly.khan.co.kr/article/202612250827001"
+      ],
       "time": "17:00",
       "venue": "대강당",
-      "status": "예정",
-      "provisional": true,
-      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요.",
-      "sources": [
-        "https://krassemble.org/kaist",
-        "https://www.instagram.com/p/DhVj02wvgLp/"
-      ]
+      "quorum": 510,
+      "note": "개회 기준은 510명입니다. 안건 가결에는 638명 이상 출석과 출석자 과반의 찬성이 필요합니다."
     },
     {
       "id": "handong",
@@ -1865,60 +1870,392 @@
       "school": "강남대학교",
       "date": "2026-12-24",
       "status": "추진",
-      "provisional": true,
-      "stage": "연서명",
-      "note": "총학생회와 동아리연합회가 26일 23시 59분까지 긴급 학생총회 소집 서명을 받는 것으로 집계됐습니다.",
       "sources": [
-        "https://koreastudentassembly.com/"
-      ]
+        "https://www.instagram.com/p/DhVbaqWmeQd/"
+      ],
+      "stage": "연서명",
+      "note": "총학생회와 동아리연합회가 26일 23시 59분까지 긴급 학생총회 소집 요구 서명을 받습니다."
     },
     {
       "id": "daejin",
       "school": "대진대학교",
-      "date": "2026-12-24",
-      "status": "추진",
-      "provisional": true,
-      "stage": "연서명",
-      "note": "재학생이 소집 요구 서명을 진행 중입니다. 24일 오전 잠정 집계는 514명입니다.",
+      "date": "2026-12-29",
+      "status": "예정",
       "sources": [
-        "https://koreastudentassembly.com/"
-      ]
+        "https://krassemble.org/daejin",
+        "https://www.hani.co.kr/arti/area/capital/1293665.html"
+      ],
+      "time": "18:00",
+      "venue": "교내 체육관",
+      "quorum": 631,
+      "note": "학생중앙운영위원회가 25일 소집을 공고한 비상학생총회입니다. 일시와 개회 요건은 인천일보 25일 보도 기준입니다."
     },
     {
       "id": "duksung",
       "school": "덕성여자대학교",
       "date": "2026-12-24",
       "status": "추진",
-      "provisional": true,
-      "stage": "연서명",
-      "note": "학생 제보를 인용한 민간 집계입니다. 24일 22시 30분 기준 목표 545명 중 310명이 서명한 것으로 전해졌습니다.",
       "sources": [
-        "https://koreastudentassembly.com/"
-      ]
+        "https://www.instagram.com/p/DhUICCkxvlv/"
+      ],
+      "stage": "연서명",
+      "note": "학생 연서명 계정에서 임시 목표를 667명으로 안내했습니다. 정확한 소집 기준은 28일 이후 확인 예정입니다."
     },
     {
       "id": "stu",
       "school": "서울신학대학교",
-      "date": "2026-12-23",
-      "status": "추진",
-      "provisional": true,
-      "stage": "논의",
-      "note": "민간 집계에 따르면 총학생회가 장소와 소집 요건을 검토 중입니다. 서명 일정은 미정입니다.",
+      "date": "2026-12-29",
+      "status": "예정",
       "sources": [
-        "https://koreastudentassembly.com/"
-      ]
+        "https://www.instagram.com/p/DhWkuJso3Vc/",
+        "https://krassemble.org/stu"
+      ],
+      "time": "17:00",
+      "venue": "성결인의 집 3층 대강당",
+      "note": "총학생회장이 긴급 소집했습니다. 별도 연서명은 참여 의사를 확인하기 위한 조사입니다."
     },
     {
       "id": "hannam-recall",
       "school": "한남대학교",
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "status": "추진",
-      "provisional": true,
-      "stage": "연서명",
-      "note": "21일 총회 무산 이후 재소집을 위한 연서명 실시가 의결된 것으로 전해졌습니다. 2027년 1월 7일은 목표일이며 확정 일정은 아닙니다.",
       "sources": [
-        "https://koreastudentassembly.com/"
+        "https://www.instagram.com/p/DhWuVWTGAoW/",
+        "https://www.instagram.com/p/DhU3x04mJSG/"
+      ],
+      "stage": "소집 요청",
+      "note": "21일 총회 무산 후 재소집 연서명이 25일 11시 30분 기준 1,094명으로 기준인 1,071명을 넘었습니다. 중앙운영위원회 논의 후 일시와 방식을 공지할 예정입니다."
+    },
+    {
+      "id": "dgist",
+      "school": "대구경북과학기술원",
+      "status": "예정",
+      "date": "2026-12-26",
+      "time": "18:00",
+      "venue": "E7 L29 대강당 · 온라인(Zoom)",
+      "quorum": 393,
+      "note": "학부 재학생과 휴학생 대상입니다. 자유토론 후 규탄 결의안을 표결할 예정입니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhWlhGDiI-K/",
+        "https://krassemble.org/dgist"
       ]
+    },
+    {
+      "id": "yongin",
+      "school": "용인대학교",
+      "status": "예정",
+      "date": "2026-12-28",
+      "time": "13:00",
+      "venue": "무도대학 단호홀",
+      "quorum": 496,
+      "note": "규탄 결의와 후속 조치의 중앙운영위원회 위임을 별도 안건으로 다룹니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhVczSzv6H-/",
+        "https://krassemble.org/yongin"
+      ]
+    },
+    {
+      "id": "cue",
+      "school": "진주교육대학교",
+      "status": "예정",
+      "date": "2026-12-29",
+      "time": "18:00",
+      "venue": "대강당 · 온라인(Zoom)",
+      "note": "총학생회가 소집과 온·오프라인 병행을 공고했습니다. 온라인 참여는 사전 신청자에 한합니다. 일시·장소는 집계 자료 기준으로 첨부 공고문을 확인해 주세요.",
+      "sources": [
+        "https://www.instagram.com/p/DhWhFvKhvOx/",
+        "https://krassemble.org/cue"
+      ],
+      "provisional": true
+    },
+    {
+      "id": "kiu",
+      "school": "경일대학교",
+      "status": "추진",
+      "stage": "수요조사",
+      "date": "2026-12-24",
+      "note": "총학생회 설문에서 24일 21시 기준 참석 의사 211명, 불참 3명입니다. 개회 기준은 1,515명으로 조사 응답과 실제 출석은 구분됩니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhVNG58uQEK/",
+        "https://www.instagram.com/p/DhUi-8yO-dJ/"
+      ]
+    },
+    {
+      "id": "ikw",
+      "school": "경운대학교",
+      "status": "추진",
+      "stage": "논의",
+      "date": "2026-12-25",
+      "note": "총학생회가 학생총회의 구성·소집·의결에 관한 명시적 규정이 없어 개최 근거와 절차를 검토하고 있다고 밝혔습니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhWP61CSvyh/"
+      ]
+    },
+    {
+      "id": "wsu",
+      "school": "우송대학교",
+      "status": "추진",
+      "stage": "논의",
+      "date": "2026-12-24",
+      "note": "28일 15시 긴급 임시대의원회에서 비상 학생총회 개최 여부를 논의합니다. 학생총회 일정은 미정입니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhVA554PRsi/"
+      ]
+    },
+    {
+      "id": "sunmoon",
+      "school": "선문대학교",
+      "status": "추진",
+      "stage": "수요조사",
+      "date": "2026-12-24",
+      "note": "총학생회가 27일 23시 59분까지 의견을 받습니다. 30일 17시는 개최 결정 시 검토하는 잠정 일정입니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhUtkeikwvi/"
+      ]
+    },
+    {
+      "id": "hoseo",
+      "school": "호서대학교",
+      "status": "추진",
+      "stage": "수요조사",
+      "date": "2026-12-24",
+      "note": "중앙운영위원회가 26일 20시까지 학생총회 소집 요구 여부를 조사합니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhUbkOxH21l/"
+      ]
+    },
+    {
+      "id": "jj",
+      "school": "전주대학교",
+      "status": "추진",
+      "stage": "수요조사",
+      "date": "2026-12-24",
+      "note": "총학생회가 26일 23시 59분까지 총회 개최 여부에 관한 재학생 설문을 진행합니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhVELDhS6fr/"
+      ]
+    },
+    {
+      "id": "dju",
+      "school": "대전대학교",
+      "status": "추진",
+      "stage": "수요조사",
+      "date": "2026-12-24",
+      "note": "총학생회가 30일 개최에 대한 찬반과 현장 참석 가능 여부를 조사하고 있습니다. 개최가 확정되지는 않았습니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhShlSQEwKJ/",
+        "https://krassemble.org/dju"
+      ]
+    },
+    {
+      "id": "anyang",
+      "school": "안양대학교",
+      "status": "추진",
+      "stage": "연서명",
+      "date": "2026-12-24",
+      "note": "재학생들이 총회 소집을 요구하는 연서명을 진행했고 총학생회도 참여 안내를 게시했습니다. 공식 소집 공고는 확인 중입니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhU32OxBkPT/"
+      ]
+    },
+    {
+      "id": "skhu",
+      "school": "성공회대학교",
+      "status": "추진",
+      "stage": "연서명",
+      "date": "2026-12-24",
+      "note": "연서명 진행 계정에서 소집 요건을 잠정 충족했다고 밝혔습니다. 중복 여부와 정회원 자격 확인이 남았습니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhU8gaUPIpY/"
+      ]
+    },
+    {
+      "id": "hs",
+      "school": "한신대학교",
+      "status": "추진",
+      "stage": "연서명",
+      "date": "2026-12-23",
+      "note": "학생들이 총회 소집을 요청하기 위해 500명을 목표로 서명을 받고 있습니다. 결의안에 대한 찬반 투표와는 별개입니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhR5766H7lu/",
+        "https://krassemble.org/hs"
+      ]
+    },
+    {
+      "id": "dongduk",
+      "school": "동덕여자대학교",
+      "status": "추진",
+      "stage": "연서명",
+      "date": "2026-12-24",
+      "note": "재학생들이 총학생회에 학생총회 소집을 요구하기 위한 연서명을 시작했습니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhUwzQ5Cz1u/"
+      ]
+    },
+    {
+      "id": "bufs",
+      "school": "부산외국어대학교",
+      "status": "추진",
+      "stage": "연서명",
+      "date": "2026-12-25",
+      "note": "총학생회가 26일 23시 59분까지 연서명을 받습니다. 25일 2시 기준 1차 집계는 278명입니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhVruHyGA20/",
+        "https://www.instagram.com/p/DhVCq9SGPpL/"
+      ]
+    },
+    {
+      "id": "kunsan",
+      "school": "국립군산대학교",
+      "status": "추진",
+      "stage": "연서명",
+      "date": "2026-12-24",
+      "note": "총학생회가 학생총회 소집을 위해 600명을 목표로 연서명을 받고 있습니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhUIBJXx0FN/"
+      ]
+    },
+    {
+      "id": "mjc",
+      "school": "명지전문대학",
+      "status": "추진",
+      "stage": "연서명",
+      "date": "2026-12-24",
+      "note": "27일 낮 12시까지 총학생회가 소집 서명을 받습니다. 소집 요구 기준은 재학생의 20%인 1,149명입니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhTN6WDE2Wb/",
+        "https://www.instagram.com/p/DhU18ayziAq/"
+      ]
+    },
+    {
+      "id": "mokwon",
+      "school": "목원대학교",
+      "status": "추진",
+      "stage": "연서명",
+      "date": "2026-12-24",
+      "note": "학생총회 소집 요구에 필요한 서명은 600명 이상이며 개회 기준은 재학생 1,530명 이상입니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhVIjxlkjng/"
+      ]
+    },
+    {
+      "id": "hansei",
+      "school": "한세대학교",
+      "status": "추진",
+      "stage": "연서명",
+      "date": "2026-12-23",
+      "note": "학생회 대표들이 28일까지 소집 요청 서명을 받습니다. 소집 요구 기준은 전체 회원의 10분의 1 이상입니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhS5PnIo4Mf/"
+      ]
+    },
+    {
+      "id": "seowon",
+      "school": "서원대학교",
+      "status": "추진",
+      "stage": "연서명",
+      "date": "2026-12-24",
+      "note": "학생들이 총회 소집 요구 서명과 진행 현황을 공개했습니다. 개최 여부와 일정은 미정입니다.",
+      "sources": [
+        "https://www.instagram.com/p/DhVBYy6nTUk/",
+        "https://www.instagram.com/p/DhVButJxwC6/"
+      ]
+    },
+    {
+      "id": "woosuk",
+      "school": "우석대학교",
+      "status": "추진",
+      "stage": "논의",
+      "date": "2026-12-25",
+      "note": "총학생회 명의의 학내 게시글을 인용한 집계입니다. 학생총회 추진 여부와 일시는 공식 공지를 확인 중입니다.",
+      "sources": [
+        "https://krassemble.org/woosuk"
+      ],
+      "provisional": true
+    },
+    {
+      "id": "snue",
+      "school": "서울교육대학교",
+      "status": "추진",
+      "stage": "연서명",
+      "date": "2026-12-25",
+      "note": "민간 집계에 따르면 학생들이 300명을 목표로 소집 요구 서명을 받고 있습니다.",
+      "sources": [
+        "https://krassemble.org/snue"
+      ],
+      "provisional": true
+    },
+    {
+      "id": "pcu",
+      "school": "배재대학교",
+      "status": "추진",
+      "stage": "연서명",
+      "date": "2026-12-25",
+      "note": "학생 준비모임이 소집을 요청하기 위해 연서명을 시작했다는 집계입니다. 공식 소집 여부는 확인 중입니다.",
+      "sources": [
+        "https://krassemble.org/pcu"
+      ],
+      "provisional": true
+    },
+    {
+      "id": "daelim",
+      "school": "대림대학교",
+      "status": "추진",
+      "stage": "연서명",
+      "date": "2026-12-25",
+      "note": "재학생 주도의 학생총회 개최 요구 서명이 진행됐다는 집계입니다. 공식 소집과 안건은 확인 중입니다.",
+      "sources": [
+        "https://krassemble.org/daelim"
+      ],
+      "provisional": true
+    },
+    {
+      "id": "doowon",
+      "school": "두원공과대학교",
+      "status": "추진",
+      "stage": "연서명",
+      "date": "2026-12-25",
+      "note": "학생들이 소집과 시국선언을 요청하는 서명을 시작했다는 집계입니다. 학생회 공지는 확인 중입니다.",
+      "sources": [
+        "https://krassemble.org/doowon"
+      ],
+      "provisional": true
+    },
+    {
+      "id": "iccu",
+      "school": "인천가톨릭대학교",
+      "status": "추진",
+      "stage": "연서명",
+      "date": "2026-12-25",
+      "note": "민간 집계에 따르면 학생들이 28일 23시 59분까지 소집 요구 연서명을 받습니다.",
+      "sources": [
+        "https://krassemble.org/iccu"
+      ],
+      "provisional": true
+    },
+    {
+      "id": "inhatc",
+      "school": "인하공업전문대학",
+      "status": "추진",
+      "stage": "연서명",
+      "date": "2026-12-25",
+      "note": "민간 집계에 따르면 학생들이 27일 23시 59분까지 소집 요구 서명을 받습니다. 중복 및 자격 확인 전입니다.",
+      "sources": [
+        "https://krassemble.org/inhatc"
+      ],
+      "provisional": true
+    },
+    {
+      "id": "sungkyul",
+      "school": "성결대학교",
+      "status": "추진",
+      "stage": "연서명",
+      "date": "2026-12-25",
+      "note": "학생들이 총회 소집 요구 서명을 진행 중인 것으로 집계됐습니다. 공식 소집 여부는 확인 중입니다.",
+      "sources": [
+        "https://krassemble.org/sungkyul"
+      ],
+      "provisional": true
     }
   ]
 }
