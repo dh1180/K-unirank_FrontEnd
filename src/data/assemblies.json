@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T22:21:52+09:00",
+  "updatedAt": "2026-12-26T22:24:01+09:00",
   "events": [
     {
       "id": "postech",
@@ -28,9 +28,9 @@
       "school": "동국대학교",
       "campus": "서울",
       "date": "2026-12-26",
-      "time": "20:00",
+      "time": "22:21",
       "venue": "만해광장",
-      "status": "예정",
+      "status": "개회",
       "sources": [
         "https://www.instagram.com/donggukstuco/p/DhPy7dVkltn/",
         "https://www.ytn.co.kr/_ln/0103_202612262005338058",
@@ -39,7 +39,7 @@
         "https://www.yna.co.kr/view/AKR20261223023751004"
       ],
       "quorum": 1286,
-      "note": "12월 26일 22:20 기준 민간 집계는 1,301명입니다. 개회 여부는 확인 중입니다."
+      "attendance": 1301
     },
     {
       "id": "sejong",
@@ -2074,7 +2074,7 @@
       "time": "18:00",
       "venue": "E7 L29 대강당 · 온라인(Zoom)",
       "quorum": 393,
-      "note": "12월 26일 22:21 기준 민간 집계는 204명입니다. 개회 여부는 확인 중입니다.",
+      "note": "12월 26일 22:22 기준 민간 집계는 205명입니다. 개회 여부는 확인 중입니다.",
       "sources": [
         "https://www.instagram.com/p/DhWlhGDiI-K/",
         "https://krassemble.org/dgist",
