@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T22:24:01+09:00",
+  "updatedAt": "2026-12-26T22:26:39+09:00",
   "events": [
     {
       "id": "postech",
@@ -413,7 +413,9 @@
       "motion": "제1호 대법원장 탄핵소추에 관한 학생사회의 입장 결정안(탄핵소추 규탄)",
       "votes": {
         "total": 1452,
-        "yes": 1407
+        "yes": 1407,
+        "no": 5,
+        "abstain": 40
       },
       "note": "제1호 안건 가결 시각은 24일 01:10~01:11경으로 보도됐습니다."
     },
@@ -592,10 +594,12 @@
       "votes": {
         "total": 1540,
         "yes": 1312,
-        "no": 111
+        "no": 111,
+        "abstain": 117
       },
       "quorum": 1485,
       "sources": [
+        "https://www.chosun.com/national/national_general/2026/12/23/CTLNQIDEKRC5PDV26D2PWPIQIA/",
         "https://www.yna.co.kr/view/AKR20261222181553004",
         "https://www.news1.kr/society/incident-accident/6395802",
         "https://www.news1.kr/society/incident-accident/6395788",
@@ -747,9 +751,12 @@
       "motion": "국회의 대법원장 탄핵소추 규탄 결의안",
       "votes": {
         "total": 546,
-        "yes": 531
+        "yes": 531,
+        "no": 8,
+        "abstain": 7
       },
       "sources": [
+        "https://www.yna.co.kr/view/AKR20261222002000061",
         "https://www.yna.co.kr/view/AKR20261222142600004"
       ]
     },
@@ -2074,7 +2081,7 @@
       "time": "18:00",
       "venue": "E7 L29 대강당 · 온라인(Zoom)",
       "quorum": 393,
-      "note": "12월 26일 22:22 기준 민간 집계는 205명입니다. 개회 여부는 확인 중입니다.",
+      "note": "12월 26일 22:25 기준 민간 집계는 206명입니다. 개회 여부는 확인 중입니다.",
       "sources": [
         "https://www.instagram.com/p/DhWlhGDiI-K/",
         "https://krassemble.org/dgist",
