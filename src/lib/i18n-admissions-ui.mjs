@@ -1,6 +1,16 @@
 // Additional admissions, directory and ranking labels. JSX can split a
 // sentence into several text nodes around numbers and interactive elements.
 const labels = {
+  "학과·전형별 공개값의 최솟값과 최댓값입니다. 대학 전체의 합격선이나 합격 가능성을 뜻하지 않으며, 원문 출처는 개별 입결에서 확인할 수 있습니다.": [
+    "These are the lowest and highest published values across majors and admission tracks. They do not represent a university-wide cutoff or your chances of admission. See each result for its source.",
+    "学科・選考別に公表された数値の最小値と最大値です。大学全体の合格ラインや合格の可能性を示すものではありません。出典は各入試結果で確認できます。",
+    "这里显示各专业和招生类别公开数据的最小值和最大值，不代表全校录取线或个人录取概率。请在各项录取结果中查看原始来源。"
+  ],
+  "공개 결과에 등급·백분위 요약 대상 지표가 없어 범위는 표시하지 않습니다. 환산점수 등 상세 지표는 전체 입결에서 확인하세요.": [
+    "No range is shown because the published results lack grades or percentiles for this summary. See all results for converted scores and other details.",
+    "公表結果に集計対象の等級・百分位がないため、範囲は表示していません。換算点などは入試結果一覧をご確認ください。",
+    "公开结果中没有可汇总的等级或百分位数据，因此不显示范围。折算分等详细指标请查看全部录取结果。"
+  ],
   "홈": ["Home", "ホーム", "首页"],
   "내 점수로 대학 찾기": ["Find universities by grade", "成績で大学を探す", "按成绩找大学"],
   "내신 등급으로 대학 찾기": ["Find universities by school grade", "内申等級で大学を探す", "按校内成绩找大学"],
@@ -263,6 +273,11 @@ export function translateAdmissionsUI(value, locale, translate) {
   if (match) {
     const kind = {"4년제":["4-year universities","4年制大学","四年制大学"], "전문대":["Colleges","専門大学","专科院校"], "전체":["All universities","全大学","全部院校"]}[match[1]][i];
     return [`${kind} · Preference rankings (${match[2]})`, `${kind}の選好度ランキング（${match[2]}校）`, `${kind}偏好度排名（${match[2]}所）`][i];
+  }
+  match = key.match(/^(?:(학생부교과|교과전형|학생부종합|GPA Track|Holistic Track|学生簿教科|学生簿総合|学生簿综合|教科選考|教科招生)\s+)?(50|70|100)%\s*컷$/);
+  if (match) {
+    const track = match[1] ? (translate?.(match[1], locale) ?? match[1]) + " " : "";
+    return track + match[2] + ["% cutoff", "%カット", "%录取线"][i];
   }
   if (!translate) return null;
   // Only recurse on a strictly shorter name or metric.
