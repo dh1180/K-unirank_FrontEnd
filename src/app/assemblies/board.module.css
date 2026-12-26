@@ -158,3 +158,13 @@
   .identity { gap:7px }
   .tabs button,.context { font-size:12px }
 }
+
+/* Longer translated labels need room in the six filter buttons. */
+.board:not(:lang(ko)) .tabs { flex-wrap:wrap; max-width:100% }
+.board:not(:lang(ko)) .identity > div { min-width:0 }
+.board:not(:lang(ko)) .tag { flex-shrink:0; max-width:42%; white-space:normal }
+.board:not(:lang(ko)) .updated, .board:not(:lang(ko)) .context { flex-wrap:wrap }
+@media (max-width: 780px) {
+  .board:not(:lang(ko)) .tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px }
+  .board:not(:lang(ko)) .tabs button { flex-direction:column; gap:1px; white-space:normal; padding:7px 2px }
+}

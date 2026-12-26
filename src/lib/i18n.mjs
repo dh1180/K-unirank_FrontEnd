@@ -8,6 +8,7 @@ export const LOCALE_META = {
 };
 
 const LOCALIZED_SEO_PATH_PATTERNS = [
+  /^\/assemblies\/$/,
   /^\/$/,
   /^\/universities\/$/,
   /^\/universities\/\d+\/$/,

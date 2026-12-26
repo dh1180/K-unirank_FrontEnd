@@ -99,11 +99,11 @@ export function MyPageClient({profile,universities,units}:{profile:Member;univer
   return <div className="member-space">
     <section className="space-hero">
       <div className="space-person">
-        <span aria-hidden="true">{Array.from(name)[0]}</span>
+        <span data-no-translate="true" aria-hidden="true">{Array.from(name)[0]}</span>
         <div>
           <p className="space-label">MY CAMPUS</p>
-          <h1>{name}님의 마이페이지</h1>
-          {profile.email && <p>{profile.email}</p>}
+          <h1><span data-no-translate="true">{name}</span>님의 마이페이지</h1>
+          {profile.email && <p data-no-translate="true">{profile.email}</p>}
         </div>
       </div>
       <div className="space-actions">

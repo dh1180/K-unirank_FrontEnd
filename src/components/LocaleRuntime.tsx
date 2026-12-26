@@ -8,7 +8,7 @@ type NonKoLocale = "en" | "ja" | "zh";
 
 const SKIP_TEXT_TAGS = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "CODE", "PRE", "SVG", "TEXTAREA"]);
 const SKIP_ATTR_TAGS = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "CODE", "PRE", "SVG"]);
-const ATTRS = ["placeholder", "title", "aria-label"] as const;
+const ATTRS = ["placeholder", "title", "aria-label", "alt", "aria-description", "aria-valuetext"] as const;
 
 type PendingTarget =
   | { kind: "text"; node: Node }
@@ -16,7 +16,7 @@ type PendingTarget =
 
 function loadClientCache(locale: NonKoLocale): Record<string, string> {
   try {
-    const raw = sessionStorage.getItem(`kunirank_tr_${locale}`);
+    const raw = sessionStorage.getItem(`kunirank_tr_v2_${locale}`);
     return raw ? (JSON.parse(raw) as Record<string, string>) : {};
   } catch {
     return {};
@@ -29,10 +29,10 @@ function saveClientCache(locale: NonKoLocale, cache: Record<string, string>) {
     if (keys.length > 2000) {
       const trimmed: Record<string, string> = {};
       for (const k of keys.slice(-1500)) trimmed[k] = cache[k];
-      sessionStorage.setItem(`kunirank_tr_${locale}`, JSON.stringify(trimmed));
+      sessionStorage.setItem(`kunirank_tr_v2_${locale}`, JSON.stringify(trimmed));
       return;
     }
-    sessionStorage.setItem(`kunirank_tr_${locale}`, JSON.stringify(cache));
+    sessionStorage.setItem(`kunirank_tr_v2_${locale}`, JSON.stringify(cache));
   } catch {
     // ignore storage quota errors
   }
@@ -45,210 +45,137 @@ export function LocaleRuntime({ locale }: { locale: "ko" | NonKoLocale }) {
     if (locale === "ko") return;
 
     let cancelled = false;
-    const originals = new Map<Node, string>();
-    const originalTitle = document.title;
     const clientCache = loadClientCache(locale);
-    const pendingTargets = new Map<string, PendingTarget[]>();
-    const inFlight = new Set<string>();
+    const pending = new Map<string, PendingTarget[]>();
     const attempted = new Set<string>();
-    let flushTimer: ReturnType<typeof setTimeout> | null = null;
+    const abort = new AbortController();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let busy = false;
 
-    const applyTranslation = (target: PendingTarget, translated: string) => {
-      if (target.kind === "text") {
-        if (!target.node.isConnected) return;
-        const current = target.node.nodeValue ?? "";
-        const leading = current.match(/^\s*/)?.[0] ?? "";
-        const trailing = current.match(/\s*$/)?.[0] ?? "";
-        const next = `${leading}${translated}${trailing}`;
-        if (target.node.nodeValue !== next) target.node.nodeValue = next;
-      } else {
-        if (!target.el.isConnected) return;
-        if (target.el.getAttribute(target.attr) !== translated) {
-          target.el.setAttribute(target.attr, translated);
-        }
-      }
+    // A filter change can reuse a text node for a different result. Only
+    // replace the exact value we read, including when a request finishes late.
+    const read = (target: PendingTarget) => target.kind === "text"
+      ? target.node.nodeValue : target.el.getAttribute(target.attr);
+    const element = (target: PendingTarget) => target.kind === "text"
+      ? target.node.parentElement : target.el;
+    const ignored = (el: Element) => !!el.closest(
+      "[data-no-translate='true'], [translate='no'], .lang-switcher, [contenteditable='true'], script, style, noscript, pre, code, svg, iframe"
+    );
+    const apply = (target: PendingTarget, source: string, translated: string) => {
+      const el = element(target);
+      const raw = read(target);
+      if (!el?.isConnected || !raw || raw.trim() !== source || ignored(el)) return;
+      const next = raw.replace(source, () => translated);
+      if (raw === next) return;
+      if (target.kind === "text") target.node.nodeValue = next;
+      else target.el.setAttribute(target.attr, next);
     };
 
-    const flushRemoteBatch = async () => {
-      if (cancelled || pendingTargets.size === 0) return;
-      const batchTexts: string[] = [];
-      for (const text of pendingTargets.keys()) {
-        if (!inFlight.has(text)) {
-          batchTexts.push(text);
-          inFlight.add(text);
-          if (batchTexts.length >= 40) break;
-        }
-      }
-      if (batchTexts.length === 0) return;
-
+    const flush = async () => {
+      if (busy || cancelled || pending.size === 0) return;
+      busy = true;
+      const texts = Array.from(pending.keys()).slice(0, 40);
       try {
         const res = await fetch("/api/i18n/translate/", {
-          method: "POST",
+          method: "POST", signal: abort.signal,
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ locale, texts: batchTexts }),
+          body: JSON.stringify({ locale, texts }),
         });
         if (!res.ok || cancelled) return;
-        const data = (await res.json()) as { translations?: Record<string, string> };
-        const map = data.translations ?? {};
-        let updatedCache = false;
-        for (const orig of batchTexts) {
-          const translated = map[orig];
-          if (translated && translated !== orig) {
-            clientCache[orig] = translated;
-            updatedCache = true;
-            const targets = pendingTargets.get(orig);
-            if (targets) {
-              for (const t of targets) applyTranslation(t, translated);
-            }
-          }
-          pendingTargets.delete(orig);
-          inFlight.delete(orig);
-          attempted.add(orig);
+        const data = await res.json() as { translations?: Record<string, string> };
+        if (cancelled) return;
+        for (const source of texts) {
+          const result = data.translations?.[source];
+          if (!result || /[가-힣]/.test(result)) continue;
+          clientCache[source] = result;
+          for (const target of pending.get(source) ?? []) apply(target, source, result);
         }
-        if (updatedCache) saveClientCache(locale, clientCache);
-        if (pendingTargets.size > 0 && !cancelled) {
-          flushTimer = setTimeout(() => void flushRemoteBatch(), 40);
-        }
+        saveClientCache(locale, clientCache);
       } catch {
-        for (const orig of batchTexts) inFlight.delete(orig);
-      }
-    };
-
-    const scheduleRemote = (text: string, target: PendingTarget) => {
-      const trimmed = text.trim();
-      if (!trimmed || trimmed.length > 240 || attempted.has(trimmed)) return;
-      const cached = clientCache[trimmed];
-      if (cached) {
-        applyTranslation(target, cached);
-        return;
-      }
-      let list = pendingTargets.get(trimmed);
-      if (!list) {
-        list = [];
-        pendingTargets.set(trimmed, list);
-      }
-      list.push(target);
-      if (flushTimer) clearTimeout(flushTimer);
-      flushTimer = setTimeout(() => void flushRemoteBatch(), 60);
-    };
-
-    const isSkippedSubtree = (el: Element | null): boolean => {
-      if (!el) return false;
-      return Boolean(el.closest("[data-no-translate='true'], .lang-switcher"));
-    };
-
-    const translateElementAttrs = (el: Element) => {
-      if (SKIP_ATTR_TAGS.has(el.tagName) || isSkippedSubtree(el)) return;
-      for (const attr of ATTRS) {
-        const val = el.getAttribute(attr);
-        if (val && /[가-힣]/.test(val)) {
-          const next = translateText(val, locale);
-          if (next !== val) el.setAttribute(attr, next);
-          const after = el.getAttribute(attr) ?? "";
-          if (/[가-힣]/.test(after)) {
-            scheduleRemote(after, { kind: "attr", el, attr });
-          }
+        // Keep original public content readable if the translation service fails.
+      } finally {
+        for (const source of texts) {
+          pending.delete(source);
+          attempted.add(source);
         }
+        busy = false;
+        if (!cancelled && pending.size) timer = setTimeout(() => { timer = undefined; void flush(); }, 40);
       }
     };
 
-    const translateTextNode = (node: Node) => {
-      const parentEl = node.parentElement;
-      if (!parentEl || SKIP_TEXT_TAGS.has(parentEl.tagName) || isSkippedSubtree(parentEl)) return;
-      const raw = node.nodeValue;
-      if (!raw || !/[가-힣]/.test(raw)) return;
-
-      if (!originals.has(node)) originals.set(node, raw);
-
-      // Tier 1: instant local dictionary + 363 universities + patterns
-      const local = translateText(raw, locale);
-      if (local !== raw) {
-        node.nodeValue = local;
-      }
-
-      // Tier 2: if ANY Korean remains (DB majors, tracks, addresses, etc.), batch-translate via /api/i18n/translate
-      const after = node.nodeValue ?? "";
-      if (/[가-힣]/.test(after)) {
-        scheduleRemote(after, { kind: "text", node });
-      }
-    };
-
-    const translateSubtree = (root: Node) => {
-      if (root.nodeType === Node.TEXT_NODE) {
-        translateTextNode(root);
+    function translate(target: PendingTarget) {
+      const el = element(target);
+      const source = read(target)?.trim();
+      if (!source || !/[가-힣]/.test(source) || !el || ignored(el)) return;
+      const local = translateText(source, locale);
+      if (!/[가-힣]/.test(local)) {
+        apply(target, source, local);
         return;
       }
 
-      if (root.nodeType !== Node.ELEMENT_NODE) return;
-      const rootEl = root as Element;
-      if (SKIP_ATTR_TAGS.has(rootEl.tagName) || isSkippedSubtree(rootEl)) return;
-
-      translateElementAttrs(rootEl);
-
-      const attrTargets = rootEl.querySelectorAll("[placeholder], [title], [aria-label]");
-      for (const el of attrTargets) {
-        translateElementAttrs(el);
+      // Only send complete public phrases to the existing fallback route.
+      // Avoid exposing private account data, typed questions or admin records.
+      if (source.length > 240 || !el.closest(".page-frame") ||
+          /^\/(?:en\/|ja\/|zh\/)?(?:admin|mypage|register|login|ai)(?:\/|$)/.test(pathname) ||
+          el.closest("[data-local-only], .logo-fallback")) return;
+      const hit = clientCache[source];
+      if (hit) {
+        apply(target, source, hit);
+        return;
       }
-
-      if (SKIP_TEXT_TAGS.has(rootEl.tagName)) return;
-
-      const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
-      let node = walker.nextNode();
-      while (node) {
-        translateTextNode(node);
-        node = walker.nextNode();
-      }
-    };
-
-    const translateDocumentTitle = () => {
-      if (document.title && /[가-힣]/.test(document.title)) {
-        const next = translateText(document.title, locale);
-        if (next !== document.title) document.title = next;
-      }
-    };
-
-    translateDocumentTitle();
-
-    // Translate .page-frame (covers BOTH <main> AND <SideRailAds />) plus floating scroll button
-    const root = document.querySelector(".page-frame") ?? document.querySelector("main") ?? document.body;
-    translateSubtree(root);
-    const scrollBtn = document.querySelector(".scroll-top-btn");
-    if (scrollBtn) translateElementAttrs(scrollBtn);
-
-    const observer = new MutationObserver((mutations) => {
-      for (const m of mutations) {
-        if (m.type === "characterData" && m.target) {
-          translateSubtree(m.target);
-        } else {
-          for (const added of m.addedNodes) {
-            if (added.nodeType === Node.ELEMENT_NODE || added.nodeType === Node.TEXT_NODE) {
-              translateSubtree(added);
-            }
-          }
-        }
-      }
-      translateDocumentTitle();
-    });
-
-    observer.observe(root, { childList: true, subtree: true, characterData: true });
-
-    const titleEl = document.querySelector("title");
-    const titleObserver = titleEl
-      ? new MutationObserver(() => translateDocumentTitle())
-      : null;
-    if (titleEl && titleObserver) {
-      titleObserver.observe(titleEl, { childList: true, characterData: true, subtree: true });
+      if (attempted.has(source)) return;
+      const targets = pending.get(source) ?? [];
+      targets.push(target);
+      pending.set(source, targets);
+      if (!busy && !timer) timer = setTimeout(() => { timer = undefined; void flush(); }, 60);
     }
+
+    function translateAttrs(el: Element) {
+      if (SKIP_ATTR_TAGS.has(el.tagName)) return;
+      for (const attr of ATTRS) if (el.hasAttribute(attr)) translate({ kind: "attr", el, attr });
+    }
+
+    function translateNode(node: Node) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        if (node.parentElement && !SKIP_TEXT_TAGS.has(node.parentElement.tagName)) translate({ kind: "text", node });
+        return;
+      }
+      if (!(node instanceof Element) || SKIP_ATTR_TAGS.has(node.tagName) || ignored(node)) return;
+      translateAttrs(node);
+      for (const child of node.querySelectorAll(ATTRS.map(a => `[${a}]`).join(","))) translateAttrs(child);
+      const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+      for (let text = walker.nextNode(); text; text = walker.nextNode()) translateNode(text);
+    }
+
+    function translateTitle() {
+      if (!/[가-힣]/.test(document.title)) return;
+      const next = document.title.split(/(\s+\|\s+)/).map(part => translateText(part, locale)).join("");
+      if (!/[가-힣]/.test(next)) document.title = next;
+    }
+
+    // LanguageSwitcher uses a full navigation. On client route changes leave
+    // translated shared UI intact instead of restoring stale React text.
+    translateTitle();
+    translateNode(document.body);
+    const observer = new MutationObserver(records => {
+      for (const record of records) {
+        if (record.type === "attributes" && record.target instanceof Element) translateAttrs(record.target);
+        else if (record.type === "characterData") translateNode(record.target);
+        else for (const node of record.addedNodes) translateNode(node);
+      }
+    });
+    observer.observe(document.body, {
+      subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: [...ATTRS],
+    });
+    const titleObserver = new MutationObserver(translateTitle);
+    titleObserver.observe(document.head, { childList: true, characterData: true, subtree: true });
 
     return () => {
       cancelled = true;
-      if (flushTimer) clearTimeout(flushTimer);
+      abort.abort();
+      if (timer) clearTimeout(timer);
       observer.disconnect();
-      titleObserver?.disconnect();
-      for (const [node, orig] of originals.entries()) {
-        if (node.isConnected) node.nodeValue = orig;
-      }
-      document.title = originalTitle;
+      titleObserver.disconnect();
     };
   }, [locale, pathname]);
 
