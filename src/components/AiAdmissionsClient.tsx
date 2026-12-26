@@ -263,11 +263,11 @@ export default function AiAdmissionsPage() {
       }} />}
       {turns.map((turn, index) => <div key={index} className="advisor-turn"
         ref={!pending && index === turns.length - 1 ? currentTurn : undefined}>
-        <h2>{turn.question}</h2>
+        <h2 data-no-translate="true">{turn.question}</h2>
         <AdvisorReply response={turn.response} />
       </div>)}
       {pending && <div ref={currentTurn} className="advisor-turn">
-        <h2>{question}</h2>
+        <h2 data-no-translate="true">{question}</h2>
         <div className="ai-loading-skeleton" aria-hidden="true"><div /><div /></div>
       </div>}
       <p className="advisor-meta" role="status">{pending ? "입결 자료를 확인하고 있어요." : turns.length ? <span className="sr-only">답변을 확인해 주세요.</span> : ""}</p>

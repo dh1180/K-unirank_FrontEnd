@@ -81,7 +81,7 @@ export function AdmissionCriteriaCard({ data, locale = "ko", showHold = true }: 
   return (
     <section className="guide-panel">
       {primary.length || more.length ? (
-        <div className="guide-links" data-no-translate="true">
+        <div className="guide-links">
           <h2>{year ? year + " " + t.title : t.materials}</h2>
           {primary.length ? <div className="guide-main">{primary.map(resourceLink)}</div> : null}
           {more.length ? (

@@ -1,3 +1,6 @@
+import { translateAssemblyUI } from "./i18n-assembly-ui.mjs";
+import { translateAccountUI } from "./i18n-account-ui.mjs";
+import { translateAdmissionsUI } from "./i18n-admissions-ui.mjs";
 import { replaceUniversityNamesInText } from "./i18n-universities.mjs";
 import { EXTRA_UI_PHRASES } from "./i18n-extra-phrases.mjs";
 import { DB_TOP_TERMS } from "./i18n-db-top.mjs";
@@ -1371,6 +1374,14 @@ export function translateText(raw, locale) {
 
   const trimmed = raw.trim();
   if (!trimmed) return raw;
+
+  // Specific UI patterns take precedence over fragmented substitutions.
+  // The assembly board has its own counting units. Other pages can use
+  // its banner and dialog copy without changing admissions seat counts.
+  const ui = translateAdmissionsUI(trimmed, locale, translateText)
+    ?? translateAccountUI(trimmed, locale)
+    ?? (!/^[\d,]*[명표]$/.test(trimmed) ? translateAssemblyUI(trimmed, locale) : null);
+  if (ui != null) return raw.replace(trimmed, () => ui);
 
   // 1. Exact phrase match
   const exactPhrase = FULL_UI_PHRASES[trimmed]?.[locale];
