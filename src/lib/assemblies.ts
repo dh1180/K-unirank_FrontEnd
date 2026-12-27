@@ -39,6 +39,7 @@ const press: Record<string, string> = {
   "hankookilbo.com": "한국일보", "joongang.co.kr": "중앙일보", "mt.co.kr": "머니투데이",
 };
 const secondary: Record<string,string> = {
+  "siguk-today.com": "시국 투데이",
   "krassemble.org": "총회 집계", "koreastudentassembly.com": "전국 집계",
   "ripkorea.com": "학생총회 현황", "namu.wiki": "나무위키", "namu.moe": "나무위키 미러",
 };
@@ -80,7 +81,8 @@ function validEvent(e: RecordItem, updated: number) {
   const decided = e.status === "가결" || e.status === "부결";
   if ((decided || e.status === "개회" || e.status === "발표") && eventTime(e) > updated) return false;
   if ((decided || e.status === "발표") && !e.motion) return false;
-  if (e.status === "예정" && (!e.time || (!e.venue && !e.note))) return false;
+  // A tentative, dated notice may still be waiting for the start time.
+  if (e.status === "예정" && ((!e.time && !e.provisional) || (!e.venue && !e.note))) return false;
   if (e.status === "발표" && (e.attendance || e.quorum)) return false;
   if (e.votes === undefined) return true;
   const v = e.votes;
@@ -109,7 +111,12 @@ export function eventTime(e: RecordItem) {
 
 export function category(e: RecordItem, now: number) {
   if (e.status === "추진") return "추진 중";
-  if (e.status === "예정") return eventTime(e) > now ? "일정" : "확인 중";
+  if (e.status === "예정") {
+    // A date-only listing never implies a midnight start. Keep it on the
+    // calendar through that KST day unless an update arrives first.
+    const end = eventTime(e) + (e.time ? 0 : 86_400_000);
+    return end > now ? "일정" : "확인 중";
+  }
   if (e.status === "개회") return "확인 중";
   if (e.status === "발표") return "시국선언";
   return "결과";
