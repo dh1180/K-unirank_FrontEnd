@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T22:26:39+09:00",
+  "updatedAt": "2026-12-27T14:16:38+09:00",
   "events": [
     {
       "id": "postech",
@@ -28,18 +28,25 @@
       "school": "동국대학교",
       "campus": "서울",
       "date": "2026-12-26",
-      "time": "22:21",
+      "time": "23:47",
       "venue": "만해광장",
-      "status": "개회",
+      "status": "가결",
       "sources": [
+        "https://www.yna.co.kr/view/AKR20261226052300004",
+        "https://www.news1.kr/society/incident-accident/6399200",
         "https://www.instagram.com/donggukstuco/p/DhPy7dVkltn/",
         "https://www.ytn.co.kr/_ln/0103_202612262005338058",
-        "https://krassemble.org/dongguk",
-        "https://www.newsis.com/view/NISX20261222_0003920188",
-        "https://www.yna.co.kr/view/AKR20261223023751004"
+        "https://krassemble.org/dongguk"
       ],
       "quorum": 1286,
-      "attendance": 1301
+      "attendance": 1301,
+      "motion": "대법원장 탄핵소추안 가결 규탄에 관한 총노선 결의",
+      "votes": {
+        "total": 1746,
+        "yes": 1703,
+        "no": 13,
+        "abstain": 30
+      }
     },
     {
       "id": "sejong",
@@ -69,7 +76,8 @@
         "https://ww3.asiatoday.co.kr/kn/view.php?key=20261223010009467",
         "https://krassemble.org/hufs-global"
       ],
-      "note": "개회 정족수는 정회원의 15분의 1 이상입니다."
+      "note": "개회 정족수는 정회원의 15분의 1 이상입니다.",
+      "quorum": 425
     },
     {
       "id": "yu",
@@ -272,8 +280,12 @@
       "venue": "대강당",
       "status": "예정",
       "sources": [
+        "https://www.instagram.com/p/DhSRqc9mj2w/",
+        "https://siguk-today.com/schools/kau/",
         "https://www.pennmike.com/news/articleView.html?idxno=135067"
-      ]
+      ],
+      "quorum": 199,
+      "note": "23일 기준 잠정 정족수이며 28일에 최종 인원을 공지할 예정입니다."
     },
     {
       "id": "unist",
@@ -292,19 +304,19 @@
       "id": "inha",
       "school": "인하대학교",
       "date": "2026-12-29",
-      "time": "21:00",
+      "time": "18:00",
       "venue": "대운동장 및 농구장 일대",
       "status": "예정",
       "sources": [
-        "https://www.instagram.com/p/DhQWvBziN1Y/",
+        "https://www.instagram.com/p/DhTDDUNnzHv/",
         "https://krassemble.org/inha",
-        "https://www.yna.co.kr/view/AKR20261223141400065?section=society%2Feducation",
-        "https://www.newsis.com/view/NISX20261223_0003920472",
-        "https://www.inhapress.com/news/articleView.html?idxno=21896"
+        "https://siguk-today.com/schools/inha/",
+        "https://www.inhapress.com/news/articleView.html?idxno=21896",
+        "https://www.instagram.com/p/DhQWvBziN1Y/"
       ],
       "provisional": true,
       "quorum": 2408,
-      "note": "민간 집계에 따르면 장소가 통일광장에서 변경됐습니다. 신원 확인을 위해 18시까지 집결하며 의결에는 4,815명 이상 출석이 필요합니다."
+      "note": "18:00까지 모여 신원을 확인하고 21:00에 개회할 예정입니다. 의결에는 4,815명 이상 출석이 필요합니다."
     },
     {
       "id": "ajou",
@@ -872,10 +884,15 @@
       "time": "13:00",
       "venue": "승학캠퍼스 뉴턴공원 일대",
       "status": "예정",
-      "note": "총학생회 공고의 개회 기준은 12월 23일 기준 1,699명이며, 확정 수치는 총회 당일 공지 예정입니다.",
+      "note": "23일 공고의 잠정 정족수는 1,699명입니다. 당일 집계에는 1,696명으로 표시돼 학생회 최종 공지를 확인 중입니다.",
       "sources": [
+        "https://www.instagram.com/p/Dhb35mKAKO7/",
+        "https://siguk-today.com/schools/donga/",
+        "https://www.khan.co.kr/article/202612271216001",
+        "https://krassemble.org/donga",
         "https://www.instagram.com/p/DhSUhC-lC-J/"
-      ]
+      ],
+      "quorum": 1696
     },
     {
       "id": "mokpo",
@@ -1132,11 +1149,12 @@
     {
       "id": "sookmyung",
       "school": "숙명여자대학교",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "status": "추진",
       "stage": "연서명",
-      "note": "민간 집계에 따르면 안건 공개 후 연서명을 새로 받아 25일 18시 55분 기준 92명이 참여했습니다. 소집 기준은 874명이며 마감은 27일 22시로 안내됐습니다.",
+      "note": "26일 23:59 기준 226명이 서명했습니다. 소집 요구 기준은 874명이며 마감은 27일 22:00입니다.",
       "sources": [
+        "https://www.instagram.com/p/DhauEJfnweW/",
         "https://krassemble.org/sookmyung",
         "https://www.instagram.com/sookmyung_womens_874/",
         "https://www.fnnews.com/news/202612202235251320"
@@ -1147,14 +1165,19 @@
       "id": "dgu-wise",
       "school": "동국대학교",
       "campus": "WISE",
-      "date": "2026-12-25",
-      "status": "추진",
+      "date": "2026-12-30",
+      "status": "예정",
       "sources": [
-        "https://www.instagram.com/p/DhQNcA5HQnL/",
-        "https://krassemble.org/dongguk-wise"
+        "https://www.instagram.com/p/DhalCrnoXQi/",
+        "https://www.instagram.com/p/DhaxF18n9Zn/",
+        "https://ripkorea.com/statements/",
+        "https://krassemble.org/dongguk-wise",
+        "https://www.instagram.com/p/DhQNcA5HQnL/"
       ],
-      "stage": "논의",
-      "note": "25일 18:00에 설문을 마쳤습니다. 서울캠퍼스와 별도로 결과를 검토하며 개최 여부는 미정입니다."
+      "note": "사전 조사에서 참석 의사를 밝힌 약 506명이 소집 요구 기준 755명에 미달해 총학생회장이 직권으로 소집했습니다.",
+      "time": "18:00",
+      "venue": "WISE캠퍼스 문무관",
+      "provisional": true
     },
     {
       "id": "kmou",
@@ -1162,6 +1185,7 @@
       "date": "2026-12-30",
       "status": "예정",
       "sources": [
+        "https://www.khan.co.kr/article/202612271216001",
         "https://www.instagram.com/p/DhYTwMHpw5g/",
         "https://krassemble.org/kmou",
         "https://www.yna.co.kr/view/AKR20261224059300051",
@@ -1169,9 +1193,7 @@
       ],
       "time": "18:00",
       "venue": "아치캠퍼스 인조잔디구장",
-      "quorum": 1474,
-      "provisional": true,
-      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요."
+      "quorum": 1474
     },
     {
       "id": "kw",
@@ -1220,8 +1242,10 @@
       "school": "수원대학교",
       "date": "2026-12-30",
       "status": "예정",
-      "note": "총학생회가 안내한 개회 요건 개정안은 총회 전 확대운영위원회 의결을 앞두고 있습니다.",
+      "note": "민간 집계의 정족수는 1,110명입니다. 개회 요건 개정안의 최종 의결 여부는 확인 중입니다.",
       "sources": [
+        "https://krassemble.org/suwon",
+        "https://siguk-today.com/assembly/",
         "https://www.instagram.com/youngone_42nd/p/DhS6uF5ADC-/",
         "https://www.instagram.com/youngone_42nd/p/DhS6_X7AF_8/"
       ],
@@ -1231,14 +1255,17 @@
     {
       "id": "sungshin",
       "school": "성신여자대학교",
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "status": "추진",
       "sources": [
+        "https://siguk-today.com/assembly/petition/",
+        "https://www.instagram.com/p/Dhao47oCu7D/",
         "https://krassemble.org/sungshin",
         "https://www.instagram.com/p/DhWl3NACgZF/"
       ],
       "stage": "연서명",
-      "note": "26일 00:00 기준 800명이 서명했습니다. 소집 요구 기준은 979명이며 마감은 27일 23:59입니다."
+      "note": "27일 00:23 기준 850명이 서명했습니다. 소집 요구 기준은 979명이며 마감은 27일 23:59입니다.",
+      "provisional": true
     },
     {
       "id": "chungwoon-incheon",
@@ -1323,13 +1350,16 @@
     {
       "id": "swu",
       "school": "서울여자대학교",
-      "date": "2026-12-24",
+      "date": "2026-12-27",
       "status": "추진",
       "sources": [
+        "https://www.instagram.com/p/Dhar0qIt3DD/",
+        "https://ripkorea.com/statements/",
         "https://www.instagram.com/p/DhS_kNlsNAA/"
       ],
       "stage": "연서명",
-      "note": "학생 연서명 계정에 따르면 24일 0시 51분 기준 510명이 참여했습니다. 총회 소집 여부는 미정입니다."
+      "note": "27일 00:30 기준 재모집 서명은 165명입니다. 이전 서명 510명은 합산하지 않았습니다.",
+      "provisional": true
     },
     {
       "id": "silla",
@@ -1337,11 +1367,13 @@
       "date": "2026-12-30",
       "status": "예정",
       "sources": [
-        "https://www.instagram.com/p/DhSmkKCTciX/",
-        "https://krassemble.org/silla"
+        "https://siguk-today.com/schools/silla/",
+        "https://krassemble.org/silla",
+        "https://www.instagram.com/p/DhSmkKCTciX/"
       ],
       "time": "13:00",
-      "venue": "대운동장"
+      "venue": "대운동장",
+      "quorum": 1347
     },
     {
       "id": "gyeongkuk",
@@ -1479,11 +1511,13 @@
       "date": "2026-12-30",
       "status": "예정",
       "sources": [
-        "https://www.instagram.com/p/DhVhD-GvmW2/",
-        "https://krassemble.org/kongju"
+        "https://siguk-today.com/schools/kongju/",
+        "https://krassemble.org/kongju",
+        "https://www.instagram.com/p/DhVhD-GvmW2/"
       ],
       "time": "18:00",
-      "venue": "신관캠퍼스 운동장"
+      "venue": "신관캠퍼스 운동장",
+      "quorum": 3070
     },
     {
       "id": "deu",
@@ -1506,12 +1540,14 @@
       "time": "13:00",
       "venue": "세종캠퍼스 테니스장",
       "status": "예정",
-      "note": "총학생회칙에 따른 개회 요건은 회원 10% 이상 참석입니다.",
+      "note": "12월 27일 13:30 기준 민간 집계는 79명입니다. 개회 여부는 확인 중입니다.",
       "sources": [
+        "https://www.kunews.ac.kr/news/articleView.html?idxno=52016",
+        "https://siguk-today.com/schools/korea-sejong/",
         "https://www.instagram.com/kus_bibeom_38th/p/DhSo3tkhKXY/",
         "https://krassemble.org/korea-sejong"
       ],
-      "quorum": 925
+      "quorum": 648
     },
     {
       "id": "cha",
@@ -1708,15 +1744,14 @@
       "status": "예정",
       "date": "2026-12-29",
       "sources": [
+        "https://www.khan.co.kr/article/202612271216001",
         "https://www.instagram.com/p/DhZ0qAattnF/",
         "https://krassemble.org/dongseo",
         "https://www.instagram.com/p/DhRrukFH2pT/"
       ],
       "time": "18:00",
       "venue": "산학협력관 대강당",
-      "quorum": 774,
-      "provisional": true,
-      "note": "민간 집계에 나온 일정입니다. 참석 전 학생회 공고를 확인해 주세요."
+      "quorum": 774
     },
     {
       "id": "wku",
@@ -1736,13 +1771,20 @@
     {
       "id": "kosin",
       "school": "고신대학교",
-      "status": "추진",
-      "stage": "연서명",
-      "date": "2026-12-24",
-      "note": "총학생회가 26일 23시 30분까지 소집 연서명을 받습니다. 소집 요구 기준은 회원 360명 이상입니다.",
+      "status": "예정",
+      "date": "2026-12-30",
+      "note": "유효 서명 406명으로 소집 요구 기준인 360명을 넘었습니다.",
       "sources": [
+        "https://www.instagram.com/p/Dhauvt_n5ED/",
+        "https://www.instagram.com/p/DhasCdVn2Zj/",
+        "https://krassemble.org/kosin",
+        "https://siguk-today.com/schools/kosin/",
         "https://www.instagram.com/p/DhTOLThku6i/"
-      ]
+      ],
+      "time": "18:00",
+      "venue": "영도캠퍼스 운동장",
+      "quorum": 1833,
+      "provisional": true
     },
     {
       "id": "ptu",
@@ -1817,13 +1859,16 @@
     {
       "id": "honam",
       "school": "호남대학교",
-      "date": "2026-12-24",
+      "date": "2026-12-27",
       "status": "추진",
       "stage": "논의",
-      "note": "학생총회 일정과 안건을 논의 중입니다.",
+      "note": "회칙 개정안을 심의할 긴급 전체학생대표자회의가 28일에서 31일 13:00로 변경됐습니다. 학생총회 일정은 미정입니다.",
       "sources": [
+        "https://www.instagram.com/p/DhapSxuS1ze/",
+        "https://ripkorea.com/statements/",
         "https://www.news1.kr/local/gwangju-jeonnam/6397586"
-      ]
+      ],
+      "provisional": true
     },
     {
       "id": "dcu",
@@ -1834,9 +1879,12 @@
       "time": "18:00",
       "venue": "소운동장",
       "sources": [
+        "https://siguk-today.com/schools/cu/",
+        "https://krassemble.org/dcu",
         "https://www.yna.co.kr/view/AKR20261224141551053?section=society/all",
         "https://www.newsis.com/view/NISX20261224_0003923807"
-      ]
+      ],
+      "quorum": 897
     },
     {
       "id": "puts",
@@ -1846,9 +1894,11 @@
       "venue": "미스바 광장",
       "status": "예정",
       "sources": [
-        "https://www.instagram.com/p/DhU6ZxYo5wA/",
-        "https://krassemble.org/puts"
-      ]
+        "https://siguk-today.com/schools/presbyterian-theological/",
+        "https://krassemble.org/puts",
+        "https://www.instagram.com/p/DhU6ZxYo5wA/"
+      ],
+      "quorum": 100
     },
     {
       "id": "hongik-sejong",
@@ -2036,12 +2086,15 @@
       "date": "2026-12-26",
       "status": "추진",
       "sources": [
+        "https://siguk-today.com/assembly/petition/",
+        "https://www.instagram.com/p/DhaLEp6xVft/",
         "https://krassemble.org/duksung",
         "https://www.instagram.com/p/DhVE3sCRUhB/",
         "https://www.instagram.com/p/DhUICCkxvlv/"
       ],
       "stage": "연서명",
-      "note": "26일 18:22 기준 351명이 서명했습니다. 재학 여부 확인 전이며 잠정 목표는 545명입니다."
+      "note": "26일 19:20 기준 355명이 서명했습니다. 재학 여부 확인 전이며 잠정 목표는 545명입니다.",
+      "provisional": true
     },
     {
       "id": "stu",
@@ -2049,12 +2102,15 @@
       "date": "2026-12-29",
       "status": "예정",
       "sources": [
+        "https://www.instagram.com/p/DhantKSJ6tL/",
+        "https://siguk-today.com/schools/stu/",
         "https://www.instagram.com/p/DhWkuJso3Vc/",
         "https://krassemble.org/stu"
       ],
       "time": "17:00",
       "venue": "성결인의 집 3층 대강당",
-      "note": "총학생회장이 긴급 소집했습니다. 별도 연서명은 참여 의사를 확인하기 위한 조사입니다."
+      "note": "총학생회장이 긴급 소집했습니다. 별도 연서명은 참여 의사를 확인하기 위한 조사입니다.",
+      "quorum": 211
     },
     {
       "id": "hannam-recall",
@@ -2076,17 +2132,26 @@
     {
       "id": "dgist",
       "school": "대구경북과학기술원",
-      "status": "예정",
-      "date": "2026-12-26",
-      "time": "18:00",
+      "status": "가결",
+      "date": "2026-12-27",
+      "time": "01:55",
       "venue": "E7 L29 대강당 · 온라인(Zoom)",
       "quorum": 393,
-      "note": "12월 26일 22:25 기준 민간 집계는 206명입니다. 개회 여부는 확인 중입니다.",
+      "note": "26일 18:00 소집 후 27일 새벽에 표결했습니다. 재석 417명 중 406명이 투표했습니다.",
       "sources": [
+        "https://www.yna.co.kr/view/AKR20261227002600053?section=local%2Fall",
+        "https://www.chosun.com/national/regional/2026/12/27/QPUKKJA3DBHIVJREMYP2NMNCMU/",
         "https://www.instagram.com/p/DhWlhGDiI-K/",
         "https://krassemble.org/dgist",
         "https://www.ytn.co.kr/_ln/0103_202612262005338058"
-      ]
+      ],
+      "motion": "대법원장 탄핵소추안 규탄 결의",
+      "votes": {
+        "total": 406,
+        "yes": 371,
+        "no": 12,
+        "abstain": 23
+      }
     },
     {
       "id": "yongin",
@@ -2121,12 +2186,15 @@
       "school": "경일대학교",
       "status": "추진",
       "stage": "수요조사",
-      "date": "2026-12-24",
-      "note": "총학생회 설문에서 24일 21시 기준 참석 의사 211명, 불참 3명입니다. 개회 기준은 1,515명으로 조사 응답과 실제 출석은 구분됩니다.",
+      "date": "2026-12-26",
+      "note": "26일 21:00 기준 설문에서 468명이 참석, 25명이 불참 의사를 밝혔습니다. 실제 개회에는 1,515명 이상이 참석해야 합니다.",
       "sources": [
+        "https://www.instagram.com/p/DhaWpDiup87/",
+        "https://ripkorea.com/statements/",
         "https://www.instagram.com/p/DhVNG58uQEK/",
         "https://www.instagram.com/p/DhUi-8yO-dJ/"
-      ]
+      ],
+      "provisional": true
     },
     {
       "id": "ikw",
@@ -2217,28 +2285,35 @@
     {
       "id": "skhu",
       "school": "성공회대학교",
-      "status": "추진",
-      "stage": "연서명",
-      "date": "2026-12-25",
-      "note": "25일 15시 기준 추진 측이 밝힌 서명 인원은 260명이며 목표는 350명입니다. 25일 23시 59분 마감 후 미동의·철회 건을 제외해 소집요구서를 제출할 예정입니다.",
+      "status": "예정",
+      "date": "2026-12-30",
+      "note": "소집 요구서에 유효 서명 247명이 확인됐습니다. 개회 기준은 정회원 373명입니다.",
       "sources": [
-        "https://www.instagram.com/p/DhXKtaKsaZC/",
-        "https://www.instagram.com/p/DhXFmEXsXhr/",
-        "https://www.instagram.com/p/DhU8gaUPIpY/"
-      ]
+        "https://www.instagram.com/p/DhcAnPaShCe/",
+        "https://www.instagram.com/p/DhcF8njB_Da/",
+        "https://www.instagram.com/p/DhcADFGEdO0/",
+        "https://siguk-today.com/schools/skhu/",
+        "https://krassemble.org/skhu"
+      ],
+      "time": "18:00",
+      "venue": "존데일리홀 4층 강당",
+      "quorum": 373,
+      "provisional": true
     },
     {
       "id": "hs",
       "school": "한신대학교",
       "status": "추진",
       "stage": "연서명",
-      "date": "2026-12-26",
-      "note": "26일 16:44 기준 414명이 서명했습니다. 소집 요구와 개회에 각각 500명이 필요합니다.",
+      "date": "2026-12-27",
+      "note": "27일 11:29 기준 개인정보 제공에 동의한 서명자는 429명입니다. 소집 요구와 개회에 각각 500명이 필요합니다.",
       "sources": [
+        "https://ripkorea.com/statements/",
         "https://www.instagram.com/p/DhUqsspBT3h/",
         "https://krassemble.org/hs",
         "https://www.instagram.com/p/DhR5766H7lu/"
-      ]
+      ],
+      "provisional": true
     },
     {
       "id": "dongduk",
@@ -2246,26 +2321,32 @@
       "status": "추진",
       "stage": "연서명",
       "date": "2026-12-25",
-      "note": "25일 21:35 기준 200명이 서명했습니다. 소집 요구 기준은 640명이며 마감은 27일 23:59입니다.",
+      "note": "25일 22:39 기준 201명이 서명했습니다. 목표는 652명으로 조정됐으며 마감은 27일 23:59입니다.",
       "sources": [
+        "https://www.instagram.com/p/DhX8loGH8sk/",
+        "https://ripkorea.com/statements/",
         "https://krassemble.org/dongduk",
         "https://www.instagram.com/p/DhUwzQ5Cz1u/"
-      ]
+      ],
+      "provisional": true
     },
     {
       "id": "bufs",
       "school": "부산외국어대학교",
-      "status": "추진",
-      "stage": "일정 조율",
-      "date": "2026-12-26",
-      "note": "26일 14:00 기준 757명이 서명해 소집 요구 기준인 614명을 넘었습니다. 총학생회가 임시 총회를 열겠다고 밝혔으며 서명은 26일 23:59까지 받습니다.",
+      "status": "예정",
+      "date": "2026-12-29",
+      "note": "유효 서명 956명으로 소집 요구 기준인 614명을 넘었습니다.",
       "sources": [
-        "https://www.instagram.com/p/DhZ0PJLmCs_/",
-        "https://www.instagram.com/p/DhYVCUZmO0F/",
-        "https://krassemble.org/bufs",
-        "https://www.instagram.com/p/DhXimILGNMb/",
-        "https://www.instagram.com/p/DhVruHyGA20/"
-      ]
+        "https://www.instagram.com/p/Dhaxh5mM4gw/",
+        "https://www.instagram.com/p/DhbZ6j6D2GU/",
+        "https://www.khan.co.kr/article/202612271216001",
+        "https://siguk-today.com/schools/bufs/",
+        "https://krassemble.org/bufs"
+      ],
+      "time": "17:00",
+      "venue": "메모리얼 광장(중앙 분수대)",
+      "quorum": 614,
+      "provisional": true
     },
     {
       "id": "kunsan",
@@ -2283,15 +2364,16 @@
       "school": "명지전문대학",
       "status": "추진",
       "stage": "연서명",
-      "date": "2026-12-26",
-      "note": "26일 18:00 기준 687명이 서명했습니다. 소집 요구 기준은 1,149명이며 마감은 27일 12:00입니다.",
+      "date": "2026-12-27",
+      "note": "27일 12:00 마감 시 845명이 서명해 소집 요구 기준인 1,149명에 미달했습니다.",
       "sources": [
+        "https://siguk-today.com/assembly/petition/",
+        "https://www.instagram.com/p/Dhb-g73ztqu/",
         "https://www.instagram.com/p/DhZ_S-xTgFQ/",
         "https://krassemble.org/mjc",
-        "https://www.instagram.com/p/DhWxKeBTj0d/",
-        "https://www.instagram.com/p/DhTN6WDE2Wb/",
-        "https://www.instagram.com/p/DhU18ayziAq/"
-      ]
+        "https://www.instagram.com/p/DhWxKeBTj0d/"
+      ],
+      "provisional": true
     },
     {
       "id": "mokwon",
@@ -2327,12 +2409,15 @@
       "school": "서원대학교",
       "status": "추진",
       "stage": "연서명",
-      "date": "2026-12-24",
-      "note": "학생들이 총회 소집 요구 서명과 진행 현황을 공개했습니다. 개최 여부와 일정은 미정입니다.",
+      "date": "2026-12-27",
+      "note": "27일 00:00 기준 545명이 서명했습니다. 소집 요구 기준은 753명이며 정오 마감 후 최종 집계는 확인 중입니다.",
       "sources": [
+        "https://siguk-today.com/assembly/petition/",
+        "https://www.instagram.com/p/DhauA3XhX3R/",
         "https://www.instagram.com/p/DhVBYy6nTUk/",
         "https://www.instagram.com/p/DhVButJxwC6/"
-      ]
+      ],
+      "provisional": true
     },
     {
       "id": "woosuk",
@@ -2368,11 +2453,13 @@
       "school": "배재대학교",
       "status": "추진",
       "stage": "연서명",
-      "date": "2026-12-25",
-      "note": "24일 19:01 기준 119명이 서명했습니다. 소집 요구 기준은 2,555명이며 마감일은 미정입니다.",
+      "date": "2026-12-27",
+      "note": "27일 05:17 기준 284명이 서명했습니다. 소집 요구 기준은 학부 재학생의 3분의 1인 2,555명입니다.",
       "sources": [
-        "https://www.instagram.com/pcu_action/",
-        "https://krassemble.org/pcu"
+        "https://ripkorea.com/statements/",
+        "https://krassemble.org/pcu",
+        "https://www.instagram.com/p/DhZn8FvJVop/",
+        "https://www.instagram.com/pcu_action/"
       ],
       "provisional": true
     },
@@ -2382,8 +2469,10 @@
       "status": "추진",
       "stage": "연서명",
       "date": "2026-12-25",
-      "note": "재학생 주도의 학생총회 개최 요구 서명이 진행됐다는 집계입니다. 공식 소집과 안건은 확인 중입니다.",
+      "note": "24일 20:40 기준 학생 개인이 진행한 서명에 93명이 참여했습니다. 목표는 372명이며 타 대학 학생이 포함돼 유효 서명 수는 미확인입니다.",
       "sources": [
+        "https://www.instagram.com/p/DhVIOvKzBqq/",
+        "https://ripkorea.com/statements/",
         "https://krassemble.org/daelim"
       ],
       "provisional": true
@@ -2417,9 +2506,10 @@
       "school": "인하공업전문대학",
       "status": "추진",
       "stage": "연서명",
-      "date": "2026-12-25",
-      "note": "민간 집계에 따르면 학생들이 27일 23시 59분까지 소집 요구 서명을 받습니다. 중복 및 자격 확인 전입니다.",
+      "date": "2026-12-27",
+      "note": "27일 02:14 기준 서명은 443건으로 중복 확인 전입니다. 목표는 500건이며 마감은 27일 23:59입니다.",
       "sources": [
+        "https://siguk-today.com/assembly/petition/",
         "https://krassemble.org/inhatc"
       ],
       "provisional": true
@@ -2429,9 +2519,11 @@
       "school": "성결대학교",
       "status": "추진",
       "stage": "연서명",
-      "date": "2026-12-25",
-      "note": "25일 16:30 기준 462명이 서명했습니다. 소집 요구 기준은 448명이며 유효 서명 확인 전입니다. 27일까지 서명을 받습니다.",
+      "date": "2026-12-26",
+      "note": "26일 23:30 기준 서명 496건에 무효 8건이 포함됐습니다. 소집 요구 기준은 448명이며 최종 검토 전입니다.",
       "sources": [
+        "https://siguk-today.com/assembly/petition/",
+        "https://www.instagram.com/p/DhalwL3I9WE/",
         "https://www.instagram.com/sungkyul_sign/",
         "https://krassemble.org/sungkyul"
       ],
@@ -2441,13 +2533,17 @@
       "id": "karts",
       "school": "한국예술종합학교",
       "status": "추진",
-      "date": "2026-12-25",
+      "date": "2026-12-27",
       "stage": "연서명",
-      "note": "학생 추진단이 예술사과정 재학생을 대상으로 총회 소집을 위한 연서명을 받습니다. 소집 요구 기준인 506명 이상의 서명이 모이면 마감합니다.",
+      "note": "27일 11:29 기준 215명이 서명했습니다. 목표는 506명이며 중복과 서명 자격 확인 전입니다.",
       "sources": [
+        "https://www.instagram.com/p/DhaPZQSoggy/",
+        "https://ripkorea.com/statements/",
+        "https://www.instagram.com/p/DhaM9EyIVNR/",
         "https://www.instagram.com/p/DhXZJqYGFTs/",
         "https://krassemble.org/karts"
-      ]
+      ],
+      "provisional": true
     },
     {
       "id": "dmu",
@@ -2466,9 +2562,10 @@
       "school": "국립목포해양대학교",
       "status": "추진",
       "date": "2026-12-26",
-      "stage": "논의",
-      "note": "26일 12:00에 설문을 마쳤습니다. 29일과 30일은 후보일이며 소집 여부는 확인 중입니다.",
+      "stage": "수요조사",
+      "note": "사전 조사 응답자 263명 중 137명이 참석 의사를 밝혔습니다. 개회 정족수는 497명입니다. 총학생회가 27일 18:00까지 후속 대응에 관한 의견을 받습니다.",
       "sources": [
+        "https://ripkorea.com/statements/",
         "https://krassemble.org/mmu"
       ],
       "provisional": true
@@ -2477,24 +2574,31 @@
       "id": "gangseo",
       "school": "강서대학교",
       "status": "추진",
-      "date": "2026-12-25",
+      "date": "2026-12-27",
       "stage": "수요조사",
-      "note": "25일 사전 신청을 마쳤습니다. 350명 이상 신청 시 29일 14:00 개최를 추진한다는 안내로, 최종 개최 여부는 확인 중입니다.",
+      "note": "사전 신청이 98명에 그쳐 마감을 27일 23:59로 연장했습니다. 350명 이상 신청하면 1월 4일 14:00에 총회를 열 예정입니다.",
       "sources": [
+        "https://siguk-today.com/assembly/petition/",
+        "https://www.instagram.com/p/DhXqxR6kVU7/",
         "https://www.instagram.com/p/DhUX4e3kVN7/",
         "https://www.instagram.com/p/DhS5r28kQCR/"
-      ]
+      ],
+      "provisional": true
     },
     {
       "id": "eulji",
       "school": "을지대학교",
-      "status": "추진",
-      "date": "2026-12-23",
-      "stage": "수요조사",
-      "note": "대전·성남·의정부 캠퍼스 재학생을 대상으로 26일 23시 59분까지 학생총회 개최 의견을 조사합니다. 장소와 방식은 조사 후 검토할 예정입니다.",
+      "status": "예정",
+      "date": "2027-01-02",
+      "note": "27일 대의원회가 학생총회 소집을 결정했습니다. 시작 시각과 장소는 추후 공지 예정입니다.",
       "sources": [
+        "https://www.instagram.com/p/DhbBnqbRFbx/",
+        "https://ripkorea.com/statements/",
+        "https://krassemble.org/eulji",
+        "https://www.instagram.com/p/DhXVOquxUFg/",
         "https://www.instagram.com/p/DhQSJ0uR7CZ/"
-      ]
+      ],
+      "provisional": true
     },
     {
       "id": "cheongju-statement",
@@ -2554,11 +2658,15 @@
       "status": "예정",
       "date": "2026-12-28",
       "time": "15:00",
-      "note": "장소는 확인 중입니다. 개회 정족수를 낮추는 회칙 개정안은 아직 확정되지 않았습니다.",
+      "note": "개회 정족수는 회칙 개정 결과에 따라 달라집니다.",
       "sources": [
+        "https://www.instagram.com/p/DhXneXWAKnN/",
+        "https://krassemble.org/dhu",
+        "https://siguk-today.com/assembly/",
         "https://www.news1.kr/local/daegu-gyeongbuk/6398893",
         "https://koreastudentassembly.com/"
-      ]
+      ],
+      "venue": "삼성캠퍼스 대강당"
     },
     {
       "id": "bnue",
@@ -2570,7 +2678,9 @@
       "date": "2026-12-30",
       "time": "17:00",
       "provisional": true,
-      "note": "민간 집계에 따르면 1차 임시 학생총회입니다. 장소와 안건은 확인 중입니다."
+      "note": "1차 임시 학생총회로, 안건은 확인 중입니다.",
+      "venue": "참빛극장",
+      "quorum": 196
     },
     {
       "id": "gnue",
@@ -2584,6 +2694,46 @@
       "sources": [
         "https://www.instagram.com/p/DhaNlAUnccq/",
         "https://krassemble.org/gnue"
+      ]
+    },
+    {
+      "id": "seoil",
+      "school": "서일대학교",
+      "status": "추진",
+      "stage": "연서명",
+      "sources": [
+        "https://siguk-today.com/assembly/petition/",
+        "https://www.instagram.com/p/DhXuullGREX/"
+      ],
+      "date": "2026-12-25",
+      "provisional": true,
+      "note": "29일 18:00까지 임시 총회 소집 서명을 받습니다. 소집에는 1,398명 이상의 서명, 개회에는 1,864명 이상의 출석이 필요합니다."
+    },
+    {
+      "id": "jejunu-3",
+      "school": "제주대학교",
+      "status": "예정",
+      "date": "2026-12-29",
+      "provisional": true,
+      "venue": "제주대 체육관",
+      "motion": "총학생회장 탄핵안",
+      "note": "앞선 두 차례 총회에 이어 별도 안건을 다루는 3차 총회입니다. 시작 시각은 확인 중입니다.",
+      "sources": [
+        "https://krassemble.org/jejunu-3rd",
+        "https://www.chosun.com/national/regional/2026/12/27/R2JCLSSO6BHMPNYYXR5ZBQ3IAM/",
+        "https://www.news1.kr/local/jeju/6399016"
+      ]
+    },
+    {
+      "id": "seoularts",
+      "school": "서울예술대학교",
+      "status": "추진",
+      "stage": "수요조사",
+      "date": "2026-12-27",
+      "provisional": true,
+      "note": "27일 15:00까지 재학생 의견을 받습니다. 28일 15:00은 후속 절차를 논의하는 중앙운영위원회 임시회의 시각입니다.",
+      "sources": [
+        "https://krassemble.org/seoularts"
       ]
     }
   ]
