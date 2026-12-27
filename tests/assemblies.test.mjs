@@ -69,3 +69,18 @@ test("separate campuses stay distinct and each meeting is listed once",()=>{
   assert.deepEqual(meetings.filter(e=>e.school==="전남대학교").map(e=>e.campus).sort(),["광주","여수"]);
   assert.equal(meetings.filter(e=>e.school==="동아대학교").length,1);
 });
+
+test("a tentative date without a time stays on the KST calendar through that day",()=>{
+  const notice = {...scheduled, provisional:true, time:undefined, note:"시각 미정",
+    sources:["https://siguk-today.com/schools/bufs/"]};
+  const start = Date.parse(notice.date+"T00:00:00+09:00");
+  assert.ok(check(notice));
+  assert.equal(category(notice,start-1),"일정");
+  assert.equal(category(notice,start+86400000-1),"일정");
+  assert.equal(category(notice,start+86400000),"확인 중");
+  assert.ok(!check({...notice, note:undefined}));
+  assert.ok(!check({...notice, provisional:false, sources:scheduled.sources}));
+  assert.ok(!check({...notice, provisional:false, time:"15:00"}));
+  assert.equal(sourceLabel(notice.sources[0]),"시국 투데이");
+  assert.equal(sourceLabel("https://siguk-today.com.invalid/schools/bufs/"),"");
+});
