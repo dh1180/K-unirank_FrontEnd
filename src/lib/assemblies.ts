@@ -8,6 +8,8 @@ export type RecordItem = {
   status: typeof statuses[number];
   stage?: typeof stages[number];
   provisional?: boolean;
+  // If no meeting was called, the date records the decision not to hold one.
+  decisionOnly?: true;
   // For 추진 this is the evidence date, never the date of an assembly.
   date: string;
   time?: string;
@@ -34,6 +36,7 @@ const press: Record<string, string> = {
   "pennmike.com": "펜앤드마이크", "hidomin.com": "경북도민일보",
   "instagram.com": "인스타그램", "chosun.com": "조선일보", "hani.co.kr": "한겨레",
   "segye.com": "세계일보", "heraldcorp.com": "헤럴드경제", "koreadaily.com": "미주중앙일보",
+  "imaeil.com": "매일신문",
   "iusm.co.kr": "울산매일",
   "kbs.co.kr": "KBS", "imbc.com": "MBC", "sbs.co.kr": "SBS", "ytn.co.kr": "YTN",
   "hankookilbo.com": "한국일보", "joongang.co.kr": "중앙일보", "mt.co.kr": "머니투데이",
@@ -73,6 +76,11 @@ function validEvent(e: RecordItem, updated: number) {
   if (e.provisional) {
     if (!["추진","예정"].includes(e.status) || !e.note || e.attendance || e.votes) return false;
   } else if (e.sources.every(s => Object.values(secondary).includes(sourceLabel(s)))) return false;
+  if (e.decisionOnly !== undefined) {
+    return e.decisionOnly === true && (e.status === "무산" || e.status === "취소") &&
+      !e.provisional && !!e.note && eventTime(e) <= updated &&
+      [e.time,e.venue,e.stage,e.votes,e.attendance,e.motion].every(v => v === undefined);
+  }
   if (e.status === "추진") {
     return !!e.stage && stages.includes(e.stage) && !!e.note && eventTime(e) <= updated &&
       [e.time,e.venue,e.motion,e.attendance,e.quorum,e.votes].every(v => v === undefined);
@@ -123,6 +131,7 @@ export function category(e: RecordItem, now: number) {
 }
 
 export function timeLabel(e: RecordItem) {
+  if (e.decisionOnly) return "미개최 결정";
   if (e.status === "추진") return "일정 미정";
   if (e.provisional) return "잠정";
   if (e.status === "예정") return "소집";
