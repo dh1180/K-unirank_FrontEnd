@@ -8,7 +8,7 @@ const seed = JSON.parse(read("../src/data/assemblies.json"));
 const js = ts.transpileModule(read("../src/lib/assemblies.ts"), {
   compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext},
 }).outputText;
-const {validEdition, category, eventTime, sourceLabel} = await import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
+const {validEdition, category, eventTime, sourceLabel, timeLabel} = await import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
 const now = Date.parse(seed.updatedAt);
 const scheduled = seed.events.find(e=>e.status==="예정");
 const vote = seed.events.find(e=>e.votes?.invalid);
@@ -83,4 +83,18 @@ test("a tentative date without a time stays on the KST calendar through that day
   assert.ok(!check({...notice, provisional:false, time:"15:00"}));
   assert.equal(sourceLabel(notice.sources[0]),"시국 투데이");
   assert.equal(sourceLabel("https://siguk-today.com.invalid/schools/bufs/"),"");
+});
+
+test("a decision against convening uses its decision date, not a meeting time",()=>{
+  const item = {id:"decision", school:"대학", status:"무산", decisionOnly:true,
+    date:seed.updatedAt.slice(0,10), note:"소집 요건 미달", sources:scheduled.sources};
+  assert.ok(check(item));
+  assert.equal(timeLabel(item),"미개최 결정");
+  assert.equal(category(item,now),"결과");
+  assert.equal(timeLabel({...item,decisionOnly:undefined}),"당초 예정");
+  for (const change of [{time:"13:00"},{venue:"체육관"},{status:"예정"},{attendance:1},
+    {votes:vote.votes},{date:"2099-12-31"},{provisional:true},{decisionOnly:"true"},{note:""}])
+    assert.ok(!check({...item,...change}));
+  assert.equal(sourceLabel("https://www.imaeil.com/page/view/2026122810291733201"),"매일신문");
+  assert.ok(!sourceLabel("https://imaeil.com.invalid/article"));
 });
