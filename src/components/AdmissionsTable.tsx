@@ -64,6 +64,8 @@ const officialLabels: Record<string,string[]> = {
   INITIAL_GRADE_AVG: ["최초합격 평균등급","Initial offers · mean grade","当初合格・平均等級","初次录取平均等级"],
   ADMITTED_GRADE_LOW: ["최종합격 최저등급","Final offers · lowest grade","最終合格・最低等級","最终录取最低等级"],
   ADMITTED_SCHOOL_HIGH: ["합격자 학생부 최고","Admits · best school grade","合格者・内申最高","录取内申最高"],
+  ADMITTED_SCHOOL_AVERAGE: ["합격자 학생부 평균","Admits · mean school grade","合格者・内申平均","录取学生档案平均等级"],
+  ADMITTED_SCHOOL_80_CUT: ["합격자 학생부 80% 컷","Admits · school grade 80% cutoff","合格者・内申80%ライン","录取学生档案80%线"],
   GUIDE_HIGH: ["최고등급","Best grade","最高等級","最高等级"],
   TTC_MEAN: ["입학처 발표 평균","Published mean","公表平均","公布平均"],
   TTC_LOW: ["입학처 발표 최저","Published minimum","公表最低","公布最低"],
@@ -123,6 +125,12 @@ export function AdmissionsTable({
     return t(normalized);
   };
   const countUnit = locale === "en" ? "" : locale === "ja" ? "名" : locale === "zh" ? "人" : "명";
+  const competitionLabels = {
+    ko: { overall: "통합", csat: "수능", school: "학생부", shared: "공동 모집" },
+    en: { overall: "Overall", csat: "CSAT", school: "School record", shared: "Shared quota" },
+    ja: { overall: "全体", csat: "修能", school: "内申", shared: "共同募集" },
+    zh: { overall: "合计", csat: "修能", school: "学生档案", shared: "共享名额" },
+  }[locale];
   const formatYear = (y: number) =>
     locale === "en" ? `AY ${y}` : locale === "ja" ? `${y}年度` : locale === "zh" ? `${y}学年` : `${y}학년도`;
   const phaseInfo = (phase: string, rawGroup?: string | null) => {
@@ -213,6 +221,7 @@ export function AdmissionsTable({
             const held = heldScore(row);
             const visible = held ? [] : row.metrics.filter(publicMetricValid);
             const summary = held ? [] : summaryMetrics(row);
+            const hasExtraMetrics = visible.length > summary.length;
             const mode = showAll || !visible.length ? "&metrics=all" : "";
             const query = "?year=" + row.admissionYear + mode;
             const majorPath = localizePath(`/admissions/unit/${row.recruitmentUnitId}/`,locale) + query;
@@ -221,6 +230,18 @@ export function AdmissionsTable({
             const arts = ok && ["실용음악과", "실용댄스과"].includes(row.recruitmentUnitName)
               && row.selectionCategory === "일반전형";
             const sw = year26 && row.universityId === 179 && row.phase === "JEONGSI";
+            const showTrackRates = year26 && row.universityId === 29 && row.phase === "JEONGSI"
+              && (row.csatCompetitionRate != null || row.schoolCompetitionRate != null);
+            const source = row.supplementalSourceUrl;
+            const supplementalLink = source && source.startsWith("https://") && (
+              <a className="supplemental-source" href={source} target="_blank" rel="noopener noreferrer">
+                {row.sourceType === "PROCOLLEGE"
+                  ? {ko:"전문대학포털 원문",en:"College portal source",ja:"専門大学ポータル原文",zh:"专科大学门户原文"}[locale]
+                  : t("입학처 원문")} ↗
+              </a>
+            );
+            const showApplicants = row.sourceType === "UNIVERSITY"
+              || sw || ok || row.universityId === 69 || (year26 && [68, 543, 544].includes(row.universityId));
             const shared = sw && ["다군 농어촌전형", "다군 기회균등전형"].includes(row.selectionName)
               && row.applicantCount != null;
             const closingQuota = sw && row.selectionName === "나군 일반전형"
@@ -283,20 +304,27 @@ export function AdmissionsTable({
                   {subMeta && <small>{subMeta}</small>}
                 </td>
                 <td className="count-cell" data-label={t("모집인원")}>
-                  <span className="stat-value">
+                  {row.sharedQuota ? <span className="shared-quota">{competitionLabels.shared}</span> : <span className="stat-value">
                     {row.recruitmentCount?.toLocaleString(locale === "ko" ? "ko-KR" : "en-US") ?? "—"}
                     {countUnit && row.recruitmentCount != null ? <small>{countUnit}</small> : null}
                     {year26 && row.universityId === 317 && row.recruitmentCount != null && (
                       <small> {{ko:"내외", en:"approx.", ja:"前後", zh:"左右"}[locale]}</small>
                     )}
-                  </span>
+                  </span>}
                 </td>
                 <td className="numeric competition-cell" data-label={t("경쟁률")}>
-                  <span className="stat-value">
+                  <span className={showTrackRates ? "stat-value overall-rate" : "stat-value"}>
+                    {showTrackRates && row.competitionRate != null && <small>{competitionLabels.overall}</small>}
                     {row.competitionRate?.toFixed(2) ?? "—"}
                     {row.competitionRate != null && <small>: 1</small>}
                   </span>
-                  {row.applicantCount != null && (row.sourceType === "UNIVERSITY" || sw || ok || row.universityId === 69 || closingQuota != null) && (
+                  {showTrackRates && row.csatCompetitionRate != null && (
+                    <small className="rate-label">{competitionLabels.csat} <span>{row.csatCompetitionRate.toFixed(2)} : 1</span></small>
+                  )}
+                  {showTrackRates && row.schoolCompetitionRate != null && (
+                    <small className="rate-label">{competitionLabels.school} <span>{row.schoolCompetitionRate.toFixed(2)} : 1</span></small>
+                  )}
+                  {row.applicantCount != null && (showApplicants || closingQuota != null) && (
                     <small style={{display:"block"}}>{t("지원인원")} {row.applicantCount.toLocaleString()}</small>
                   )}
                   {shared && <small style={{display:"block"}}>{{ko:"공동 모집 · 학과별 경쟁률 미발표",en:"Shared quota · no major-specific rate",ja:"共同募集・学科別倍率非公表",zh:"共享名额 · 未公布专业竞争率"}[locale]}</small>}
@@ -339,11 +367,10 @@ export function AdmissionsTable({
                       ].filter(Boolean).join(" · ")}
                     </small>
                   )}
-                  {(detailed || row.sourceType === "UNIVERSITY" || ok) &&
-                    visible.length > summary.length && (
+                  {(supplementalLink || (hasExtraMetrics && (detailed || row.sourceType === "UNIVERSITY" || ok))) && (
                       <details className="all-metrics">
-                        <summary>{t("전체 입결 지표 보기")}</summary>
-                        <dl>
+                        <summary>{t(hasExtraMetrics ? "전체 입결 지표 보기" : "상세 보기")}</summary>
+                        {hasExtraMetrics && <dl>
                           {visible.map((metric) => (
                               <div key={metric.code}>
                                 <dt>{labelFor(metric.code)}</dt>
@@ -352,7 +379,8 @@ export function AdmissionsTable({
                                 </dd>
                               </div>
                             ))}
-                        </dl>
+                        </dl>}
+                        {supplementalLink}
                       </details>
                     )}
                   <details className="mobile-admission-details">
@@ -371,6 +399,7 @@ export function AdmissionsTable({
                             </div>
                           ))}
                       </dl>
+                      {supplementalLink}
                     </div>
                   </details>
                 </td>

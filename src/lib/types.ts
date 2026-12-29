@@ -130,6 +130,10 @@ export type AdmissionResult = {
   finalRank?: number | null;
   recruitmentCount: number | null;
   competitionRate: number | null;
+  csatCompetitionRate?: number | null;
+  schoolCompetitionRate?: number | null;
+  supplementalSourceUrl?: string | null;
+  sharedQuota?: boolean | null;
   metrics: AdmissionMetric[];
 };
 

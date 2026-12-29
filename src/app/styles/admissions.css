@@ -166,6 +166,12 @@ html[data-ad-loader-failed] :is(.display-ad, .side-rail-ad-box):has(> ins.adsbyg
 .ku-records .phase-cell .badge.susi2 { color: #683cb9; background: #f2ebfe; }
 .ku-records .stat-value { font-weight: 670; color: #293e5f; font-size: 16px; gap: 4px; }
 .ku-records .stat-value small { font-size: 12px; }
+.ku-records .shared-quota { font-size: 13px; font-weight: 620; color: #293e5f; word-break: keep-all; }
+.ku-records .overall-rate { display: inline-block; }
+.ku-records .overall-rate small:first-child { margin-right: 4px; }
+.ku-records .rate-label { display: block; white-space: normal; word-break: keep-all; }
+.ku-records .rate-label span { display: inline-block; white-space: nowrap; color: #293e5f; }
+.ku-records .supplemental-source { display: inline-block; margin-top: 6px; font-size: 12px; color: #3259a8; }
 .ku-records .ku-measures { display: grid; gap: 5px; width: 100%; }
 .ku-measures .table-metric { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; line-height: 1.4; margin: 0; }
 .ku-measures .table-metric small { font-size: 13px; line-height: 1.4; margin: 0; color: #435676; overflow-wrap: anywhere; }
@@ -177,6 +183,7 @@ html[data-ad-loader-failed] :is(.display-ad, .side-rail-ad-box):has(> ins.adsbyg
 @media (min-width: 1025px) {
   .table-scroll.ku-records { border-radius: var(--ku-radius); border-color: var(--line); box-shadow: var(--card-shadow); }
   .ku-records .admissions-table { min-width: 0; }
+  .ku-records .overall-rate small:first-child { display: block; margin-right: 0; }
   .ku-records .col-university { width: 19%; }
   .ku-records .col-phase { width: 10%; }
   .ku-records .col-major { width: 23%; }
