@@ -224,7 +224,7 @@ export const NAV_COPY = {
 
 export const LANDING_COPY = {
   en: {
-    seoTitle: "2026 South Korea University Rankings & Admission Cutoffs",
+    seoTitle: "South Korea University Rankings & 2025–2026 Admission Cutoffs",
     seoDescription:
       "Search 360+ South Korean universities, official 50%/70% admission cutoffs, tuition, employment rates, and student preference rankings.",
     eyebrow: "SOUTH KOREA UNIVERSITY DATA GUIDE",
