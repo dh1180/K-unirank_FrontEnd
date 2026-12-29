@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { toQuery } from "@/lib/query.mjs";
+import { ADMISSION_YEARS, toQuery } from "@/lib/query.mjs";
 import { translateText } from "@/lib/i18n-phrases.mjs";
 import type { SiteLocale } from "@/lib/i18n.mjs";
 import { MetricToggle } from "./MetricToggle";
@@ -7,7 +7,7 @@ import { AdmissionSelect } from "./AdmissionSelect";
 import { HomeGradeForm } from "./HomeGradeForm";
 import { Icon } from "./Icon";
 
-type Filters = { q: string; kind: string; phase: string; track: string; metrics: string };
+type Filters = { q: string; kind: string; phase: string; track: string; metrics: string; year: number };
 
 const labels = {
   ko: ["전체 대학", "전체 전형", "입시결과", "초기화", "건"],
@@ -43,6 +43,8 @@ export function AdmissionTools({ filters, total, locale = "ko", path = "/" }: {
           {Object.entries({ q, phase, metrics }).map(([key, value]) =>
             <input key={key} type="hidden" name={key} value={value} />
           )}
+          <AdmissionSelect name="year" label={t("입결 학년도")} value={String(filters.year)}
+            options={ADMISSION_YEARS.map(year => [String(year), String(year)])} />
           <AdmissionSelect name="kind" label={t("대학 유형")} value={filters.kind}
             options={[["", kinds], ["four", t("4년제")], ["college", t("전문대")]]} />
           <AdmissionSelect name="track" label={t("전형 유형")} value={filters.track}
@@ -60,7 +62,7 @@ export function AdmissionTools({ filters, total, locale = "ko", path = "/" }: {
             </summary>
             <div className="ku-grade">
               <h3>내신으로 학과 찾기</h3>
-              <p>4년제 수시 입결과 9등급제 내신을 비교해요.</p>
+              <p>2026학년도 4년제 수시 입결과 9등급제 내신을 비교해요.</p>
               <HomeGradeForm />
             </div>
           </details>
