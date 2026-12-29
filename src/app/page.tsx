@@ -207,7 +207,4 @@ export default async function HomePage({
   );
 }
 
-export async function generateMetadata({ searchParams }: { searchParams: Promise<Search> }) {
-  const year = admissionYear((await searchParams).year);
-  return pageMetadata(`${year} 대학 입결 검색 · 수시 등급컷·정시 백분위`, `${year} 전국 대학·학과별 수시·정시 입결 50%·70% 컷, 경쟁률과 원문 출처를 확인하세요.`, "/", [`${year} 대학 입결`, "대학 입결 순위", "수시 등급컷", "정시 백분위", "내신 등급 대학 찾기", "K-unirank"]);
-}
+export const metadata = pageMetadata("2025·2026 대학 입결 검색 · 수시 등급컷·정시 백분위", "2025·2026학년도 대학·학과별 수시·정시 입결 50%·70% 컷, 전년 대비 차이, 경쟁률과 원문 출처를 확인하세요.", "/", ["2026 대학 입결", "2025 대학 입결", "대학 입결 순위", "수시 등급컷", "정시 백분위", "내신 등급 대학 찾기", "K-unirank"]);
