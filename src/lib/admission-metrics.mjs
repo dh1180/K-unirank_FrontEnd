@@ -6,6 +6,15 @@ export function publicMetricValid({code,unit,value}) {
   if (code.startsWith('CSAT_PERCENTILE_MEAN') && (value<=1 || (value>=99.985 && value<99.995))) return false;
   return true;
 }
+export function previousMetricComparison(metric) {
+  const value = metric.previousValue;
+  if (!publicMetricValid(metric) || !publicMetricValid({ ...metric, value })) return null;
+  // Use displayed precision so the reported change matches the two visible scores.
+  const previous = value.toFixed(2);
+  const difference = Number(metric.value.toFixed(2)) - Number(previous);
+  return { previous, delta: (difference > 0 ? "+" : "") + difference.toFixed(2) };
+}
+
 export function summaryMetrics(row) {
   const metrics=row.metrics.filter(publicMetricValid);
   const families=row.phase==='JEONGSI'

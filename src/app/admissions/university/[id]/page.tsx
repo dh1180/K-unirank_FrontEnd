@@ -16,7 +16,7 @@ import { AdmissionCriteriaCard } from "@/components/AdmissionCriteriaCard";
 import { InternationalAdmissionsCard } from "@/components/InternationalAdmissionsCard";
 import { UniversityHeroCard } from "@/components/UniversityHeroCard";
 import { ResultHelp, UniversityContext } from "@/components/ResultHelp";
-import { positivePage, toQuery } from "@/lib/query.mjs";
+import { admissionYear, positivePage, toQuery } from "@/lib/query.mjs";
 import { Notice } from "@/components/Notice";
 import { Pagination } from "@/components/Pagination";
 import { AdmissionsTable } from "@/components/AdmissionsTable";
@@ -24,46 +24,48 @@ import { UniversityAdmissionFilters } from "@/components/UniversityAdmissionFilt
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { id } = await params;
-  if (!/^[1-9]\d*$/.test(id)) return { title: "2026 대학별 입시결과" };
+  const { year } = await searchParams;
+  const edition = year === "all" ? "2025–2026" : admissionYear(year);
+  if (!/^[1-9]\d*$/.test(id)) return { title: `${edition} 대학별 입시결과` };
   const [university, locale] = await Promise.all([getUniversity(Number(id)), getRequestLocale()]);
-  if (!university) return { title: "2026 대학별 입시결과", robots: { index: false, follow: true } };
+  if (!university) return { title: `${edition} 대학별 입시결과`, robots: { index: false, follow: true } };
   const uName = translateServerUniversity(university.name, locale);
   if (locale === "en") {
     return pageMetadata(
-      `2026 ${uName} Admission Cutoffs · Susi GPA & Jeongsi CSAT`,
-      `Browse 2026 ${uName} (${university.name}) department-level 50%/70% admission cutoffs, competition rates, and official admission guides.`,
+      `${edition} ${uName} Admission Cutoffs · Susi GPA & Jeongsi CSAT`,
+      `Browse ${edition} ${uName} (${university.name}) department-level 50%/70% admission cutoffs, competition rates, and official admission guides.`,
       `/admissions/university/${id}/`,
-      [`${uName} cutoffs`, `2026 ${uName} admissions`, `${uName} CSAT`, university.name],
+      [`${uName} cutoffs`, `${edition} ${uName} admissions`, `${uName} CSAT`, university.name],
       "en",
     );
   }
   if (locale === "ja") {
     return pageMetadata(
-      `2026 ${uName} 入試結果・随時等級カット・定時百分位`,
-      `2026年 ${uName}（${university.name}）の学科・選考別50%・70%カット、競争率、公式募集要項を確認できます。`,
+      `${edition} ${uName} 入試結果・随時等級カット・定時百分位`,
+      `${edition}年 ${uName}（${university.name}）の学科・選考別50%・70%カット、競争率、公式募集要項を確認できます。`,
       `/admissions/university/${id}/`,
-      [`${uName} 入試結果`, `2026 ${uName} カット`, `${uName} 競争率`, university.name],
+      [`${uName} 入試結果`, `${edition} ${uName} カット`, `${uName} 競争率`, university.name],
       "ja",
     );
   }
   if (locale === "zh") {
     return pageMetadata(
-      `2026 ${uName} 录取分数线 · 随时等级线·定时百分位`,
-      `查询2026年${uName}（${university.name}）各专业与批次官方50%·70%录取分数线、报录比及官方招生简章。`,
+      `${edition} ${uName} 录取分数线 · 随时等级线·定时百分位`,
+      `查询${edition}年${uName}（${university.name}）各专业与批次官方50%·70%录取分数线、报录比及官方招生简章。`,
       `/admissions/university/${id}/`,
-      [`${uName}录取分数线`, `2026 ${uName}分数线`, `${uName}招生简章`, university.name],
+      [`${uName}录取分数线`, `${edition} ${uName}分数线`, `${uName}招生简章`, university.name],
       "zh",
     );
   }
   return pageMetadata(
-    `2026 ${university.name} 입결 · 수시 등급·정시 백분위`,
-    `2026 ${university.name} 학과·전형별 수시 내신 등급, 정시 백분위 50%·70% 컷, 경쟁률과 공식 모집요강을 확인하세요.`,
+    `${edition} ${university.name} 입결 · 수시 등급·정시 백분위`,
+    `${edition} ${university.name} 학과·전형별 수시 내신 등급, 정시 백분위 50%·70% 컷, 경쟁률과 공식 모집요강을 확인하세요.`,
     `/admissions/university/${id}/`,
     [
       `${university.name} 입결`,
-      `2026 ${university.name} 입결`,
+      `${edition} ${university.name} 입결`,
       `${university.name} 수시 등급`,
       `${university.name} 정시 백분위`,
       `${university.name} 경쟁률`,
@@ -94,12 +96,8 @@ export default async function UniversityAdmissionsPage({
   const locale = (normalizeLocale(requestHeaders.get("x-site-locale")) ?? "ko") as "ko" | "en" | "ja" | "zh";
   const query = await searchParams,
     page = positivePage(query.page);
-  const year =
-    query.year === "all"
-      ? undefined
-      : query.year && /^\d{4}$/.test(query.year)
-        ? Number(query.year)
-        : 2026;
+  const year = query.year === "all" ? undefined : admissionYear(query.year);
+  const edition = year ?? "2025–2026";
   const metrics = query.metrics === "all" ? "all" : "public";
   const q = typeof query.q === "string" ? query.q.slice(0, 100) : "";
   const phase = ["SUSI", "JEONGSI"].includes(query.phase ?? "")
@@ -137,14 +135,6 @@ export default async function UniversityAdmissionsPage({
   }
   const unscored = data?.totalCount===0 && metrics==="public" && !campus
     ? await universityAdmissions(Number(id),0,year,"all",{q,phase,track}) : null;
-  const yearSet = new Set<number>([2026]);
-  for (const item of data?.items ?? []) {
-    if (typeof item.admissionYear === "number" && item.admissionYear >= 2000) {
-      yearSet.add(item.admissionYear);
-    }
-  }
-  if (year) yearSet.add(year);
-  const availableYears = [...yearSet].sort((a, b) => b - a);
   const title = university?.name ?? data?.items[0]?.universityName ?? "대학";
   const localizedTitle = translateServerUniversity(title, locale);
   const admHref = localizePath(`/admissions/university/${id}/`, locale);
@@ -159,7 +149,7 @@ export default async function UniversityAdmissionsPage({
           itemListElement: [
             { "@type": "ListItem", position: 1, name: translateServerText("대학 입결 찾기", locale), item: `${SITE_ORIGIN}${homeHref}` },
             { "@type": "ListItem", position: 2, name: localizedTitle, item: `${SITE_ORIGIN}${univHref}` },
-            { "@type": "ListItem", position: 3, name: `${localizedTitle} 2026 ${translateServerText("입시결과", locale)}`, item: `${SITE_ORIGIN}${admHref}` },
+            { "@type": "ListItem", position: 3, name: `${localizedTitle} ${edition} ${translateServerText("입시결과", locale)}`, item: `${SITE_ORIGIN}${admHref}` },
           ],
         }}
       />
@@ -168,20 +158,20 @@ export default async function UniversityAdmissionsPage({
           "@type": "Dataset",
           name:
             locale === "en"
-              ? `2026 ${localizedTitle} Susi & Jeongsi Admission Cutoffs`
+              ? `${edition} ${localizedTitle} Susi & Jeongsi Admission Cutoffs`
               : locale === "ja"
-                ? `2026年度 ${localizedTitle} 随時・定時入試結果`
+                ? `${edition}年度 ${localizedTitle} 随時・定時入試結果`
                 : locale === "zh"
-                  ? `2026学年 ${localizedTitle} 随时·定时录取分数线`
-                  : `2026학년도 ${title} 수시·정시 입시결과`,
+                  ? `${edition}学年 ${localizedTitle} 随时·定时录取分数线`
+                  : `${edition}학년도 ${title} 수시·정시 입시결과`,
           description:
             locale === "en"
-              ? `Official 2026 admission results dataset for ${localizedTitle}, including department-level Susi and Jeongsi 50% and 70% cutoffs, competition rates, recruitment quotas, and verified university admissions office source links.`
+              ? `Official ${edition} admission results dataset for ${localizedTitle}, including department-level Susi and Jeongsi 50% and 70% cutoffs, competition rates, recruitment quotas, and verified university admissions office source links.`
               : locale === "ja"
-                ? `${localizedTitle}の2026年度公式入試結果データセットです。学科・選考別の随時・定時50%・70%カット、募集人員、競争率、および大入情報ポータル(ADIGA)・大学入試処の公式出典データをまとめて提供します。`
+                ? `${localizedTitle}の${edition}年度公式入試結果データセットです。学科・選考別の随時・定時50%・70%カット、募集人員、競争率、および大入情報ポータル(ADIGA)・大学入試処の公式出典データをまとめて提供します。`
                 : locale === "zh"
-                  ? `${localizedTitle}2026学年官方公开录取结果数据集，完整收录各专业与招生批次的随时·定时50%及70%录取分数线、招生名额、竞争率，以及韩国大入信息门户(ADIGA)与大学招生处官方来源链接。`
-                  : `${title} 2026학년도 수시·정시 공식 공개 입시결과 데이터세트입니다. 학과 및 전형별 50%·70% 컷, 모집인원, 경쟁률과 대입정보포털 어디가(ADIGA)·대학 입학처 원문 출처 정보를 제공합니다.`,
+                  ? `${localizedTitle}${edition}学年官方公开录取结果数据集，完整收录各专业与招生批次的随时·定时50%及70%录取分数线、招生名额、竞争率，以及韩国大入信息门户(ADIGA)与大学招生处官方来源链接。`
+                  : `${title} ${edition}학년도 수시·정시 공식 공개 입시결과 데이터세트입니다. 학과 및 전형별 50%·70% 컷, 모집인원, 경쟁률과 대입정보포털 어디가(ADIGA)·대학 입학처 원문 출처 정보를 제공합니다.`,
           url: `${SITE_ORIGIN}${admHref}`,
           license: `${SITE_ORIGIN}${localizePath("/terms/", locale)}`,
           creator: { "@type": "Organization", name: "K-unirank", url: SITE_ORIGIN },
@@ -237,7 +227,6 @@ export default async function UniversityAdmissionsPage({
         locale={locale}
         id={id}
         {...filters}
-        availableYears={availableYears}
         campusOptions={campusOptions}
       />
       {!data ? (

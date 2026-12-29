@@ -79,18 +79,19 @@ test("school detail and search both consume the same edition, without doubling A
     ...item,id:800+i,recruitmentUnitId:100+i,officialSupplement:false
   }));
   function client(rows) {
-    const exports={}, calls=[];
+    const exports={}, calls=[], requests=[];
     const modules={"server-only":{},"next/navigation":{},"@/lib/query.mjs":{toQuery},
       "@/lib/i18n-search.mjs":{hasNonKoreanQuery:()=>false},"./official-results":api};
     const fakeFetch=async url=>{
       calls.push(url.pathname);
+      requests.push(url);
       return {ok:true,status:200,json:async()=>url.pathname.endsWith("/overview")
         ? {admissions:{year:2026,resultCount:50+rows.length,susiCount:50,jeongsiCount:rows.length,ranges:[]}}
         : {items:rows,selectedYear:2026,totalCount:rows.length,
             totalPages:rows.length?1:0,page:0,size:20,hasNext:false}};
     };
     new Function("exports","require","process","fetch",code)(exports,k=>modules[k],{env:{API_INTERNAL_URL:"https://example.invalid"}},fakeFetch);
-    return { ...exports,calls };
+    return { ...exports,calls,requests };
   }
   const kbc=client(list);
   const regular=await kbc.universityAdmissions(33,0,2026,"public",{phase:"JEONGSI"});
@@ -99,6 +100,24 @@ test("school detail and search both consume the same edition, without doubling A
   assert.deepEqual((await kbc.universityOverview(33)).admissions,{year:2026,resultCount:52,susiCount:50,jeongsiCount:2,ranges:[]});
   assert.deepEqual((await kbc.searchAdmissions({q:"경북전문대",phase:"JEONGSI"})).items,regular.items);
   assert.equal(kbc.calls.length,3);
+  const archive=client([]);
+  const filters={q:"경영",phase:"SUSI",track:"student"};
+  for (const page of [0,1]) {
+    await archive.searchAdmissions({...filters,year:2025,page,size:20,metrics:"public"});
+    await archive.universityAdmissions(1,page,2025,"public",filters);
+    await archive.unitAdmissions(10,page,2025,"public");
+    for (const url of archive.requests.slice(page*3)) {
+      assert.equal(url.searchParams.get("year"),"2025");
+      assert.equal(url.searchParams.get("page"),String(page));
+      if (!url.pathname.includes("/units/")) {
+        for (const [name,value] of Object.entries(filters)) assert.equal(url.searchParams.get(name),value);
+      }
+    }
+  }
+  assert.equal(archive.requests.length,6);
+  await archive.unitAdmissions(10,1,undefined,"all");
+  await archive.universityAdmissions(1,1,undefined,"all");
+  assert.ok(archive.requests.slice(6).every(url=>!url.searchParams.has("year")));
   for (const [id,q] of [[10,"강동대"],[121,"동양미래"],[239,"오산대"],[33,"경북전문대"]]) {
     const empty=client([]);
     assert.equal((await empty.universityAdmissions(id,0,2026,"all")).totalCount,0);

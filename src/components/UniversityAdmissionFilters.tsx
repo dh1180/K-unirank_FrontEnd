@@ -1,8 +1,34 @@
 import { localizePath, type SiteLocale } from "@/lib/i18n.mjs";
 import Link from "next/link";
 import { SearchBox } from "@/components/SearchBox";
-import { toQuery } from "@/lib/query.mjs";
+import { ADMISSION_YEARS, toQuery } from "@/lib/query.mjs";
+import { translateText } from "@/lib/i18n-phrases.mjs";
 import { MetricToggle } from "@/components/MetricToggle";
+
+export function AdmissionYearFilter({ action, year, locale, params }: {
+  action: string;
+  year?: number;
+  locale: SiteLocale;
+  params: Record<string, string>;
+}) {
+  const t = (s: string) => locale === "ko" ? s : translateText(s, locale);
+  const suffix = { ko: "학년도", en: "", ja: "年度", zh: "学年" }[locale];
+  return (
+    <form data-async-scroll="false" className="filter-chip-row admission-year-filter" action={action} method="get">
+      <label htmlFor="admission-year">{t("입결 학년도")}</label>
+      <div>
+        {Object.entries(params).map(([key, value]) => (
+          <input key={key} type="hidden" name={key} value={value} />
+        ))}
+        <select id="admission-year" name="year" key={year ?? "all"} defaultValue={year ?? "all"}>
+          {ADMISSION_YEARS.map(y => <option key={y} value={y}>{y}{suffix}</option>)}
+          <option value="all">{t("전체 학년도")}</option>
+        </select>
+        <button className="button" type="submit">{t("적용")}</button>
+      </div>
+    </form>
+  );
+}
 
 export function UniversityAdmissionFilters({
   id,
@@ -12,7 +38,6 @@ export function UniversityAdmissionFilters({
   track,
   year,
   metrics,
-  availableYears = [2026],
   campus = "",
   campusOptions = [],
 }: {
@@ -23,10 +48,10 @@ export function UniversityAdmissionFilters({
   track: string;
   year?: number;
   metrics: string;
-  availableYears?: number[];
   campus?: string;
   campusOptions?: Array<{ id: string; label: string }>;
 }) {
+  const t = (s: string) => locale === "ko" ? s : translateText(s, locale);
   const href = localizePath(`/admissions/university/${id}/`,locale);
   const filters = { q, phase, track, year: year ?? "all", metrics, campus };
   function chips(
@@ -36,7 +61,7 @@ export function UniversityAdmissionFilters({
   ) {
     return (
       <div className="filter-chip-row">
-        <span>{label}</span>
+        <span>{t(label)}</span>
         <div>
           {options.map(([value, text]) => (
             <Link
@@ -46,7 +71,7 @@ export function UniversityAdmissionFilters({
               href={`${href}?${toQuery({ ...filters, [key]: value })}`}
               aria-current={filters[key] === value ? "true" : undefined}
             >
-              {text}
+              {t(text)}
             </Link>
           ))}
         </div>
@@ -57,7 +82,7 @@ export function UniversityAdmissionFilters({
     <section
       className="university-admission-search"
       id="admission-search"
-      aria-label="대학별 입결 검색"
+      aria-label={t("대학별 입결 검색")}
     >
       <div className="explorer-panel">
         <form
@@ -68,13 +93,13 @@ export function UniversityAdmissionFilters({
           action={`${href}#admission-search`}
           method="get"
         >
-          <SearchBox>
+          <SearchBox submitLabel={t("검색")}>
             <input
               type="search"
               name="q"
               key={q}
-              aria-label="학과·전형 검색"
-              placeholder="학과, 모집단위, 전형 검색"
+              aria-label={t("학과·전형 검색")}
+              placeholder={t("학과, 모집단위, 전형 검색")}
               defaultValue={q}
             />
           </SearchBox>
@@ -103,37 +128,12 @@ export function UniversityAdmissionFilters({
             ["essay", "논술"],
             ["practical", "실기"],
           ])}
-          <form
-            data-async-scroll="false"
-            className="filter-chip-row admission-year-filter"
+          <AdmissionYearFilter
             action={`${href}#admission-search`}
-            method="get"
-          >
-            <label htmlFor="admission-year">입결 학년도</label>
-            <div>
-              {Object.entries({ q, phase, track, metrics, campus }).map(
-                ([key, value]) => (
-                  <input key={key} type="hidden" name={key} value={value} />
-                ),
-              )}
-              <select
-                id="admission-year"
-                name="year"
-                aria-label="입결 학년도"
-                defaultValue={year ? String(year) : "all"}
-              >
-                {availableYears.map((y) => (
-                  <option key={y} value={String(y)}>
-                    {y}학년도
-                  </option>
-                ))}
-                {(availableYears.length > 1 || !year) && (
-                  <option value="all">전체 학년도</option>
-                )}
-              </select>
-              <button className="button">적용</button>
-            </div>
-          </form>
+            locale={locale}
+            year={year}
+            params={{ q, phase, track, metrics, campus }}
+          />
         </div>
       </div>
       <div className="admission-controls">
@@ -144,7 +144,7 @@ export function UniversityAdmissionFilters({
           publicOnly={metrics !== "all"}
         />
         <Link className="reset-link" scroll={false} href={href}>
-          조건 초기화 ↻
+          {t("조건 초기화 ↻")}
         </Link>
       </div>
     </section>

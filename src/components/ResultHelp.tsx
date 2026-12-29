@@ -24,8 +24,8 @@ const changes:Record<number,[string,number?,string?]>={
   262:["인천재능대학교의 현재 교명은 재능대학교입니다.",553,"재능대학교"],
 };
 
-export function UniversityContext({id,locale,year=2026}:{id:number;locale:SiteLocale;year?:number}){
-  const link=(key:number,label:string)=><Link className="text-link" href={localizePath("/admissions/university/"+key+"/",locale)}>{label} →</Link>;
+export function UniversityContext({id,locale,year}:{id:number;locale:SiteLocale;year?:number}){
+  const link=(key:number,label:string)=><Link className="text-link" href={localizePath("/admissions/university/"+key+"/",locale) + "?year=" + (year ?? "all")}>{label} →</Link>;
   const change=changes[id];
   if(change)return <div className="notice">{change[0]} {change[1] && link(change[1],change[2]!)}</div>;
   if(id===27)return <div className="notice">캠퍼스별 입결　{link(543,"메디컬캠퍼스")}　{link(544,"메트로폴캠퍼스")}</div>;
