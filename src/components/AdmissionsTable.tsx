@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { summaryMetrics, heldScore, publicMetricValid, confirmedShift } from "@/lib/admission-metrics.mjs";
-import type { AdmissionResult } from "@/lib/types";
+import { previousMetricComparison, summaryMetrics, heldScore, publicMetricValid, confirmedShift } from "@/lib/admission-metrics.mjs";
+import type { AdmissionMetric, AdmissionResult } from "@/lib/types";
 import { UniversityLogo } from "@/components/UniversityLogo";
 import { localizePath, type SiteLocale } from "@/lib/i18n.mjs";
 import { translateServerText, translateServerUniversity } from "@/lib/seo-server";
@@ -53,6 +53,8 @@ for (const [subject, entry] of Object.entries(subjectLabelsLocalized)) {
     ] = `${entry.ko} ${cut}% 컷`;
 }
 const officialLabels: Record<string,string[]> = {
+  STUDENT_GRADE_80_CUT: ["학생부 80% 컷", "School grade · 80% cutoff", "内申80%ライン", "内申80%线"],
+  CONVERTED_SCORE_80_CUT: ["대학 환산점수 80% 컷", "Converted score · 80% cutoff", "大学換算点80%ライン", "大学换算分80%线"],
   INITIAL_GRADE_50_CUT: ["최초합격 내신 50% 컷", "Initial offers · grade 50% cut", "当初合格・内申50%ライン", "初次录取内申50%线"],
   INITIAL_GRADE_70_CUT: ["최초합격 내신 70% 컷", "Initial offers · grade 70% cut", "当初合格・内申70%ライン", "初次录取内申70%线"],
   ENROLLED_CSAT_POINTS_AVG: ["등록자 수능 환산 평균", "Enrolled · mean converted CSAT", "登録者・修能換算平均", "报到生高考换算平均分"],
@@ -106,6 +108,22 @@ export function metricLabel(code: string, locale: SiteLocale = "ko") {
   }
   const ko = metricLabels[code] ?? code.replaceAll("_", " ");
   return locale === "ko" ? ko : translateServerText(ko, locale);
+}
+
+const comparisonNote = {
+  ko: "전년 비교 · 같은 모집단위·전형의 2025학년도 값과 차이(2026 − 2025)를 표시합니다. 비교 자료가 없으면 —로 표시합니다.",
+  en: "Each 2025 value is for the same program and track. Parentheses show the change (2026 − 2025). A dash means no match.",
+  ja: "同じ募集単位・選考方式の2025年度の値と差（2026年度 − 2025年度）を表示します。比較データがない場合は「—」と表示します。",
+  zh: "下方列出相同专业及招生方式的2025学年数据，括号内为差值（2026 − 2025）。“—”表示无可比数据。",
+};
+
+function PreviousMetric({ metric }: { metric: AdmissionMetric }) {
+  const comparison = previousMetricComparison(metric);
+  return (
+    <span className="ku-previous">
+      2025 · {comparison ? `${comparison.previous} (${comparison.delta})` : "—"}
+    </span>
+  );
 }
 
 export function AdmissionsTable({
@@ -194,6 +212,9 @@ export function AdmissionsTable({
   };
   return (
     <div className="table-scroll ku-records">
+      {items.some(row => row.admissionYear === 2026 && !heldScore(row) && row.metrics.some(publicMetricValid)) && (
+        <p className="ku-comparison-note">{comparisonNote[locale]}</p>
+      )}
       <table className="admissions-table">
         <caption className="sr-only">
           {t("대학·학과별 모집인원, 경쟁률과 공개 입시결과")}
@@ -341,7 +362,10 @@ export function AdmissionsTable({
                       {summary.map((metric) => (
                         <div className="table-metric" key={metric.code}>
                           <small>{labelFor(metric.code)}</small>
-                          <div><b>{metric.value.toFixed(2)}</b> <span>{tUnit(metric.unit)}</span></div>
+                          <div>
+                            <b>{metric.value.toFixed(2)}</b> <span>{tUnit(metric.unit)}</span>
+                            {year26 && <PreviousMetric metric={metric} />}
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -376,6 +400,7 @@ export function AdmissionsTable({
                                 <dt>{labelFor(metric.code)}</dt>
                                 <dd>
                                   {metric.value.toFixed(2)} {tUnit(metric.unit)}
+                                  {year26 && <PreviousMetric metric={metric} />}
                                 </dd>
                               </div>
                             ))}
@@ -395,6 +420,7 @@ export function AdmissionsTable({
                               <dt>{labelFor(metric.code)}</dt>
                               <dd>
                                 {metric.value.toFixed(2)} {tUnit(metric.unit)}
+                                {year26 && <PreviousMetric metric={metric} />}
                               </dd>
                             </div>
                           ))}
