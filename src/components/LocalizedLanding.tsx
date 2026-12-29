@@ -5,7 +5,7 @@ import { LANDING_COPY, LOCALE_META, localizePath } from "@/lib/i18n.mjs";
 import { translateUniversityName } from "@/lib/i18n-universities.mjs";
 import { translateText } from "@/lib/i18n-phrases.mjs";
 import { pageMetadata } from "@/lib/seo.mjs";
-import { positivePage } from "@/lib/query.mjs";
+import { admissionYear, positivePage, toQuery } from "@/lib/query.mjs";
 import { SITE_ORIGIN } from "@/lib/site-policy.mjs";
 import { SearchBox } from "@/components/SearchBox";
 import { UniversityLogo } from "@/components/UniversityLogo";
@@ -75,11 +75,12 @@ export async function LocalizedLanding({
   const track = first(params.track);
   const metrics = first(params.metrics) === "all" ? "all" : "public";
   const page = positivePage(first(params.page));
-  const filters = { q, kind, phase, track, metrics };
+  const year = admissionYear(first(params.year));
+  const filters = { q, kind, phase, track, metrics, year };
   const basePath = `/${lang}/`;
   const [data, totals, universities] = await Promise.all([
     searchAdmissions({ ...filters, page, size: 20 }),
-    searchAdmissions({ metrics: "all", size: 1 }),
+    searchAdmissions({ year, metrics: "all", size: 1 }),
     listUniversities("", 0),
   ]);
 
@@ -126,14 +127,14 @@ export async function LocalizedLanding({
       <section className="ku-hero ku-international" aria-labelledby="ku-title">
         <div className="ku-intro">
           <p className="ku-edition">
-            <strong>{data?.selectedYear}</strong>
-            <span>{universities?.totalCount.toLocaleString("en-US") ?? "—"} {copy.statsUnis}</span>
+            <strong>{year}</strong>
+            {year === 2026 && <span>{universities?.totalCount.toLocaleString("en-US") ?? "—"} {copy.statsUnis}</span>}
             <span>{totals?.totalCount.toLocaleString("en-US") ?? "—"} {copy.statsResults}</span>
           </p>
           <h1 id="ku-title">{copy.heroTitle} <em>{copy.heroEm}</em></h1>
           <form role="search" className="ku-search" action={basePath + "#explore"} method="get"
             data-ga-submit="home_admission_search" data-ga-search-field="q">
-            {Object.entries({ kind, phase, track, metrics }).map(([name, value]) =>
+            {Object.entries({ kind, phase, track, metrics, year }).map(([name, value]) =>
               <input key={name} type="hidden" name={name} value={value} />
             )}
           <SearchBox submitLabel={translateText("검색", lang)}>
@@ -150,7 +151,7 @@ export async function LocalizedLanding({
         className="explorer"
         id="explore"
         data-ga-view="admission_overview_view"
-        data-ga-param-year={data?.selectedYear ?? ""}
+        data-ga-param-year={year}
       >
         <AdmissionTools filters={filters} total={data?.totalCount} path={basePath} locale={lang} />
         {data ? (
@@ -178,7 +179,7 @@ export async function LocalizedLanding({
           <Notice>
             <strong>{translateText("입시결과를 불러오지 못했어요.", lang)}</strong>
             <p>{translateText("잠시 후 다시 시도해 주세요.", lang)}</p>
-            <Link className="button primary" href={basePath}>
+            <Link className="button primary" href={basePath + "?" + toQuery({ ...filters, page })}>
               {translateText("다시 시도", lang)}
             </Link>
           </Notice>
