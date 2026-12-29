@@ -4,7 +4,7 @@ import { AssemblyNotice } from "@/components/AssemblyNotice";
 import { DisplayAd } from "@/components/DisplayAd";
 import Link from "next/link";
 import { searchAdmissions, listUniversities } from "@/lib/api";
-import { positivePage, toQuery } from "@/lib/query.mjs";
+import { admissionYear, positivePage, toQuery } from "@/lib/query.mjs";
 import { Icon } from "@/components/Icon";
 import { SearchBox } from "@/components/SearchBox";
 import { AdmissionsTable } from "@/components/AdmissionsTable";
@@ -19,6 +19,7 @@ type Search = {
   kind?: string;
   phase?: string;
   track?: string;
+  year?: string;
   page?: string;
   metrics?: string;
 };
@@ -38,10 +39,11 @@ export default async function HomePage({
     : "";
   const page = positivePage(raw.page);
   const metrics = raw.metrics === "all" ? "all" : "public";
-  const filters = { q, kind, phase, track, metrics };
+  const year = admissionYear(raw.year);
+  const filters = { q, kind, phase, track, metrics, year };
   const [data, totals, universities] = await Promise.all([
     searchAdmissions({ ...filters, page, size: 20 }),
-    searchAdmissions({ metrics: "all", size: 1 }),
+    searchAdmissions({ year, metrics: "all", size: 1 }),
     listUniversities("", 0),
   ]);
   const [unfiltered,matchingSchools] = data?.totalCount===0
@@ -57,7 +59,7 @@ export default async function HomePage({
           mainEntity: [
             {
               "@type": "Question",
-              name: "2026 대학 입결 데이터 출처는 어디인가요?",
+              name: `${year} 대학 입결 데이터 출처는 어디인가요?`,
               acceptedAnswer: {
                 "@type": "Answer",
                 text: "어디가(대입정보포털 ADIGA), 전문대학포털(프로칼리지), 대학알리미 및 각 대학 입학처 공식 공개 입시결과를 바탕으로 집계합니다.",
@@ -93,7 +95,7 @@ export default async function HomePage({
       <StructuredData
         data={{
           "@type": "CollectionPage",
-          name: "2026 대학·학과 입결 찾기",
+          name: `${year} 대학·학과 입결 찾기`,
           url: SITE_ORIGIN,
         }}
       />
@@ -116,14 +118,14 @@ export default async function HomePage({
       <section className="ku-hero" aria-labelledby="ku-title">
         <div className="ku-intro">
           <p className="ku-edition">
-            <strong>{data?.selectedYear ? data.selectedYear + "학년도" : "입시결과"}</strong>
-            <span>전국 {universities?.totalCount.toLocaleString("ko-KR") ?? "—"}개 대학</span>
+            <strong>{year}학년도</strong>
+            {year === 2026 && <span>전국 {universities?.totalCount.toLocaleString("ko-KR") ?? "—"}개 대학</span>}
             <span>입결 {totals?.totalCount.toLocaleString("ko-KR") ?? "—"}건</span>
           </p>
           <h1 id="ku-title">대학·학과 <em>입결 찾기</em></h1>
           <form role="search" data-ga-submit="home_admission_search" data-ga-search-field="q"
             className="ku-search" action="/#explore" method="get">
-            {Object.entries({ kind, phase, track, metrics }).map(([name, value]) =>
+            {Object.entries({ kind, phase, track, metrics, year }).map(([name, value]) =>
               <input key={name} type="hidden" name={name} value={value} />
             )}
           <SearchBox>
@@ -139,7 +141,7 @@ export default async function HomePage({
         className="explorer"
         id="explore"
         data-ga-view="admission_overview_view"
-        data-ga-param-year={data?.selectedYear ?? ""}
+        data-ga-param-year={year}
       >
         <AdmissionTools filters={filters} total={data?.totalCount} />
         {data ? (
@@ -162,10 +164,10 @@ export default async function HomePage({
                   성적 미공개 전형 포함 {unfiltered.totalCount.toLocaleString("ko-KR")}건 보기 →
                 </Link> : <p>검색어를 줄이거나 필터를 변경해 보세요.</p>}
               {matchingSchools?.items.slice(0,4).map(school=>
-                <p key={school.id}><Link className="text-link" href={`/admissions/university/${school.id}/?metrics=all`}>
+                <p key={school.id}><Link className="text-link" href={`/admissions/university/${school.id}/?metrics=all&year=${year}`}>
                   {school.name} 입결·입학처 확인 →
                 </Link></p>)} 
-              <Link className="button" href="/#explore">
+              <Link className="button" href={`/?year=${year}#explore`}>
                 전체 결과 보기
               </Link>
             </div>
@@ -205,4 +207,7 @@ export default async function HomePage({
   );
 }
 
-export const metadata = pageMetadata("2026 대학 입결 검색 · 수시 등급컷·정시 백분위", "2026 전국 대학·학과별 수시·정시 입결 50%·70% 컷, 경쟁률과 원문 출처를 확인하세요.", "/", ["2026 대학 입결", "대학 입결 순위", "수시 등급컷", "정시 백분위", "내신 등급 대학 찾기", "K-unirank"]);
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Search> }) {
+  const year = admissionYear((await searchParams).year);
+  return pageMetadata(`${year} 대학 입결 검색 · 수시 등급컷·정시 백분위`, `${year} 전국 대학·학과별 수시·정시 입결 50%·70% 컷, 경쟁률과 원문 출처를 확인하세요.`, "/", [`${year} 대학 입결`, "대학 입결 순위", "수시 등급컷", "정시 백분위", "내신 등급 대학 찾기", "K-unirank"]);
+}
