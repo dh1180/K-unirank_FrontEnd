@@ -172,7 +172,7 @@ html[data-ad-loader-failed] :is(.display-ad, .side-rail-ad-box):has(> ins.adsbyg
 .ku-records .rate-label { display: block; white-space: normal; word-break: keep-all; }
 .ku-records .rate-label span { display: inline-block; white-space: nowrap; color: #293e5f; }
 .ku-records .supplemental-source { display: inline-block; margin-top: 6px; font-size: 12px; color: #3259a8; }
-.ku-comparison-note { margin: 0 0 12px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+.ku-comparison-note { margin: 0; padding: 11px 14px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); line-height: 1.6; }
 .ku-records .ku-previous { display: block; color: var(--muted); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .ku-records .ku-measures { display: grid; gap: 5px; width: 100%; }
 .ku-measures .table-metric { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; line-height: 1.4; margin: 0; }
@@ -245,7 +245,7 @@ html[data-ad-loader-failed] :is(.display-ad, .side-rail-ad-box):has(> ins.adsbyg
 }
 
 @media (min-width: 761px) and (max-width: 900px) {
-  .ku-filters:has(.ku-compare) .ku-selects { width: 100%; margin-top: 8px; }
+  .ku-selects { width: 100%; margin-top: 8px; }
 }
 
 /* Narrow screens: keep the whole search, phase and score actions one tap away. */
