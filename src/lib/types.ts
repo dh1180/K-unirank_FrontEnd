@@ -109,6 +109,7 @@ export type AdmissionMetric = {
   code: string;
   unit: string;
   value: number;
+  previousValue?: number | null;
 };
 
 export type AdmissionResult = {
