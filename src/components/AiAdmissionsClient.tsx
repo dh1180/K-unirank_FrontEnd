@@ -8,12 +8,13 @@ import type { GradeComparison, UniversityOverview } from "@/lib/types";
 
 type Conditions = {
   grade: number | null; year: number | null; track: "student" | "holistic";
-  special: "exclude" | "all"; scope: "near" | "all"; region: string | null;
+  special: GradeComparison["special"]; scope: "near" | "all"; region: string | null;
   major: string | null; university?: string | null;
 };
 type Evidence = {resultId:number;sourceUrl:string|null;recruitmentCount:number|null;competitionRate:number|null;explanation:string};
 type AiReply = {
-  filters: Conditions & {notes?:string[]}; context: Conditions;
+  filters: Conditions & {notes?:string[]};
+  context: Omit<Conditions,"special"> & {special: Conditions["special"] | null; comparing?: boolean | null};
   admissions: GradeComparison | null; evidencePolicy: string;
   mode: "comparison" | "lookup" | "schools" | "documents"; summary: string;
   evidence: Evidence[];
@@ -47,7 +48,11 @@ export function AdmissionEvidenceResults({data,reply}:{data:GradeComparison;repl
   const grade=reply.filters.grade;
   return <>
     <p>{data.selectedYear ?? "미확인"}학년도 · 공개 입결 {data.totalCount.toLocaleString("ko-KR")}건</p>
-    {!data.items.length ? <p className="notice">현재 조건의 공개 자료가 없습니다. 다른 대학·학년도나 전형으로 자동 대체하지 않았습니다.</p> :
+    {!data.items.length ? <p className="notice">
+      <span>현재 조건의 공개 자료가 없습니다. 다른 대학·학년도나 전형으로 자동 대체하지 않았습니다.</span>
+      {reply.filters.special !== "all" && data.selectedYear != null && data.availableYears.includes(data.selectedYear) &&
+        <> <span>다른 전형도 보려면 ‘특별전형 포함’이라고 입력해 주세요.</span></>}
+    </p> :
     <ul className="ai-evidence">{data.items.map((row, index)=>{
       const evidence=reply.evidence.find(e=>e.resultId===row.resultId);
       const source=safeSource(evidence?.sourceUrl);
@@ -152,6 +157,9 @@ export function AiGuest({ status }: { status: "disabled" | "signedOut" | "unavai
   </section>;
 }
 
+const specialLabels = {
+  exclude: "특별전형 제외", balanced: "지역균형 포함", balanceOnly: "지역균형만", all: "특별전형 포함",
+};
 function AdvisorReply({ response }: { response: AiReply }) {
   const f = response.filters;
   const schools = f.university?.split(",").filter(Boolean) ?? [];
@@ -164,6 +172,7 @@ function AdvisorReply({ response }: { response: AiReply }) {
         {!documents && f.grade != null && <><strong>내신 {Number(f.grade).toFixed(2)}등급 · {range}</strong> · </>}
         {schools.length < 2 && <>{f.university || "전체 대학"} · </>}
         {f.major?.replaceAll(",", "·") || "전체 학과"} · {documents ? "공식 모집요강" : f.track === "holistic" ? "학생부종합" : "학생부교과"}
+        {!documents && <> · <span>{specialLabels[f.special]}</span></>}
         {f.region && ` · ${f.region.replaceAll(",", "·")}`}{!response.admissions && response.context?.year && ` · ${response.context.year}학년도`}
       </p>
       {schools.length > 1 && <details className="advisor-schools">

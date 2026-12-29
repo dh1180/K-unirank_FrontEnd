@@ -332,6 +332,13 @@ export const EXTRA_UI_PHRASES = {
   "입결 참고 정보를 불러오지 못했습니다.": { en: "Could not load cutoff reference.", ja: "入試参考情報を読み込めませんでした。", zh: "无法加载录取参考信息。" },
   "VS 서버 요청이 실패했습니다.": { en: "VS server request failed.", ja: "VSサーバーリクエストに失敗しました。", zh: "VS服务器请求失败。" },
   "결과를 만들지 못했습니다.": { en: "Could not generate results.", ja: "結果を作成できませんでした。", zh: "无法生成结果。" },
+  "지역균형 포함": { en: "Include regional balance", ja: "地域均衡選考を含む", zh: "包含地区均衡招生" },
+  "지역균형만": { en: "Regional balance only", ja: "地域均衡選考のみ", zh: "仅限地区均衡招生" },
+  "다른 전형도 보려면 ‘특별전형 포함’이라고 입력해 주세요.": {
+    en: "To see more tracks, ask to include special admissions.",
+    ja: "他の選考も見るには、特別選考を含めて検索するように入力してください。",
+    zh: "如需查看更多招生类型，请要求将特别招生纳入搜索范围。",
+  },
   "현재 조건의 공개 자료가 없습니다. 다른 대학·학년도나 전형으로 자동 대체하지 않았습니다.": {
     en: "No official data is available for these exact filters. We did not substitute another university, year, or track.",
     ja: "現在の条件に一致する公開資料がありません。他の大学・年度や選考への自動代替は行っていません。",

@@ -66,11 +66,12 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({detail:"이전 검색 조건을 확인해 주세요."},{status:422});
       const fields: Record<string, unknown> = context as Record<string, unknown>;
       const lengths: Record<string, number> = {region:60,major:100,university:160};
-      const enums: Record<string, string[]> = {track:["student","holistic"],special:["exclude","all"],scope:["near","all"]};
+      const enums: Record<string, string[]> = {track:["student","holistic"],special:["exclude","balanced","balanceOnly","all"],scope:["near","all"]};
       for (const [key,value] of Object.entries(fields)) {
-        if (!["grade","year",...Object.keys(lengths),...Object.keys(enums)].includes(key)
+        if (!["grade","year","comparing",...Object.keys(lengths),...Object.keys(enums)].includes(key)
           || value != null && (key in lengths ? typeof value!=="string" || value.length>lengths[key]
             : key in enums ? typeof value!=="string" || !enums[key].includes(value)
+            : key==="comparing" ? typeof value!=="boolean"
             : typeof value!=="number" || !Number.isFinite(value) || (key==="year" ? !Number.isInteger(value)||value<2000||value>2100 : value<1||value>9||Math.abs(value*100-Math.round(value*100))>1e-8)))
           return NextResponse.json({detail:"이전 검색 조건을 확인하거나 새 질문을 시작해 주세요."},{status:422});
       }
