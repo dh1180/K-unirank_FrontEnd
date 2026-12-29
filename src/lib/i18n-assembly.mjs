@@ -4,6 +4,21 @@ import { translateUniversityName } from "./i18n-universities.mjs";
 // English, Japanese, simplified Chinese. Match the original public text,
 // never an event ID: a revised note must not show a stale translation.
 const records = {
+  "29일 14시 출석 인원은 125명으로 정족수 767명에 미달했습니다. 건대방송국 ABS 중계에 따르면 현장에서 해산했고, 총학생회 산회 공지는 확인 중입니다.": ["At 14:00 on Dec 29, 125 students were present, short of the 767 required. Campus broadcaster ABS showed the crowd dispersing. A formal closing notice from the student council has yet to be verified.","29日14時の出席者は125人で、定足数767人に届きませんでした。学内放送局ABSの中継では現場で解散しました。総学生会の散会告知は確認中です。","29日14时有125人出席，未达到767人的法定人数。据校内广播台ABS直播，现场人员已散去。学生会的正式散会公告尚待核实。"],
+  "29일 15시경 현장 82명과 온라인 562명, 총 644명이 참석해 정족수 1,709명에 미달한 채 종료됐습니다.": ["The meeting ended around 15:00 on Dec 29. The 82 in-person and 562 online attendees totaled 644, short of the 1,709 required.","29日15時ごろ、会場82人、オンライン562人の計644人で、定足数1,709人に届かず終了しました。","29日15时左右，现场82人、线上562人，共644人出席，未达到1,709人的法定人数，大会结束。"],
+  "29일 16시부터 11분 더 기다린 뒤 44명으로 유회했습니다. 개회 정족수는 소집 공고에 641명, 현장 안내에 637명으로 나와 현장 기준을 표시했습니다.": ["After waiting 11 more minutes from 16:00 on Dec 29, the meeting ended with 44 present. The quorum shown is the 637 announced on site. The initial notice listed 641.","29日16時からさらに11分待ち、出席者44人で流会となりました。招集告知の定足数は641人で、表示には当日の会場案内の637人を採用しました。","29日16时起又等了11分钟，最终因仅44人出席而流会。召集公告列明的法定人数为641人，此处采用现场公布的637人。"],
+  "29일 14시까지 누적 504명이 참석해 정족수 3,382명을 채우지 못했습니다. 총학생회가 정회를 선언했고 재개 일정은 미정입니다.": ["By 14:00 on Dec 29, cumulative attendance reached 504, below the quorum of 3,382. The student council suspended the meeting. No date has been set to resume it.","29日14時までの出席者は累計504人で、定足数3,382人に届きませんでした。総学生会は休会を宣言し、再開は未定です。","截至29日14时，累计504人出席，未达到3,382人的法定人数。学生会宣布休会，复会时间待定。"],
+  "29일 16:45 기준 뉴시스가 보도한 참석 인원은 40명입니다. 개회 또는 종료 여부는 확인 중입니다.": ["Newsis reported 40 attendees at 16:45 on Dec 29. It remains unclear whether the assembly opened or ended.","ニューシスの報道によると、29日16時45分時点の出席者は40人です。開会または終了の有無は確認中です。","据纽西斯通讯社报道，29日16时45分有40人出席。是否已正式开会或结束仍待核实。"],
+  "18시부터 입장과 신원 확인을 진행하고 21시에 개회할 예정입니다. 22시까지 2,408명이 모이지 않으면 산회하며 의결에는 4,815명 이상이 필요합니다.": ["Entry and ID checks start at 18:00. The assembly is scheduled to open at 21:00 and will adjourn if fewer than 2,408 are present by 22:00. A vote requires at least 4,815 present.","18時から入場と本人確認を行い、21時に開会予定です。22時までに2,408人に達しなければ散会します。議決には4,815人以上の出席が必要です。","18时开始入场并核验身份，计划21时开会。若22时前出席人数未达2,408人则散会，表决须至少4,815人出席。"],
+  "소집 공고에는 800명으로 안내됐으나 총학생회 중계에 나온 개회 정족수는 870명입니다.": ["The original notice listed 800. The student council livestream gave the opening quorum as 870.","招集告知では800人でしたが、総学生会の中継で示された開会定足数は870人です。","召集公告列明的人数为800人，学生会直播公布的开会法定人数为870人。"],
+  "29일 19시 민간 집계에서 정족수 355명을 채웠습니다. 19:10 기준 개회 전 자유발언이 진행됐습니다.": ["An independent tally reached the 355-person quorum at 19:00 on Dec 29. At 19:10 students were speaking ahead of the formal opening.","民間集計では29日19時に定足数355人に達しました。19時10分時点では開会前の自由発言が行われていました。","据民间统计，29日19时已达到355人的法定人数。19时10分仍在进行正式开会前的自由发言。"],
+  "서산캠퍼스 영암체육관": ["Yeongam Gymnasium, Seosan Campus","瑞山キャンパス・霊岩体育館","瑞山校区灵岩体育馆"],
+  "학부 재학생이 대상입니다. 소집 공고에는 개회 정족수가 적혀 있지 않아 앞선 서명 안내의 1,097명을 표시했습니다.": ["Current undergraduates may attend. The call notice did not specify a quorum. The figure of 1,097 comes from the earlier petition notice.","対象は学部在学生です。招集告知には定足数の記載がないため、先の署名案内にある1,097人を表示しています。","面向本科在校生。召集公告未列明开会法定人数，此处采用此前联署通知中的1,097人。"],
+  "민간 집계에 1월 4일로 올라온 일정입니다. 소집 시각과 장소는 확인 중입니다.": ["An independent tracker lists Jan 4. The time and venue have yet to be confirmed.","民間集計では1月4日とされています。招集時刻と会場は確認中です。","民间统计列出的日期为1月4日。召集时间和地点尚待核实。"],
+  "올셋어드민센터 4층 프라임홀": ["Prime Hall, 4F, Allset Admin Center","オールセットアドミンセンター4階プライムホール","Allset行政中心4楼Prime厅"],
+  "개회 정족수는 집계에 따라 767명 또는 774명으로 달라 현장 기준을 확인 중입니다.": ["Trackers list opening quorums of 767 and 774. The figure used on site has yet to be verified.","集計により開会定足数が767人と774人に分かれており、会場での基準を確認中です。","各方统计的开会法定人数分别为767人和774人，现场采用的人数仍待核实。"],
+  "18시부터 기계관 쪽 입구로 입장합니다. 개회 정족수는 집계에 따라 199명 또는 201명으로 다릅니다. 20시까지 정족수를 채우지 못하면 산회할 예정입니다.": ["Entry via the Mechanical Engineering Building side starts at 18:00. Trackers list quorums of 199 and 201. The meeting is scheduled to adjourn if quorum is not reached by 20:00.","18時から機械館側の入口で入場できます。開会定足数は集計によって199人または201人で、20時までに達しなければ散会予定です。","18时起可从机械馆一侧入口进场。各方统计的法定人数分别为199人和201人。若20时前人数不足，预计将散会。"],
+  "삼성캠퍼스 대강당에서 기린체육관으로 옮겼습니다.": ["The venue moved from the main auditorium on Samsung Campus to Girin Gymnasium.","会場はサムスンキャンパスの大講堂から麒麟体育館に移りました。","会场已从三星校区大礼堂移至麒麟体育馆。"],
   "29일 02:30까지 663명이 참석해 정족수 1,687명에 미달했습니다. 재소집 일정은 다시 논의하기로 했습니다.": ["At 02:30 on Dec 29, attendance was 663, below the required 1,687. A new date will be discussed.","29日02:30時点の出席者は663人で、定足数1,687人に届きませんでした。再招集の日程は改めて協議します。","截至29日02:30，有663人出席，未达到1,687人的法定人数。将另行商议再次召集的日期。"],
   "29일 04:00 참석자는 296명으로, 정족수 1,288명을 채우지 못해 소집 10시간 만에 산회했습니다.": ["The gathering ended after ten hours at 04:00 on Dec 29 with 296 attendees, short of the 1,288 required.","29日04:00の出席者は296人で定足数1,288人に届かず、招集から10時間後に散会しました。","29日04:00有296人出席，未达到1,288人的法定人数，召集10小时后散会。"],
   "29일 01:00 기준 참석자가 243명으로 정족수 1,600명에 미달해 개회하지 못했습니다.": ["At 01:00 on Dec 29, only 243 of the required 1,600 were present. The assembly could not open.","29日01:00の出席者は243人で、定足数1,600人に届かず開会できませんでした。","29日01:00有243人出席，未达到1,600人的法定人数，未能开会。"],
@@ -632,14 +647,15 @@ export function assemblyText(text, locale) {
   if (index < 0 || !text) return text;
   if (Object.hasOwn(records, text)) return records[text][index];
   // Keep the time and count tied to the current report as updates arrive.
-  const interim = /^(\d{1,2})월 (\d{1,2})일 (\d{2}:\d{2}) 기준 민간 집계는 ([\d,]+)명입니다\. 개회 여부는 확인 중입니다\.$/.exec(text);
-  if (interim) {
-    const [, month, day, time, count] = interim;
-    return [
+  const interim = /^(\d{1,2})월 (\d{1,2})일 (\d{2}:\d{2}) 기준 민간 집계는 ([\d,]+)명입니다\. 개회 여부는 확인 중입니다\.(?: (.+))?$/.exec(text);
+  if (interim && (!interim[5] || Object.hasOwn(records, interim[5]))) {
+    const [, month, day, time, count, detail] = interim;
+    const summary = [
       `An independent tracker reported ${count} attendees at ${time} on ${month}/${day}. The opening of the assembly has yet to be confirmed.`,
       `民間集計では${month}月${day}日${time}時点で${count}人が出席しています。開会の有無は確認中です。`,
       `据民间统计，截至${month}月${day}日${time}，已有${count}人出席。是否正式开会仍待确认。`,
     ][index];
+    return detail ? summary + " " + records[detail][index] : summary;
   }
   return translateAssemblyUI(text, locale) ?? translateUniversityName(text, locale);
 }
