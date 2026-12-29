@@ -53,6 +53,8 @@ for (const [subject, entry] of Object.entries(subjectLabelsLocalized)) {
     ] = `${entry.ko} ${cut}% 컷`;
 }
 const officialLabels: Record<string,string[]> = {
+  CONVERTED_SCORE_AVG: ["대학 환산점수 평균", "Mean converted score", "大学換算点の平均", "大学换算平均分"],
+  CSAT_CONVERTED_SCORE_AVG: ["수능 환산점수 평균", "Mean converted CSAT score", "修能換算点の平均", "韩国高考换算平均分"],
   STUDENT_GRADE_80_CUT: ["학생부 80% 컷", "School grade · 80% cutoff", "内申80%ライン", "内申80%线"],
   CONVERTED_SCORE_80_CUT: ["대학 환산점수 80% 컷", "Converted score · 80% cutoff", "大学換算点80%ライン", "大学换算分80%线"],
   INITIAL_GRADE_50_CUT: ["최초합격 내신 50% 컷", "Initial offers · grade 50% cut", "当初合格・内申50%ライン", "初次录取内申50%线"],
@@ -278,6 +280,11 @@ export function AdmissionsTable({
             const selName = row.selectionName ? t(row.selectionName) : "";
             const shiftLabel = dayNightLabel(row.recruitmentGroup);
             const labelFor = (code:string) => {
+              if (row.admissionYear === 2025 && row.universityId === 211 &&
+                  (row.phase === "SUSI" || row.selectionName === "기초수급자 및 차상위전형")) {
+                if (code === "COLLEGE_STUDENT_AVERAGE") return {ko:"최종등록자 학생부 평균",en:"Enrolled · mean school grade",ja:"最終登録者・内申平均",zh:"最终报到学生·平均等级"}[locale];
+                if (code === "COLLEGE_STUDENT_MINIMUM") return {ko:"최종등록자 학생부 최저",en:"Enrolled · lowest school grade",ja:"最終登録者・内申最低",zh:"最终报到学生·最低等级"}[locale];
+              }
               if (year26 && row.universityId === 33 && row.phase === "SUSI") {
                 if (code === "STUDENT_GRADE_MEAN") return {ko:"등록자 학생부 평균",en:"Enrolled · mean school grade",ja:"登録者・内申平均",zh:"报到生内申平均"}[locale];
                 if (code === "STUDENT_GRADE_MIN") return {ko:"등록자 학생부 최저",en:"Enrolled · lowest school grade",ja:"登録者・内申最低",zh:"报到生内申最低"}[locale];
