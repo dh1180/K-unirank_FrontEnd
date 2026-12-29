@@ -18,6 +18,7 @@ export function summaryMetrics(row) {
   // The DB returns metrics by code. Keep related pairs and the basis of each score together.
   for (const pair of [
     ['INITIAL_GRADE_50_CUT','INITIAL_GRADE_70_CUT'],
+    ['ADMITTED_SCHOOL_AVERAGE','ADMITTED_SCHOOL_80_CUT'],
     ['FINAL_TOP2_PERCENTILE','FINAL_TOTAL'], ['FINAL_SCHOOL','FINAL_TOTAL'],
     ['GUIDE_AVERAGE','GUIDE_LOW'], ['GRAD_AVERAGE','GRAD_LOW'],
     ['TTC_MEAN','TTC_LOW'], ['INITIAL_GRADE_AVG','ADMITTED_GRADE_LOW'],

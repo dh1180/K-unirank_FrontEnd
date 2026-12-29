@@ -50,3 +50,13 @@ test("keep initial-offer grade cutoffs together and preserve average-only disclo
   assert.equal(publicMetricValid(metric("ENROLLED_CSAT_POINTS_AVG",393.13,"점")), true);
   assert.equal(publicMetricValid(metric("INITIAL_EXAM_AVG",204,"점")), true);
 });
+
+test('admitted school grades form a pair without overriding 50/70 cutoffs', () => {
+  const avg=metric('ADMITTED_SCHOOL_AVERAGE',3.5), cut=metric('ADMITTED_SCHOOL_80_CUT',4.1);
+  const metrics=[cut,metric('ADMITTED_SCHOOL_HIGH',2.7),avg];
+  assert.deepEqual(summaryMetrics({phase:'SUSI',metrics}),[avg,cut]);
+  const cuts=[metric('STUDENT_GRADE_50_CUT',3.6),metric('STUDENT_GRADE_70_CUT',4)];
+  assert.deepEqual(summaryMetrics({phase:'SUSI',metrics:[...metrics,...cuts]}),cuts);
+  const guide=[metric('GUIDE_AVERAGE',3),metric('GUIDE_LOW',5)];
+  assert.deepEqual(summaryMetrics({phase:'SUSI',metrics:[metric('GUIDE_CSAT_LOW',4),...guide]}),guide);
+});
