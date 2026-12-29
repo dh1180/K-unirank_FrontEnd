@@ -23,7 +23,7 @@ const TAB_LABELS: Record<
 > = {
   ko: {
     overview: "대학 개요 · 공시지표",
-    admissions: "2026 수시·정시 학과별 입결",
+    admissions: "수시·정시 학과별 입결",
     compactOverview: "대학 정보",
     compactAdmissions: "학과별 입결",
     countUnit: "건",
@@ -33,7 +33,7 @@ const TAB_LABELS: Record<
   },
   en: {
     overview: "Overview & Official Indicators",
-    admissions: "2026 Department Cutoffs",
+    admissions: "Department Cutoffs",
     compactOverview: "Overview",
     compactAdmissions: "Cutoffs",
     countUnit: "",
@@ -43,7 +43,7 @@ const TAB_LABELS: Record<
   },
   ja: {
     overview: "大学概要・公示指標",
-    admissions: "2026 学科別入試結果",
+    admissions: "学科別入試結果",
     compactOverview: "大学情報",
     compactAdmissions: "学科別結果",
     countUnit: "件",
@@ -53,7 +53,7 @@ const TAB_LABELS: Record<
   },
   zh: {
     overview: "大学概况·公示指标",
-    admissions: "2026 专业录取分数线",
+    admissions: "专业录取分数线",
     compactOverview: "大学信息",
     compactAdmissions: "专业录取线",
     countUnit: "条",
@@ -111,8 +111,9 @@ export function UniversityHeroCard({
   const t = (s: string) => translateServerText(s, locale);
   const listHref = localizePath("/universities/", locale);
   const overviewHref = localizePath(`/universities/${id}/`, locale);
-  const admissionsHref = localizePath(`/admissions/university/${id}/`, locale);
-  const unitHref = unitId ? localizePath(`/admissions/unit/${unitId}/`, locale) : null;
+  const yearQuery = gaYear === 2025 || gaYear === "all" ? `?year=${gaYear}` : "";
+  const admissionsHref = localizePath(`/admissions/university/${id}/`, locale) + yearQuery;
+  const unitHref = unitId ? localizePath(`/admissions/unit/${unitId}/`, locale) + yearQuery : null;
 
   const cleanHomepage = safeHttp(homepageUrl);
   const cleanAdmissions = safeHttp(admissionsUrl);
@@ -238,7 +239,7 @@ export function UniversityHeroCard({
             className={`univ-hero-tab unified-subtab ${activeTab === "admissions" ? "active" : ""}`}
             aria-current={activeTab === "admissions" ? "page" : undefined}
           >
-            <span className="univ-tab-full">{copy.admissions}</span>
+            <span className="univ-tab-full">{gaYear === "all" ? "" : `${gaYear ?? 2026} `}{copy.admissions}</span>
             <span className="univ-tab-compact">{copy.compactAdmissions}</span>
             {typeof totalAdmissionsCount === "number" && totalAdmissionsCount > 0 && (
               <b className="univ-tab-count">{totalAdmissionsCount.toLocaleString("en-US")}{copy.countUnit}</b>
