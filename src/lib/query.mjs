@@ -17,6 +17,12 @@ export function positivePage(input) {
   return Number.isSafeInteger(page) && page >= 0 ? page : 0;
 }
 
+export const ADMISSION_YEARS = [2026, 2025];
+
+export function admissionYear(input) {
+  return ADMISSION_YEARS.find(year => String(year) === input) ?? ADMISSION_YEARS[0];
+}
+
 export function gradeIsValid(input) {
   if (typeof input !== "string" || input.trim() === "") return false;
   const grade = Number(input);
