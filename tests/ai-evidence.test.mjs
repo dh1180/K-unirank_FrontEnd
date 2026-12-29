@@ -30,3 +30,11 @@ test("grade comparison explains the numeric difference and rejects executable so
  const html=render(2.8,"javascript:alert(1)");
  assert.match(html,/0.40등급 차이/);assert.match(html,/이 결과를 보여준 이유/);assert.doesNotMatch(html,/javascript:|공식 원문/);
 });
+test("empty results suggest widening tracks only for a year with data and a restricted search",()=>{
+ const empty=(special,selectedYear=2026)=>renderToStaticMarkup(React.createElement(exports.AdmissionEvidenceResults,{
+  data:{selectedYear,availableYears:[2026],totalCount:0,items:[]},reply:{filters:{grade:null,special},evidence:[]}
+ }));
+ for(const special of ["exclude","balanced","balanceOnly"]) assert.match(empty(special),/특별전형 포함/);
+ assert.doesNotMatch(empty("all"),/특별전형 포함/);
+ assert.doesNotMatch(empty("balanced",2025),/특별전형 포함/);
+});

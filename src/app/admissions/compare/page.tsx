@@ -88,10 +88,13 @@ export default async function GradeComparisonPage({
   const year = Number.isInteger(requestedYear) && requestedYear >= 2000 && requestedYear <= 2100
     ? requestedYear : undefined;
   const track = raw.track === "holistic" ? "holistic" : "student";
-  const special = raw.special === "all" ? "all" : "exclude",
-    scope = raw.scope === "all" ? "all" : "near";
+  const special = raw.special === "all" || raw.special === "balanced" || raw.special === "balanceOnly"
+    ? raw.special : "exclude";
+  const scope = raw.scope === "all" ? "all" : "near";
   const specialLabels = {
     exclude: translateServerText("특별전형 제외", locale),
+    balanced: translateServerText("지역균형 포함", locale),
+    balanceOnly: translateServerText("지역균형만", locale),
     all: translateServerText("특별전형 포함", locale),
   };
   const chartMin = ["1", "2", "3", "5"].includes(raw.chart_min ?? "")
@@ -250,6 +253,8 @@ export default async function GradeComparisonPage({
           </select>
           <select id="special" name="special" aria-label="전형 범위" defaultValue={special} aria-describedby="special-help">
             <option value="exclude">{specialLabels.exclude}</option>
+            {(special === "balanced" || special === "balanceOnly") &&
+              <option value={special}>{specialLabels[special]}</option>}
             <option value="all">{specialLabels.all}</option>
           </select>
           <button type="submit">필터 적용</button>

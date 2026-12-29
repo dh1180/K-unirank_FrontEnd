@@ -93,7 +93,7 @@ export type GradeComparison = {
   selectedYear: number | null;
   availableYears: number[];
   track: "student" | "holistic";
-  special: "exclude" | "all";
+  special: "exclude" | "balanced" | "balanceOnly" | "all";
   scope: "near" | "all";
   chartMin: number;
   totalCount: number;
