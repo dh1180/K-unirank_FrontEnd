@@ -56,3 +56,29 @@ test('portal grades link to the portal and do not imply a campus admissions offi
   assert.match(html,/전문대학포털 원문/);
   assert.doesNotMatch(html,/입학처 원문/);
 });
+
+test('2025 labels keep stage, final offers and school-specific totals distinct',()=>{
+  const items=[
+    ['STUDENT_GRADE_STAGE1_AVG','1단계 합격자 학생부 평균'],
+    ['STUDENT_GRADE_STAGE1_80_CUT','1단계 합격자 학생부 80% 컷'],
+    ['ADMITTED_GRADE_70_CUT','최종합격 학생부 70% 컷'],
+    ['COLLEGE_STUDENT_GUIDE_AVERAGE','학생부 평균등급'],
+    ['COLLEGE_CSAT_GRADE_GUIDE_MINIMUM','수능 최저등급'],
+    ['COLLEGE_CSAT_PERCENTILE_GUIDE_MINIMUM','수능 최저 백분위'],
+    ['CSAT_SUM_SCORE_300_AVG','수능 백분위 합 평균(300점 만점)'],
+  ];
+  for(const [code,ko] of items) {
+    assert.equal(api.metricLabel(code),ko);
+    for(const lang of ['en','ja','zh']) {
+      const label=api.metricLabel(code,lang);
+      assert.ok(label && label!==ko && label!==code.replaceAll('_',' '));
+    }
+  }
+  const scores=['AVG','70_CUT','50_CUT'].map((suffix,i)=>({
+    code:'CSAT_SUM_SCORE_400_'+suffix,value:[392.52,392,392.6][i],unit:'점'
+  }));
+  assert.deepEqual(metrics.summaryMetrics({phase:'JEONGSI',metrics:scores}),[scores[2],scores[1]]);
+  const html=render({admissionYear:2025,metrics:scores});
+  assert.match(html,/수능 백분위 합 70% 컷\(400점 만점\)/);
+  assert.ok(html.includes('392.60') && !html.includes('CSAT SUM SCORE'));
+});

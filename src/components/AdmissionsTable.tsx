@@ -53,6 +53,20 @@ for (const [subject, entry] of Object.entries(subjectLabelsLocalized)) {
     ] = `${entry.ko} ${cut}% 컷`;
 }
 const officialLabels: Record<string,string[]> = {
+  STUDENT_GRADE_STAGE1_AVG: ["1단계 합격자 학생부 평균", "Stage 1 qualifiers · school mean", "1次通過者・内申平均", "初审通过者·平均等级"],
+  STUDENT_GRADE_STAGE1_80_CUT: ["1단계 합격자 학생부 80% 컷", "Stage 1 qualifiers · school 80% cut", "1次通過者・内申80%ライン", "初审通过者·学生档案80%线"],
+  ESSAY_SCORE_AVG: ["논술 원점수 평균", "Mean raw essay score", "論述素点の平均", "论述原始平均分"],
+  CONVERTED_SCORE_85_CUT: ["대학 환산점수 85% 컷", "Converted score · 85% cut", "大学換算点85%ライン", "大学换算分85%线"],
+  CSAT_CONVERTED_SCORE_85_CUT: ["수능 환산점수 85% 컷", "Converted CSAT · 85% cut", "修能換算点85%ライン", "高考换算分85%线"],
+  CSAT_ENGLISH_GRADE_AVG: ["수능 영어 평균등급", "Mean CSAT English grade", "修能英語の平均等級", "高考英语平均等级"],
+  INITIAL_SCORE_AVG: ["최초합격 환산점수 평균", "Initial offers · mean converted score", "当初合格・換算点平均", "初次录取·换算平均分"],
+  INITIAL_CSAT_SCORE_AVG: ["최초합격 수능 환산 평균", "Initial offers · mean converted CSAT", "当初合格・修能換算平均", "初次录取·高考换算平均分"],
+  COLLEGE_STUDENT_GUIDE_AVERAGE: ["학생부 평균등급", "Mean school grade", "内申平均等級", "学生档案平均等级"],
+  COLLEGE_STUDENT_GUIDE_MINIMUM: ["학생부 최저등급", "Lowest school grade", "内申最低等級", "学生档案最低等级"],
+  COLLEGE_CSAT_GRADE_GUIDE_AVERAGE: ["수능 평균등급", "Mean CSAT grade", "修能平均等級", "高考平均等级"],
+  COLLEGE_CSAT_GRADE_GUIDE_MINIMUM: ["수능 최저등급", "Lowest CSAT grade", "修能最低等級", "高考最低等级"],
+  COLLEGE_CSAT_PERCENTILE_GUIDE_AVERAGE: ["수능 평균 백분위", "Mean CSAT percentile", "修能平均百分位", "高考平均百分位"],
+  COLLEGE_CSAT_PERCENTILE_GUIDE_MINIMUM: ["수능 최저 백분위", "Lowest CSAT percentile", "修能最低百分位", "高考最低百分位"],
   CONVERTED_SCORE_AVG: ["대학 환산점수 평균", "Mean converted score", "大学換算点の平均", "大学换算平均分"],
   CSAT_CONVERTED_SCORE_AVG: ["수능 환산점수 평균", "Mean converted CSAT score", "修能換算点の平均", "韩国高考换算平均分"],
   STUDENT_GRADE_80_CUT: ["학생부 80% 컷", "School grade · 80% cutoff", "内申80%ライン", "内申80%线"],
@@ -94,6 +108,37 @@ const officialLabels: Record<string,string[]> = {
  "FINAL_CSAT_POINTS": ["수능 환산", "CSAT points", "修能換算", "高考换算分"],
  "FINAL_SCHOOL_POINTS": ["학생부 환산", "School points", "学生簿換算", "学生档案换算分"]
 };
+// An offer, an enrollment and a first-stage pass refer to different populations.
+const finalOfferLabels: Record<string, string[]> = {
+  GRADE: ["학생부", "school grade", "内申", "学生档案等级"],
+  SCORE: ["환산점수", "converted score", "換算点", "换算分"],
+  CSAT_SCORE: ["수능 총점", "CSAT total", "修能総点", "高考总分"],
+  CSAT_AREA1_PERCENTILE: ["영역1 백분위", "area 1 percentile", "領域1百分位", "科目1百分位"],
+  CSAT_AREA2_PERCENTILE: ["영역2 백분위", "area 2 percentile", "領域2百分位", "科目2百分位"],
+  CSAT_ENGLISH_GRADE: ["영어등급", "English grade", "英語等級", "英语等级"],
+};
+for (const [subject, labels] of Object.entries(finalOfferLabels)) {
+  for (const cut of [50, 70, 100]) {
+    officialLabels[`ADMITTED_${subject}_${cut}_CUT`] = [
+      `최종합격 ${labels[0]} ${cut}% 컷`, `Final offers · ${labels[1]} ${cut}% cut`,
+      `最終合格・${labels[2]}${cut}%ライン`, `最终录取·${labels[3]}${cut}%线`,
+    ];
+  }
+}
+// These are totals on the school's scale, never percentiles on a 0–100 scale.
+for (const max of [200, 300, 400]) {
+  const terms = ["수능 백분위 합", "CSAT percentile sum", "修能百分位合計", "高考百分位总和"];
+  for (const cut of [50, 70]) {
+    officialLabels[`CSAT_SUM_SCORE_${max}_${cut}_CUT`] = [
+      `${terms[0]} ${cut}% 컷(${max}점 만점)`, `${terms[1]} · ${cut}% cut (/${max})`,
+      `${terms[2]}${cut}%ライン（${max}点満点）`, `${terms[3]}${cut}%线（满分${max}）`,
+    ];
+  }
+  officialLabels[`CSAT_SUM_SCORE_${max}_AVG`] = [
+    `${terms[0]} 평균(${max}점 만점)`, `Mean ${terms[1]} (/${max})`,
+    `${terms[2]}の平均（${max}点満点）`, `${terms[3]}平均值（满分${max}）`,
+  ];
+}
 export function metricLabel(code: string, locale: SiteLocale = "ko") {
   if (officialLabels[code]) return officialLabels[code][{ko:0,en:1,ja:2,zh:3}[locale]];
   if (locale !== "ko") {
