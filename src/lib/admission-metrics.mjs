@@ -18,14 +18,21 @@ export function previousMetricComparison(metric) {
 export function summaryMetrics(row) {
   const metrics=row.metrics.filter(publicMetricValid);
   const families=row.phase==='JEONGSI'
-    ? ['CSAT_PERCENTILE_MEAN','CSAT_PERCENTILE','CSAT_GRADE','CSAT_CONVERTED_SCORE','CSAT_SCORE']
-    : ['STUDENT_GRADE','CONVERTED_SCORE','ESSAY_SCORE'];
+    ? ['CSAT_PERCENTILE_MEAN','CSAT_PERCENTILE','CSAT_GRADE','CSAT_CONVERTED_SCORE','CSAT_SCORE','ADMITTED_CSAT_SCORE',
+       'CSAT_SUM_SCORE_200','CSAT_SUM_SCORE_300','CSAT_SUM_SCORE_400']
+    : ['STUDENT_GRADE','CONVERTED_SCORE','ESSAY_SCORE','ADMITTED_GRADE'];
   for (const family of families) {
-    const pair=[50,70].flatMap(cut=>metrics.filter(m=>m.code===`${family}_${cut}_CUT`));
+    const cuts=family==='ADMITTED_CSAT_SCORE' ? [70,100] : [50,70];
+    const pair=cuts.flatMap(cut=>metrics.filter(m=>m.code===`${family}_${cut}_CUT`));
     if (pair.length) return pair;
   }
   // The DB returns metrics by code. Keep related pairs and the basis of each score together.
   for (const pair of [
+    ['STUDENT_GRADE_80_CUT','STUDENT_GRADE_STAGE1_80_CUT'],
+    ['CSAT_CONVERTED_SCORE_AVG','CSAT_CONVERTED_SCORE_100_CUT'],
+    ['COLLEGE_CSAT_GRADE_GUIDE_AVERAGE','COLLEGE_CSAT_GRADE_GUIDE_MINIMUM'],
+    ['COLLEGE_CSAT_PERCENTILE_GUIDE_AVERAGE','COLLEGE_CSAT_PERCENTILE_GUIDE_MINIMUM'],
+    ['COLLEGE_STUDENT_GUIDE_AVERAGE','COLLEGE_STUDENT_GUIDE_MINIMUM'],
     ['INITIAL_GRADE_50_CUT','INITIAL_GRADE_70_CUT'],
     ['ADMITTED_SCHOOL_AVERAGE','ADMITTED_SCHOOL_80_CUT'],
     ['FINAL_TOP2_PERCENTILE','FINAL_TOTAL'], ['FINAL_SCHOOL','FINAL_TOTAL'],
