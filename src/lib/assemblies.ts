@@ -37,6 +37,7 @@ const press: Record<string, string> = {
   "instagram.com": "인스타그램", "chosun.com": "조선일보", "hani.co.kr": "한겨레",
   "segye.com": "세계일보", "heraldcorp.com": "헤럴드경제", "koreadaily.com": "미주중앙일보",
   "imaeil.com": "매일신문",
+  "christiandaily.co.kr": "기독일보", "veritas.kr": "베리타스",
   "iusm.co.kr": "울산매일",
   "kbs.co.kr": "KBS", "imbc.com": "MBC", "sbs.co.kr": "SBS", "ytn.co.kr": "YTN",
   "hankookilbo.com": "한국일보", "joongang.co.kr": "중앙일보", "mt.co.kr": "머니투데이",
