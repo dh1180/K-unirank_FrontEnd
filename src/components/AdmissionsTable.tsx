@@ -53,6 +53,22 @@ for (const [subject, entry] of Object.entries(subjectLabelsLocalized)) {
     ] = `${entry.ko} ${cut}% 컷`;
 }
 const officialLabels: Record<string,string[]> = {
+  INITIAL_CSAT_PERCENTILE_AVG: ["최초합격자 수능 평균 백분위", "Initial offers · mean CSAT percentile", "当初合格者の修能平均百分位", "初次录取者高考平均百分位"],
+  ENROLLED_CSAT_PERCENTILE_AVG: ["등록자 수능 평균 백분위", "Enrolled · mean CSAT percentile", "登録者の修能平均百分位", "报到者高考平均百分位"],
+  INITIAL_CSAT_GRADE_AVG: ["최초합격자 수능 평균등급", "Initial offers · mean CSAT grade", "当初合格者の修能平均等級", "初次录取者高考平均等级"],
+  ENROLLED_CSAT_GRADE_AVG: ["등록자 수능 평균등급", "Enrolled · mean CSAT grade", "登録者の修能平均等級", "报到者高考平均等级"],
+  GENERAL_HS_STUDENT_GRADE_AVG: ["일반고 입학생 학생부 평균등급", "General high school entrants · mean school grade", "一般高校出身の入学者の内申平均等級", "普通高中入学者校内成绩平均等级"],
+  GENERAL_HS_STUDENT_GRADE_70_CUT: ["일반고 입학생 학생부 70% 컷", "General high school entrants · school grade 70% cutoff", "一般高校出身の入学者の内申70%ライン", "普通高中入学者校内成绩70%线"],
+  ADMITTED_CSAT_SCORE_80_CUT: ["최종합격자 수능 환산점수 80% 컷", "Final offers · converted CSAT 80% cutoff", "最終合格者の修能換算点80%ライン", "最终录取者高考换算分80%线"],
+  ADMITTED_CSAT_SCORE_AVG: ["합격자 수능 환산점수 평균", "Admits · mean converted CSAT score", "合格者の修能換算点平均", "录取者高考换算分平均值"],
+  COLLEGE_FINAL_TOP2_GRADE: ["최종합격자 수능 상위 2영역 평균등급", "Final offers · mean grade of best 2 CSAT areas", "最終合格者の修能上位2領域平均等級", "最终录取者高考最佳两科平均等级"],
+  COLLEGE_FINAL_TOP2_PERCENTILE: ["최종합격자 수능 상위 2영역 평균 백분위", "Final offers · mean percentile of best 2 CSAT areas", "最終合格者の修能上位2領域平均百分位", "最终录取者高考最佳两科平均百分位"],
+  COLLEGE_FINAL_SCHOOL_GRADE: ["최종합격자 학생부 등급", "Final offers · school grade", "最終合格者の内申等級", "最终录取者校内成绩等级"],
+  COLLEGE_FINAL_TOTAL_SCORE: ["최종합격자 환산총점", "Final offers · converted total", "最終合格者の換算総点", "最终录取者换算总分"],
+  COLLEGE_FINAL_CSAT_SCORE: ["최종합격자 수능 환산점수", "Final offers · converted CSAT score", "最終合格者の修能換算点", "最终录取者高考换算分"],
+  COLLEGE_ADMITTED_CSAT_GRADE_80_CUT: ["합격자 수능등급 80% 컷", "Admits · CSAT grade 80% cutoff", "合格者の修能等級80%ライン", "录取者高考等级80%线"],
+  COLLEGE_ADMITTED_STUDENT_GRADE_80_CUT: ["합격자 학생부 80% 컷", "Admits · school grade 80% cutoff", "合格者の内申80%ライン", "录取者校内成绩80%线"],
+  COLLEGE_CSAT_SCORE_GUIDE_AVERAGE: ["수능 환산점수 평균", "Mean converted CSAT score", "修能換算点平均", "高考换算分平均值"],
   STUDENT_GRADE_STAGE1_AVG: ["1단계 합격자 학생부 평균", "Stage 1 qualifiers · school mean", "1次通過者・内申平均", "初审通过者·平均等级"],
   STUDENT_GRADE_STAGE1_80_CUT: ["1단계 합격자 학생부 80% 컷", "Stage 1 qualifiers · school 80% cut", "1次通過者・内申80%ライン", "初审通过者·学生档案80%线"],
   ESSAY_SCORE_AVG: ["논술 원점수 평균", "Mean raw essay score", "論述素点の平均", "论述原始平均分"],
