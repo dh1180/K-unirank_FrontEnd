@@ -11,7 +11,7 @@ import * as helpers from '../src/lib/dashboard.mjs';
 import {toQuery} from '../src/lib/query.mjs';
 
 const modules = {
-  'next/link': {__esModule:true,default:({children,href})=>React.createElement('a',{href},children)},
+  'next/link': {__esModule:true,default:({children,prefetch,scroll,...props})=>React.createElement('a',props,children)},
   'next/navigation': {useRouter:()=>({refresh(){}})},
   '@/lib/dashboard.mjs': helpers,
   '@/lib/query.mjs': {toQuery},
@@ -65,14 +65,52 @@ test('AI filter renders only matching rows, including the requested sort',()=>{
   assert.match(html,/25\.0%/);
 });
 test('member pagination preserves search and state, quality pagination preserves type',()=>{
-  const props={data:{},listing:{page:1,items:[],total:20,hasNext:true},state:'active',kind:'range',q:'A&B'};
+  const props={data:{},listing:{page:1,items:[],total:41,hasNext:true},state:'active',kind:'range',q:'A&B'};
   const members=markup(dashboard.AdminDashboard,{...props,tab:'members'});
   assert.match(members, /class="ku-search-box"><svg.*?type="search".*?<button type="submit">검색<\/button>/s);
   assert.match(members,/q=A%26B&amp;state=active&amp;page=2/);
   const quality=markup(dashboard.AdminDashboard,{...props,tab:'quality'});
   assert.match(quality,/kind=range&amp;page=2/);
   assert.doesNotMatch(quality,/A%26B/);
+  assert.doesNotMatch(members, /page=3#admin-results/);
+  assert.match(quality, /page=3#admin-results/);
 });
+test('numbered links keep filters and anchors, with one-based labels and zero-based URLs',()=>{
+  const {Pagination}=modules['@/components/Pagination'];
+  const render=(page, totalCount, locale='ko')=>markup(Pagination,{
+    href:'/admissions/compare/',anchor:'comparison-results',params:{q:'A&B',year:2025},
+    page,pageSize:60,totalCount,locale,
+  });
+  const labels=html=>[...html.matchAll(/>([0-9]+|…)<[/]/g)].map(match=>match[1]);
+  assert.equal(render(0,0),'');
+  assert.equal(render(0,60),'');
+  assert.deepEqual(labels(render(0,61)),['1','2']);
+  const first=render(0,601);
+  assert.deepEqual(labels(first),['1','2','3','4','5','…','11']);
+  assert.match(first,/aria-label="이전" aria-disabled="true"/);
+  assert.match(first,/q=A%26B&amp;year=2025&amp;page=10#comparison-results"[^>]*>11</);
+  const middle=render(5,601,'en');
+  assert.deepEqual(labels(middle),['1','…','4','5','6','7','8','…','11']);
+  assert.match(middle,/aria-current="page" aria-label="Page 6">6</);
+  assert.match(middle,/page=4#comparison-results" rel="prev"/);
+  assert.match(middle,/page=6#comparison-results" rel="next"/);
+  assert.match(render(1,360,'ja'),/aria-label="2ページ"/);
+  const last=render(10,601,'zh');
+  assert.deepEqual(labels(last),['1','…','7','8','9','10','11']);
+  assert.match(last,/aria-label="下一页" aria-disabled="true"/);
+  assert.doesNotMatch(last,/page=11#/);
+});
+
+test('vote history links use 20 rows per page and return to the list',async()=>{
+  const history=loadTsx('app/mypage/history/page',{
+    '../../workspace.css':{},
+    '@/lib/member-server':{memberRead:async()=>Response.json({total:41,skipped:0,items:[],hasNext:true})},
+  });
+  const html=renderToStaticMarkup(await history.default({searchParams:Promise.resolve({page:'1'})}));
+  assert.match(html,/\/mypage\/history\/\?page=2#history-results"[^>]*>3</);
+  assert.doesNotMatch(html,/page=3#history-results/);
+});
+
 test('favorites render independently when a list fails, and signed-out visitors do not request lists',async()=>{
   const calls=[];
   let authorized=false;

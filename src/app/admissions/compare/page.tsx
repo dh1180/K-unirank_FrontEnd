@@ -385,7 +385,8 @@ export default async function GradeComparisonPage({
               anchor="comparison-results"
               href={compareBase}
               page={page}
-              hasNext={data.hasNext}
+              totalCount={data.totalCount}
+              pageSize={data.size}
               locale={locale}
               params={params}
             />

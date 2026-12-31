@@ -146,8 +146,8 @@ function AiPanel({data, status, order, page}: Pick<Props, "data"|"status"|"order
           <b>{n(r.elapsed_ms)} ms</b>
         </article>;
       })}</div> : <p className="admin-empty">조건에 맞는 요청 기록이 없습니다.</p>}
-      {(rows.hasNext || rows.page > 0) && <Pagination href="/admin/" anchor="admin-results" page={rows.page}
-        hasNext={rows.hasNext} params={{tab:"ai",status,order}}/>}
+      <Pagination href="/admin/" anchor="admin-results" page={rows.page}
+        totalCount={rows.total} pageSize={20} params={{tab:"ai",status,order}}/>
     </section>
   </>;
 }
@@ -205,8 +205,8 @@ function Directory({tab, q, state, kind, listing}: Props) {
             <Link href={`/admissions/university/${r.university_id}/?metrics=all`}>대학 입결 확인 →</Link>
           </div>
         </article>)}</div>}
-    {listing && (listing.page > 0 || listing.hasNext) && <Pagination href="/admin/" anchor="admin-results"
-      page={listing.page} hasNext={listing.hasNext} params={params}/>}
+    {listing && <Pagination href="/admin/" anchor="admin-results" page={listing.page}
+      totalCount={listing.total} pageSize={members ? 20 : 12} params={params}/>}
   </section>;
 }
 

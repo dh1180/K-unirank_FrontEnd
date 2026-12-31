@@ -29,7 +29,8 @@ export default async function History({searchParams}:{searchParams:Promise<{page
          </span>
        </li>)}
      </ul>}
-     {(page>0 || data.hasNext) && <Pagination href="/mypage/history/" anchor="history-results" page={page} hasNext={data.hasNext} params={{}}/>}
+     <Pagination href="/mypage/history/" anchor="history-results" page={page}
+       totalCount={data.total} pageSize={20} params={{}}/>
      <Link className="space-more" href="/vs/">대학 투표하러 가기 →</Link>
    </section>
  </div>;

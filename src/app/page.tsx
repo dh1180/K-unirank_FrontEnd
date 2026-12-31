@@ -151,7 +151,8 @@ export default async function HomePage({
               <Pagination
                 href="/"
                 page={page}
-                hasNext={data.hasNext}
+                totalCount={data.totalCount}
+                pageSize={data.size}
                 params={filters}
               />
             </>

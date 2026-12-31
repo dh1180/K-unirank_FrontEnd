@@ -162,7 +162,8 @@ export async function LocalizedLanding({
                 href={basePath}
                 params={filters}
                 page={data.page}
-                hasNext={data.hasNext}
+                totalCount={data.totalCount}
+                pageSize={data.size}
                 locale={lang}
               />
             </>
