@@ -59,6 +59,22 @@ test('portal grades link to the portal and do not imply a campus admissions offi
 
 test('2025 labels keep stage, final offers and school-specific totals distinct',()=>{
   const items=[
+    ['INITIAL_CSAT_PERCENTILE_AVG','최초합격자 수능 평균 백분위'],
+    ['ENROLLED_CSAT_PERCENTILE_AVG','등록자 수능 평균 백분위'],
+    ['INITIAL_CSAT_GRADE_AVG','최초합격자 수능 평균등급'],
+    ['ENROLLED_CSAT_GRADE_AVG','등록자 수능 평균등급'],
+    ['GENERAL_HS_STUDENT_GRADE_AVG','일반고 입학생 학생부 평균등급'],
+    ['GENERAL_HS_STUDENT_GRADE_70_CUT','일반고 입학생 학생부 70% 컷'],
+    ['ADMITTED_CSAT_SCORE_80_CUT','최종합격자 수능 환산점수 80% 컷'],
+    ['ADMITTED_CSAT_SCORE_AVG','합격자 수능 환산점수 평균'],
+    ['COLLEGE_FINAL_TOP2_GRADE','최종합격자 수능 상위 2영역 평균등급'],
+    ['COLLEGE_FINAL_TOP2_PERCENTILE','최종합격자 수능 상위 2영역 평균 백분위'],
+    ['COLLEGE_FINAL_SCHOOL_GRADE','최종합격자 학생부 등급'],
+    ['COLLEGE_FINAL_TOTAL_SCORE','최종합격자 환산총점'],
+    ['COLLEGE_FINAL_CSAT_SCORE','최종합격자 수능 환산점수'],
+    ['COLLEGE_ADMITTED_CSAT_GRADE_80_CUT','합격자 수능등급 80% 컷'],
+    ['COLLEGE_ADMITTED_STUDENT_GRADE_80_CUT','합격자 학생부 80% 컷'],
+    ['COLLEGE_CSAT_SCORE_GUIDE_AVERAGE','수능 환산점수 평균'],
     ['STUDENT_GRADE_STAGE1_AVG','1단계 합격자 학생부 평균'],
     ['STUDENT_GRADE_STAGE1_80_CUT','1단계 합격자 학생부 80% 컷'],
     ['ADMITTED_GRADE_70_CUT','최종합격 학생부 70% 컷'],
@@ -81,4 +97,15 @@ test('2025 labels keep stage, final offers and school-specific totals distinct',
   const html=render({admissionYear:2025,metrics:scores});
   assert.match(html,/수능 백분위 합 70% 컷\(400점 만점\)/);
   assert.ok(html.includes('392.60') && !html.includes('CSAT SUM SCORE'));
+});
+
+test('2025 vocational college summaries preserve offer groups and distinguish averages from cutoffs',()=>{
+  for(const pair of [
+    ['COLLEGE_FINAL_TOP2_PERCENTILE','COLLEGE_FINAL_TOP2_GRADE'],
+    ['COLLEGE_CSAT_AVERAGE','COLLEGE_ADMITTED_CSAT_GRADE_80_CUT'],
+    ['COLLEGE_STUDENT_AVERAGE','COLLEGE_ADMITTED_STUDENT_GRADE_80_CUT'],
+  ]) {
+    const values=pair.map(code=>({code,value:code.includes('PERCENTILE')?66:4,unit:code.includes('PERCENTILE')?'백분위':'등급'}));
+    assert.deepEqual(metrics.summaryMetrics({phase:'JEONGSI',metrics:[...values].reverse()}),values);
+  }
 });
