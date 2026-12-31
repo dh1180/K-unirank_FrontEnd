@@ -108,3 +108,10 @@ test("a decision against convening uses its decision date, not a meeting time",(
   assert.equal(sourceLabel("https://www.imaeil.com/page/view/2026122810291733201"),"매일신문");
   assert.ok(!sourceLabel("https://imaeil.com.invalid/article"));
 });
+
+test("assembly reports from Christian Daily and Veritas use verified publication hosts",()=>{
+  assert.equal(sourceLabel("https://www.christiandaily.co.kr/news/170206"), "기독일보");
+  assert.equal(sourceLabel("https://veritas.kr/news/39890"), "베리타스");
+  assert.equal(sourceLabel("https://veritas.kr.example.org/news/39890"), "");
+  assert.equal(sourceLabel("https://christiandaily.co.kr@example.org/news/170206"), "");
+});
