@@ -56,7 +56,9 @@ test("four locales render the matched prior score only on 2026 rows", () => {
     const render = (admissionYear, previousValue) => renderToStaticMarkup(React.createElement(exports.AdmissionsTable, {
       locale, items: [{ ...row, admissionYear, metrics: [{ ...grade, previousValue }] }],
     }));
-    assert.match(render(2026, 1.71), /2025 · 1\.71 \(\+0\.12\)/);
+    const matched = render(2026, 1.71);
+    assert.doesNotMatch(matched, /ku-comparison-note/);
+    assert.match(matched, /2025 · 1\.71 \(\+0\.12\)/);
     assert.match(render(2026, null), /2025 · —/);
     assert.doesNotMatch(render(2025, 1.71), /ku-previous|ku-comparison-note|2024/);
     assert.match(render(2025, null), /unit\/42\/\?year=2025/);

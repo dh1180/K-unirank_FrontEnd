@@ -173,13 +173,6 @@ export function metricLabel(code: string, locale: SiteLocale = "ko") {
   return locale === "ko" ? ko : translateServerText(ko, locale);
 }
 
-const comparisonNote = {
-  ko: "전년 비교 · 같은 모집단위·전형의 2025학년도 값과 차이(2026 − 2025)를 표시합니다. 비교 자료가 없으면 —로 표시합니다.",
-  en: "Each 2025 value is for the same program and track. Parentheses show the change (2026 − 2025). A dash means no match.",
-  ja: "同じ募集単位・選考方式の2025年度の値と差（2026年度 − 2025年度）を表示します。比較データがない場合は「—」と表示します。",
-  zh: "下方列出相同专业及招生方式的2025学年数据，括号内为差值（2026 − 2025）。“—”表示无可比数据。",
-};
-
 function PreviousMetric({ metric }: { metric: AdmissionMetric }) {
   const comparison = previousMetricComparison(metric);
   return (
@@ -275,9 +268,6 @@ export function AdmissionsTable({
   };
   return (
     <div className="table-scroll ku-records">
-      {items.some(row => row.admissionYear === 2026 && !heldScore(row) && row.metrics.some(publicMetricValid)) && (
-        <p className="ku-comparison-note">{comparisonNote[locale]}</p>
-      )}
       <table className="admissions-table">
         <caption className="sr-only">
           {t("대학·학과별 모집인원, 경쟁률과 공개 입시결과")}
