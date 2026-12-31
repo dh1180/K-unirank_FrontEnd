@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T14:24:40+09:00",
+  "updatedAt": "2026-12-31T14:30:40+09:00",
   "events": [
     {
       "id": "postech",
@@ -2382,14 +2382,14 @@
       "time": "11:40",
       "status": "개회",
       "sources": [
-        "https://www.instagram.com/p/DhfOfWzIG4K/",
         "https://siguk-today.com/schools/presbyterian-theological/",
+        "https://www.instagram.com/p/DhfOfWzIG4K/",
         "https://www.instagram.com/p/DhU6ZxYo5wA/",
         "https://krassemble.org/puts",
         "https://ripkorea.com/statements/"
       ],
       "quorum": 100,
-      "note": "31일 11:40에 개회했습니다. 시국 투데이에 따르면 14:10 기준 115명이 참석해 대법원장 탄핵소추에 관한 결의문 수정안을 논의하고 있습니다.",
+      "note": "시국 투데이는 31일 14:25 기준 제1호 공식 입장(결의문) 채택안이 116표 중 찬성 70표, 반대 0표, 기권 46표로 가결됐다고 집계했습니다. 총학생회 최종 발표와 후속 안건은 확인 중입니다.",
       "venue": "세계교회협력센터 국제회의장"
     },
     {
@@ -2923,15 +2923,15 @@
       "date": "2026-12-31",
       "sources": [
         "https://www.instagram.com/p/DhmGQoDT5Nz/",
-        "https://www.instagram.com/p/DhlZaBDTQJb/",
         "https://siguk-today.com/schools/dju/",
+        "https://www.instagram.com/p/DhlZaBDTQJb/",
         "https://krassemble.org/dju",
         "https://www.instagram.com/p/DhW4wlMkzEA/"
       ],
       "time": "12:30",
       "venue": "MACC센터",
       "quorum": 678,
-      "note": "한파로 31일 재소집 시각을 11시에서 12시 30분으로 늦추고 장소를 선봉의 광장에서 MACC센터로 옮겼습니다. 개회 여부는 확인 중입니다."
+      "note": "한파로 31일 재소집 시각을 11시에서 12시 30분으로 늦추고 장소를 선봉의 광장에서 MACC센터로 옮겼습니다. 14:24 기준 시국 투데이 집계는 35명입니다."
     },
     {
       "id": "anyang",
@@ -3055,15 +3055,15 @@
       "date": "2026-12-31",
       "sources": [
         "https://www.instagram.com/p/DhlW5_bioV_/",
-        "https://www.instagram.com/p/Dhk4f6LiOp4/",
         "https://siguk-today.com/schools/mokwon/",
+        "https://www.instagram.com/p/Dhk4f6LiOp4/",
         "https://www.fnnews.com/news/202612290702562402",
         "https://www.instagram.com/p/DhYJGbfCzZj/"
       ],
       "time": "13:00",
       "venue": "교내 체육관",
       "quorum": 1349,
-      "note": "31일 03:40 정회 후 13시에 다시 모였습니다. 14:08 기준 시국 투데이 집계는 9명입니다. 17시까지 1,349명이 모이지 않으면 운영위원회가 안건을 심의합니다."
+      "note": "31일 03:40 정회 후 13시에 다시 모였습니다. 14:23 기준 시국 투데이 집계는 12명입니다. 17시까지 1,349명이 모이지 않으면 운영위원회가 안건을 심의합니다."
     },
     {
       "id": "hansei",
