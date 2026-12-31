@@ -1,5 +1,5 @@
 export type Vote = { total: number; yes: number; no?: number; abstain?: number; invalid?: number };
-const statuses = ["예정", "개회", "가결", "부결", "무산", "취소", "연기", "발표", "추진"] as const;
+const statuses = ["예정", "개회", "가결", "부결", "채택", "무산", "취소", "연기", "발표", "추진"] as const;
 const stages = ["연서명", "수요조사", "소집 요청", "논의", "일정 조율"] as const;
 export type RecordItem = {
   id: string;
@@ -62,6 +62,11 @@ export function sourceLabel(value: string) {
 const count = (v: unknown) => typeof v === "number" && Number.isSafeInteger(v) && v >= 0;
 const line = (v: unknown) => typeof v === "string" && !!v.trim() && v.length <= 300 && !/[<>\r\n]/.test(v);
 const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
+// A position poll can adopt the majority view even when most voters chose "no".
+function isVote(e: RecordItem) {
+  return e.status === "가결" || e.status === "부결" || e.status === "채택";
+}
+
 function validEvent(e: RecordItem, updated: number) {
   if (!e || typeof e !== "object" || typeof e.id !== "string" || !/^[a-z0-9-]{1,64}$/.test(e.id) ||
       !line(e.school) || !statuses.includes(e.status) ||
@@ -86,7 +91,7 @@ function validEvent(e: RecordItem, updated: number) {
       [e.time,e.venue,e.motion,e.attendance,e.quorum,e.votes].every(v => v === undefined);
   }
   if (e.stage !== undefined) return false;
-  const decided = e.status === "가결" || e.status === "부결";
+  const decided = isVote(e);
   if ((decided || e.status === "개회" || e.status === "발표") && eventTime(e) > updated) return false;
   if ((decided || e.status === "발표") && !e.motion) return false;
   // A tentative, dated notice may still be waiting for the start time.
@@ -135,7 +140,7 @@ export function timeLabel(e: RecordItem) {
   if (e.status === "추진") return "일정 미정";
   if (e.provisional) return "잠정";
   if (e.status === "예정") return "소집";
-  if (e.status === "가결" || e.status === "부결") return "표결";
+  if (isVote(e)) return "표결";
   if (e.status === "발표" || e.status === "개회") return e.status;
   return "당초 예정";
 }

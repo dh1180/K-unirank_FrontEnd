@@ -79,7 +79,7 @@
 .unverified { color:#80571b; margin-right:7px; white-space:nowrap }
 .date strong { color:var(--text); font-size:15px }
 .tag[data-status="발표"],.entry[data-kind="확인 중"] .tag { color:#865815; background:#fbf3e2 }
-.tag[data-status="가결"] { background:#e7f5ef; color:#216550 }
+.tag[data-status="가결"], .tag[data-status="채택"] { background:#e7f5ef; color:#216550 }
 .tag[data-status="부결"] { background:#faebeb; color:#943d40 }
 .date { font-size:13px; color:var(--sub); gap:7px; flex-wrap:wrap }
 .date time { color:var(--text); font-weight:680; font-size:15px }

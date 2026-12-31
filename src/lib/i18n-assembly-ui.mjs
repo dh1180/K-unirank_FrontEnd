@@ -54,10 +54,10 @@ const labels = {
     "学生会の告知、学内メディアや報道機関の記事を優先します。ウィキや民間の集計でのみ確認できた情報には「原文未確認」と表示します。合同総会は1件、キャンパスごとに別々に開かれた総会は各1件と数えます。大学や在学生全員の見解を示すものではありません。",
     "优先采用学生会公告、校内媒体及新闻机构的报道。仅见于维基或民间统计的信息标为“原文待核实”。联合大会计为一条记录，各校区单独举行的大会分别计数。记录不代表校方或全体在校生的立场。"
   ],
-  "일정은 소집일, 가결·부결은 해당 안건의 표결일 기준입니다. 표결의 찬반은 표시된 안건에 대한 것입니다. 보도에서 확인하지 못한 항목은 생략했습니다. 일정은 변경될 수 있어 참석 전 총학생회 공지를 확인하세요.": [
-    "Schedules show when assemblies are called to meet. Votes are dated by the day the motion passed or was rejected. Votes for or against refer to the motion shown. Details unconfirmed by reports are omitted. Dates may change. Check the student council notice before attending.",
-    "日程には招集日、可決・否決には議案の採決日を表示します。賛否は掲載された議案に対するものです。報道で確認できない項目は省略しました。日程が変更される場合があるため、参加前に総学生会の告知をご確認ください。",
-    "日程按召集日期显示，通过或否决按议案表决日期显示。赞成和反对均针对所列议案。报道中无法核实的项目已略去。日程可能变动，出席前请查看学生会公告。"
+  "일정은 소집일, 가결·부결·채택은 해당 안건의 표결일 기준입니다. 표결의 찬반은 표시된 안건에 대한 것입니다. 보도에서 확인하지 못한 항목은 생략했습니다. 일정은 변경될 수 있어 참석 전 총학생회 공지를 확인하세요.": [
+    "Schedules show when assemblies are called to meet. Results show the date of the vote. Votes for or against refer to the motion shown. Details unconfirmed by reports are omitted. Dates may change. Check the student council notice before attending.",
+    "日程には招集日、可決・否決・採択には議案の採決日を表示します。賛否は掲載された議案に対するものです。報道で確認できない項目は省略しました。日程が変更される場合があるため、参加前に総学生会の告知をご確認ください。",
+    "日程按召集日期显示，表决结果按投票日期显示。赞成和反对均针对所列议案。报道中无法核实的项目已略去。日程可能变动，出席前请查看学生会公告。"
   ],
   "화면을 보고 있는 동안 1분마다 새 자료를 확인합니다. 현장 상황이 보도되고 검증되기까지 시차가 있습니다.": [
     "This page checks for updates every minute while open. Reporting and verification take time.",
@@ -105,6 +105,7 @@ const labels = {
   "예정": ["Scheduled", "開催予定", "已排期"],
   "개회": ["Opened", "開会", "开会"],
   "가결": ["Passed", "可決", "通过"],
+  "채택": ["Adopted", "採択", "采纳"],
   "부결": ["Rejected", "否決", "否决"],
   "무산": ["Not held", "不成立", "未能召开"],
   "취소": ["Canceled", "中止", "取消"],

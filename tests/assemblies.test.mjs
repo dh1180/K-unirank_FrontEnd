@@ -34,6 +34,16 @@ test("a scheduled time passing never proves quorum, commencement, cancellation o
   assert.equal(category({...scheduled,status:"무산"},t),"결과");
   assert.equal(category({...scheduled,status:"발표"},t),"시국선언");
 });
+test("a position adopted by a no majority preserves the original ballot labels",()=>{
+  const poll = {...vote,status:"채택",motion:"탄핵소추에 대한 찬반",votes:{total:942,yes:141,no:616,abstain:133,invalid:52}};
+  assert.ok(check(poll));
+  assert.equal(category(poll,now),"결과");
+  assert.equal(timeLabel(poll),"표결");
+  assert.ok(!check({...poll,motion:undefined}));
+  assert.ok(!check({...poll,date:"2099-12-31"}));
+  assert.ok(!check({...poll,votes:{...poll.votes,total:890}}));
+});
+
 test("invalid counts are rejected, partial results and distinct attendance are allowed",()=>{
   assert.ok(check(vote));
   assert.ok(check({...vote,votes:{total:10,yes:8}}));
