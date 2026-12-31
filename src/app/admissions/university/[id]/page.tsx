@@ -259,7 +259,8 @@ export default async function UniversityAdmissionsPage({
           <Pagination
             href={admHref}
             page={page}
-            hasNext={data.hasNext}
+            totalCount={data.totalCount}
+            pageSize={data.size}
             params={{...filters,year:year??"all"}}
             locale={locale}
           />

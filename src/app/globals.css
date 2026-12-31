@@ -687,32 +687,6 @@ input::placeholder {
 .source-link:hover {
   color: var(--brand);
 }
-.pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 26px;
-  margin: 27px 0;
-  font-size: 12px;
-}
-.pagination > a {
-  border: 1px solid var(--line);
-  background: #fff;
-  padding: 9px 15px;
-  border-radius: 8px;
-  font-weight: 650;
-  color: var(--muted);
-}
-.pagination > a:hover {
-  border-color: #c3c1ee;
-  color: var(--brand);
-}
-.pagination > span {
-  color: var(--muted);
-}
-.pagination > [aria-disabled] {
-  opacity: 0.45;
-}
 .discover-universities {
   margin-top: 65px;
 }

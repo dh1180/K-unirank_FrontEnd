@@ -312,7 +312,8 @@ export async function DataRanking({
           ) : (
             <Notice>조건에 맞는 공개 자료가 없어요. 검색 조건을 변경해 주세요.</Notice>
           )}
-          <Pagination href={localizedPath} page={page} hasNext={data.hasNext} params={params} locale={locale} />
+          <Pagination href={localizedPath} page={page} totalCount={data.totalCount}
+            pageSize={data.size} params={params} locale={locale} />
           <DisplayAd />
         </>
       )}

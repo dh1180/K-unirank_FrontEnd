@@ -91,7 +91,7 @@ export default async function UniversitiesPage({ searchParams }: { searchParams:
   const matched = compare ? [] : filterSchools(visible, filters, rates);
   const size = 21;
   const data = limited ? fallback : {
-    page, size, totalCount: matched.length, hasNext: (page + 1) * size < matched.length,
+    page, size, totalCount: matched.length,
     items: matched.slice(page * size, (page + 1) * size),
   };
   const baseHref = localizePath("/universities/", locale);
@@ -187,8 +187,8 @@ export default async function UniversitiesPage({ searchParams }: { searchParams:
                 rate={rates.get(item.id)} ratesAvailable={!!rates.size}/>)}
             </div>
           )}
-          {(page > 0 || data.hasNext) && <Pagination href={baseHref} page={page} hasNext={data.hasNext}
-            params={{ ...filters, view }} locale={locale}/>}
+          <Pagination href={baseHref} page={page} totalCount={data.totalCount} pageSize={data.size}
+            params={{ ...filters, view }} locale={locale}/>
           {withCareer && <p className="ku-school-credit">{classification} · <a href="https://www.career.go.kr/" target="_blank" rel="noreferrer">커리어넷 ↗</a></p>}
           <SelectionBar locale={locale}/>
           <DisplayAd />

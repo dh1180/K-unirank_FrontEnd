@@ -215,7 +215,8 @@ export default async function AdmissionUnitPage({
           <Pagination
             href={unitHref}
             page={page}
-            hasNext={data.hasNext}
+            totalCount={data.totalCount}
+            pageSize={data.size}
             params={{ year: year ?? "all", metrics }}
             locale={locale}
           />

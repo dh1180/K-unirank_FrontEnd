@@ -117,10 +117,31 @@ html { scroll-padding-top: 82px; }
 .metric-toggle { gap: 8px; color: #435470; font-size: 14px; }
 .metric-toggle input[type="checkbox"] { height: 18px; width: 18px; min-width: 18px; accent-color: var(--brand); margin: 0; cursor: pointer; }
 .metric-toggle[aria-busy=true], .pagination[aria-busy=true] { opacity: .65; }
-.pagination { gap: 18px; margin-block: 24px 34px; font-size: 14px; font-variant-numeric: tabular-nums; }
-.pagination a, .pagination span[aria-disabled] { min-width: 68px; min-height: 42px; padding: 11px 16px; border: 1px solid var(--line); border-radius: 10px; text-align: center; }
-.pagination a { color: var(--ink); background: #fff; }
-.pagination a:hover { border-color: #bdcffb; background: var(--soft); }
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  margin: 26px 0 16px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.pagination > :not([aria-hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-basis: 37px;
+  height: 37px;
+  padding-inline: 2px;
+  border-radius: 9px;
+  white-space: nowrap;
+  transition: color .15s;
+}
+.pagination [aria-current="page"] { background: #192f4b; color: white; }
+.pagination [aria-disabled] { color: #bec6d1; cursor: default; }
+.pagination a:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
 .empty-state { background: white; padding: clamp(28px, 5vw, 64px) 18px; }
 .empty-state h3 { font-size: 20px; }
 .empty-state .button { margin-top: 14px; }
@@ -161,8 +182,8 @@ html { scroll-padding-top: 82px; }
   .footer-inner p { font-size: 12px; }
   .main-content .panel { border-radius: 14px; }
   .result-toolbar { font-size: 13px; }
-  .pagination { gap: 10px; font-size: 13px; }
-  .pagination a, .pagination span[aria-disabled] { padding-inline: 12px; min-width: 60px; }
+  .pagination { gap: 1px; font-size: 13px; }
+  .pagination > :not([aria-hidden]) { flex-basis: 30px; }
   .header-inner { gap: 6px; height: 62px; }
   .brand { font-size: 19px; gap: 6px; }
   .brand .brand-mark { width: 29px; height: 29px; }
@@ -203,6 +224,10 @@ html { scroll-padding-top: 82px; }
   .campus-dock a[aria-current] { color: var(--brand); font-weight: 700; }
   .campus-dock a[aria-current] svg { stroke-width: 2.4px; }
   body:has(:is(input:not([type=checkbox]), textarea):focus) .campus-dock { display: none; }
+}
+@media (max-width: 370px) {
+  .pagination { font-size: 12px; letter-spacing: -.025em; }
+  .pagination > :not([aria-hidden]) { padding-inline: 1px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .vote-panel .vs-choice, .campus-dock a, .button, .home-school { transition: none; }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useTransition, type MouseEvent } from "react";
+import { Fragment, useEffect, useRef, useTransition, type MouseEvent } from "react";
 import { toQuery } from "@/lib/query.mjs";
 import type { SiteLocale } from "@/lib/i18n.d.mts";
 
@@ -19,7 +19,8 @@ const PAGINATION_COPY: Record<
 type Props = {
   href: string;
   page: number;
-  hasNext: boolean;
+  totalCount: number;
+  pageSize: number;
   params: Record<string, string | number | undefined>;
   anchor?: string;
   locale?: SiteLocale;
@@ -28,7 +29,8 @@ type Props = {
 export function Pagination({
   href,
   page,
-  hasNext,
+  totalCount,
+  pageSize,
   params,
   anchor = "results",
   locale = "ko",
@@ -50,16 +52,21 @@ export function Pagination({
     else window.scrollTo({ top: 0, behavior: "instant" });
   }, [anchor, page, pending]);
 
-  const prev =
-    page > 0
-      ? `${href}?${toQuery({ ...params, page: page - 1 })}#${anchor}`
-      : null;
-  const next = hasNext
-    ? `${href}?${toQuery({ ...params, page: page + 1 })}#${anchor}`
-    : null;
+  // Query pages are zero-based. Only the visible labels start at one.
+  const count = Math.ceil(totalCount / pageSize);
+  if (count < 2 && page === 0) return null;
 
-  function navigate(event: MouseEvent<HTMLAnchorElement>, targetUrl: string) {
+  const last = Math.max(0, count - 1);
+  const start = Math.max(0, Math.min(page - 2, last - 4));
+  const pages = Array.from(new Set([
+    0,
+    ...Array.from({ length: Math.min(5, count) }, (_, i) => start + i),
+    last,
+  ]));
+
+  function navigate(event: MouseEvent<HTMLAnchorElement>, index: number, url: string) {
     if (
+      event.defaultPrevented ||
       event.metaKey ||
       event.ctrlKey ||
       event.shiftKey ||
@@ -69,29 +76,46 @@ export function Pagination({
       return;
     }
     event.preventDefault();
-    requestedPage.current = targetUrl === next ? page + 1 : page - 1;
+    requestedPage.current = index;
     startTransition(() => {
-      router.push(targetUrl, { scroll: false });
+      router.push(url, { scroll: false });
     });
+  }
+
+  function pageLink(index: number, direction?: "prev" | "next") {
+    const label = direction ? copy[direction] : copy.pageLabel(index + 1);
+    const content = direction ? (
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d={direction === "prev" ? "m15 6-6 6 6 6" : "m9 6 6 6-6 6"} />
+      </svg>
+    ) : index + 1;
+
+    if (index < 0 || index > last) {
+      return <span role="link" aria-label={label} aria-disabled="true">{content}</span>;
+    }
+    if (index === page) {
+      return <span aria-current="page" aria-label={label}>{content}</span>;
+    }
+    const url = `${href}?${toQuery({ ...params, page: index })}#${anchor}`;
+    return (
+      <Link href={url} prefetch={false} rel={direction} aria-label={label}
+        onClick={(event) => navigate(event, index, url)}>
+        {content}
+      </Link>
+    );
   }
 
   return (
     <nav aria-label={copy.aria} className="pagination" aria-busy={pending}>
-      {prev ? (
-        <Link href={prev} onClick={(e) => navigate(e, prev)}>
-          {copy.prev}
-        </Link>
-      ) : (
-        <span aria-disabled="true">{copy.prev}</span>
-      )}
-      <span>{copy.pageLabel(page + 1)}</span>
-      {next ? (
-        <Link href={next} onClick={(e) => navigate(e, next)}>
-          {copy.next}
-        </Link>
-      ) : (
-        <span aria-disabled="true">{copy.next}</span>
-      )}
+      {pageLink(Math.min(page - 1, last), "prev")}
+      {pages.map((index, i) => (
+        <Fragment key={index}>
+          {i > 0 && index - pages[i - 1] > 1 && <span aria-hidden="true">…</span>}
+          {pageLink(index)}
+        </Fragment>
+      ))}
+      {pageLink(page + 1, "next")}
     </nav>
   );
 }
