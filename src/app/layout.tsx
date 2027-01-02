@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/seo.mjs";
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import localFont from "next/font/local";
 import { headers } from "next/headers";
@@ -151,7 +152,9 @@ export default async function RootLayout({
       ) : null}
       <body>
         <SiteServices isMainlandChina={isMainlandChina} />
-        <AsyncNavigationEnhancer />
+        <Suspense fallback={null}>
+          <AsyncNavigationEnhancer />
+        </Suspense>
         <LocaleRuntime locale={locale} />
         <script
           type="application/ld+json"
@@ -184,7 +187,7 @@ export default async function RootLayout({
         </a>
         <header className="site-header">
           <div className="shell header-inner">
-            <Link className="brand" href={locale === "ko" ? "/" : `/${locale}/`} aria-label="K-unirank">
+            <Link className="brand" href={locale === "ko" ? "/" : `/${locale}/`} prefetch={true} aria-label="K-unirank">
               <span className="brand-mark" aria-hidden="true" />K-unirank
             </Link>
             <Navigation

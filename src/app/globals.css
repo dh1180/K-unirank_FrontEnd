@@ -6569,6 +6569,9 @@ textarea:focus {
 }
 
 /* Async SPA search & navigation top progress indicator */
+.nav-pending-marker {
+  display: none;
+}
 .async-nav-bar {
   position: fixed;
   top: 0;
@@ -6581,6 +6584,39 @@ textarea:focus {
   animation: async-bar-slide 1s ease-in-out infinite;
   pointer-events: none;
 }
+.async-nav-bar-delayed {
+  opacity: 0;
+  animation:
+    async-bar-slide 1s ease-in-out infinite,
+    nav-bar-reveal 0.12s ease 0.08s forwards;
+}
+body:has([data-link-pending="true"])::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 100;
+  background: linear-gradient(90deg, #60a5fa 0%, #3182f6 50%, #1b64da 100%);
+  background-size: 200% 100%;
+  opacity: 0;
+  animation:
+    async-bar-slide 1s ease-in-out infinite,
+    nav-bar-reveal 0.12s ease 0.08s forwards;
+  pointer-events: none;
+}
+.site-header nav a:has([data-link-pending="true"]),
+.site-header nav.is-open a:has([data-link-pending="true"]) {
+  background: #e8f3ff;
+  color: #1b64da;
+  font-weight: 750;
+}
+.site-header nav:has([data-link-pending="true"]) a.active:not(:has([data-link-pending="true"])) {
+  background: transparent;
+  color: #4e5968;
+  font-weight: 650;
+}
 html[data-nav-pending="true"] .admissions-table,
 html[data-nav-pending="true"] .compare-result-list,
 html[data-nav-pending="true"] .data-ranking-list,
@@ -6592,8 +6628,15 @@ html[data-nav-pending="true"] .school-grid {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
+@keyframes nav-bar-reveal {
+  to { opacity: 1; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .async-nav-bar { animation: none; }
+  .async-nav-bar,
+  body:has([data-link-pending="true"])::before {
+    animation: none;
+    opacity: 1;
+  }
 }
 
 /* International Language Switcher & Localized Landing Pages (/en/, /ja/, /zh/) */

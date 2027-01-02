@@ -1,9 +1,16 @@
 "use client";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { NAV_COPY, localizePath, stripLocalePrefix } from "@/lib/i18n.mjs";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+
+function NavLinkPending() {
+  const { pending } = useLinkStatus();
+  return pending ? (
+    <span className="nav-pending-marker" data-link-pending="true" aria-hidden="true" />
+  ) : null;
+}
 
 export function Navigation({ ai, member, locale = "ko" }: { ai: boolean; member: boolean; locale?: "ko" | "en" | "ja" | "zh" }) {
   const pathname = usePathname();
@@ -56,12 +63,12 @@ export function Navigation({ ai, member, locale = "ko" }: { ai: boolean; member:
   const active = activeRoute(pathname);
 
   const links = [
-    { baseHref: "/", href: localizePath("/", locale), label: copy.admissions },
-    { baseHref: "/admissions/compare/", href: localizePath("/admissions/compare/", locale), label: copy.compare },
-    { baseHref: "/universities/", href: localizePath("/universities/", locale), label: copy.universities },
-    { baseHref: "/admissions/ranking/", href: localizePath("/admissions/ranking/", locale), label: copy.rankings },
-    ...(ai ? [{ baseHref: "/ai/", href: "/ai/", label: copy.ai }] : []),
-    { baseHref: "/vs/", href: localizePath("/vs/", locale), label: copy.vs },
+    { baseHref: "/", href: localizePath("/", locale), label: copy.admissions, prefetchFull: true },
+    { baseHref: "/admissions/compare/", href: localizePath("/admissions/compare/", locale), label: copy.compare, prefetchFull: true },
+    { baseHref: "/universities/", href: localizePath("/universities/", locale), label: copy.universities, prefetchFull: true },
+    { baseHref: "/admissions/ranking/", href: localizePath("/admissions/ranking/", locale), label: copy.rankings, prefetchFull: true },
+    ...(ai ? [{ baseHref: "/ai/", href: "/ai/", label: copy.ai, prefetchFull: false }] : []),
+    { baseHref: "/vs/", href: localizePath("/vs/", locale), label: copy.vs, prefetchFull: true },
   ];
 
   return (
@@ -82,11 +89,13 @@ export function Navigation({ ai, member, locale = "ko" }: { ai: boolean; member:
           <Link
             key={link.baseHref}
             href={link.href}
+            prefetch={link.prefetchFull && pathname !== link.href ? true : undefined}
             className={active(link.baseHref) ? "active" : ""}
             aria-current={active(link.baseHref) ? "page" : undefined}
             onClick={() => setMenuOpen(false)}
           >
             {link.label}
+            <NavLinkPending />
           </Link>
         ))}
         <div className="mobile-nav-lang">
@@ -98,11 +107,20 @@ export function Navigation({ ai, member, locale = "ko" }: { ai: boolean; member:
           <div className="header-account" aria-label="내 계정">
             <Link className={pathname.startsWith("/mypage") ? "active" : ""} href="/mypage/">
               {copy.mypage}
+              <NavLinkPending />
             </Link>
             {profile?.admin ? (
-              <Link href="/admin/">{copy.admin}</Link>
+              <Link href="/admin/">
+                {copy.admin}
+                <NavLinkPending />
+              </Link>
             ) : (
-              !profile && <Link href="/login/">{copy.login}</Link>
+              !profile && (
+                <Link href="/login/">
+                  {copy.login}
+                  <NavLinkPending />
+                </Link>
+              )
             )}
           </div>
         )}
@@ -166,16 +184,24 @@ export function MobileDock({ locale }: { locale: keyof typeof NAV_COPY }) {
   if (path.startsWith("/admin")) return null;
   return (
     <nav className="campus-dock" aria-label={NAV_COPY[locale].footerTagline}>
-      {dockItems.map(([key, href, d]) => (
-        <Link key={key} href={localizePath(href, locale)}
-          aria-current={active(href) ? "page" : undefined}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d={d} />
-          </svg>
-          {NAV_COPY[locale][key]}
-        </Link>
-      ))}
+      {dockItems.map(([key, href, d]) => {
+        const target = localizePath(href, locale);
+        return (
+          <Link
+            key={key}
+            href={target}
+            prefetch={path !== target ? true : undefined}
+            aria-current={active(href) ? "page" : undefined}
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d={d} />
+            </svg>
+            {NAV_COPY[locale][key]}
+            <NavLinkPending />
+          </Link>
+        );
+      })}
     </nav>
   );
 }

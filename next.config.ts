@@ -4,6 +4,14 @@ const nextConfig: NextConfig = {
   output: "standalone",
   trailingSlash: true,
   poweredByHeader: false,
+  experimental: {
+    // Keep explicitly full-prefetched public navbar tabs instant (0ms) for 3 minutes,
+    // while keeping dynamic/private routes (auth, AI, mypage) fresh on every visit.
+    staleTimes: {
+      dynamic: 0,
+      static: 180,
+    },
+  },
   async headers() {
     const securityHeaders = [
       { key: "X-Content-Type-Options", value: "nosniff" },

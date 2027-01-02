@@ -228,3 +228,19 @@ test("SiteServices never branches SSR GA4 markup on User-Agent (prevents CDN edg
   assert.equal(automated.win[`ga-disable-${GA_ID}`], true);
   assert.equal(automated.appended.length, 0);
 });
+
+test("primary public navigation uses full prefetch, router cache static staleTimes, and optimistic link status without prefetching private routes", () => {
+  const nextConfig = readFileSync(new URL("../next.config.ts", import.meta.url), "utf8");
+  assert.match(nextConfig, /staleTimes:\s*\{[\s\S]*dynamic:\s*0[\s\S]*static:\s*180/);
+
+  const navSource = readFileSync(new URL("../src/components/Navigation.tsx", import.meta.url), "utf8");
+  assert.ok(navSource.includes("useLinkStatus"));
+  assert.ok(navSource.includes('data-link-pending="true"'));
+  assert.ok(navSource.includes('href: "/ai/", label: copy.ai, prefetchFull: false'));
+  assert.equal(navSource.includes('href="/mypage/" prefetch={true}'), false);
+  assert.equal(navSource.includes('href="/admin/" prefetch={true}'), false);
+  assert.equal(navSource.includes('href="/login/" prefetch={true}'), false);
+
+  const layoutSource = readFileSync(new URL("../src/app/layout.tsx", import.meta.url), "utf8");
+  assert.match(layoutSource, /<Suspense fallback=\{null\}>\s*<AsyncNavigationEnhancer \/>\s*<\/Suspense>/);
+});

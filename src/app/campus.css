@@ -221,8 +221,17 @@ html { scroll-padding-top: 82px; }
     overflow-wrap: anywhere;
     letter-spacing: -.02em;
   }
-  .campus-dock a[aria-current] { color: var(--brand); font-weight: 700; }
-  .campus-dock a[aria-current] svg { stroke-width: 2.4px; }
+  .campus-dock a[aria-current],
+  .campus-dock a:has([data-link-pending="true"]) { color: var(--brand); font-weight: 700; }
+  .campus-dock a[aria-current] svg,
+  .campus-dock a:has([data-link-pending="true"]) svg { stroke-width: 2.4px; }
+  .campus-dock:has([data-link-pending="true"]) a[aria-current]:not(:has([data-link-pending="true"])) {
+    color: #586a85;
+    font-weight: 570;
+  }
+  .campus-dock:has([data-link-pending="true"]) a[aria-current]:not(:has([data-link-pending="true"])) svg {
+    stroke-width: 1.9px;
+  }
   body:has(:is(input:not([type=checkbox]), textarea):focus) .campus-dock { display: none; }
 }
 @media (max-width: 370px) {
