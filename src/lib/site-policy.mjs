@@ -5,6 +5,12 @@ export const AD_CLIENT = "ca-pub-3862816878614020";
 export const AD_SLOT = "8829169633";
 export const AD_SLOT_MULTIPLEX = "8132544292";
 export const AD_SLOT_RAIL = "8367834661";
+export const AUTOMATED_ANALYTICS_UA_RE =
+  /bot|crawler|spider|slurp|yeti|headlesschrome|phantomjs|puppeteer|playwright|selenium|adsbot|mediapartners|google-inspectiontool|googleother|google-safety|google-read-aloud|bingpreview|applebot|facebookexternalhit|meta-externalagent|twitterbot|slackbot|discordbot|kakaotalk-scrap|whatsapp|telegrambot|bytespider|gptbot|claudebot|oai-searchbot|perplexity|ahrefs|semrush|mj12bot|dotbot|petalbot|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|datadog|curl|wget|python-requests|go-http-client/i;
+export function isAutomatedAnalyticsClient(userAgent, webdriver = false) {
+  const ua = typeof userAgent === "string" ? userAgent.trim() : "";
+  return Boolean(webdriver || !ua || AUTOMATED_ANALYTICS_UA_RE.test(ua));
+}
 // Django's sitemap renders local calendar dates in TIME_ZONE=Asia/Seoul.
 export function sitemapDate(value) {
   return new Date(new Date(value).getTime() + 9 * 60 * 60 * 1000)

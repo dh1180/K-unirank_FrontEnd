@@ -5,6 +5,11 @@ export const AD_CLIENT: string;
 export const AD_SLOT: string;
 export const AD_SLOT_MULTIPLEX: string;
 export const AD_SLOT_RAIL: string;
+export const AUTOMATED_ANALYTICS_UA_RE: RegExp;
+export function isAutomatedAnalyticsClient(
+  userAgent?: string | null,
+  webdriver?: boolean,
+): boolean;
 export function sitemapDate(value: string): string;
 export function productionHost(host: string | null, mode?: string): boolean;
 export function privatePath(path: string): boolean;

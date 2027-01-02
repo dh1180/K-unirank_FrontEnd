@@ -1,34 +1,28 @@
 import Script from "next/script";
 import { Suspense } from "react";
 import { headers } from "next/headers";
-import { productionHost, GA_ID } from "@/lib/site-policy.mjs";
+import {
+  AUTOMATED_ANALYTICS_UA_RE,
+  GA_ID,
+  productionHost,
+} from "@/lib/site-policy.mjs";
 import { DisplayAdScript } from "@/components/DisplayAdScript";
 import { AnalyticsEvents } from "@/components/AnalyticsEvents";
 
-const BOT_UA_RE =
-  /bot|crawler|spider|slurp|headlesschrome|phantomjs|puppeteer|playwright|selenium|adsbot|mediapartners|google-inspectiontool|googleother|google-safety|google-read-aloud|bingpreview|applebot|facebookexternalhit|meta-externalagent|twitterbot|slackbot|discordbot|kakaotalk-scrap|whatsapp|telegrambot|bytespider|gptbot|claudebot|oai-searchbot|perplexity|ahrefs|semrush|mj12bot|dotbot|petalbot|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|datadog|curl|wget|python-requests|go-http-client/i;
+// Keep SSR HTML identical across bots and human visitors so edge HTML caches
+// (Cloudflare Cache Rules) never poison cached responses with GA4-less HTML.
+// Bot/crawler/automation filtering runs exclusively on the client before gtag loads.
+const GA_BOOTSTRAP_SCRIPT = `(function(){var ua=navigator.userAgent||'';var automated=Boolean(navigator.webdriver||!ua.trim()||${AUTOMATED_ANALYTICS_UA_RE.toString()}.test(ua));if(automated){window['ga-disable-${GA_ID}']=true;window.kuniTrack=function(){};return;}window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config','${GA_ID}');window.kuniTrack=function(name,params){if(name)window.gtag('event',name,params||{})};if(!document.getElementById('kunirank-ga-loader')){var s=document.createElement('script');s.id='kunirank-ga-loader';s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(s);}})();`;
 
 export async function SiteServices({ isMainlandChina = false }: { isMainlandChina?: boolean }) {
   const headerList = await headers();
   const host = headerList.get("host");
   if (!productionHost(host, process.env.SITE_MODE)) return null;
-  const ua = headerList.get("user-agent") ?? "";
-  const skipAnalytics = !ua.trim() || BOT_UA_RE.test(ua);
   return (
     <>
-      {!skipAnalytics && (
-        <>
-          <Script
-            id="kunirank-ga-config"
-            strategy="afterInteractive"
-          >{`(function(){var automated=Boolean(navigator.webdriver||/HeadlessChrome/i.test(navigator.userAgent||''));if(automated){window['ga-disable-${GA_ID}']=true;window.kuniTrack=function(){};return;}window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config','${GA_ID}');window.kuniTrack=function(name,params){if(name)window.gtag('event',name,params||{})};})();`}</Script>
-          <Script
-            id="kunirank-ga-loader"
-            src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-            strategy="afterInteractive"
-          />
-        </>
-      )}
+      <Script id="kunirank-ga-config" strategy="afterInteractive">
+        {GA_BOOTSTRAP_SCRIPT}
+      </Script>
       {isMainlandChina ? (
         <Script
           id="kunirank-mgid-loader"
@@ -38,11 +32,9 @@ export async function SiteServices({ isMainlandChina = false }: { isMainlandChin
       ) : (
         <DisplayAdScript />
       )}
-      {!skipAnalytics && (
-        <Suspense fallback={null}>
-          <AnalyticsEvents />
-        </Suspense>
-      )}
+      <Suspense fallback={null}>
+        <AnalyticsEvents />
+      </Suspense>
     </>
   );
 }

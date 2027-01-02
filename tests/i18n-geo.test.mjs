@@ -30,6 +30,14 @@ test("explicit URL prefix and user cookie override IP detection, while search bo
     "ko",
   );
   assert.equal(
+    detectLocale({
+      pathname: "/universities/47/",
+      countryHeader: "US",
+      userAgent: "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)",
+    }),
+    "ko",
+  );
+  assert.equal(
     detectLocale({ pathname: "/en/", countryHeader: "US", userAgent: "Mozilla/5.0 (compatible; Googlebot/2.1)" }),
     "en",
   );

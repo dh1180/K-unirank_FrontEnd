@@ -1,7 +1,12 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { GA_ID, productionHost, viewEvent } from "@/lib/site-policy.mjs";
+import {
+  GA_ID,
+  isAutomatedAnalyticsClient,
+  productionHost,
+  viewEvent,
+} from "@/lib/site-policy.mjs";
 declare global {
   interface Window {
     dataLayer: unknown[];
@@ -16,7 +21,7 @@ export function AnalyticsEvents() {
   const lastView = useRef("");
   useEffect(() => {
     if (!productionHost(location.hostname)) return;
-    if (navigator.webdriver || /HeadlessChrome/i.test(navigator.userAgent || "")) return;
+    if (isAutomatedAnalyticsClient(navigator.userAgent, navigator.webdriver)) return;
     const key = path + "?" + query;
     if (lastView.current === key) return;
     const previous = lastView.current;
@@ -27,8 +32,9 @@ export function AnalyticsEvents() {
     );
     const track = (name: string) => {
       window.dataLayer ||= [];
-      window.gtag ||= function (...args: unknown[]) {
-        window.dataLayer.push(args);
+      window.gtag ||= function () {
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer.push(arguments);
       };
       window.gtag("event", name, { ...properties, send_to: GA_ID });
     };
@@ -60,7 +66,7 @@ export function AnalyticsEvents() {
   }, [path, query]);
   useEffect(() => {
     if (!productionHost(location.hostname)) return;
-    if (navigator.webdriver || /HeadlessChrome/i.test(navigator.userAgent || "")) return;
+    if (isAutomatedAnalyticsClient(navigator.userAgent, navigator.webdriver)) return;
     function parameters(element: HTMLElement) {
       return Object.fromEntries(
         Object.entries(element.dataset)

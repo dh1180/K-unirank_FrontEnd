@@ -51,7 +51,7 @@ const JA_COUNTRIES = new Set(["JP"]);
 const EN_COUNTRIES = new Set(["US", "GB", "CA", "AU", "NZ", "IE", "IN", "PH"]);
 
 const CRAWLER_RE =
-  /googlebot|bingbot|yeti|naver|baiduspider|yandexbot|duckduckbot|slurp|applebot|facebookexternalhit|twitterbot|kakaotalk-scrap|daum|petalbot|semrushbot|ahrefsbot/i;
+  /googlebot|bingbot|yeti|naver|baiduspider|yandexbot|duckduckbot|slurp|applebot|facebookexternalhit|twitterbot|kakaotalk-scrap|daum|petalbot|semrushbot|ahrefsbot|oai-searchbot|gptbot|claudebot|perplexitybot|google-inspectiontool|googleother|adsbot|mediapartners/i;
 
 export function isCrawler(userAgent = "") {
   return CRAWLER_RE.test(userAgent || "");

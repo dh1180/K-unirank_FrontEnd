@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import vm from "node:vm";
 import { readFileSync } from "node:fs";
 import {
   productionHost,
@@ -10,6 +11,8 @@ import {
   AD_CLIENT,
   AD_SLOT,
   sitemapDate,
+  AUTOMATED_ANALYTICS_UA_RE,
+  isAutomatedAnalyticsClient,
 } from "../src/lib/site-policy.mjs";
 test("sitemap dates retain Django's Korean calendar day across UTC midnight",()=>{
   assert.equal(sitemapDate("2026-08-09T17:46:13.778168Z"),"2026-08-10");
@@ -131,4 +134,97 @@ test("a missing ad response releases its slot without a second request", t => {
   assert.equal(box.dataset.adTimedOut, undefined);
   stop();
   assert.equal(queue.length, 1);
+});
+
+test("client-side GA4 bot guard excludes crawlers and automation without blocking real Korean browsers", () => {
+  for (const ua of [
+    "",
+    "   ",
+    null,
+    "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+    "Mozilla/5.0 (compatible; Yeti/1.1; +https://naver.me/spd)",
+    "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+    "Mozilla/5.0 (compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)",
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36",
+    "curl/8.7.1",
+  ]) {
+    assert.equal(isAutomatedAnalyticsClient(ua, false), true, `expected automated for ${ua}`);
+  }
+  assert.equal(
+    isAutomatedAnalyticsClient(
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      true,
+    ),
+    true,
+  );
+  for (const ua of [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 NAVER(inapp; search; 2000; 12.11.4; iPhone15,2)",
+    "Mozilla/5.0 (Linux; Android 14; SM-S928N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 KAKAOTALK 25.1.0",
+    "Mozilla/5.0 (Linux; Android 14; SM-S918N) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Whale/3.29.282.14 Safari/537.36",
+  ]) {
+    assert.equal(isAutomatedAnalyticsClient(ua, false), false, `expected real browser for ${ua}`);
+  }
+});
+
+test("SiteServices never branches SSR GA4 markup on User-Agent (prevents CDN edge cache poisoning)", () => {
+  const source = readFileSync(new URL("../src/components/SiteServices.tsx", import.meta.url), "utf8");
+  assert.equal(source.includes('get("user-agent")'), false);
+  assert.equal(source.includes("get('user-agent')"), false);
+  assert.equal(source.includes("skipAnalytics"), false);
+  assert.ok(source.includes("kunirank-ga-config"));
+  assert.ok(source.includes("kunirank-ga-loader"));
+  assert.ok(source.includes("AUTOMATED_ANALYTICS_UA_RE"));
+
+  const match = source.match(/const GA_BOOTSTRAP_SCRIPT = `([\s\S]*?)`;/);
+  assert.ok(match, "GA_BOOTSTRAP_SCRIPT should be defined in SiteServices.tsx");
+  const script = match[1]
+    .replaceAll("${AUTOMATED_ANALYTICS_UA_RE.toString()}", AUTOMATED_ANALYTICS_UA_RE.toString())
+    .replaceAll("${GA_ID}", GA_ID);
+  const runBootstrap = (ua, webdriver = false) => {
+    const appended = [];
+    const win = {};
+    vm.runInNewContext(script, {
+      window: win,
+      navigator: { userAgent: ua, webdriver },
+      document: {
+        getElementById: (id) => appended.find((el) => el.id === id) || null,
+        createElement: (tag) => ({ tag }),
+        head: { appendChild: (el) => appended.push(el) },
+      },
+    });
+    return { win, appended };
+  };
+
+  const human = runBootstrap(
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  );
+  assert.equal(human.win[`ga-disable-${GA_ID}`], undefined);
+  assert.equal(human.win.dataLayer?.length, 2);
+  assert.equal(human.appended.length, 1);
+  assert.equal(human.appended[0].id, "kunirank-ga-loader");
+  assert.equal(human.appended[0].src, `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`);
+
+  const naverInApp = runBootstrap(
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 NAVER(inapp; search; 2000; 12.11.4; iPhone15,2)",
+  );
+  assert.equal(naverInApp.appended.length, 1);
+
+  for (const botUa of [
+    "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+    "Mozilla/5.0 (compatible; Yeti/1.1; +https://naver.me/spd)",
+    "",
+  ]) {
+    const bot = runBootstrap(botUa, false);
+    assert.equal(bot.win[`ga-disable-${GA_ID}`], true);
+    assert.equal(bot.win.dataLayer, undefined);
+    assert.equal(bot.appended.length, 0);
+  }
+  const automated = runBootstrap(
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+    true,
+  );
+  assert.equal(automated.win[`ga-disable-${GA_ID}`], true);
+  assert.equal(automated.appended.length, 0);
 });
