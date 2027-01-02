@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T03:01:59+09:00",
+  "updatedAt": "2027-01-02T10:48:05+09:00",
   "events": [
     {
       "id": "postech",
@@ -1306,17 +1306,16 @@
       "school": "순천향대학교",
       "date": "2026-12-31",
       "time": "17:00",
-      "status": "예정",
+      "status": "무산",
       "sources": [
+        "https://www.news1.kr/local/daejeon-chungnam/6405218",
+        "https://www.fnnews.com/news/202701010701362074",
+        "https://www.instagram.com/p/DhmgJ1cEfBb/",
         "https://siguk-today.com/schools/sch/",
-        "https://www.instagram.com/p/Dhnn88Lnxuc/",
-        "https://www.instagram.com/p/Dhnc83Ro472/",
-        "https://www.instagram.com/p/Dhng_igIgI3/",
-        "https://krassemble.org/sch"
+        "https://www.instagram.com/p/Dhnn88Lnxuc/"
       ],
       "quorum": 2119,
-      "provisional": true,
-      "note": "총학생회가 1월 1일 1시까지 대기 시간을 연장했습니다. 시국 투데이는 619명이 남아 정족수 미달로 폐회했다고 전했습니다. 폐회 공지 원문은 확인 중입니다.",
+      "note": "12월 31일 재소집 후 1월 1일 1시에 종료했습니다. 최종 참석자는 현장 87명과 온라인 532명으로 총 619명이었습니다.",
       "venue": "체육관 · 온라인"
     },
     {
@@ -1481,19 +1480,18 @@
       "id": "kmou",
       "school": "국립한국해양대학교",
       "date": "2026-12-31",
-      "status": "예정",
+      "status": "무산",
       "sources": [
+        "https://www.instagram.com/p/Dhn6GUttBzc/",
+        "https://www.instagram.com/p/Dhn6JfBBRDM/",
+        "https://www.fnnews.com/news/202701010701362074",
         "https://www.instagram.com/p/DhnZ_nCB9kv/",
-        "https://www.instagram.com/p/DhmWKKAH6_9/",
-        "https://www.instagram.com/p/Dhlmgyen_QD/",
-        "https://krassemble.org/kmou",
-        "https://siguk-today.com/schools/kmou/"
+        "https://www.instagram.com/p/DhmWKKAH6_9/"
       ],
       "time": "14:00",
       "venue": "아치캠퍼스 대강당(D5)",
       "quorum": 1470,
-      "note": "총학생회가 31일 23시에 확인한 참석자는 198명입니다. 전국 학생총회 현황은 무산으로 분류했으며, 최종 공지는 확인 중입니다.",
-      "provisional": true
+      "note": "12월 31일 재소집 후에도 개회 정족수를 채우지 못해 유회했습니다. 23시 집계 198명은 중간 수치입니다."
     },
     {
       "id": "kw",
@@ -1550,14 +1548,16 @@
       "date": "2027-01-04",
       "status": "예정",
       "sources": [
+        "https://www.instagram.com/p/DhVilUtOp2P/",
+        "https://www.fnnews.com/news/202701020724331389",
         "https://www.instagram.com/p/DhUWkiSPnlg/",
         "https://ripkorea.com/statements/",
-        "https://www.instagram.com/p/DhSTeZuxwAH/",
-        "https://www.news1.kr/local/busan-gyeongnam/6398780"
+        "https://www.instagram.com/p/DhSTeZuxwAH/"
       ],
       "time": "14:00",
       "venue": "대운동장",
-      "note": "참석 등록 페이지에 안내된 일정입니다. 개회 정족수는 기존 공지(1,891명)와 참석 등록 페이지(1,873명)의 수치가 달라 확인 중입니다."
+      "note": "총학생회 공고상 개회 정족수는 재학생 7,492명의 4분의 1인 1,873명입니다. 1월 2일 4시 45분 기준 사전 조사에서 854명이 참석 의사를 밝혔습니다.",
+      "quorum": 1873
     },
     {
       "id": "suwon",
@@ -1667,11 +1667,11 @@
       "date": "2026-12-30",
       "status": "무산",
       "sources": [
+        "https://news.tf.co.kr/read/national/2408009.htm",
         "https://www.instagram.com/p/DhmHhXkueXy/",
         "https://siguk-today.com/schools/sunchon/",
         "https://ripkorea.com/statements/",
-        "https://siguk-today.com/assembly/",
-        "https://www.instagram.com/p/Dhj9sniOpB3/"
+        "https://siguk-today.com/assembly/"
       ],
       "note": "31일 11:00 정족수 미달로 종료했습니다. 최종 참석자는 162명입니다.",
       "time": "14:00",
@@ -2665,19 +2665,18 @@
       "id": "kangnam",
       "school": "강남대학교",
       "date": "2026-12-30",
-      "status": "예정",
+      "status": "무산",
       "sources": [
+        "https://www.instagram.com/p/Dhp5kLCuGQs/",
         "https://www.instagram.com/p/Dhm65cZOA1h/",
         "https://krassemble.org/kangnam",
         "https://ripkorea.com/statements/",
-        "https://siguk-today.com/schools/kangnam/",
-        "https://www.instagram.com/p/DhkFYL9mVIU/"
+        "https://siguk-today.com/schools/kangnam/"
       ],
-      "note": "31일 18시 30분 출석자는 168명입니다. 민간 집계에 따르면 19시까지 대기를 연장할 기준인 250명에 미달해 산회했습니다. 최종 공지는 확인 중입니다.",
+      "note": "12월 31일 19시 최종 현장 참석자는 192명이었습니다. 중앙운영위원회가 정족수 미달로 무산을 공고했습니다.",
       "time": "18:00",
       "quorum": 952,
-      "venue": "우원관 대강당",
-      "provisional": true
+      "venue": "우원관 대강당"
     },
     {
       "id": "daejin",
@@ -2936,11 +2935,11 @@
       "status": "무산",
       "date": "2026-12-31",
       "sources": [
+        "https://www.fnnews.com/news/202701010701362074",
         "https://www.instagram.com/p/Dhnj6syTkNk/",
         "https://www.instagram.com/p/DhmGQoDT5Nz/",
         "https://siguk-today.com/schools/dju/",
-        "https://www.instagram.com/p/DhlZaBDTQJb/",
-        "https://krassemble.org/dju"
+        "https://www.instagram.com/p/DhlZaBDTQJb/"
       ],
       "time": "12:30",
       "venue": "MACC센터",
@@ -2952,15 +2951,14 @@
       "school": "안양대학교",
       "status": "예정",
       "date": "2027-01-04",
-      "note": "서명 739건 중 630건이 유효해 소집이 공고됐습니다. 입장은 12시부터입니다.",
+      "note": "총학생회가 서명 739건 중 재학생 630명을 확인하고 소집을 공고했습니다. 12시부터 입장합니다.",
       "sources": [
-        "https://siguk-today.com/schools/anyang/",
         "https://www.instagram.com/p/Dhey6u8GcC4/",
-        "https://ripkorea.com/statements/",
-        "https://www.instagram.com/p/DhdAyowB_IC/",
-        "https://krassemble.org/anyang"
+        "https://www.instagram.com/p/DhetyMKBIOr/",
+        "https://www.fnnews.com/news/202701020724331389",
+        "https://siguk-today.com/schools/anyang/",
+        "https://ripkorea.com/statements/"
       ],
-      "provisional": true,
       "time": "13:00",
       "venue": "일우중앙도서관 지하 1층 아리홀·운동장",
       "quorum": 800
@@ -2987,14 +2985,14 @@
       "school": "한신대학교",
       "status": "추진",
       "stage": "연서명",
-      "date": "2027-01-01",
-      "note": "추진단 자체 검수 기준 31일 23시 13분에 500명을 채웠습니다. 1월 1일 0시 51분의 542건은 검수 전 집계입니다. 소집 공고는 확인 중입니다.",
+      "date": "2027-01-02",
+      "note": "1월 2일 7시 44분 기준 검수 전 응답은 544건입니다. 추진단 자체 검수로는 500명을 충족했으나 총학생회의 최종 확인이 남았습니다.",
       "sources": [
+        "https://www.instagram.com/p/DhnaieaR1JQ/",
         "https://ripkorea.com/statements/",
         "https://www.instagram.com/p/DhUqsspBT3h/",
         "https://krassemble.org/hs",
-        "https://krassemble.org/status",
-        "https://www.instagram.com/p/DhR5766H7lu/"
+        "https://krassemble.org/status"
       ],
       "provisional": true
     },
@@ -3018,13 +3016,13 @@
       "school": "부산외국어대학교",
       "status": "예정",
       "date": "2026-12-30",
-      "note": "31일 총학생회가 서면의결서 제출 방법을 안내했습니다. 시국 투데이의 8시 5분 참석 집계는 90명이며, 개회와 표결 여부는 확인 중입니다.",
+      "note": "1월 1일 5시 14분 기준 현장 누적 입장은 583명입니다. 온라인 참석과 서면의결서의 중복을 제외한 최종 인원과 개회 여부는 확인 중입니다.",
       "sources": [
+        "https://ripkorea.com/statements/",
+        "https://www.chosun.com/national/regional/2027/01/01/42TT3GX52FEI3KVQ6KO73DKTCY/",
         "https://www.instagram.com/p/DhnEPWYGN7n/",
         "https://www.instagram.com/p/DhkRiC3hYDo/",
-        "https://www.instagram.com/p/Dhl2qRWhEiq/",
-        "https://siguk-today.com/schools/bufs/",
-        "https://krassemble.org/bufs"
+        "https://www.instagram.com/p/Dhl2qRWhEiq/"
       ],
       "time": "20:00",
       "venue": "체육관(B동)",
@@ -3157,15 +3155,14 @@
       "school": "배재대학교",
       "status": "예정",
       "date": "2027-01-04",
-      "note": "민간 집계에 나온 일정입니다. 31일 14시에 마감한 연서명의 최종 인원은 확인 중입니다.",
+      "note": "연서명은 207건으로 마감됐고 이후 별도로 긴급 총회가 소집됐습니다. 참석자가 많으면 스포렉스홀로 옮깁니다. 모바일 학생증을 지참해야 합니다.",
       "sources": [
+        "https://www.instagram.com/p/DhmsPIGjz60/",
+        "https://www.instagram.com/p/DhmbndBn2ME/",
+        "https://www.fnnews.com/news/202701020724331389",
         "https://krassemble.org/pcu",
-        "https://krassemble.org/status",
-        "https://ripkorea.com/statements/",
-        "https://www.instagram.com/p/DhZn8FvJVop/",
-        "https://www.instagram.com/pcu_action/"
+        "https://krassemble.org/status"
       ],
-      "provisional": true,
       "time": "15:00",
       "venue": "21세기관 콘서트홀",
       "quorum": 2226
@@ -3229,15 +3226,14 @@
       "school": "성결대학교",
       "status": "예정",
       "date": "2027-01-07",
-      "note": "민간 집계에 나온 일정입니다. 추진단은 앞서 서명 508건 중 유효한 500명의 명단을 비상대책위원회에 제출했습니다.",
+      "note": "22시까지 규탄 결의와 후속 대응의 운영위원회 위임을 논의합니다. 회원 4,477명 중 2,239명 이상이 참석해야 개회합니다.",
       "sources": [
+        "https://www.instagram.com/p/Dhmj8GogBV0/",
+        "https://www.fnnews.com/news/202701020724331389",
         "https://krassemble.org/sungkyul",
         "https://krassemble.org/status",
-        "https://ripkorea.com/statements/",
-        "https://www.instagram.com/p/DhdAUfCI5WC/",
-        "https://siguk-today.com/assembly/petition/"
+        "https://ripkorea.com/statements/"
       ],
-      "provisional": true,
       "time": "10:00",
       "venue": "기념관 5·6층 대강당",
       "quorum": 2239
@@ -3246,9 +3242,9 @@
       "id": "karts",
       "school": "한국예술종합학교",
       "status": "추진",
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "stage": "연서명",
-      "note": "1월 1일 기준 예술사과정 학생의 소집 요구 서명은 잠정 262건입니다. 목표는 506건이며 1월 3일에 마감합니다.",
+      "note": "1월 2일 4시 45분 기준 예술사과정 학생 264명이 서명한 것으로 집계됐습니다. 목표는 506명이며 1월 3일 마감합니다.",
       "sources": [
         "https://ripkorea.com/statements/",
         "https://www.instagram.com/p/DhcPmKvE2MR/",
@@ -3264,14 +3260,14 @@
       "status": "추진",
       "date": "2026-12-30",
       "stage": "논의",
-      "note": "28일 마감한 설문에서 332명 중 319명이 개최에 찬성했습니다. 민간 집계에 따르면 총학생회는 학교와 협의한 뒤 30일 현재로서는 개최가 어렵다고 안내했습니다.",
+      "note": "의견 조사에서 332명 중 319명이 개최에 찬성했습니다. 총학생회는 학교와 협의한 뒤 회칙상 의결 범위와 정족수 문제로 당장 개최하기 어렵다고 밝혔습니다.",
       "sources": [
+        "https://www.instagram.com/p/DhkcG57mFBS/",
         "https://krassemble.org/dmu",
         "https://krassemble.org/status",
         "https://www.instagram.com/p/DhVP3swmEsc/",
         "https://ripkorea.com/statements/"
-      ],
-      "provisional": true
+      ]
     },
     {
       "id": "mmu",
@@ -3308,13 +3304,13 @@
       "school": "을지대학교",
       "status": "예정",
       "date": "2027-01-02",
-      "note": "대의원회가 찬성 58표, 반대 3표, 기권 4표로 총회 소집을 의결했습니다. 규탄 결의안 표결은 아직 이뤄지지 않았습니다.",
+      "note": "대의원회의 소집안 표결은 찬성 58표, 반대 3표, 기권 4표였습니다. 총회에서는 규탄 결의와 후속 대응의 대의원회 위임을 논의합니다.",
       "sources": [
+        "https://www.fnnews.com/news/202701020724331389",
         "https://www.instagram.com/p/DhmxQYtRCnC/",
         "https://www.instagram.com/p/DhiG7y4xlLm/",
         "https://www.instagram.com/p/DhbBnqbRFbx/",
-        "https://krassemble.org/eulji",
-        "https://krassemble.org/status"
+        "https://krassemble.org/eulji"
       ],
       "time": "13:00",
       "venue": "성남캠퍼스 지천관",
@@ -3338,13 +3334,13 @@
       "school": "대구보건대학교",
       "status": "예정",
       "date": "2027-01-02",
-      "note": "2026학년도 2학기 재학생이 대상입니다. 종료 예정 시각은 22시이며 현장 상황에 따라 연장할 수 있습니다.",
+      "note": "재학생 6,297명 중 3,149명이 참석해야 개회합니다. 의결에는 출석자 3분의 2 이상의 찬성이 필요합니다. 22시 종료 예정이며 연장할 수 있습니다.",
       "sources": [
+        "https://www.fnnews.com/news/202701020724331389",
         "https://www.instagram.com/p/Dhg5L-PKIfb/",
         "https://www.instagram.com/p/DhmbCXxoFWJ/",
         "https://www.news1.kr/local/daegu-gyeongbuk/6400959",
-        "https://krassemble.org/dhc",
-        "https://krassemble.org/status"
+        "https://krassemble.org/dhc"
       ],
       "time": "18:00",
       "venue": "녹색운동장",
@@ -3372,13 +3368,13 @@
       "school": "한서대학교",
       "status": "예정",
       "date": "2027-01-04",
-      "note": "학부 재학생이 대상입니다. 소집 공고에는 개회 정족수가 적혀 있지 않아 앞선 서명 안내의 1,097명을 표시했습니다.",
+      "note": "총학생회가 확인한 최종 서명은 602명으로 소집 기준 549명을 넘었습니다. 현장 참석자는 휴대전화와 볼펜을 지참해야 합니다.",
       "sources": [
+        "https://www.instagram.com/p/Dhe2FOwmDVy/",
+        "https://www.instagram.com/p/Dhm6hpumOIh/",
+        "https://www.fnnews.com/news/202701020724331389",
         "https://www.instagram.com/p/DhhjbSaMTY6/",
-        "https://siguk-today.com/schools/hanseo/",
-        "https://krassemble.org/hanseo",
-        "https://www.instagram.com/hsu_cheongram34th/p/DhR36QOGHaK/",
-        "https://www.instagram.com/hsu_cheongram34th/"
+        "https://siguk-today.com/schools/hanseo/"
       ],
       "time": "13:00",
       "venue": "서산캠퍼스 영암체육관",
@@ -3387,20 +3383,19 @@
     {
       "id": "dhu",
       "school": "대구한의대학교",
-      "status": "예정",
+      "status": "무산",
       "date": "2026-12-28",
       "time": "15:00",
-      "note": "30일 01:00 기준 시국 투데이 집계는 93명입니다. 02:05에 정족수 미달로 정회한 사실이 확인됐습니다. 재개 일정은 확인 중입니다.",
+      "note": "1월 1일 총학생회는 12월 28~30일 정족수 미달로 개회하지 못했다고 밝혔습니다. 2차 소집 일정은 미정입니다.",
       "sources": [
+        "https://www.instagram.com/p/DhqGFmzn-PK/",
         "https://siguk-today.com/schools/dhu/",
         "https://www.instagram.com/p/DhXneXWAKnN/",
         "https://www.news1.kr/local/daegu-gyeongbuk/6398893",
-        "https://krassemble.org/dhu",
-        "https://krassemble.org/status"
+        "https://krassemble.org/dhu"
       ],
       "venue": "기린체육관",
-      "quorum": 722,
-      "provisional": true
+      "quorum": 722
     },
     {
       "id": "bnue",
@@ -3600,18 +3595,18 @@
     {
       "id": "seojeong",
       "sources": [
+        "https://www.instagram.com/p/Dhk3mBFoL5z/",
         "https://krassemble.org/status",
         "https://www.krassemble.org/seojeong",
         "https://ripkorea.com/statements/",
         "https://krassemble.org/seojeong"
       ],
-      "provisional": true,
-      "status": "예정",
+      "status": "무산",
       "date": "2026-12-30",
       "time": "18:00",
       "venue": "콘서트홀 5층 대강당",
       "quorum": 978,
-      "note": "전국 학생총회 현황은 정족수 미달로 무산됐다고 집계했습니다. 30일 21시까지 978명이 모여야 했습니다. 학생회 최종 공지는 확인 중입니다.",
+      "note": "총학생회가 최종 참석자 48명으로 개회 정족수를 채우지 못했다고 공지했습니다.",
       "school": "서정대학교"
     },
     {
@@ -3658,13 +3653,14 @@
     {
       "id": "sjs",
       "sources": [
+        "https://ripkorea.com/statements/",
         "https://krassemble.org/sjs",
         "https://krassemble.org/status"
       ],
       "provisional": true,
       "date": "2026-12-31",
       "status": "추진",
-      "note": "31일 정오 기준 서명은 39건으로 소집 기준은 50명입니다. 23시 30분 마감 후 최종 인원은 확인 중입니다.",
+      "note": "민간 집계에 따르면 12월 31일 마감된 서명은 49건으로 기준 50건에 1건 모자랐습니다. 회원 자격 확인과 개최 여부는 확인 중입니다.",
       "stage": "연서명",
       "school": "서울장신대학교"
     },
@@ -3684,13 +3680,14 @@
     {
       "id": "sangji",
       "sources": [
+        "https://www.fnnews.com/news/202701020724331389",
         "https://ripkorea.com/statements/",
         "https://www.instagram.com/p/DhUNOfJSem1/"
       ],
       "provisional": true,
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "status": "추진",
-      "note": "1월 1일 0시 51분 기준 2차 수요조사 응답자는 226명입니다. 개최 찬성 인원은 공개되지 않았으며 1월 8일 23시 59분에 마감합니다.",
+      "note": "1월 1일 19시 48분 기준 2차 수요조사에 233명이 응답했습니다. 1월 8일까지 500명 이상이 개최를 희망하면 11일 18시에 소집합니다.",
       "stage": "수요조사",
       "school": "상지대학교"
     },
@@ -3761,13 +3758,14 @@
       "id": "konyang",
       "school": "건양대학교",
       "status": "예정",
-      "provisional": true,
       "date": "2027-01-05",
-      "note": "민간 집계에 나온 일정입니다. 소집 요구에는 328명, 개회에는 552명이 필요합니다.",
+      "note": "중앙운영위원회가 개회 정족수를 656명에서 552명으로 정정했습니다. 의결에는 출석자 3분의 2 이상의 찬성이 필요합니다.",
       "sources": [
+        "https://www.instagram.com/p/Dhm28KaTuD7/",
+        "https://www.instagram.com/p/Dhm3HPDE9Gy/",
+        "https://www.fnnews.com/news/202701020724331389",
         "https://krassemble.org/konyang",
-        "https://krassemble.org/status",
-        "https://ripkorea.com/statements/"
+        "https://krassemble.org/status"
       ],
       "time": "17:00",
       "venue": "논산 글로컬캠퍼스 콘서트홀",
@@ -3791,13 +3789,14 @@
       "school": "청주교육대학교",
       "status": "예정",
       "date": "2027-01-04",
-      "provisional": true,
       "sources": [
+        "https://www.instagram.com/p/DhmpfqtJUIj/",
+        "https://www.instagram.com/p/DhmpuneGrcX/",
+        "https://www.fnnews.com/news/202701020724331389",
         "https://krassemble.org/cje",
-        "https://krassemble.org/status",
-        "https://ripkorea.com/statements/"
+        "https://krassemble.org/status"
       ],
-      "note": "민간 집계에 나온 일정입니다. 소집 요구에 필요한 서명은 50명, 개회 정족수는 212명입니다.",
+      "note": "온라인 참석은 1월 3일까지 사전 신청하거나 당일 안내에 따라 참여할 수 있습니다. 재적 1,057명 중 212명 이상이 참석해야 개회합니다.",
       "time": "18:00",
       "venue": "실과관 온샘홀 · 온라인",
       "quorum": 212
@@ -3823,23 +3822,24 @@
       "time": "13:00",
       "venue": "생명관 2층 대강당",
       "quorum": 1178,
-      "provisional": true,
-      "note": "민간 집계에 따르면 12시 30분부터 입장과 재학 확인을 시작합니다. 학생회 공지는 확인 중입니다.",
+      "note": "학생총회 정족수에 관한 명문 규정이 없어 대의원회가 재학생 2,354명 중 1,178명 출석을 잠정 기준으로 정했습니다. 의결에는 출석자 과반의 찬성이 필요합니다.",
       "sources": [
+        "https://www.instagram.com/p/DhmEoMBmHmV/",
+        "https://www.instagram.com/p/DhmEijnmB_L/",
+        "https://www.fnnews.com/news/202701020724331389",
         "https://krassemble.org/gimcheon",
-        "https://krassemble.org/status",
-        "https://ripkorea.com/statements/"
+        "https://krassemble.org/status"
       ]
     },
     {
       "id": "bu",
       "date": "2026-12-31",
-      "provisional": true,
       "status": "추진",
       "stage": "연서명",
       "school": "백석대학교",
       "note": "1월 2일 23시 59분까지 재학생 1,000명 이상이 서명하면 6일 14시 개최를 추진합니다. 3일 15시 결과 발표 예정이며 소집은 아직 미정입니다.",
       "sources": [
+        "https://www.fnnews.com/news/202701020724331389",
         "https://krassemble.org/bu",
         "https://ripkorea.com/statements/",
         "https://krassemble.org/status"
@@ -3848,15 +3848,155 @@
     {
       "id": "semyung",
       "date": "2026-12-31",
-      "provisional": true,
       "status": "추진",
       "stage": "연서명",
       "school": "세명대학교",
-      "note": "1월 2일 23시 59분까지 재학생 5,536명 중 554명 이상의 서명이 필요합니다. 12월 24~26일 의견 조사 참여자는 별도로 서명해야 합니다.",
+      "note": "사전 의견 조사에서 규탄 결의에 찬성한 426명은 별도로 서명해야 합니다. 소집 기준은 재학생 5,536명 중 554명이며 1월 2일 23시 59분에 마감합니다.",
       "sources": [
+        "https://www.instagram.com/p/DhmIvsnDqNo/",
+        "https://www.fnnews.com/news/202701020724331389",
         "https://krassemble.org/semyung",
         "https://krassemble.org/status"
       ]
+    },
+    {
+      "id": "bpu",
+      "school": "부산장신대학교",
+      "date": "2027-01-04",
+      "status": "예정",
+      "sources": [
+        "https://www.fnnews.com/news/202701020724331389",
+        "https://krassemble.org/bpu",
+        "https://ripkorea.com/statements/",
+        "https://krassemble.org/status"
+      ],
+      "time": "19:00",
+      "venue": "채플실",
+      "quorum": 61,
+      "provisional": true,
+      "note": "민간 집계에 따르면 규탄 결의와 학생들의 의사 표현 왜곡·정치적 이용을 규탄하는 안건을 따로 표결합니다. 시간·장소와 정족수는 학생회 원문 확인 전입니다."
+    },
+    {
+      "id": "mtu",
+      "school": "감리교신학대학교",
+      "date": "2027-01-05",
+      "status": "예정",
+      "sources": [
+        "https://www.fnnews.com/news/202701020724331389",
+        "https://krassemble.org/mtu",
+        "https://ripkorea.com/statements/",
+        "https://krassemble.org/status"
+      ],
+      "time": "15:00",
+      "venue": "웨슬리 채플관",
+      "quorum": 109,
+      "provisional": true,
+      "note": "학생총회에서 탄핵소추에 관한 입장을 정할 예정입니다. 시간·장소와 정족수는 민간 집계 기준입니다."
+    },
+    {
+      "id": "kaya",
+      "school": "가야대학교",
+      "date": "2027-01-08",
+      "status": "예정",
+      "sources": [
+        "https://www.fnnews.com/news/202701020724331389",
+        "https://krassemble.org/kaya",
+        "https://ripkorea.com/statements/",
+        "https://krassemble.org/status"
+      ],
+      "time": "18:00",
+      "venue": "12번 건물 대강당",
+      "quorum": 300,
+      "provisional": true,
+      "note": "학부 재학생 1,528명 중 300명 이상이 참석하면 규탄 결의와 후속 행동 위임을 따로 표결합니다. 시간과 장소는 민간 집계 기준입니다."
+    },
+    {
+      "id": "cju",
+      "school": "청주대학교",
+      "date": "2027-01-02",
+      "status": "추진",
+      "sources": [
+        "https://www.fnnews.com/news/202701020724331389",
+        "https://krassemble.org/cju",
+        "https://ripkorea.com/statements/"
+      ],
+      "stage": "연서명",
+      "note": "1월 5일 18시까지 478명 이상이 서명하면 11일 17시 30분 석우문화체육관에서 총회를 열 예정입니다. 12월 시국선언 서명과 별도입니다."
+    },
+    {
+      "id": "mtu-statement",
+      "school": "감리교신학대학교 총학생회·중앙감사위원회",
+      "date": "2026-12-11",
+      "status": "발표",
+      "sources": [
+        "https://www.instagram.com/p/Dgzw5OOJ8zn/",
+        "https://www.issuevalley.com/news/articleView.html?idxno=59147"
+      ],
+      "motion": "탄핵소추 의결 규탄 및 국회에 소추 근거와 심의 과정 설명 요구"
+    },
+    {
+      "id": "baekseok-statement",
+      "school": "백석대학교 총학생회",
+      "date": "2026-12-11",
+      "status": "발표",
+      "sources": [
+        "https://www.issuevalley.com/news/articleView.html?idxno=59147",
+        "https://ripkorea.com/statements/assets/baekseok-council-original.webp"
+      ],
+      "motion": "국회에 탄핵소추 의결에 대한 사과를 요구하고 헌법재판소의 공정한 심판을 촉구"
+    },
+    {
+      "id": "mokwon-statement",
+      "school": "목원대학교 총학생회",
+      "date": "2026-12-12",
+      "status": "발표",
+      "sources": [
+        "https://www.instagram.com/46th_ieum/p/Dg1iTb2yn9o/",
+        "https://ripkorea.com/statements/assets/mokwon-council-original.jpg",
+        "https://www.issuevalley.com/news/articleView.html?idxno=59147"
+      ],
+      "motion": "삼권분립과 사법부 독립 보장 및 정치적 이해관계를 배제한 심판 촉구"
+    },
+    {
+      "id": "hyupsung-statement",
+      "school": "협성대학교 학생자치기구 공동성명",
+      "date": "2026-12-12",
+      "status": "발표",
+      "sources": [
+        "https://www.instagram.com/p/Dg100EeTYaY/",
+        "https://www.issuevalley.com/news/articleView.html?idxno=59147"
+      ],
+      "motion": "헌법재판소에 대한 압박 중단과 독립적이고 신속한 심판 촉구"
+    },
+    {
+      "id": "kdu-metropol-statement",
+      "school": "경동대학교 메트로폴캠퍼스 대의원회",
+      "date": "2026-12-24",
+      "status": "발표",
+      "sources": [
+        "https://www.instagram.com/p/DhUIfNYhVaZ/"
+      ],
+      "motion": "국회에 소추 사유별 근거 공개를 요구하고 사법부 독립 존중을 촉구"
+    },
+    {
+      "id": "konyang-statement",
+      "school": "건양대학교 중앙운영위원회",
+      "date": "2026-12-25",
+      "status": "발표",
+      "sources": [
+        "https://www.instagram.com/p/DhXJKTlyXgS/"
+      ],
+      "motion": "국회에 위헌·위법 행위 입증을 요구하고 헌법재판소의 공정한 심판을 촉구"
+    },
+    {
+      "id": "daelim-students-statement",
+      "school": "대림대학교 학생 160명",
+      "date": "2026-12-29",
+      "status": "발표",
+      "sources": [
+        "https://www.instagram.com/p/Dhhk7RwTEcZ/"
+      ],
+      "motion": "탄핵소추 규탄 및 헌법재판소의 공정하고 독립적인 심판 촉구"
     }
   ]
 }
