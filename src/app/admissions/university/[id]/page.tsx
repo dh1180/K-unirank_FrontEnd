@@ -208,17 +208,21 @@ export default async function UniversityAdmissionsPage({
         fallbackAdmissionsUrl={criteria?.admissionsUrl ?? university?.homepageUrl}
       />
       {hasHoldNotice && criteria && (
-        <div className="panel criteria-hold-banner" role="note">
+        <div className="criteria-hold-banner" role="note">
           {criteria.susiSelectiveHold ? (
             <p className="criteria-hold-reason">
-              <span className="criteria-hold-pill">수시 선택 반영 · 순위 보류</span>{" "}
-              {criteria.susiHoldReason || "학생부교과 일부 과목 선택 반영 방식으로 대학 전체 순위에서 보류되었습니다."}
+              <span className="criteria-hold-pill">수시 선택 반영 · 순위 보류</span>
+              <span className="criteria-hold-text">
+                {criteria.susiHoldReason || "학생부교과 일부 과목 선택 반영 방식으로 대학 전체 순위에서 보류되었습니다."}
+              </span>
             </p>
           ) : null}
           {criteria.jeongsiSelectiveHold ? (
             <p className="criteria-hold-reason">
-              <span className="criteria-hold-pill">정시 선택 반영 · 순위 보류</span>{" "}
-              {criteria.jeongsiHoldReason || "수능 일부 영역 선택 반영 방식으로 대학 전체 순위에서 보류되었습니다."}
+              <span className="criteria-hold-pill">정시 선택 반영 · 순위 보류</span>
+              <span className="criteria-hold-text">
+                {criteria.jeongsiHoldReason || "수능 일부 영역 선택 반영 방식으로 대학 전체 순위에서 보류되었습니다."}
+              </span>
             </p>
           ) : null}
         </div>

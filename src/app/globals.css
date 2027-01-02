@@ -6851,19 +6851,51 @@ html[data-site-locale="en"] .discovery-copy h1 {
 .criteria-hold-pill {
   display: inline-flex;
   align-items: center;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: #fff4e5;
-  color: #c25e00;
-  font-size: 11px;
-  font-weight: 800;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #fef3c7;
+  border: 1px solid #f5d790;
+  color: #92400e;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
   white-space: nowrap;
 }
+.criteria-hold-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d97706;
+  flex-shrink: 0;
+}
+.criteria-hold-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
 .criteria-hold-reason {
-  margin: 0 0 8px !important;
-  font-size: 12.5px !important;
-  font-weight: 700;
-  color: #c25e00 !important;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: #333d4b;
+}
+.criteria-hold-reason + .criteria-hold-reason {
+  padding-top: 8px;
+  border-top: 1px dashed #eaedf2;
+}
+.criteria-hold-text {
+  color: #333d4b;
+  min-width: 0;
 }
 @media (max-width: 860px) {
   .criteria-card {
@@ -7811,10 +7843,15 @@ html[data-site-locale="zh"] body {
 }
 
 .criteria-hold-banner {
-  padding: 16px 22px;
-  margin-bottom: 18px;
-  background: #fffbeb;
-  border: 1px solid #fde68a;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 16px;
+  margin: 12px 0 16px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid var(--line, #e5e8eb);
+  border-left: 3px solid #d97706;
 }
 .unit-filter-panel {
   padding: 18px 22px;

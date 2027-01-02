@@ -96,14 +96,18 @@ export function AdmissionCriteriaCard({ data, locale = "ko", showHold = true }: 
         <div className="criteria-hold-strip" role="note">
           {data.susiSelectiveHold ? (
             <p className="criteria-hold-reason">
-              <span className="criteria-hold-pill">수시 선택 반영 · 순위 보류</span>{" "}
-              {data.susiHoldReason || "학생부교과 일부 과목 선택 반영 방식으로 대학 전체 순위에서 보류되었습니다."}
+              <span className="criteria-hold-pill">수시 선택 반영 · 순위 보류</span>
+              <span className="criteria-hold-text">
+                {data.susiHoldReason || "학생부교과 일부 과목 선택 반영 방식으로 대학 전체 순위에서 보류되었습니다."}
+              </span>
             </p>
           ) : null}
           {data.jeongsiSelectiveHold ? (
             <p className="criteria-hold-reason">
-              <span className="criteria-hold-pill">정시 선택 반영 · 순위 보류</span>{" "}
-              {data.jeongsiHoldReason || "수능 일부 영역 선택 반영 방식으로 대학 전체 순위에서 보류되었습니다."}
+              <span className="criteria-hold-pill">정시 선택 반영 · 순위 보류</span>
+              <span className="criteria-hold-text">
+                {data.jeongsiHoldReason || "수능 일부 영역 선택 반영 방식으로 대학 전체 순위에서 보류되었습니다."}
+              </span>
             </p>
           ) : null}
         </div>
