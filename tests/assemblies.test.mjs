@@ -115,3 +115,10 @@ test("assembly reports from Christian Daily and Veritas use verified publication
   assert.equal(sourceLabel("https://veritas.kr.example.org/news/39890"), "");
   assert.equal(sourceLabel("https://christiandaily.co.kr@example.org/news/170206"), "");
 });
+
+test("assembly coverage accepts The Fact news and Issue Valley without lookalike hosts", () => {
+  assert.equal(sourceLabel("https://news.tf.co.kr/read/national/2408009.htm"), "더팩트");
+  assert.equal(sourceLabel("https://www.issuevalley.com/news/articleView.html?idxno=59147"), "이슈밸리");
+  assert.equal(sourceLabel("https://news.tf.co.kr.example.org/read/national/2408009.htm"), "");
+  assert.equal(sourceLabel("https://issuevalley.com@example.org/news/"), "");
+});
