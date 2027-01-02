@@ -25,6 +25,7 @@ export type Edition = { updatedAt: string; events: RecordItem[] };
 export type Feed = { edition: Edition; offline: boolean; now: number };
 
 const press: Record<string, string> = {
+  "news.tf.co.kr": "더팩트", "issuevalley.com": "이슈밸리",
   "news.ikbc.co.kr": "KBC 광주방송",
   "kookje.co.kr": "국제신문",
   "yna.co.kr": "연합뉴스", "newsis.com": "뉴시스", "news1.kr": "뉴스1",
